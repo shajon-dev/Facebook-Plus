@@ -75,8 +75,8 @@ static NSString *FBPKeyForTabItemView(UIView *v) {
         FBPStringContainsAny(ident, notifyKws) ||
         FBPStringContainsAny(text,  notifyKws)) return FBPKeyHideTabNotify;
 
-    // Menu / More
-    NSArray *menuKws = @[@"menu", @" more"];
+    // Menu / More  ("more" without leading space catches "tab-bar-item-more" and label text "More")
+    NSArray *menuKws = @[@"menu", @"more"];
     if (FBPStringContainsAny(label, menuKws) ||
         FBPStringContainsAny(ident, menuKws) ||
         FBPStringContainsAny(text,  menuKws)) return FBPKeyHideTabMenu;
