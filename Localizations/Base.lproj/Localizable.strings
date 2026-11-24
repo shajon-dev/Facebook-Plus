@@ -25,6 +25,8 @@
 "cat.plus.title" = "Facebook Plus";
 "cat.sidebar.summary" = "Tidy the left menu";
 "cat.sidebar.title" = "Sidebar";
+"cat.tabbar.summary" = "Remove tabs from the bottom bar";
+"cat.tabbar.title" = "Bottom Bar";
 "cat.stories.summary" = "Hide the tray, watch privately";
 "cat.stories.title" = "Stories";
 
@@ -125,6 +127,7 @@
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
+"footer.tabbar" = "Hidden tabs remain accessible from the Menu. Exact tab names may vary by region.";
 "footer.feedClutter" = "Hides the “you may know / should join / for you” units.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
@@ -190,6 +193,12 @@
 "row.fonts.title" = "Font";
 "row.hidesidebaralsometa.title" = "Hide Also from Meta";
 "row.hidesidebarupgrades.title" = "Hide Upgrades";
+"row.hidetabmenu.title" = "Hide Menu Tab";
+"row.hidetabmarketplace.title" = "Hide Marketplace Tab";
+"row.hidetabmarketplace.desc" = "Removes the Marketplace tab. Marketplace is still accessible from the Menu.";
+"row.hidetabnotify.title" = "Hide Notifications Tab";
+"row.hidetabwatch.title" = "Hide Watch Tab";
+"row.hidetabwatch.desc" = "Removes the Watch / Reels video tab from the bottom bar.";
 "row.language.title" = "Language";
 "row.linksinsafari.desc" = "Opens external links in your default browser instead of the in-app browser.";
 "row.linksinsafari.title" = "Open Links in Safari";
