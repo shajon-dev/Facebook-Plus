@@ -96,6 +96,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - Chrome
 
+/// FBSharedFramework. Owns the tab list; setTabs:switchToDefaultTab: is the
+/// construction-time entry point for filtering which tabs appear in the bar.
+@interface FBAppSectionManager : NSObject
+- (void)setTabs:(NSArray *)tabs switchToDefaultTab:(BOOL)switchToDefault;
+- (NSArray *)availableTabs;
+@end
+
 @interface FBTabBarContainerView : UIView
 @end
 
