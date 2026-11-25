@@ -101,6 +101,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface FBAppSectionManager : NSObject
 - (void)setTabs:(NSArray *)tabs switchToDefaultTab:(BOOL)switchToDefault;
 - (NSArray *)availableTabs;
+/// Parallel to -availableTabs: same count, same order, one bookmark-ID string
+/// per tab (e.g. "video", "marketplace", "notifications", "menu").
+- (NSArray<NSString *> *)tabBookmarkIDs;
 @end
 
 @interface FBTabBarContainerView : UIView

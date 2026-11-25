@@ -1,17 +1,15 @@
 // Bottom-bar tab hider.
 //
 // Facebook manages its tab list through FBAppSectionManager, which is confirmed
-// present in FBSharedFramework (framework_objc_symbols.txt). Two hook points:
+// present in FBSharedFramework (framework_objc_symbols.txt). Hook point:
 //
-//   setTabs:switchToDefaultTab: — called at app startup with the full tab list.
-//     Filtering here prevents hidden tabs from ever being created.
+//   availableTabs — queried whenever the tab bar needs the current list.
 //
-//   availableTabs — queried whenever the tab bar needs the current list. Filtering
-//     here too means a settings change takes effect on the next query without
-//     requiring an app restart.
+// The tab objects returned by -availableTabs are opaque (no tabBookmarkID
+// property at the instance level in v588). Instead, -tabBookmarkIDs is a
+// parallel method on the same manager that returns one NSString per tab, in
+// the same order. We filter by index across both arrays.
 //
-// Tab objects are identified via their tabBookmarkID property (NSString, confirmed
-// in FBSharedFramework binary strings as T@"NSString",R,N,V_tabBookmarkID).
 // Confirmed bookmark IDs: home, homebase, video, marketplace, notifications,
 // menu, more, groups, profile.
 
@@ -24,11 +22,6 @@
 #import <objc/runtime.h>
 
 #pragma mark - Tab identification
-
-// Forward-declare only what we need; the actual class lives in FBSharedFramework.
-@interface FBPTabSectionItem : NSObject
-@property (nonatomic, readonly, copy) NSString *tabBookmarkID;
-@end
 
 static BOOL FBPAnyTabHidden(void) {
     return FBPEnabled(FBPKeyHideTabWatch)       ||
@@ -46,33 +39,31 @@ static BOOL FBPShouldHideBookmarkID(NSString *bid) {
                                                      [bid isEqualToString:@"more"]));
 }
 
-static NSArray *FBPFilterTabArray(NSArray *tabs) {
-    if (!FBPAnyTabHidden()) return tabs;
-    NSMutableArray *filtered = [NSMutableArray array];
-    SEL sel = @selector(tabBookmarkID);
-    for (FBPTabSectionItem *tab in tabs) {
-        NSString *bid = [tab respondsToSelector:sel] ? tab.tabBookmarkID : nil;
-        if (!FBPShouldHideBookmarkID(bid)) [filtered addObject:tab];
-    }
-    FBPTraceLine(@"tabbar: %lu of %lu tabs kept after filtering",
-                 (unsigned long)filtered.count, (unsigned long)tabs.count);
-    return [filtered copy];
-}
-
 #pragma mark - FBAppSectionManager hooks
 
 %group FBPTabBarHide
 
 %hook FBAppSectionManager
 
-- (void)setTabs:(NSArray *)tabs switchToDefaultTab:(BOOL)switchToDefault {
-    FBPTraceFire("chrome.FBAppSectionManager.setTabs");
-    %orig(FBPFilterTabArray(tabs), switchToDefault);
-}
-
 - (NSArray *)availableTabs {
     FBPTraceFire("chrome.FBAppSectionManager.availableTabs");
-    return FBPFilterTabArray(%orig);
+    NSArray *tabs = %orig;
+    if (!FBPAnyTabHidden() || !tabs.count) return tabs;
+
+    // -tabBookmarkIDs is parallel: same count and order as -availableTabs.
+    NSArray<NSString *> *ids = [self tabBookmarkIDs];
+    if (ids.count != tabs.count) {
+        FBPTraceLine(@"tabbar: id/tab count mismatch (%lu vs %lu), skipping filter",
+                     (unsigned long)ids.count, (unsigned long)tabs.count);
+        return tabs;
+    }
+    NSMutableArray *filtered = [NSMutableArray array];
+    for (NSUInteger i = 0; i < tabs.count; i++) {
+        if (!FBPShouldHideBookmarkID(ids[i])) [filtered addObject:tabs[i]];
+    }
+    FBPTraceLine(@"tabbar: %lu of %lu tabs kept after filtering",
+                 (unsigned long)filtered.count, (unsigned long)tabs.count);
+    return [filtered copy];
 }
 
 %end
