@@ -98,12 +98,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// FBSharedFramework. Owns the tab list; setTabs:switchToDefaultTab: is the
 /// construction-time entry point for filtering which tabs appear in the bar.
+/// Minimal subset of the FBMenuItem protocol used for tab filtering.
+/// Tab objects returned by -[FBAppSectionManager availableTabs] conform to
+/// the full protocol; only bookmarkID is needed here.
+@protocol FBPMenuItem <NSObject>
+@property (readonly, copy, nonatomic) NSString *bookmarkID;
+@property (readonly, copy, nonatomic) NSString *displayName;
+@end
+
 @interface FBAppSectionManager : NSObject
 - (void)setTabs:(NSArray *)tabs switchToDefaultTab:(BOOL)switchToDefault;
-- (NSArray *)availableTabs;
-/// Parallel to -availableTabs: same count, same order, one bookmark-ID string
-/// per tab (e.g. "video", "marketplace", "notifications", "menu").
-- (NSArray<NSString *> *)tabBookmarkIDs;
+- (NSArray<id<FBPMenuItem>> *)availableTabs;
 @end
 
 @interface FBTabBarContainerView : UIView
