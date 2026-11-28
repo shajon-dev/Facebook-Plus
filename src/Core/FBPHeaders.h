@@ -96,18 +96,21 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - Chrome
 
-/// FBSharedFramework. Owns the tab list; setTabs:switchToDefaultTab: is the
-/// construction-time entry point for filtering which tabs appear in the bar.
-/// Minimal subset of the FBMenuItem protocol used for tab filtering.
-/// Tab objects returned by -[FBAppSectionManager availableTabs] conform to
-/// the full protocol; only bookmarkID is needed here.
+/// FBSharedFramework. Owns the tab list. On v588 the visible bottom bar is built
+/// from -tabs (the NSOrderedSet backing store), NOT from -availableTabs — filtering
+/// -availableTabs alone has no visual effect. Each tab conforms to FBMenuItem;
+/// only -bookmarkID (a numeric string on v588, e.g. "2392950137" = Reels) is used
+/// to identify tabs for hiding. -displayName is deliberately NOT read: resolving a
+/// tab's display name re-enters -availableTabs (FBMenuItemDisplayName) and recurses.
 @protocol FBPMenuItem <NSObject>
 @property (readonly, copy, nonatomic) NSString *bookmarkID;
-@property (readonly, copy, nonatomic) NSString *displayName;
 @end
 
 @interface FBAppSectionManager : NSObject
-- (void)setTabs:(NSArray *)tabs switchToDefaultTab:(BOOL)switchToDefault;
+/// Backing store the bar is built from (NSOrderedSet of FBMenuItem). Hooked to
+/// drop hidden tabs.
+- (id)tabs;
+/// Parallel getter kept consistent with -tabs.
 - (NSArray<id<FBPMenuItem>> *)availableTabs;
 @end
 

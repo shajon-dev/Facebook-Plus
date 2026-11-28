@@ -22,86 +22,65 @@
 
 #import <objc/runtime.h>
 
-#pragma mark - Tab identification
-
-static BOOL FBPAnyTabHidden(void) {
-    return FBPEnabled(FBPKeyHideTabWatch)       ||
-           FBPEnabled(FBPKeyHideTabMarketplace) ||
-           FBPEnabled(FBPKeyHideTabNotify)      ||
-           FBPEnabled(FBPKeyHideTabMenu);
-}
-
-// A tab is matched by three keys, any of which is enough:
-//   1. The numeric bookmarkID v588 ships (global constants, confirmed hardcoded
-//      as cf_<id> strings in FBSharedFramework and compared with isEqualToString:).
-//   2. The legacy string bookmarkID ("video" etc.) older builds used, for
-//      forward/backward compatibility.
-//   3. The localized displayName, as a resilient fallback (and the only key for
-//      tabs whose numeric ID has not been catalogued yet, e.g. Menu).
-static BOOL FBPTabMatches(NSString *bid, NSString *name,
-                          NSArray<NSString *> *numericIDs,
-                          NSArray<NSString *> *legacyIDs,
-                          NSString *displayName) {
-    if (bid.length) {
-        for (NSString *n in numericIDs) if ([bid isEqualToString:n]) return YES;
-        for (NSString *l in legacyIDs)  if ([bid isEqualToString:l]) return YES;
-    }
-    if (name.length && displayName &&
-        [name caseInsensitiveCompare:displayName] == NSOrderedSame) return YES;
-    return NO;
-}
-
-static BOOL FBPShouldHideTab(id<FBPMenuItem> tab) {
-    NSString *bid  = tab.bookmarkID;
-    NSString *name = [tab respondsToSelector:@selector(displayName)] ? tab.displayName : nil;
-
-    if (FBPEnabled(FBPKeyHideTabWatch) &&
-        FBPTabMatches(bid, name, @[ @"2392950137" ], @[ @"video" ], @"Reels")) return YES;
-    if (FBPEnabled(FBPKeyHideTabMarketplace) &&
-        FBPTabMatches(bid, name, @[ @"781638425287393" ], @[ @"marketplace" ], @"Marketplace")) return YES;
-    if (FBPEnabled(FBPKeyHideTabNotify) &&
-        FBPTabMatches(bid, name, @[ @"1603421209951282" ], @[ @"notifications" ], @"Notifications")) return YES;
-    if (FBPEnabled(FBPKeyHideTabMenu) &&
-        FBPTabMatches(bid, name, @[], @[ @"menu", @"more" ], @"Menu")) return YES;
-    return NO;
-}
-
 #pragma mark - FBAppSectionManager hooks
 
 %group FBPTabBarHide
 
-%hook FBAppSectionManager
+// Numeric v588 bookmarkIDs for the tabs to hide (toggle-driven).
+static NSArray<NSString *> *FBPBookmarkIDsToHide(void) {
+    NSMutableArray<NSString *> *ids = [NSMutableArray array];
+    if (FBPEnabled(FBPKeyHideTabWatch))       [ids addObject:@"2392950137"];       // Reels
+    if (FBPEnabled(FBPKeyHideTabMarketplace)) [ids addObject:@"781638425287393"];  // Marketplace
+    if (FBPEnabled(FBPKeyHideTabNotify))      [ids addObject:@"1603421209951282"]; // Notifications
+    return ids;
+}
 
-- (NSArray<id<FBPMenuItem>> *)availableTabs {
-    FBPTraceFire("chrome.FBAppSectionManager.availableTabs");
+// Remove the toggled tabs from a tab collection by bookmarkID. -bookmarkID is a
+// plain string read (unlike -displayName, which recurses into -availableTabs via
+// FBMenuItemDisplayName), so this is safe; a thread-local guard is belt-and-
+// braces. Returns a filtered collection of the same kind (NSOrderedSet/NSArray),
+// or the original when nothing is removed.
+static id FBPFilterTabs(id orig) {
+    NSArray<NSString *> *ids = FBPBookmarkIDsToHide();
+    if (!ids.count || ![orig respondsToSelector:@selector(count)] || [orig count] == 0)
+        return orig;
 
-    // Re-entrancy guard. Resolving a tab's -displayName (or -bookmarkID) inside
-    // the filter loop below makes FBSharedFramework re-query -availableTabs on
-    // the same thread (FBMenuItemDisplayName <-> availableTabs). Without this
-    // guard the filter re-enters itself and recurses until the stack overflows —
-    // an EXC_BAD_ACCESS at launch whenever a hide toggle is on. On re-entry we
-    // hand back the unfiltered original list, which is what the display-name
-    // resolution is asking for.
-    static __thread BOOL FBPFiltering = NO;
-    if (FBPFiltering) return %orig;
+    static __thread BOOL reentry = NO;
+    if (reentry) return orig;
+    reentry = YES;
 
-    NSArray<id<FBPMenuItem>> *tabs = %orig;
-    if (!FBPAnyTabHidden() || !tabs.count) return tabs;
-
-    // Each tab conforms to FBMenuItem. In v588 -bookmarkID is a numeric string,
-    // so matching also uses -displayName; see FBPShouldHideTab.
-    NSMutableArray *filtered = [NSMutableArray array];
-    FBPFiltering = YES;
+    NSMutableArray *keep = [NSMutableArray array];
     @try {
-        for (id<FBPMenuItem> tab in tabs) {
-            if (!FBPShouldHideTab(tab)) [filtered addObject:tab];
+        for (id<FBPMenuItem> item in orig) {
+            NSString *bid = [item respondsToSelector:@selector(bookmarkID)] ? item.bookmarkID : nil;
+            if (!(bid.length && [ids containsObject:bid])) [keep addObject:item];
         }
     } @finally {
-        FBPFiltering = NO;
+        reentry = NO;
     }
-    FBPTraceLine(@"tabbar: %lu of %lu tabs kept after filtering",
-                 (unsigned long)filtered.count, (unsigned long)tabs.count);
-    return [filtered copy];
+    if (keep.count == [orig count]) return orig;  // nothing matched
+
+    FBPTraceLine(@"tabbar: filtered %lu -> %lu", (unsigned long)[orig count],
+                 (unsigned long)keep.count);
+    if ([orig isKindOfClass:[NSOrderedSet class]])
+        return [NSOrderedSet orderedSetWithArray:keep];
+    return keep;
+}
+
+%hook FBAppSectionManager
+
+// The visible bottom bar is built from -tabs (an NSOrderedSet backing store):
+// when Facebook's own customiser hides a tab it drops out of -tabs and the bar
+// follows (confirmed: hiding Marketplace natively took -tabs from 6 to 5).
+// Filtering -availableTabs alone had no visual effect; filtering -tabs does. We
+// drop the toggled tabs here — notably Reels, which Facebook's own customiser
+// omits entirely.
+- (id)tabs {
+    return FBPFilterTabs(%orig);
+}
+
+- (id)availableTabs {
+    return FBPFilterTabs(%orig);
 }
 
 %end
@@ -145,6 +124,13 @@ void FBPInitTabBarItemHooks(void) {
                         object:nil
                          queue:NSOperationQueue.mainQueue
                     usingBlock:^(NSNotification *note) {
+            // The -tabs filter applies whenever the bar is next built, so a toggle
+            // change currently takes full effect on the next app launch. This nudge
+            // only re-lays-out the existing bar, which is not enough to add/remove
+            // an item live. TODO(hot-reload): Facebook rebuilds the bar live by
+            // calling -[FBAppSectionManager setTabs:switchToDefaultTab:] with the
+            // new list (confirmed via call-stack capture); do the same here with
+            // our filtered -tabs to apply changes without a relaunch.
             FBPNudgeTabBarRelayout();
         }];
     }
