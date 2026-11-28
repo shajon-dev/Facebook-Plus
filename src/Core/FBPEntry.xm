@@ -18,6 +18,7 @@ extern void FBPInitConfirmHooks(void);
 extern void FBPInitActionConfirm(void);
 extern void FBPInitChromeHooks(void);
 extern void FBPInitTabBarItemHooks(void);
+extern void FBPInitTabDiag(void);
 extern void FBPInitOLEDHooks(void);
 extern void FBPInitHDRHooks(void);
 extern void FBPInitPlusHooks(void);
@@ -51,6 +52,7 @@ static void FBPInstallHooks(void) {
     FBPInitActionConfirm();
     FBPInitChromeHooks();
     FBPInitTabBarItemHooks();
+    FBPInitTabDiag();
     FBPInitOLEDHooks();
     FBPInitHDRHooks();
     FBPInitPlusHooks();

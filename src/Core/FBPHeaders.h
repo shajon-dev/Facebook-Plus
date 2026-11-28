@@ -122,6 +122,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 // iOS 26+ tab bars; both replace FBTabBarContainerView on newer builds.
 @interface FBFloatingTabBar : UIView
+// setItems:(/animated:) drive item-view creation; calling them with a filtered
+// array is how we resize the bar for N < 5 visible tabs (correct chip widths).
+- (void)setItems:(NSArray *)items;
+- (void)setItems:(NSArray *)items animated:(BOOL)animated;
+- (NSArray *)items;
+- (id)selectedItem;
+- (void)setSelectedItem:(id)item;
 @end
 
 @interface FBNativeTabBar : UIView
