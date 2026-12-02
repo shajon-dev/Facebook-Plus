@@ -891,6 +891,15 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyHideSidebarAlsoFromMeta, FBPL(@"row.hidesidebaralsometa.title"), nil, @"line.3.horizontal"),
             ]),
         ]},
+        @{ kRowTitle : FBPL(@"cat.tabbar.title"), kRowDesc : FBPL(@"cat.tabbar.summary"),
+           kRowIcon : @"rectangle.split.3x1", kRowCategory : @[
+            FBPSection(FBPL(@"footer.tabbar"), @[
+                FBPSwitchRow(FBPKeyHideTabWatch,       FBPL(@"row.hidetabwatch.title"),       FBPL(@"row.hidetabwatch.desc"),       @"reels"),
+                FBPSwitchRow(FBPKeyHideTabMarketplace, FBPL(@"row.hidetabmarketplace.title"), FBPL(@"row.hidetabmarketplace.desc"), @"bag"),
+                FBPSwitchRow(FBPKeyHideTabNotify,      FBPL(@"row.hidetabnotify.title"),      nil,                                 @"bell"),
+                FBPSwitchRow(FBPKeyHideTabMenu,        FBPL(@"row.hidetabmenu.title"),        nil,                                 @"line.3.horizontal"),
+            ]),
+        ]},
         @{ kRowTitle : FBPL(@"cat.plus.title"), kRowDesc : FBPL(@"cat.plus.summary"),
            kRowIcon : @"crown.fill", kRowCategory : @[
             FBPSection(FBPL(@"footer.metaplus"), @[

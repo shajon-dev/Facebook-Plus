@@ -96,6 +96,24 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - Chrome
 
+/// FBSharedFramework. Owns the tab list. On v588 the visible bottom bar is built
+/// from -tabs (the NSOrderedSet backing store), NOT from -availableTabs — filtering
+/// -availableTabs alone has no visual effect. Each tab conforms to FBMenuItem;
+/// only -bookmarkID (a numeric string on v588, e.g. "2392950137" = Reels) is used
+/// to identify tabs for hiding. -displayName is deliberately NOT read: resolving a
+/// tab's display name re-enters -availableTabs (FBMenuItemDisplayName) and recurses.
+@protocol FBPMenuItem <NSObject>
+@property (readonly, copy, nonatomic) NSString *bookmarkID;
+@end
+
+@interface FBAppSectionManager : NSObject
+/// Backing store the bar is built from (NSOrderedSet of FBMenuItem). Hooked to
+/// drop hidden tabs.
+- (id)tabs;
+/// Parallel getter kept consistent with -tabs.
+- (NSArray<id<FBPMenuItem>> *)availableTabs;
+@end
+
 @interface FBTabBarContainerView : UIView
 @end
 
@@ -104,6 +122,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 // iOS 26+ tab bars; both replace FBTabBarContainerView on newer builds.
 @interface FBFloatingTabBar : UIView
+// setItems:(/animated:) drive item-view creation; calling them with a filtered
+// array is how we resize the bar for N < 5 visible tabs (correct chip widths).
+- (void)setItems:(NSArray *)items;
+- (void)setItems:(NSArray *)items animated:(BOOL)animated;
+- (NSArray *)items;
+- (id)selectedItem;
+- (void)setSelectedItem:(id)item;
 @end
 
 @interface FBNativeTabBar : UIView

@@ -93,12 +93,44 @@ static void FBPAttachSettingsGesture(UIView *view) {
 // working across iOS versions.
 %group FBPLiquidTabBar
 
+static __weak UIView *gFloatingTabBar = nil;
+
+UIView *FBPGetFloatingTabBar(void) { return gFloatingTabBar; }
+
 %hook FBFloatingTabBar
 
 - (void)layoutSubviews {
     FBPTraceFire("chrome.FBFloatingTabBar.layoutSubviews");
     %orig;
     FBPAttachSettingsGesture(self);
+    if (!gFloatingTabBar) gFloatingTabBar = (UIView *)self;
+
+    // DIAG (temporary — remove with the rest of the tab debug logging): the ObjC
+    // -setSelectedItem: hook is bypassed on user taps (FB updates selection via
+    // Swift vtable dispatch). layoutSubviews, by contrast, is driven by UIKit
+    // through objc_msgSend and must run when the selection moves the chip. So log
+    // each time -selectedItem changes: this shows, at the view layer, what a tap
+    // actually selects and how the chip subview is laid out — the data needed to
+    // decide the real interception point without chasing the Swift setter.
+    FBFloatingTabBar *bar = (FBFloatingTabBar *)self;
+    static __weak id gDiagLastSel = nil;
+    id sel = [bar respondsToSelector:@selector(selectedItem)] ? [bar selectedItem] : nil;
+    if (sel != gDiagLastSel) {
+        gDiagLastSel = sel;
+        NSArray *items = [bar respondsToSelector:@selector(items)] ? [bar items] : nil;
+        NSInteger idx = -1;
+        if (items && sel) {
+            NSUInteger found = [items indexOfObjectIdenticalTo:sel];
+            if (found != NSNotFound) idx = (NSInteger)found;
+        }
+        NSMutableString *subs = [NSMutableString string];
+        for (UIView *v in bar.subviews) {
+            [subs appendFormat:@"%@%@ ", NSStringFromClass(v.class),
+                NSStringFromCGRect(v.frame)];
+        }
+        FBPTraceLine(@"tabbar.diag: selectedItem changed -> idx=%ld of %lu · subviews=[%@]",
+                     (long)idx, (unsigned long)(items ? items.count : 0), subs);
+    }
 }
 
 %end
