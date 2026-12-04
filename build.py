@@ -542,6 +542,15 @@ class IpaInjector:
         inject = [str(rootless_deb)]
         inject += [str(logo) for logo in logos]
         inject += [str(appex) for appex in plugins]
+        # FLEX_DEB=<path to a FLEXing .deb> adds an on-device inspector to the
+        # build. For reading a layout on the sideloaded phone, which cannot be
+        # reached over SSH; never set for a release.
+        flex_deb = os.environ.get("FLEX_DEB")
+        if flex_deb:
+            if not Path(flex_deb).is_file():
+                raise SystemExit("error: FLEX_DEB=" + flex_deb + " is not a file.")
+            inject.append(flex_deb)
+            Log.info("FLEX inspector will be injected: " + flex_deb)
 
         cmd = [cyan, "-i", str(self.paths.ipa_in), "-o", str(ipa_out), "-f", *inject]
         if icon_merge:
