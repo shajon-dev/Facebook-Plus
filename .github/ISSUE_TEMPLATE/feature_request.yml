@@ -11,9 +11,3 @@ body:
       placeholder: Describe your idea or feature request clearly...
     validations:
       required: true
-
-  - type: textarea
-    id: additional_info
-    attributes:
-      label: Additional Context (Optional)
-      description: Add any screenshots, references, or mockups if applicable.

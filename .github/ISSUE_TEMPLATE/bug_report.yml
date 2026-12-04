@@ -18,13 +18,35 @@ body:
         - label: I am using the latest version of Facebook Plus.
           required: true
 
-  - type: dropdown
+  - type: input
     id: install_type
     attributes:
       label: Installation Method
-      options:
-        - Sideloaded (AltStore / Sidestore / TrollStore / Sideloadly)
-        - Jailbreak (Rootless / Rootful .deb)
+      placeholder: "e.g., Feather, Ksign / Dopamine, TrollStore"
+    validations:
+      required: true
+
+  - type: input
+    id: device_name
+    attributes:
+      label: Device Name
+      placeholder: "e.g., iPhone 14 Pro"
+    validations:
+      required: true
+
+  - type: input
+    id: ios_version
+    attributes:
+      label: iOS Version
+      placeholder: "e.g., 17.2"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Facebook App Version
+      placeholder: "e.g., v588.1.0"
     validations:
       required: true
 
@@ -36,25 +58,3 @@ body:
       placeholder: Describe what happened...
     validations:
       required: true
-
-  - type: input
-    id: device_info
-    attributes:
-      label: Device & iOS Version
-      placeholder: "e.g., iPhone 14 Pro, iOS 17.2"
-    validations:
-      required: true
-
-  - type: input
-    id: app_version
-    attributes:
-      label: Facebook App Version
-      placeholder: "e.g., v450.0.0"
-    validations:
-      required: true
-
-  - type: textarea
-    id: media
-    attributes:
-      label: Screenshots or Logs
-      description: Attach screenshots, screen recordings, or crash logs if applicable.
