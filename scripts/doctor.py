@@ -1048,11 +1048,52 @@ class ForeignNameCheck(Check):
         return findings
 
 
+class YamlCheck(Check):
+    """Every tracked YAML file parses.
+
+    GitHub does not report a broken workflow or issue form: it ignores the file,
+    so the first sign is a check that never runs or a form that never appears.
+    Style rules are off. Line length and a leading document marker are
+    preferences, not breakage.
+    """
+
+    name = "yaml"
+    summary = "every tracked .yml parses, so GitHub will not quietly ignore it"
+
+    RULES = ("{extends: default, rules: {line-length: disable, "
+             "document-start: disable, truthy: disable, comments: disable}}")
+
+    def run(self, ctx: "Doctor") -> list[Finding]:
+        linter = shutil.which("yamllint")
+        if not linter:
+            ctx.skip("yamllint is not on PATH, so the YAML files were not read")
+            return []
+        files = [p for p in ctx.repo.tracked()
+                 if p.suffix.lower() in (".yml", ".yaml") and p.is_file()]
+        if not files:
+            return []
+
+        proc = subprocess.run([linter, "-f", "parsable", "-d", self.RULES,
+                               *[str(path) for path in files]],
+                              capture_output=True, text=True, check=False)
+        findings = []
+        for line in proc.stdout.splitlines():
+            # yamllint's parsable form: path:line:column: [level] message
+            parts = line.split(":", 3)
+            if len(parts) < 4:
+                continue
+            where, row, _, message = parts
+            findings.append(Finding(self.name, message.strip(),
+                                    path=ctx.repo.rel(Path(where)),
+                                    line=int(row) if row.isdigit() else 0))
+        return findings
+
+
 class Doctor:
     """Runs the checks and reports what they found."""
 
     CHECKS = (CompileCheck, LinkCheck, PrefCheck, StringCheck, LintCheck, HookCheck,
-              DeadCodeCheck, CommentRatioCheck, ForeignNameCheck)
+              DeadCodeCheck, CommentRatioCheck, ForeignNameCheck, YamlCheck)
 
     # Enough to act on without burying the summary; -v prints the rest.
     LIMIT = 25
