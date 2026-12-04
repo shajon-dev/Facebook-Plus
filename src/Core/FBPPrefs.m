@@ -62,6 +62,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         // whose run cannot be bounded took the rest of the menu with it.
         FBPKeyHideSidebarUpgrades     : @NO,
         FBPKeyHideSidebarAlsoFromMeta : @NO,
+        FBPKeyGlassTabBar      : @NO,
         FBPKeyDisableHDR       : @NO,
         // Off by default: this unlocks Facebook's paid subscriber UI (and the
         // Meta AI quotas) for preview, so it stays a deliberate opt-in rather

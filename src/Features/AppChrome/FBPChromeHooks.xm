@@ -12,6 +12,7 @@
 #import "FBPSheet.h"
 #import "FBPToast.h"
 
+#import <objc/message.h>
 #import <objc/runtime.h>
 
 #pragma mark - Settings gesture
@@ -87,6 +88,68 @@ static void FBPAttachSettingsGesture(UIView *view) {
 
 %end // FBPTabBar
 
+#pragma mark - Liquid glass tab bar
+
+// Facebook paints the floating bar's capsule on the view it wraps the bar in:
+// that view carries the fill, the hairline border and the corner radius that
+// clips whatever sits inside it, so the glass goes there and the capsule shape
+// costs nothing. The selection pill behind it is Facebook's own, built when a
+// flag of theirs is set, so it is asked for rather than drawn here.
+static const NSInteger kFBPTabBarGlassTag = 0x46424C47;
+static const void *kFBPSavedBarFill   = &kFBPSavedBarFill;
+static const void *kFBPSavedBarBorder = &kFBPSavedBarBorder;
+
+static void FBPApplyTabBarGlass(UIView *bar) {
+    UIView *capsule = bar.superview;
+    if (!capsule) return;
+    UIVisualEffectView *glass =
+        (UIVisualEffectView *)[capsule viewWithTag:kFBPTabBarGlassTag];
+
+    if (!FBPEnabled(FBPKeyGlassTabBar)) {
+        if (!glass) return;
+        [glass removeFromSuperview];
+        id fill = objc_getAssociatedObject(capsule, kFBPSavedBarFill);
+        NSNumber *border = objc_getAssociatedObject(capsule, kFBPSavedBarBorder);
+        capsule.backgroundColor = (fill == NSNull.null) ? nil : fill;
+        capsule.layer.borderWidth = border.doubleValue;
+        objc_setAssociatedObject(capsule, kFBPSavedBarFill, nil,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(capsule, kFBPSavedBarBorder, nil,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        return;
+    }
+
+    // iOS 26 and later only: below it there is no glass to ask for, and an
+    // imitation would read worse than the bar Facebook already draws.
+    Class glassClass = NSClassFromString(@"UIGlassEffect");
+    if (!glassClass) return;
+
+    SEL pillOnGlass = NSSelectorFromString(@"setUsesLiquidGlassBackground:");
+    if ([bar respondsToSelector:pillOnGlass]) {
+        ((void (*)(id, SEL, BOOL))objc_msgSend)(bar, pillOnGlass, YES);
+    }
+
+    if (!glass) {
+        UIVisualEffect *effect = [[glassClass alloc] init];
+        if (![effect isKindOfClass:UIVisualEffect.class]) return;
+        objc_setAssociatedObject(capsule, kFBPSavedBarFill,
+                                 capsule.backgroundColor ?: (id)NSNull.null,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(capsule, kFBPSavedBarBorder,
+                                 @(capsule.layer.borderWidth),
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        glass = [[UIVisualEffectView alloc] initWithEffect:effect];
+        glass.tag = kFBPTabBarGlassTag;
+        glass.userInteractionEnabled = NO;
+        glass.autoresizingMask =
+            UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        [capsule insertSubview:glass atIndex:0];
+    }
+    glass.frame = capsule.bounds;
+    capsule.backgroundColor = UIColor.clearColor;
+    capsule.layer.borderWidth = 0.0;
+}
+
 // iOS 26+ liquid-glass tab bars. The classic FBTabBarContainerView /
 // FBTabBarItemDefaultView hooks above still fire on older builds; these cover the
 // new floating-pill and native-glass bars that replaced them, so long-press keeps
@@ -99,6 +162,7 @@ static void FBPAttachSettingsGesture(UIView *view) {
     FBPTraceFire("chrome.FBFloatingTabBar.layoutSubviews");
     %orig;
     FBPAttachSettingsGesture(self);
+    FBPApplyTabBarGlass(self);
 }
 
 %end
