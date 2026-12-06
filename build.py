@@ -8,6 +8,7 @@
 # Options:
 #   --all / --rootless / --rootfull   scheme(s) to build (default --all)
 #   --debug                           build with FBP_DIAG=1 (the [FBPDIAG] trace)
+#                                     and inject the on-device inspector into the IPA
 #   --ipa                             inject the rootless .deb into the Facebook IPA
 #   --no-ipa                          build the .deb package(s) only, no injection
 #   --install                         sign + install over USB; given ALONE it skips
@@ -26,6 +27,7 @@
 # older iOS, asking which device when several are connected.
 
 import copy
+import json
 import os
 import platform
 import plistlib
@@ -35,6 +37,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 import zipfile
 from pathlib import Path
 from typing import ClassVar
@@ -488,6 +491,106 @@ class NSEBridge:
                 new_ipa.unlink()
 
 
+class Inspector:
+    # The on-device inspector a --debug IPA carries, so the sideloaded phone —
+    # which cannot be reached over SSH — can be read live. Its own releases are
+    # the source of truth: the copy in test/ is used only when it is the one the
+    # latest release names, so a build never quietly ships a stale inspector.
+    # Losing the network costs freshness, then the inspector, never the build.
+    LATEST = "https://api.github.com/repos/shajon-dev/FLEXing-MCP/releases/latest"
+
+    def __init__(self, paths):
+        self.dir = paths.ipa_in.parent
+
+    # Only the offline fallback, so the ordering is by name.
+    # shortcut: v1.5.9 sorts above v1.5.10, upgrade when a tenth patch ships.
+    def _newest_local(self):
+        debs = sorted(self.dir.glob("FLEXing-MCP*.deb"))
+        rootless = [deb for deb in debs if deb.name.endswith("-rootless.deb")]
+        chosen = rootless or debs
+        return chosen[-1] if chosen else None
+
+    # Anonymous GitHub API calls are capped at sixty an hour for the whole
+    # machine, which a day of builds and issue work exhausts. gh is already a
+    # dependency here, so its token lifts that; without it the call still works
+    # until the cap.
+    @staticmethod
+    def _token():
+        gh = shutil.which("gh")
+        if not gh:
+            return None
+        try:
+            done = subprocess.run([gh, "auth", "token"], capture_output=True,
+                                  text=True, timeout=15)
+        except Exception:
+            return None
+        return done.stdout.strip() or None
+
+    @staticmethod
+    def _get(url, timeout, token=None):
+        # A generic agent: GitHub rejects an API request that sends none, and
+        # nothing about this machine or its owner belongs in the header.
+        headers = {"User-Agent": "facebook-plus-build"}
+        # Only on the API call. An asset download redirects to GitHub's storage
+        # host, and urllib carries headers across a redirect.
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        request = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.read()
+
+    # The asset the latest release names, rather than a version parsed out of a
+    # file name: the release decides what "latest" means, and its tags have
+    # carried both a +mcp suffix and plain numbers.
+    def _latest_asset(self):
+        release = json.loads(
+            self._get(self.LATEST, 20, self._token()).decode("utf-8"))
+        assets = [a for a in release.get("assets", [])
+                  if str(a.get("name", "")).endswith(".deb")]
+        rootless = [a for a in assets if a["name"].endswith("-rootless.deb")]
+        asset = (rootless or assets or [None])[0]
+        if not asset:
+            raise RuntimeError("the latest release carries no .deb")
+        return asset["name"], asset["browser_download_url"]
+
+    def deb(self):
+        local = self._newest_local()
+
+        try:
+            name, url = self._latest_asset()
+        except Exception as error:
+            if local:
+                Log.warn("Could not reach the inspector's releases (" + str(error) +
+                         "); using " + local.name + ", which may be behind.")
+                return local
+            Log.warn("Could not reach the inspector's releases (" + str(error) +
+                     "); building the debug IPA without it.")
+            return None
+
+        target = self.dir / name
+        if target.is_file():
+            return target
+
+        if local:
+            Log.info(local.name + " is not the current release.")
+
+        try:
+            Log.info("Fetching the inspector: " + name)
+            self.dir.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(self._get(url, 180))
+            return target
+        except Exception as error:
+            # A part-written file would be injected as a broken package.
+            target.unlink(missing_ok=True)
+            if local:
+                Log.warn("Could not fetch " + name + " (" + str(error) +
+                         "); using " + local.name + " instead.")
+                return local
+            Log.warn("Could not fetch the inspector (" + str(error) +
+                     "); building the debug IPA without it.")
+            return None
+
+
 class IpaInjector:
     # The cyan injection step: rootless .deb + custom icons + Safari extensions
     # + icon-merge plist, then the NSE bridge after cyan.
@@ -542,15 +645,18 @@ class IpaInjector:
         inject = [str(rootless_deb)]
         inject += [str(logo) for logo in logos]
         inject += [str(appex) for appex in plugins]
-        # FLEX_DEB=<path to a FLEXing .deb> adds an on-device inspector to the
-        # build. For reading a layout on the sideloaded phone, which cannot be
-        # reached over SSH; never set for a release.
+        # A --debug IPA always carries the on-device inspector. FLEX_DEB=<path to
+        # a .deb> picks which build of it, and is the only way to get one into a
+        # release build — which is never what a release should carry.
         flex_deb = os.environ.get("FLEX_DEB")
         if flex_deb:
             if not Path(flex_deb).is_file():
                 raise SystemExit("error: FLEX_DEB=" + flex_deb + " is not a file.")
-            inject.append(flex_deb)
-            Log.info("FLEX inspector will be injected: " + flex_deb)
+        elif self.debug:
+            flex_deb = Inspector(self.paths).deb()
+        if flex_deb:
+            inject.append(str(flex_deb))
+            Log.info("Inspector will be injected: " + str(flex_deb))
 
         cmd = [cyan, "-i", str(self.paths.ipa_in), "-o", str(ipa_out), "-f", *inject]
         if icon_merge:
@@ -1023,7 +1129,7 @@ class FacebookPlus:
         print("                relative paths, arm64e arch)")
         print("  --trollfools  Build the TrollFools zip only (dylib + bundle)")
         print("  --all         Build every variant: rootless, rootfull, roothide and TrollFools (default)")
-        print("  --debug       Build with FBP_DIAG=1 (the [FBPDIAG] os_log trace); v" + version + ", names unchanged")
+        print("  --debug       Build with FBP_DIAG=1 (the [FBPDIAG] os_log trace); v" + version + ", names unchanged\n                The IPA also carries the on-device inspector, kept in test/ at\n                whatever its latest release names. FLEX_DEB=<path> pins one.")
         print("  --ipa         Inject the rootless .deb into test/com.facebook.Facebook.ipa with cyan")
         print("  --no-ipa      Build the .deb package(s) only (skip IPA injection)")
         print("  --install     Sign + install over USB (devicectl, then ideviceinstaller).")
