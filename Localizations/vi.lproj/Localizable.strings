@@ -188,6 +188,8 @@
 "row.feedlike.title" = "Xác nhận lượt thích";
 "row.fonts.desc" = "Đổi phông chữ văn bản của ứng dụng.";
 "row.fonts.title" = "Phông chữ";
+"row.glasstabbar.desc" = "Thay viên thuốc đặc phía sau thanh tab bằng lớp kính mờ mà iOS 26 vẽ. Các phiên bản cũ hơn vẫn giữ thanh đặc.";
+"row.glasstabbar.title" = "Thanh tab Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ẩn “Sản phẩm khác từ Meta”";
 "row.hidesidebarupgrades.title" = "Ẩn nâng cấp";
 "row.language.title" = "Ngôn ngữ";
@@ -230,6 +232,8 @@
 "row.oled.title" = "Chế độ tối OLED";
 "row.oleddividers.desc" = "Giữ các đường mảnh giữa các bài viết ở chế độ OLED. Tắt để có bảng tin đen hoàn toàn.";
 "row.oleddividers.title" = "Hiện đường phân cách bài viết";
+"row.oledgreydiag.desc" = "Ghi lại những vùng lớn mà OLED để lại màu xám, phục vụ báo cáo lỗi. Chỉ có trong bản chẩn đoán.";
+"row.oledgreydiag.title" = "Ghi lại các vùng xám";
 "row.plusmode.desc" = "Cách mở khóa các tính năng Plus. Nếu cách này không hiệu quả, hãy thử cách còn lại.";
 "row.plusmode.direct" = "Hook trực tiếp";
 "row.plusmode.title" = "Cách mở khóa";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus cần quyền để thêm vào Ảnh. Hãy bật trong Cài đặt.";
+
+
+"search.empty" = "Không có gì khớp.";
+"search.placeholder" = "Tìm trong cài đặt";
 
 
 "toast.cacheCleared" = "Đã xóa bộ nhớ đệm";

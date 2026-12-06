@@ -188,6 +188,8 @@
 "row.feedlike.title" = "确认点赞";
 "row.fonts.desc" = "更改应用的文字字体。";
 "row.fonts.title" = "字体";
+"row.glasstabbar.desc" = "将标签栏背后的实色胶囊替换为 iOS 26 绘制的磨砂玻璃。更早的版本仍使用实色标签栏。";
+"row.glasstabbar.title" = "Liquid Glass 标签栏";
 "row.hidesidebaralsometa.title" = "隐藏“来自 Meta 的更多内容”";
 "row.hidesidebarupgrades.title" = "隐藏升级提示";
 "row.language.title" = "语言";
@@ -230,6 +232,8 @@
 "row.oled.title" = "OLED 深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留帖子之间的浅色分隔线。关闭则整个信息流全黑。";
 "row.oleddividers.title" = "显示帖子分隔线";
+"row.oledgreydiag.desc" = "记录 OLED 未变黑的大块灰色区域，供提交错误报告使用。仅在诊断版本中可用。";
+"row.oledgreydiag.title" = "记录灰色区域";
 "row.plusmode.desc" = "Plus 功能的解锁方式。若一种无效，请尝试另一种。";
 "row.plusmode.direct" = "直接挂钩";
 "row.plusmode.title" = "解锁方式";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus 需要权限才能添加到“照片”。请在“设置”中开启。";
+
+
+"search.empty" = "没有匹配的结果。";
+"search.placeholder" = "搜索设置";
 
 
 "toast.cacheCleared" = "缓存已清理";

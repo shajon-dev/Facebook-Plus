@@ -188,6 +188,8 @@
 "row.feedlike.title" = "Beğenileri Onayla";
 "row.fonts.desc" = "Uygulamanın metin yazı tipini değiştirir.";
 "row.fonts.title" = "Yazı Tipi";
+"row.glasstabbar.desc" = "Sekme çubuğunun arkasındaki opak kapsülü, iOS 26'nın çizdiği buzlu camla değiştirir. Daha eski sürümlerde opak çubuk kalır.";
+"row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
 "row.hidesidebaralsometa.title" = "“Meta'dan Diğer Ürünler”i Gizle";
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
 "row.language.title" = "Dil";
@@ -230,6 +232,8 @@
 "row.oled.title" = "OLED Karanlık Mod";
 "row.oleddividers.desc" = "OLED modunda gönderiler arasındaki ince çizgileri korur. Tamamen siyah bir akış için kapatın.";
 "row.oleddividers.title" = "Gönderi ayırıcılarını göster";
+"row.oledgreydiag.desc" = "OLED'in gri bıraktığı büyük yüzeyleri hata bildirimleri için günlüğe alır. Yalnızca tanılama derlemelerinde.";
+"row.oledgreydiag.title" = "Gri Yüzeyleri Günlüğe Al";
 "row.plusmode.desc" = "Plus özelliklerinin açılma yöntemi. Biri çalışmazsa diğerini deneyin.";
 "row.plusmode.direct" = "Doğrudan hook";
 "row.plusmode.title" = "Kilit Açma Yöntemi";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus’ın Fotoğraflar’a ekleme izni gerekiyor. Ayarlar’dan açın.";
+
+
+"search.empty" = "Eşleşen bir şey yok.";
+"search.placeholder" = "Ayarlarda ara";
 
 
 "toast.cacheCleared" = "Önbellek temizlendi";

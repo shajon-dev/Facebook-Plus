@@ -188,6 +188,8 @@
 "row.feedlike.title" = "Подтверждение отметки “Нравится”";
 "row.fonts.desc" = "Меняет шрифт текста приложения.";
 "row.fonts.title" = "Шрифт";
+"row.glasstabbar.desc" = "Заменяет непрозрачную капсулу за панелью вкладок матовым стеклом, которое рисует iOS 26. В более старых версиях панель остаётся непрозрачной.";
+"row.glasstabbar.title" = "Панель вкладок Liquid Glass";
 "row.hidesidebaralsometa.title" = "Скрыть “Другие продукты Meta”";
 "row.hidesidebarupgrades.title" = "Скрыть обновления";
 "row.language.title" = "Язык";
@@ -230,6 +232,8 @@
 "row.oled.title" = "Тёмный режим OLED";
 "row.oleddividers.desc" = "Сохраняет тонкие линии между постами в режиме OLED. Выключите для полностью чёрной ленты.";
 "row.oleddividers.title" = "Показывать разделители постов";
+"row.oledgreydiag.desc" = "Записывает крупные поверхности, оставшиеся серыми после OLED, для отчётов об ошибках. Только в диагностических сборках.";
+"row.oledgreydiag.title" = "Записывать серые поверхности";
 "row.plusmode.desc" = "Способ разблокировки Plus. Если один не работает, попробуйте другой.";
 "row.plusmode.direct" = "Прямой хук";
 "row.plusmode.title" = "Способ разблокировки";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus требуется доступ к приложению Фото. Включите его в Настройках.";
+
+
+"search.empty" = "Ничего не найдено.";
+"search.placeholder" = "Поиск в настройках";
 
 
 "toast.cacheCleared" = "Кэш очищен";

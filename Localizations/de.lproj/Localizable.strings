@@ -188,6 +188,8 @@
 "row.feedlike.title" = "„Gefällt mir“ bestätigen";
 "row.fonts.desc" = "Ändert die Textschrift der App.";
 "row.fonts.title" = "Schrift";
+"row.glasstabbar.desc" = "Ersetzt die undurchsichtige Kapsel hinter der Tab-Leiste durch das matte Glas von iOS 26. Ältere Versionen behalten die undurchsichtige Leiste.";
+"row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
 "row.hidesidebaralsometa.title" = "„Auch von Meta“ ausblenden";
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
 "row.language.title" = "Sprache";
@@ -230,6 +232,8 @@
 "row.oled.title" = "OLED-Dunkelmodus";
 "row.oleddividers.desc" = "Behält die feinen Linien zwischen Beiträgen im OLED-Modus. Aus für einen komplett schwarzen Feed.";
 "row.oleddividers.title" = "Beitragstrennlinien anzeigen";
+"row.oledgreydiag.desc" = "Protokolliert große Flächen, die OLED grau gelassen hat, für Fehlerberichte. Nur in Diagnose-Builds.";
+"row.oledgreydiag.title" = "Graue Flächen protokollieren";
 "row.plusmode.desc" = "Art der Plus-Freischaltung. Wenn eine Methode nicht funktioniert, versuche die andere.";
 "row.plusmode.direct" = "Direkter Hook";
 "row.plusmode.title" = "Freischaltmethode";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus braucht die Erlaubnis, zu Fotos hinzuzufügen. Aktiviere sie in den Einstellungen.";
+
+
+"search.empty" = "Dazu passt nichts.";
+"search.placeholder" = "Einstellungen durchsuchen";
 
 
 "toast.cacheCleared" = "Cache geleert";

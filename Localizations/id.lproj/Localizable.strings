@@ -188,6 +188,8 @@
 "row.feedlike.title" = "Konfirmasi Suka";
 "row.fonts.desc" = "Ubah font teks aplikasi.";
 "row.fonts.title" = "Jenis Huruf";
+"row.glasstabbar.desc" = "Mengganti pil pekat di belakang bilah tab dengan kaca beku yang digambar iOS 26. Versi lama tetap memakai bilah pekat.";
+"row.glasstabbar.title" = "Bilah Tab Liquid Glass";
 "row.hidesidebaralsometa.title" = "Sembunyikan “Juga dari Meta”";
 "row.hidesidebarupgrades.title" = "Sembunyikan Peningkatan";
 "row.language.title" = "Bahasa";
@@ -230,6 +232,8 @@
 "row.oled.title" = "Mode Gelap OLED";
 "row.oleddividers.desc" = "Mempertahankan garis tipis antar postingan di mode OLED. Matikan untuk feed sepenuhnya hitam.";
 "row.oleddividers.title" = "Tampilkan Pembatas Postingan";
+"row.oledgreydiag.desc" = "Mencatat permukaan besar yang dibiarkan kelabu oleh OLED, untuk laporan bug. Hanya pada build diagnostik.";
+"row.oledgreydiag.title" = "Catat Permukaan Kelabu";
 "row.plusmode.desc" = "Metode membuka fitur Plus. Jika salah satu tidak berhasil, coba yang lain.";
 "row.plusmode.direct" = "Hook langsung";
 "row.plusmode.title" = "Metode Buka";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus perlu izin untuk menambah ke Foto. Aktifkan di Pengaturan.";
+
+
+"search.empty" = "Tidak ada yang cocok.";
+"search.placeholder" = "Cari pengaturan";
 
 
 "toast.cacheCleared" = "Cache dibersihkan";

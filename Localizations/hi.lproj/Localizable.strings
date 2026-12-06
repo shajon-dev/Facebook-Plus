@@ -188,6 +188,8 @@
 "row.feedlike.title" = "लाइक की पुष्टि करें";
 "row.fonts.desc" = "ऐप के टेक्स्ट का फ़ॉन्ट बदलें।";
 "row.fonts.title" = "फ़ॉन्ट";
+"row.glasstabbar.desc" = "टैब बार के पीछे की ठोस पिल को iOS 26 के फ्रॉस्टेड ग्लास से बदल देता है। पुराने संस्करणों में ठोस बार ही रहता है।";
+"row.glasstabbar.title" = "Liquid Glass टैब बार";
 "row.hidesidebaralsometa.title" = "Meta की अन्य सेवाएँ छुपाएँ";
 "row.hidesidebarupgrades.title" = "अपग्रेड छुपाएँ";
 "row.language.title" = "भाषा";
@@ -230,6 +232,8 @@
 "row.oled.title" = "OLED डार्क मोड";
 "row.oleddividers.desc" = "OLED मोड में पोस्ट के बीच की हल्की लाइनें रखता है। बंद करने पर पूरी फ़ीड काली हो जाती है।";
 "row.oleddividers.title" = "पोस्ट डिवाइडर दिखाएं";
+"row.oledgreydiag.desc" = "OLED ने जो बड़ी सतहें ग्रे छोड़ दी हैं, उन्हें बग रिपोर्ट के लिए लॉग करता है। केवल डायग्नोस्टिक बिल्ड में।";
+"row.oledgreydiag.title" = "ग्रे सरफेस लॉग करें";
 "row.plusmode.desc" = "Plus सुविधाएँ अनलॉक करने का तरीका। यदि एक काम न करे, तो दूसरा आज़माएँ।";
 "row.plusmode.direct" = "डायरेक्ट हुक";
 "row.plusmode.title" = "अनलॉक तरीका";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Photos में जोड़ने के लिए Facebook Plus को अनुमति चाहिए। इसे Settings में चालू करें।";
+
+
+"search.empty" = "इससे कुछ मेल नहीं खाता।";
+"search.placeholder" = "सेटिंग खोजें";
 
 
 "toast.cacheCleared" = "कैश साफ़ हो गया";

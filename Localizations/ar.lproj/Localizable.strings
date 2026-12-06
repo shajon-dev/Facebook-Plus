@@ -188,6 +188,8 @@
 "row.feedlike.title" = "تأكيد الإعجاب";
 "row.fonts.desc" = "تغيير خط نص التطبيق.";
 "row.fonts.title" = "الخط";
+"row.glasstabbar.desc" = "يستبدل الكبسولة الصلبة خلف شريط التبويب بالزجاج المصنفر الذي يرسمه iOS 26. الإصدارات الأقدم تُبقي الشريط الصلب.";
+"row.glasstabbar.title" = "شريط التبويب بالزجاج السائل";
 "row.hidesidebaralsometa.title" = "إخفاء “أيضاً من Meta”";
 "row.hidesidebarupgrades.title" = "إخفاء الترقيات";
 "row.language.title" = "اللغة";
@@ -230,6 +232,8 @@
 "row.oled.title" = "الوضع الداكن OLED";
 "row.oleddividers.desc" = "يُبقي الخطوط الخفيفة بين المنشورات في وضع OLED. أوقِفها للحصول على خلاصة سوداء بالكامل.";
 "row.oleddividers.title" = "إظهار فواصل المنشورات";
+"row.oledgreydiag.desc" = "يسجّل الأسطح الكبيرة التي تركها OLED رمادية، لتقارير الأخطاء. في نسخ التشخيص فقط.";
+"row.oledgreydiag.title" = "تسجيل الأسطح الرمادية";
 "row.plusmode.desc" = "طريقة فتح ميزات Plus. إذا لم تنجح إحداها، جرب الأخرى.";
 "row.plusmode.direct" = "ربط مباشر";
 "row.plusmode.title" = "طريقة الفتح";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "يحتاج Facebook Plus إلى إذن للإضافة إلى الصور. فعّله من الإعدادات.";
+
+
+"search.empty" = "لا يوجد ما يطابق ذلك.";
+"search.placeholder" = "البحث في الإعدادات";
 
 
 "toast.cacheCleared" = "تم مسح ذاكرة التخزين";

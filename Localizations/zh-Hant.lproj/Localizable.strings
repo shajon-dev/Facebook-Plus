@@ -188,6 +188,8 @@
 "row.feedlike.title" = "確認按讚";
 "row.fonts.desc" = "更改 App 的文字字型。";
 "row.fonts.title" = "字型";
+"row.glasstabbar.desc" = "將標籤列背後的實色膠囊換成 iOS 26 繪製的霧面玻璃。較舊的版本仍使用實色標籤列。";
+"row.glasstabbar.title" = "Liquid Glass 標籤列";
 "row.hidesidebaralsometa.title" = "隱藏「Meta 的其他產品」";
 "row.hidesidebarupgrades.title" = "隱藏升級提示";
 "row.language.title" = "語言";
@@ -230,6 +232,8 @@
 "row.oled.title" = "OLED 純黑深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留貼文之間的淺色分隔線。關閉則整個動態消息全黑。";
 "row.oleddividers.title" = "顯示貼文分隔線";
+"row.oledgreydiag.desc" = "記錄 OLED 未變黑的大塊灰色區域，供提交錯誤報告使用。僅限診斷版本。";
+"row.oledgreydiag.title" = "記錄灰色區域";
 "row.plusmode.desc" = "Plus 功能的解鎖方式。若其中一種無效，請嘗試另一種。";
 "row.plusmode.direct" = "直接掛鉤";
 "row.plusmode.title" = "解鎖方式";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus 需要權限才能加入「照片」。請在「設定」中開啟。";
+
+
+"search.empty" = "沒有符合的結果。";
+"search.placeholder" = "搜尋設定";
 
 
 "toast.cacheCleared" = "已清除快取";

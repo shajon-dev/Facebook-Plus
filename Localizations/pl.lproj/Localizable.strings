@@ -188,6 +188,8 @@
 "row.feedlike.title" = "Potwierdzaj polubienia";
 "row.fonts.desc" = "Zmienia czcionkę tekstu aplikacji.";
 "row.fonts.title" = "Czcionka";
+"row.glasstabbar.desc" = "Zastępuje nieprzezroczystą pigułkę za paskiem zakładek mrożonym szkłem rysowanym przez iOS 26. Starsze wersje zachowują nieprzezroczysty pasek.";
+"row.glasstabbar.title" = "Pasek zakładek Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ukryj „Również od Meta”";
 "row.hidesidebarupgrades.title" = "Ukryj uaktualnienia";
 "row.language.title" = "Język";
@@ -230,6 +232,8 @@
 "row.oled.title" = "Tryb ciemny OLED";
 "row.oleddividers.desc" = "Zachowuje cienkie linie między postami w trybie OLED. Wyłącz, aby uzyskać całkowicie czarny kanał.";
 "row.oleddividers.title" = "Pokaż separatory postów";
+"row.oledgreydiag.desc" = "Zapisuje duże powierzchnie pozostawione przez OLED na szaro, do zgłoszeń błędów. Tylko w wersjach diagnostycznych.";
+"row.oledgreydiag.title" = "Zapisuj szare powierzchnie";
 "row.plusmode.desc" = "Sposób odblokowania funkcji Plus. Jeśli jeden nie działa, wypróbuj drugi.";
 "row.plusmode.direct" = "Bezpośredni hook";
 "row.plusmode.title" = "Metoda odblokowania";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "Facebook Plus potrzebuje zgody na dodawanie do Zdjęć. Włącz ją w Ustawieniach.";
+
+
+"search.empty" = "Nic nie pasuje.";
+"search.placeholder" = "Szukaj w ustawieniach";
 
 
 "toast.cacheCleared" = "Pamięć podręczna została wyczyszczona";

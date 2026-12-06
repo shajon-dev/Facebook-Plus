@@ -188,6 +188,8 @@
 "row.feedlike.title" = "좋아요 확인";
 "row.fonts.desc" = "앱의 텍스트 글꼴을 바꿉니다.";
 "row.fonts.title" = "글꼴";
+"row.glasstabbar.desc" = "탭 바 뒤의 불투명한 알약 모양을 iOS 26이 그리는 서리 유리로 바꿉니다. 이전 버전에서는 불투명한 바가 그대로 유지됩니다.";
+"row.glasstabbar.title" = "Liquid Glass 탭 바";
 "row.hidesidebaralsometa.title" = "“Meta의 기타 제품” 숨기기";
 "row.hidesidebarupgrades.title" = "업그레이드 숨기기";
 "row.language.title" = "언어";
@@ -230,6 +232,8 @@
 "row.oled.title" = "OLED 다크 모드";
 "row.oleddividers.desc" = "OLED 모드에서 게시물 사이의 옅은 선을 유지합니다. 끄면 피드가 완전히 검게 됩니다.";
 "row.oleddividers.title" = "게시물 구분선 표시";
+"row.oledgreydiag.desc" = "OLED가 회색으로 남긴 큰 영역을 버그 신고용으로 기록합니다. 진단 빌드에서만 작동합니다.";
+"row.oledgreydiag.title" = "회색 영역 기록";
 "row.plusmode.desc" = "Plus 기능 잠금 해제 방식입니다. 하나가 작동하지 않으면 다른 방식을 시도해 보세요.";
 "row.plusmode.direct" = "직접 후크";
 "row.plusmode.title" = "잠금 해제 방식";
@@ -241,6 +245,10 @@
 
 
 "save.photos.denied" = "사진에 추가하려면 Facebook Plus 권한이 필요합니다. 설정에서 켜 주세요.";
+
+
+"search.empty" = "일치하는 항목이 없습니다.";
+"search.placeholder" = "설정 검색";
 
 
 "toast.cacheCleared" = "캐시를 지웠습니다";
