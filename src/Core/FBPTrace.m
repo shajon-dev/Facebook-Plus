@@ -359,9 +359,9 @@ static void FBPLogClearLocked(void);
 static void FBPLogReloadIfChangedLocked(void) {
     static off_t lastSize = -1;
 
-    // Send the run in progress to the file FIRST: the pending line is the one
-    // line this process has written that is not in the file yet, and the record
-    // is about to be rebuilt from the file.
+    // End the run first: the record is about to be rebuilt from the file, so a
+    // repeat arriving afterwards must start a fresh entry rather than keep
+    // counting into one that is no longer the last line in memory.
     FBPLogFlushPendingLocked();
 
     NSString *path = FBPTracePathNoResolve();
@@ -400,10 +400,11 @@ static void FBPLogReloadIfChangedLocked(void) {
     if (lines.count >= kFBPLogMaxLines) FBPLogClearLocked();
 }
 
-// A run of consecutive identical lines collapses to one entry with a count.
-// The in-memory entry is rewritten in place as the count climbs; os_log and the
-// file mirror cannot rewrite what they already emitted, so they lag by one run —
-// a line goes out when the next different line arrives.
+// A run of consecutive identical lines collapses to one entry with a count. The
+// collapsing is for the in-memory record only, which can rewrite its last entry
+// as the count climbs: every distinct line reaches os_log and the file the
+// moment it is recorded, so a trace read while the app is still running is
+// complete. A repeat adds nothing downstream, because the line is already there.
 static BOOL gFBPRunOK = NO;
 static NSString *gFBPRunTag = nil;
 static NSString *gFBPRunMessage = nil;
@@ -418,24 +419,10 @@ static NSString *FBPLineWithCount(NSString *base, NSUInteger count) {
 // Caller holds gFBPLogLock. Ending the run matters: a repeat arriving after a
 // flush must start a fresh line, not keep counting into one already written out.
 static void FBPLogFlushPendingLocked(void) {
-    if (!gFBPPendingLine) return;
-    NSString *out = FBPLineWithCount(gFBPPendingLine, gFBPRepeatCount);
     gFBPPendingLine = nil;
     gFBPRunTag = nil;
     gFBPRunMessage = nil;
     gFBPRepeatCount = 0;
-
-    os_log(FBPTraceLog(), "%{public}s", out.UTF8String);
-    FBPLogMirrorToFile(out);
-}
-
-// A process's LAST line would otherwise never be written anywhere: the run in
-// progress only goes out when a different line arrives. For the notification
-// extension, which lives a few hundred milliseconds, that is most of its log.
-static void FBPLogFlushAtExit(void) {
-    os_unfair_lock_lock(&gFBPLogLock);
-    FBPLogFlushPendingLocked();
-    os_unfair_lock_unlock(&gFBPLogLock);
 }
 
 void FBPLogRecord(BOOL ok, NSString *_Nullable tag, NSString *message) {
@@ -447,11 +434,6 @@ void FBPLogRecord(BOOL ok, NSString *_Nullable tag, NSString *message) {
     // the cached values instead of calling out.
     (void)FBPTracePath();
     FBPLogsPrimeKeepPreference();
-
-    static dispatch_once_t exitOnce;
-    dispatch_once(&exitOnce, ^{
-        atexit(FBPLogFlushAtExit);
-    });
 
     os_unfair_lock_lock(&gFBPLogLock);
     NSMutableArray<NSString *> *lines = FBPLogLines();
@@ -480,6 +462,8 @@ void FBPLogRecord(BOOL ok, NSString *_Nullable tag, NSString *message) {
     gFBPRepeatCount = 1;
 
     [lines addObject:line];
+    os_log(FBPTraceLog(), "%{public}s", line.UTF8String);
+    FBPLogMirrorToFile(line);
 
     // The record starts again and says so in its first line, because a log that
     // silently went short reads like logging broke.
@@ -494,6 +478,8 @@ void FBPLogRecord(BOOL ok, NSString *_Nullable tag, NSString *message) {
         gFBPPendingLine = FBPLogFormatLine(YES, nil, reason);
         gFBPRepeatCount = 1;
         [lines addObject:gFBPPendingLine];
+        os_log(FBPTraceLog(), "%{public}s", gFBPPendingLine.UTF8String);
+        FBPLogMirrorToFile(gFBPPendingLine);
     }
     os_unfair_lock_unlock(&gFBPLogLock);
 }
