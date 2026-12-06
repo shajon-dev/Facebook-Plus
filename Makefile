@@ -31,6 +31,7 @@ FacebookPlus_FILES = \
 	src/UI/Sheet/FBPSheetPresenter.m \
 	src/UI/Sheet/FBPSheetController.m \
 	src/UI/Sheet/FBPDetentPresentationController.m \
+	src/Settings/FBPSearchBar.m \
 	src/Settings/FBPSettingsController.m \
 	src/Features/Onboarding/FBPWelcomeController.m \
 	src/Features/AppIcons/FBPAppIconController.m \

@@ -21,6 +21,7 @@
 #import "FBPLanguageController.h"
 #import "FBPWelcomeController.h"
 #import "FBPUpdateChecker.h"
+#import "FBPSearchBar.h"
 #import "FBPCacheCleaner.h"
 #import "FBPTrace.h"
 
@@ -50,6 +51,7 @@ static NSString *const kRowConfirm  = @"confirmOnEnable"; // {title,message,conf
 // and stops responding to touch entirely, rather than offering a choice that
 // changes nothing. See FBPPlusModeRow and FBPRowGatesOtherRows.
 static NSString *const kRowDisabled = @"disabled";
+static NSString *const kRowOwner    = @"owner";    // category a search result came from
 
 // Defined with the row builders below, used by the switch handler above them.
 static BOOL FBPRowGatesOtherRows(NSString *key);
@@ -362,6 +364,27 @@ static UIImage *FBPSettingsIcon(NSString *name) {
 
 #pragma mark - Base table controller
 
+/// Redrawn at a given point size: a bundle glyph carries its own, and a bar
+/// item shows an image whatever size it arrives at.
+static UIImage *FBPScaledIcon(UIImage *image, CGFloat side) {
+    if (!image) return nil;
+    UIGraphicsImageRenderer *renderer =
+        [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)];
+    UIImage *scaled = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        [image drawInRect:CGRectMake(0, 0, side, side)];
+    }];
+    return [scaled imageWithRenderingMode:image.renderingMode];
+}
+
+@interface FBPBarButtonItem : UIBarButtonItem
+/// YES drops the glass capsule iOS 26 puts behind a bar item.
+@property (nonatomic) BOOL fbpPlain;
+@end
+
+@implementation FBPBarButtonItem
+- (BOOL)hidesSharedBackground { return self.fbpPlain; }
+@end
+
 @interface FBPTableController : UITableViewController
 @end
 
@@ -406,6 +429,25 @@ static UIImage *FBPSettingsIcon(NSString *name) {
     self.navigationController.navigationBar.scrollEdgeAppearance = appearance;
     self.navigationController.navigationBar.compactAppearance = appearance;
     self.navigationController.navigationBar.tintColor = FBPTintColor();
+
+    // The repository sits opposite the back button on every page, so it is
+    // reachable from wherever the user happens to be. The artwork is 40pt
+    // square, which a bar item would otherwise show at its full size.
+    UIImage *mark = [FBPScaledIcon(FBPSettingsIcon(@"github"), 22)
+        imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    FBPBarButtonItem *repository =
+        [[FBPBarButtonItem alloc] initWithImage:mark style:UIBarButtonItemStylePlain
+                                         target:self action:@selector(openRepository)];
+    // The glyph is a disc with the mark cut out of it, so the icon colour paints
+    // the disc, the way the about card carries it.
+    repository.tintColor = FBPIconColor();
+    repository.fbpPlain = YES;
+    self.navigationItem.rightBarButtonItem = repository;
+}
+
+- (void)openRepository {
+    NSURL *url = [NSURL URLWithString:[FBPUpdateChecker githubRepoURL]];
+    if (url) [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
 }
 
 #pragma mark Spacing (tight, even gaps between cards)
@@ -1207,6 +1249,8 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
 @implementation FBPSettingsMenuController {
     NSArray<NSDictionary *> *_categories;
     NSArray<NSArray<NSDictionary *> *> *_sections;  // menu sections of rows
+    NSString *_query;                               // live search text, empty when idle
+    FBPSearchBar *_search;                          // floats over the list, not inside it
 }
 
 - (void)viewDidLoad {
@@ -1217,16 +1261,98 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
                                          style:UIBarButtonItemStylePlain
                                         target:self action:@selector(dismissSettings)];
     self.navigationItem.leftBarButtonItem.tintColor = FBPTintColor();
+
+    UIEdgeInsets insets = self.tableView.contentInset;
+    insets.bottom += FBPSearchBar.reservedHeight;
+    self.tableView.contentInset = insets;
+    self.tableView.verticalScrollIndicatorInsets = insets;
+    self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
+
     [self rebuild];
+}
+
+/// The bar belongs to the navigation view, not to this screen: a table
+/// controller's own view is the table, where a pinned subview is content and
+/// scrolls away with it. Installed once the navigation stack exists.
+- (void)installSearchBar {
+    if (_search) return;
+    UIView *host = self.navigationController.view ?: self.view;
+    __weak __typeof(self) weakSelf = self;
+    _search = [FBPSearchBar barInView:host placeholder:FBPL(@"search.placeholder")];
+    _search.onChange = ^(NSString *query) { [weakSelf searchFor:query]; };
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    _search.hidden = YES;
+}
+
+- (void)dealloc {
+    [_search removeFromSuperview];
+}
+
+- (void)searchFor:(NSString *)query {
+    if ([query isEqualToString:_query ?: @""]) return;
+    _query = query;
+    [self rebuild];
+    [self.tableView reloadData];
+    if (self.tableView.numberOfSections) {
+        [self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:NO];
+    }
+}
+
+/// Every row of every category whose title or description carries the query,
+/// each tagged with the page it came from so a tap can land there.
+- (void)rebuildSearchResults {
+    NSStringCompareOptions options = NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch;
+    NSMutableArray *results = [NSMutableArray array];
+
+    for (NSDictionary *category in FBPCategories()) {
+        NSString *name = category[kRowTitle];
+        if (name.length &&
+            [name rangeOfString:_query options:options].location != NSNotFound) {
+            [results addObject:@{
+                kRowType : kTypeCategory,
+                kRowTitle : name,
+                kRowDesc : category[kRowDesc] ?: @"",
+                kRowIcon : category[kRowIcon] ?: @"gear",
+                kRowCategory : category[kRowCategory],
+            }];
+        }
+        for (NSDictionary *section in category[kRowCategory]) {
+            for (NSDictionary *row in section[kSecRows]) {
+                NSString *title = row[kRowTitle];
+                NSString *desc = row[kRowDesc];
+                BOOL hit = (title.length &&
+                            [title rangeOfString:_query options:options].location != NSNotFound) ||
+                           (desc.length &&
+                            [desc rangeOfString:_query options:options].location != NSNotFound);
+                if (!hit) continue;
+                NSMutableDictionary *result = [row mutableCopy];
+                result[kRowOwner] = category;
+                [results addObject:result];
+            }
+        }
+    }
+
+    _sections = results.count
+                    ? @[ results ]
+                    : @[ @[ FBPInfoRow(FBPL(@"search.empty"), @"", @"magnifyingglass", nil) ] ];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    [self installSearchBar];
+    _search.hidden = NO;
     [self rebuild];
     [self.tableView reloadData];
 }
 
 - (void)rebuild {
+    if (_query.length) {
+        [self rebuildSearchResults];
+        return;
+    }
     _categories = FBPCategories();
 
     NSMutableArray *categoryRows = [NSMutableArray array];
@@ -1296,6 +1422,14 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
     if ([row[kRowType] isEqualToString:kTypeCategory]) {
         [self.navigationController pushViewController:
             [[FBPSettingsDetailController alloc] initWithCategory:row] animated:YES];
+        return;
+    }
+    // A result that is not a switch is reached on its own page, where the rest
+    // of its section gives it context.
+    NSDictionary *owner = row[kRowOwner];
+    if (owner && ![row[kRowType] isEqualToString:kTypeSwitch]) {
+        [self.navigationController pushViewController:
+            [[FBPSettingsDetailController alloc] initWithCategory:owner] animated:YES];
         return;
     }
     if ([row[kRowKey] isEqualToString:kActionSuspend]) {

@@ -228,6 +228,8 @@
 "row.nothreads.title" = "Remove Threads Promo";
 "row.oled.desc" = "Turns the whole app true black.";
 "row.oled.title" = "OLED Dark Mode";
+"search.empty" = "Nothing matches that.";
+"search.placeholder" = "Search settings";
 "row.glasstabbar.desc" = "Replaces the solid pill behind the tab bar with the frosted glass iOS 26 draws. Older versions keep the solid bar.";
 "row.glasstabbar.title" = "Liquid Glass Tab Bar";
 "row.oleddividers.desc" = "Keeps the faint lines between posts in OLED mode. Turn off for a fully black feed.";
