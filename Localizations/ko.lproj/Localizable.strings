@@ -217,8 +217,12 @@
 "row.norecs.desc" = "알고리즘이 추천한 게시물을 숨깁니다.";
 "row.norecs.title" = "추천 게시물 제거";
 "row.noreels.title" = "피드에서 릴스 제거";
+"row.noreelsfollow.desc" = "릴 작성자 이름 옆의 팔로우 버튼을 숨깁니다.";
+"row.noreelsfollow.title" = "팔로우 버튼 제거";
 "row.noreelsrecommended.desc" = "릴스 사이에 표시되는 전체 화면 “추천” 카드를 숨깁니다.";
 "row.noreelsrecommended.title" = "Reels 추천 카드 제거";
+"row.noreelssearchbar.desc" = "릴 설명 아래에 나오는 검색 추천 바를 숨깁니다.";
+"row.noreelssearchbar.title" = "Reels 검색 바 제거";
 "row.nostories.desc" = "피드의 개별 스토리 카드 및 추천 스토리를 숨깁니다.";
 "row.nostories.title" = "피드에서 스토리 제거";
 "row.nostorypymk.desc" = "스토리 트레이에서 “알 수도 있는 사람”을 제거합니다.";

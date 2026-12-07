@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Ẩn các bài viết được đề xuất theo thuật toán.";
 "row.norecs.title" = "Xóa đề xuất";
 "row.noreels.title" = "Xóa Reels khỏi bảng tin";
+"row.noreelsfollow.desc" = "Ẩn nút Theo dõi bên cạnh tên người đăng reel.";
+"row.noreelsfollow.title" = "Bỏ nút Theo dõi";
 "row.noreelsrecommended.desc" = "Ẩn thẻ toàn màn hình “Được đề xuất” giữa các thước phim Reels.";
 "row.noreelsrecommended.title" = "Ẩn thẻ Đề xuất trong Reels";
+"row.noreelssearchbar.desc" = "Ẩn thanh gợi ý tìm kiếm bên dưới phần mô tả của reel.";
+"row.noreelssearchbar.title" = "Bỏ thanh tìm kiếm trong Reels";
 "row.nostories.desc" = "Ẩn các thẻ tin đơn lẻ và gợi ý tin khỏi bảng tin.";
 "row.nostories.title" = "Xóa tin khỏi bảng tin";
 "row.nostorypymk.desc" = "Xóa mục “Những người bạn có thể biết” khỏi khay tin story.";

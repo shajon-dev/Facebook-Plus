@@ -44,6 +44,8 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoCommentProductBanner : @YES,
         FBPKeyNoCommentEmojiBar : @YES,
         FBPKeyNoReelsRecommended : @YES,
+        FBPKeyNoReelsSearchBar : @YES,
+        FBPKeyNoReelsFollow    : @YES,
         FBPKeyConfirmComment   : @NO,
         FBPKeyConfirmFriend    : @NO,
         FBPKeyConfirmShare     : @NO,

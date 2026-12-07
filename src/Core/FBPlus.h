@@ -59,6 +59,8 @@ extern NSString *const FBPKeyNoSurveys;         // Remove "are you interested in
 extern NSString *const FBPKeyNoCommentProductBanner; // Remove the affiliate/product link banner in the comment sheet
 extern NSString *const FBPKeyNoCommentEmojiBar; // Remove the quick reaction emoji bar above the comment composer
 extern NSString *const FBPKeyNoReelsRecommended; // Remove the "Recommended" mid-card interstitial in Reels
+extern NSString *const FBPKeyNoReelsSearchBar;  // Remove the search suggestion bar under a reel's description
+extern NSString *const FBPKeyNoReelsFollow;     // Remove the Follow pill beside a reel author's name
 
 // Confirmations (opt-in: guard an action behind a prompt)
 extern NSString *const FBPKeyConfirmComment;    // Confirm before posting a comment

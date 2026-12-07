@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Скрывает посты, предложенные алгоритмом.";
 "row.norecs.title" = "Убрать рекомендации";
 "row.noreels.title" = "Убрать Reels из ленты";
+"row.noreelsfollow.desc" = "Скрывает кнопку подписки рядом с именем автора ролика.";
+"row.noreelsfollow.title" = "Убрать кнопку «Подписаться»";
 "row.noreelsrecommended.desc" = "Скрывает полноэкранную карточку “Рекомендовано” между Reels.";
 "row.noreelsrecommended.title" = "Убрать карточку рекомендаций в Reels";
+"row.noreelssearchbar.desc" = "Скрывает строку с поисковой подсказкой под описанием ролика.";
+"row.noreelssearchbar.title" = "Убрать строку поиска в Reels";
 "row.nostories.desc" = "Скрывает отдельные карточки историй и рекомендации из ленты.";
 "row.nostories.title" = "Убрать истории из ленты";
 "row.nostorypymk.desc" = "Удаляет блок “Вы можете их знать” из ленты историй.";

@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Masque les publications suggérées par l’algorithme.";
 "row.norecs.title" = "Supprimer les recommandations";
 "row.noreels.title" = "Supprimer les Reels du fil";
+"row.noreelsfollow.desc" = "Masque le bouton S'abonner à côté du nom de l'auteur du Reel.";
+"row.noreelsfollow.title" = "Supprimer le bouton S'abonner";
 "row.noreelsrecommended.desc" = "Masque la carte plein écran “Recommandé” affichée entre les Reels.";
 "row.noreelsrecommended.title" = "Masquer la carte recommandée des Reels";
+"row.noreelssearchbar.desc" = "Masque la barre de suggestions de recherche sous la description d'un Reel.";
+"row.noreelssearchbar.title" = "Supprimer la barre de recherche des Reels";
 "row.nostories.desc" = "Masque les cartes de story individuelles et les recommandations du fil.";
 "row.nostories.title" = "Supprimer les stories du fil";
 "row.nostorypymk.desc" = "Supprime “Vous connaissez peut-être” de la barre des stories.";

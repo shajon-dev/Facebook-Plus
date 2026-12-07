@@ -13,6 +13,9 @@
 #import <Photos/Photos.h>
 #import <QuartzCore/QuartzCore.h>
 #import <objc/runtime.h>
+
+extern void FBPReelsOverlayReassert(void);
+extern void FBPReelsOverlayApply(UIView *root);
 #import <objc/message.h>
 #import <substrate.h>
 #import <stdint.h>
@@ -1674,6 +1677,26 @@ static BOOL FBPPlusSettingsIsPresented(UIWindow *window) {
         FBPHideOverlaysForWindow(window);
     }
 
+    // The pieces of Facebook's own chrome the user switched off. ComponentKit
+    // re-shows them on every re-mount, so they are re-asserted here rather than
+    // only where they are first found.
+    FBPReelsOverlayReassert();
+
+    // The search capsule arrives when its suggestion does, which can be seconds
+    // after the reel mounted, so re-asserting what is already found is not
+    // enough: look again twice a second. The walk is a few dozen views.
+    static NSInteger sweepCountdown = 0;
+    if (--sweepCountdown <= 0) {
+        // Every third frame: the capsule is mounted visible, so the gap
+        // between it appearing and being found is what the eye catches.
+        sweepCountdown = 3;
+        for (UIView *sidebar in gSidebars.allObjects) {
+            if (sidebar.window == window) {
+                FBPReelsOverlayApply(FBPOverlayForSidebar(sidebar));
+            }
+        }
+    }
+
     CGFloat viewportMidY = CGRectGetMidY(window.bounds);
     UIView *bestSidebar = nil;
     CGRect bestButtonFrame = CGRectZero;
@@ -1762,6 +1785,9 @@ static BOOL FBPPlusSettingsIsPresented(UIWindow *window) {
     }
 
     if (!self.hasLastCandidateFrame || self.lastSidebar != bestSidebar) {
+        // A different reel: its chrome was mounted after the container last
+        // laid out, so the switched-off pieces have to be found again.
+        FBPReelsOverlayApply(FBPOverlayForSidebar(bestSidebar));
         self.lastSidebar = bestSidebar;
         self.lastCandidateFrame = bestButtonFrame;
         self.hasLastCandidateFrame = YES;

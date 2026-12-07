@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Oculta las publicaciones sugeridas por el algoritmo.";
 "row.norecs.title" = "Eliminar recomendaciones";
 "row.noreels.title" = "Eliminar Reels del feed";
+"row.noreelsfollow.desc" = "Oculta el botón Seguir junto al nombre del autor del reel.";
+"row.noreelsfollow.title" = "Quitar el botón Seguir";
 "row.noreelsrecommended.desc" = "Oculta la tarjeta de “Recomendado” a pantalla completa entre Reels.";
 "row.noreelsrecommended.title" = "Quitar tarjeta recomendada de Reels";
+"row.noreelssearchbar.desc" = "Oculta la barra de sugerencias de búsqueda bajo la descripción del reel.";
+"row.noreelssearchbar.title" = "Quitar la barra de búsqueda de Reels";
 "row.nostories.desc" = "Oculta las tarjetas de historias individuales y sugerencias del feed.";
 "row.nostories.title" = "Eliminar historias del feed";
 "row.nostorypymk.desc" = "Elimina “Personas que quizás conozcas” de la barra de historias.";

@@ -217,8 +217,12 @@
 "row.norecs.desc" = "隐藏算法推荐的帖子。";
 "row.norecs.title" = "移除推荐内容";
 "row.noreels.title" = "从信息流中移除 Reels";
+"row.noreelsfollow.desc" = "隐藏 Reel 作者名字旁边的关注按钮。";
+"row.noreelsfollow.title" = "移除关注按钮";
 "row.noreelsrecommended.desc" = "隐藏 Reels 之间显示的全屏“推荐”卡片。";
 "row.noreelsrecommended.title" = "移除 Reels 推荐卡片";
+"row.noreelssearchbar.desc" = "隐藏 Reel 描述下方的搜索建议栏。";
+"row.noreelssearchbar.title" = "移除 Reels 搜索栏";
 "row.nostories.desc" = "隐藏信息流中的单个快拍卡片和快拍推荐。";
 "row.nostories.title" = "从信息流中移除快拍";
 "row.nostorypymk.desc" = "从快拍栏中移除“你可能认识的人”。";

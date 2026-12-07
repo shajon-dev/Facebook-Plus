@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Ukrywa posty sugerowane algorytmicznie.";
 "row.norecs.title" = "Usuń rekomendacje";
 "row.noreels.title" = "Usuń rolki z aktualności";
+"row.noreelsfollow.desc" = "Ukrywa przycisk Obserwuj obok nazwy autora rolki.";
+"row.noreelsfollow.title" = "Usuń przycisk Obserwuj";
 "row.noreelsrecommended.desc" = "Ukrywa pełnoekranową kartę „Polecane” między rolkami.";
 "row.noreelsrecommended.title" = "Usuń kartę polecanych w Reels";
+"row.noreelssearchbar.desc" = "Ukrywa pasek sugestii wyszukiwania pod opisem rolki.";
+"row.noreelssearchbar.title" = "Usuń pasek wyszukiwania w Reels";
 "row.nostories.desc" = "Ukrywa pojedyncze karty relacji i rekomendacje w aktualnościach.";
 "row.nostories.title" = "Usuń relacje z aktualności";
 "row.nostorypymk.desc" = "Usuwa „Osoby, które możesz znać” z paska relacji.";

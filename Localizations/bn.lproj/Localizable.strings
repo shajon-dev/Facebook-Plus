@@ -217,8 +217,12 @@
 "row.norecs.desc" = "অ্যালগরিদমে সাজেস্ট করা পোস্ট লুকায়।";
 "row.norecs.title" = "সুপারিশ সরান";
 "row.noreels.title" = "ফিড থেকে Reels সরান";
+"row.noreelsfollow.desc" = "রিলের লেখকের নামের পাশের ফলো বোতামটি লুকায়।";
+"row.noreelsfollow.title" = "ফলো বোতাম সরান";
 "row.noreelsrecommended.desc" = "Reels-এর মাঝে দেখানো ফুল-স্ক্রিন “সুপারিশকৃত” কার্ড লুকায়।";
 "row.noreelsrecommended.title" = "Reels-এর Recommended কার্ড সরান";
+"row.noreelssearchbar.desc" = "রিলের বর্ণনার নিচের সার্চ সাজেশন বারটি লুকায়।";
+"row.noreelssearchbar.title" = "Reels-এর সার্চ বার সরান";
 "row.nostories.desc" = "ফিড স্ক্রোল করার সময় আসা ইনলাইন স্টোরি কার্ড এবং সুপারিশগুলি লুকায়।";
 "row.nostories.title" = "ফিড থেকে স্টোরি সরান";
 "row.nostorypymk.desc" = "স্টোরি ট্রে থেকে “পরিচিত ব্যক্তিরা” অংশটি সরান।";

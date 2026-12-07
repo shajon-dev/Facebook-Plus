@@ -215,8 +215,12 @@
 "row.norecs.desc" = "Hides algorithmically suggested posts.";
 "row.norecs.title" = "Remove Recommendations";
 "row.noreels.title" = "Remove Reels from Feed";
+"row.noreelsfollow.desc" = "Hides the Follow pill beside a reel author's name.";
+"row.noreelsfollow.title" = "Remove Follow Button";
 "row.noreelsrecommended.desc" = "Hides the full-screen “Recommended” card shown between Reels.";
 "row.noreelsrecommended.title" = "Remove Reels Recommended Card";
+"row.noreelssearchbar.desc" = "Hides the search suggestion bar under a reel's description.";
+"row.noreelssearchbar.title" = "Remove Reels Search Bar";
 "row.nostories.desc" = "Hides inline story cards and ephemeral story recommendations from the feed.";
 "row.nostories.title" = "Remove Stories from Feed";
 "row.nostorypymk.desc" = "Removes “people you may know” from the story tray.";

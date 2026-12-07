@@ -217,8 +217,12 @@
 "row.norecs.desc" = "يُخفي المنشورات المقترحة بواسطة الخوارزمية.";
 "row.norecs.title" = "إزالة التوصيات";
 "row.noreels.title" = "إزالة Reels من آخر الأخبار";
+"row.noreelsfollow.desc" = "يخفي زر المتابعة بجوار اسم صاحب الريل.";
+"row.noreelsfollow.title" = "إزالة زر المتابعة";
 "row.noreelsrecommended.desc" = "إخفاء بطاقة “مقترح لك” بملء الشاشة بين المقاطع.";
 "row.noreelsrecommended.title" = "إزالة بطاقة Reels المقترحة";
+"row.noreelssearchbar.desc" = "يخفي شريط اقتراحات البحث أسفل وصف الريل.";
+"row.noreelssearchbar.title" = "إزالة شريط البحث في Reels";
 "row.nostories.desc" = "يُخفي بطاقات القصص الفردية وتوصيات القصص من آخر الأخبار.";
 "row.nostories.title" = "إزالة القصص من آخر الأخبار";
 "row.nostorypymk.desc" = "إزالة “أشخاص قد تعرفهم” من شريط القصص.";

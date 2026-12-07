@@ -217,8 +217,12 @@
 "row.norecs.desc" = "एल्गोरिद्म द्वारा सुझाई गई पोस्ट छिपाता है।";
 "row.norecs.title" = "सुझाव हटाएँ";
 "row.noreels.title" = "फ़ीड से Reels हटाएँ";
+"row.noreelsfollow.desc" = "रील बनाने वाले के नाम के बगल वाला फॉलो बटन छिपाता है।";
+"row.noreelsfollow.title" = "फॉलो बटन हटाएँ";
 "row.noreelsrecommended.desc" = "Reels के बीच दिखने वाला फ़ुल-स्क्रीन “अनुशंसित” कार्ड छुपाता है।";
 "row.noreelsrecommended.title" = "Reels का अनुशंसित कार्ड हटाएँ";
+"row.noreelssearchbar.desc" = "रील के विवरण के नीचे दिखने वाला सर्च सुझाव बार छिपाता है।";
+"row.noreelssearchbar.title" = "Reels सर्च बार हटाएँ";
 "row.nostories.desc" = "फ़ीड में दिखने वाले अलग स्टोरी कार्ड और सुझाव छिपाता है।";
 "row.nostories.title" = "फ़ीड से स्टोरी हटाएँ";
 "row.nostorypymk.desc" = "स्टोरी ट्रे से “शायद आप जानते हों” हटाएँ।";

@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Blendet algorithmisch vorgeschlagene Beiträge aus.";
 "row.norecs.title" = "Empfehlungen entfernen";
 "row.noreels.title" = "Reels aus dem Feed entfernen";
+"row.noreelsfollow.desc" = "Blendet den Folgen-Button neben dem Namen des Reel-Autors aus.";
+"row.noreelsfollow.title" = "Folgen-Button entfernen";
 "row.noreelsrecommended.desc" = "Blendet die Vollbildkarte „Empfohlen“ zwischen Reels aus.";
 "row.noreelsrecommended.title" = "Reels-Empfehlungskarte entfernen";
+"row.noreelssearchbar.desc" = "Blendet die Suchvorschlagsleiste unter der Beschreibung eines Reels aus.";
+"row.noreelssearchbar.title" = "Reels-Suchleiste entfernen";
 "row.nostories.desc" = "Blendet einzelne Story-Karten und Empfehlungen aus dem Feed aus.";
 "row.nostories.title" = "Storys aus dem Feed entfernen";
 "row.nostorypymk.desc" = "Entfernt „Personen, die du vielleicht kennst“ aus der Story-Leiste.";

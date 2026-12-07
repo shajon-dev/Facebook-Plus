@@ -217,8 +217,12 @@
 "row.norecs.desc" = "Algoritmanın önerdiği gönderileri gizler.";
 "row.norecs.title" = "Önerileri Kaldır";
 "row.noreels.title" = "Akıştan Reels'ı Kaldır";
+"row.noreelsfollow.desc" = "Reel sahibinin adının yanındaki Takip Et düğmesini gizler.";
+"row.noreelsfollow.title" = "Takip Et Düğmesini Kaldır";
 "row.noreelsrecommended.desc" = "Reels videoları arasında gösterilen tam ekran “Önerilen” kartını gizler.";
 "row.noreelsrecommended.title" = "Reels önerilen kartını kaldır";
+"row.noreelssearchbar.desc" = "Bir reel'in açıklamasının altındaki arama önerisi çubuğunu gizler.";
+"row.noreelssearchbar.title" = "Reels Arama Çubuğunu Kaldır";
 "row.nostories.desc" = "Akıştaki tekil hikâye kartlarını ve önerileri gizler.";
 "row.nostories.title" = "Akıştan Hikâyeleri Kaldır";
 "row.nostorypymk.desc" = "Hikaye çubuğundan “Tanıyor olabileceğin kişiler” kısmını kaldırır.";

@@ -217,8 +217,12 @@
 "row.norecs.desc" = "アルゴリズムによるおすすめ投稿を非表示にします。";
 "row.norecs.title" = "おすすめを削除";
 "row.noreels.title" = "フィードからリールを削除";
+"row.noreelsfollow.desc" = "リール投稿者の名前の横にあるフォローボタンを隠します。";
+"row.noreelsfollow.title" = "フォローボタンを削除";
 "row.noreelsrecommended.desc" = "リール間に表示される全画面の「おすすめ」カードを非表示にします。";
 "row.noreelsrecommended.title" = "Reels のおすすめカードを非表示";
+"row.noreelssearchbar.desc" = "リールの説明の下に出る検索候補バーを隠します。";
+"row.noreelssearchbar.title" = "Reels の検索バーを削除";
 "row.nostories.desc" = "フィード内の単体ストーリーズカードやおすすめを非表示にします。";
 "row.nostories.title" = "フィードからストーリーズを削除";
 "row.nostorypymk.desc" = "ストーリートレイから「知り合いかも」を削除します。";

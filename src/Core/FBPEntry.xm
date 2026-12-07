@@ -13,6 +13,7 @@ extern void FBPInitAdsHooks(void);
 extern void FBPInitCommentHooks(void);
 extern void FBPInitReelsSurveyHooks(void);
 extern void FBPInitReelsMidCardHooks(void);
+extern void FBPInitReelsOverlayHooks(void);
 extern void FBPInitStoryHooks(void);
 extern void FBPInitConfirmHooks(void);
 extern void FBPInitActionConfirm(void);
@@ -45,6 +46,7 @@ static void FBPInstallHooks(void) {
     FBPInitCommentHooks();
     FBPInitReelsSurveyHooks();
     FBPInitReelsMidCardHooks();
+    FBPInitReelsOverlayHooks();
     FBPInitStoryHooks();
     FBPInitConfirmHooks();
     FBPInitActionConfirm();
