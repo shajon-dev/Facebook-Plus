@@ -26,15 +26,16 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td nowrap rowspan="4">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
+    <tr><td nowrap rowspan="5">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
     <tr><td>Disable HDR: force SDR rendering across all EDR paths, tone-mapping video layers to SDR and disabling HDR image views</td></tr>
     <tr><td>Alternate app icons</td></tr>
     <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, with adjustable size</td></tr>
+    <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
     <tr><td nowrap>🧹 <b>Cache</b></td><td>Scheduled automatic cache cleanup (every 12h, 24h, or off) running safely at startup without breaking feed pagination or deleting user sessions</td></tr>
     <tr><td nowrap>📞 <b>Calls</b></td><td>Silently block incoming VoIP and Messenger calls</td></tr>
     <tr><td nowrap rowspan="2">✅ <b>Confirmations</b></td><td>Opt-in prompts that catch accidental taps, with Cancel to stop the action</td></tr>
     <tr><td>Covers Like, Comment, Share, Post, Friend request and Follow / Join</td></tr>
-    <tr><td nowrap rowspan="2">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports: kept across launches, cleared every 12 hours</td></tr>
+    <tr><td nowrap rowspan="2">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports, written as each line happens: kept across launches, cleared every 12 hours</td></tr>
     <tr><td>About card with Facebook Plus, Facebook, iOS and device details</td></tr>
     <tr><td nowrap rowspan="5">⬇️ <b>Downloads</b></td><td>Choose a quality before saving: every rung the video actually offers, not just HD/SD</td></tr>
     <tr><td>Lossless merge of Facebook's separate video and audio streams</td></tr>
@@ -42,16 +43,20 @@
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="6">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace</td></tr>
+    <tr><td nowrap rowspan="7">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
+    <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
     <tr><td>Remove survey prompts ("Are you interested in this post?")</td></tr>
     <tr><td>Remove the affiliate / product banner: under a video post, in the comment sheet and on the Reel itself</td></tr>
     <tr><td>Hide the quick reaction strip above the comment box, with no empty gap left behind</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>
-    <tr><td nowrap rowspan="3">🎬 <b>Reels</b></td><td>Cinema mode: one tap hides the overlay and the tab bar</td></tr>
+    <tr><td nowrap rowspan="6">🎬 <b>Reels</b></td><td>Cinema mode: one tap hides the overlay and the tab bar</td></tr>
     <tr><td>Hide the full-screen "Recommended" card shown between Reels</td></tr>
+    <tr><td>Remove the full-page cards wedged between Reels: friend requests, people you may know, Marketplace, games and trending searches</td></tr>
+    <tr><td>Hide the search suggestion bar under a Reel's description, closing the gap it leaves behind</td></tr>
+    <tr><td>Hide the Follow button beside the author's name, disabled as well as hidden so blank space cannot follow anyone</td></tr>
     <tr><td>Save Reels to Photos</td></tr>
     <tr><td nowrap rowspan="2">🗂️ <b>Sidebar</b></td><td>Clean up the left menu by hiding "Upgrades" and "Also from Meta"</td></tr>
     <tr><td>Quick-access Facebook Plus shortcut row directly in the left navigation drawer</td></tr>
@@ -63,7 +68,7 @@
   </tbody>
 </table>
 
-💡 **Dedicated Settings Page:** Access the full-screen tweak settings anytime by long-pressing any **tab bar item** (classic or modern liquid-glass bar), long-pressing the **"facebook" wordmark**, via the **left sidebar menu**, or through the **native Facebook settings entry**. Row titles automatically adjust font size and wrap cleanly across all screen sizes and Display Zoom levels.
+💡 **Dedicated Settings Page:** Access the full-screen tweak settings anytime by long-pressing any **tab bar item** (classic or modern liquid-glass bar), long-pressing the **"facebook" wordmark**, via the **left sidebar menu**, or through the **native Facebook settings entry**. Search the settings from the bar at the bottom of the page, and reach this repository from the button in the top right. Row titles automatically adjust font size and wrap cleanly across all screen sizes and Display Zoom levels.
 
 ---
 
@@ -143,6 +148,12 @@ This project requires [Theos](https://theos.dev) to build. Ensure you have it in
      `--rootless` / `--rootfull` / `--roothide` / `--trollfools`. See
      `python3 build.py --help` for the full set of flags (`--ipa`, `--install`,
      `--ssh`, `--both`, `--clean`, ...).
+   - `--debug` builds with the diagnostic trace compiled in, and its injected
+     `.ipa` also carries an on-device inspector so a sideloaded phone can be
+     read while it runs. The inspector is kept in `test/` at whatever its
+     latest release names and is fetched when that copy is missing, so a debug
+     build may reach the network; `FLEX_DEB=<path>` pins a different one. No
+     release build carries it.
    - To also produce an injected `.ipa`, place a decrypted Facebook `.ipa` at
      `test/com.facebook.Facebook.ipa` before running (optional: set `BUNDLE_ID=com.example.id`
      to install alongside the stock app; the tweak is bundle-id-agnostic).
