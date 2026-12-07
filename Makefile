@@ -24,6 +24,7 @@ FacebookPlus_FILES = \
 	src/Core/FBPResources.m \
 	src/Core/FBPTrace.m \
 	src/Core/FBPEntry.xm \
+	src/Features/FBPBackgroundMusic.xm \
 	src/UI/Alert/FBPAlert.m \
 	src/UI/Toast/FBPToastWindow.m \
 	src/UI/Toast/FBPToastView.m \
