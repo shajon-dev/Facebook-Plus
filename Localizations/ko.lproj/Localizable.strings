@@ -217,6 +217,8 @@
 "row.norecs.desc" = "알고리즘이 추천한 게시물을 숨깁니다.";
 "row.norecs.title" = "추천 게시물 제거";
 "row.noreels.title" = "피드에서 릴스 제거";
+"row.noreelscards.desc" = "릴 사이에 나오는 전체 화면 카드를 숨깁니다: 친구 요청, 추천, 마켓플레이스, 게임.";
+"row.noreelscards.title" = "Reels 카드 제거";
 "row.noreelsfollow.desc" = "릴 작성자 이름 옆의 팔로우 버튼을 숨깁니다.";
 "row.noreelsfollow.title" = "팔로우 버튼 제거";
 "row.noreelsrecommended.desc" = "릴스 사이에 표시되는 전체 화면 “추천” 카드를 숨깁니다.";

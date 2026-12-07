@@ -257,6 +257,15 @@ static BOOL FBPShouldFilterModel(id model) {
         if ([className containsString:@"GroupsYouShouldJoin"]) return YES;
     }
 
+    // The full-page cards wedged between reels: friend requests, people you may
+    // know, marketplace, games, trending searches. Every kind arrives as this one
+    // generated class and the field naming the kind is readable only from
+    // Facebook's own C++ render path, so the unit goes as a whole.
+    if (FBPEnabled(FBPKeyNoReelsCards)) {
+        NSString *className = NSStringFromClass([model class]);
+        if ([className containsString:@"ShortsMidCardFeedUnit"]) return YES;
+    }
+
     // "Suggested Pages for you", likewise by class name: the plain, Paginated
     // and Creative variants all share the "PagesYouMayLike" infix.
     if (FBPEnabled(FBPKeyNoSuggestedPages)) {

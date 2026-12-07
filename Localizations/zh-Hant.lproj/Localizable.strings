@@ -217,6 +217,8 @@
 "row.norecs.desc" = "隱藏演算法推薦的貼文。";
 "row.norecs.title" = "移除推薦貼文";
 "row.noreels.title" = "從動態消息中移除 Reels";
+"row.noreelscards.desc" = "隱藏 Reel 之間的整頁卡片：交友邀請、推薦、Marketplace 和遊戲。";
+"row.noreelscards.title" = "移除 Reels 卡片";
 "row.noreelsfollow.desc" = "隱藏 Reel 作者名字旁邊的追蹤按鈕。";
 "row.noreelsfollow.title" = "移除追蹤按鈕";
 "row.noreelsrecommended.desc" = "隱藏 Reels 之間顯示的全螢幕「推薦」卡片。";

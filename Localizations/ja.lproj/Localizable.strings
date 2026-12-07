@@ -217,6 +217,8 @@
 "row.norecs.desc" = "アルゴリズムによるおすすめ投稿を非表示にします。";
 "row.norecs.title" = "おすすめを削除";
 "row.noreels.title" = "フィードからリールを削除";
+"row.noreelscards.desc" = "リールの合間に出る全画面カードを隠します: 友達リクエスト、おすすめ、マーケットプレイス、ゲーム。";
+"row.noreelscards.title" = "Reels のカードを削除";
 "row.noreelsfollow.desc" = "リール投稿者の名前の横にあるフォローボタンを隠します。";
 "row.noreelsfollow.title" = "フォローボタンを削除";
 "row.noreelsrecommended.desc" = "リール間に表示される全画面の「おすすめ」カードを非表示にします。";

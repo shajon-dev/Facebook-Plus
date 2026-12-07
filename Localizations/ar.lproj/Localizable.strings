@@ -217,6 +217,8 @@
 "row.norecs.desc" = "يُخفي المنشورات المقترحة بواسطة الخوارزمية.";
 "row.norecs.title" = "إزالة التوصيات";
 "row.noreels.title" = "إزالة Reels من آخر الأخبار";
+"row.noreelscards.desc" = "يخفي البطاقات التي تملأ الشاشة بين الريلز: طلبات الصداقة والاقتراحات والسوق والألعاب.";
+"row.noreelscards.title" = "إزالة بطاقات Reels";
 "row.noreelsfollow.desc" = "يخفي زر المتابعة بجوار اسم صاحب الريل.";
 "row.noreelsfollow.title" = "إزالة زر المتابعة";
 "row.noreelsrecommended.desc" = "إخفاء بطاقة “مقترح لك” بملء الشاشة بين المقاطع.";

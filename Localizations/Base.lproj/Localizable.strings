@@ -215,6 +215,8 @@
 "row.norecs.desc" = "Hides algorithmically suggested posts.";
 "row.norecs.title" = "Remove Recommendations";
 "row.noreels.title" = "Remove Reels from Feed";
+"row.noreelscards.desc" = "Hides the full page cards between reels: friend requests, suggestions, marketplace and games.";
+"row.noreelscards.title" = "Remove Reels Cards";
 "row.noreelsfollow.desc" = "Hides the Follow pill beside a reel author's name.";
 "row.noreelsfollow.title" = "Remove Follow Button";
 "row.noreelsrecommended.desc" = "Hides the full-screen “Recommended” card shown between Reels.";

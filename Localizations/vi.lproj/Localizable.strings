@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Ẩn các bài viết được đề xuất theo thuật toán.";
 "row.norecs.title" = "Xóa đề xuất";
 "row.noreels.title" = "Xóa Reels khỏi bảng tin";
+"row.noreelscards.desc" = "Ẩn những thẻ chiếm trọn màn hình giữa các reel: lời mời kết bạn, gợi ý, Marketplace và trò chơi.";
+"row.noreelscards.title" = "Bỏ các thẻ trong Reels";
 "row.noreelsfollow.desc" = "Ẩn nút Theo dõi bên cạnh tên người đăng reel.";
 "row.noreelsfollow.title" = "Bỏ nút Theo dõi";
 "row.noreelsrecommended.desc" = "Ẩn thẻ toàn màn hình “Được đề xuất” giữa các thước phim Reels.";

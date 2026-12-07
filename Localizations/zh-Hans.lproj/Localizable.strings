@@ -217,6 +217,8 @@
 "row.norecs.desc" = "隐藏算法推荐的帖子。";
 "row.norecs.title" = "移除推荐内容";
 "row.noreels.title" = "从信息流中移除 Reels";
+"row.noreelscards.desc" = "隐藏 Reel 之间的整屏卡片：好友请求、推荐、Marketplace 和游戏。";
+"row.noreelscards.title" = "移除 Reels 卡片";
 "row.noreelsfollow.desc" = "隐藏 Reel 作者名字旁边的关注按钮。";
 "row.noreelsfollow.title" = "移除关注按钮";
 "row.noreelsrecommended.desc" = "隐藏 Reels 之间显示的全屏“推荐”卡片。";

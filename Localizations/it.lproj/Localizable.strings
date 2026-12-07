@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Nasconde i post suggeriti dall’algoritmo.";
 "row.norecs.title" = "Rimuovi i consigliati";
 "row.noreels.title" = "Rimuovi i Reel dal feed";
+"row.noreelscards.desc" = "Nasconde le schede a schermo intero tra un reel e l'altro: richieste di amicizia, suggerimenti, Marketplace e giochi.";
+"row.noreelscards.title" = "Rimuovi le schede dei Reels";
 "row.noreelsfollow.desc" = "Nasconde il pulsante Segui accanto al nome dell'autore del reel.";
 "row.noreelsfollow.title" = "Rimuovi il pulsante Segui";
 "row.noreelsrecommended.desc" = "Nasconde la scheda a schermo intero “Consigliati” tra i Reel.";

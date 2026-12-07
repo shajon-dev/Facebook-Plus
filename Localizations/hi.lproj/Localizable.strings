@@ -217,6 +217,8 @@
 "row.norecs.desc" = "एल्गोरिद्म द्वारा सुझाई गई पोस्ट छिपाता है।";
 "row.norecs.title" = "सुझाव हटाएँ";
 "row.noreels.title" = "फ़ीड से Reels हटाएँ";
+"row.noreelscards.desc" = "रील्स के बीच आने वाले पूरे स्क्रीन के कार्ड छिपाता है: फ्रेंड रिक्वेस्ट, सुझाव, मार्केटप्लेस और गेम।";
+"row.noreelscards.title" = "Reels कार्ड हटाएँ";
 "row.noreelsfollow.desc" = "रील बनाने वाले के नाम के बगल वाला फॉलो बटन छिपाता है।";
 "row.noreelsfollow.title" = "फॉलो बटन हटाएँ";
 "row.noreelsrecommended.desc" = "Reels के बीच दिखने वाला फ़ुल-स्क्रीन “अनुशंसित” कार्ड छुपाता है।";

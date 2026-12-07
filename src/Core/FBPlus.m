@@ -34,6 +34,7 @@ NSString *const FBPKeyNoSurveys        = @"noSurveys";
 NSString *const FBPKeyNoCommentProductBanner = @"noCommentProductBanner";
 NSString *const FBPKeyNoReelsRecommended = @"noReelsRecommended";
 NSString *const FBPKeyNoReelsSearchBar = @"noReelsSearchBar";
+NSString *const FBPKeyNoReelsCards = @"noReelsCards";
 NSString *const FBPKeyNoReelsFollow = @"noReelsFollow";
 NSString *const FBPKeyConfirmComment   = @"confirmComment";
 NSString *const FBPKeyConfirmFriend    = @"confirmFriend";

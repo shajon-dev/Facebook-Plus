@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Blendet algorithmisch vorgeschlagene Beiträge aus.";
 "row.norecs.title" = "Empfehlungen entfernen";
 "row.noreels.title" = "Reels aus dem Feed entfernen";
+"row.noreelscards.desc" = "Blendet die bildschirmfüllenden Karten zwischen Reels aus: Freundschaftsanfragen, Vorschläge, Marketplace und Spiele.";
+"row.noreelscards.title" = "Reels-Karten entfernen";
 "row.noreelsfollow.desc" = "Blendet den Folgen-Button neben dem Namen des Reel-Autors aus.";
 "row.noreelsfollow.title" = "Folgen-Button entfernen";
 "row.noreelsrecommended.desc" = "Blendet die Vollbildkarte „Empfohlen“ zwischen Reels aus.";

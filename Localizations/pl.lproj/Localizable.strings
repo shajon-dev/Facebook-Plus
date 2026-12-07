@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Ukrywa posty sugerowane algorytmicznie.";
 "row.norecs.title" = "Usuń rekomendacje";
 "row.noreels.title" = "Usuń rolki z aktualności";
+"row.noreelscards.desc" = "Ukrywa pełnoekranowe karty między rolkami: zaproszenia do znajomych, propozycje, Marketplace i gry.";
+"row.noreelscards.title" = "Usuń karty w Reels";
 "row.noreelsfollow.desc" = "Ukrywa przycisk Obserwuj obok nazwy autora rolki.";
 "row.noreelsfollow.title" = "Usuń przycisk Obserwuj";
 "row.noreelsrecommended.desc" = "Ukrywa pełnoekranową kartę „Polecane” między rolkami.";

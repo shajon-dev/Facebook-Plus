@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Oculta las publicaciones sugeridas por el algoritmo.";
 "row.norecs.title" = "Eliminar recomendaciones";
 "row.noreels.title" = "Eliminar Reels del feed";
+"row.noreelscards.desc" = "Oculta las tarjetas a pantalla completa entre reels: solicitudes de amistad, sugerencias, Marketplace y juegos.";
+"row.noreelscards.title" = "Quitar las tarjetas de Reels";
 "row.noreelsfollow.desc" = "Oculta el botón Seguir junto al nombre del autor del reel.";
 "row.noreelsfollow.title" = "Quitar el botón Seguir";
 "row.noreelsrecommended.desc" = "Oculta la tarjeta de “Recomendado” a pantalla completa entre Reels.";

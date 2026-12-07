@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Menyembunyikan postingan yang disarankan algoritma.";
 "row.norecs.title" = "Hapus Rekomendasi";
 "row.noreels.title" = "Hapus Reels dari Feed";
+"row.noreelscards.desc" = "Menyembunyikan kartu satu layar penuh di antara reel: permintaan pertemanan, saran, Marketplace, dan game.";
+"row.noreelscards.title" = "Hapus Kartu Reels";
 "row.noreelsfollow.desc" = "Menyembunyikan tombol Ikuti di samping nama pembuat reel.";
 "row.noreelsfollow.title" = "Hapus Tombol Ikuti";
 "row.noreelsrecommended.desc" = "Sembunyikan kartu layar penuh “Direkomendasikan” di antara Reels.";

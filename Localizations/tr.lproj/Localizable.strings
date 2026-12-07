@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Algoritmanın önerdiği gönderileri gizler.";
 "row.norecs.title" = "Önerileri Kaldır";
 "row.noreels.title" = "Akıştan Reels'ı Kaldır";
+"row.noreelscards.desc" = "Reel'ler arasına giren tam ekran kartları gizler: arkadaşlık istekleri, öneriler, Pazar Yeri ve oyunlar.";
+"row.noreelscards.title" = "Reels Kartlarını Kaldır";
 "row.noreelsfollow.desc" = "Reel sahibinin adının yanındaki Takip Et düğmesini gizler.";
 "row.noreelsfollow.title" = "Takip Et Düğmesini Kaldır";
 "row.noreelsrecommended.desc" = "Reels videoları arasında gösterilen tam ekran “Önerilen” kartını gizler.";

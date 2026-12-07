@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Скрывает посты, предложенные алгоритмом.";
 "row.norecs.title" = "Убрать рекомендации";
 "row.noreels.title" = "Убрать Reels из ленты";
+"row.noreelscards.desc" = "Скрывает полноэкранные карточки между роликами: заявки в друзья, рекомендации, Маркетплейс и игры.";
+"row.noreelscards.title" = "Убрать карточки в Reels";
 "row.noreelsfollow.desc" = "Скрывает кнопку подписки рядом с именем автора ролика.";
 "row.noreelsfollow.title" = "Убрать кнопку «Подписаться»";
 "row.noreelsrecommended.desc" = "Скрывает полноэкранную карточку “Рекомендовано” между Reels.";

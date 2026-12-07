@@ -217,6 +217,8 @@
 "row.norecs.desc" = "অ্যালগরিদমে সাজেস্ট করা পোস্ট লুকায়।";
 "row.norecs.title" = "সুপারিশ সরান";
 "row.noreels.title" = "ফিড থেকে Reels সরান";
+"row.noreelscards.desc" = "রিলের মাঝে আসা পুরো পর্দার কার্ডগুলো লুকায়: ফ্রেন্ড রিকোয়েস্ট, সাজেশন, মার্কেটপ্লেস আর গেম।";
+"row.noreelscards.title" = "Reels-এর কার্ড সরান";
 "row.noreelsfollow.desc" = "রিলের লেখকের নামের পাশের ফলো বোতামটি লুকায়।";
 "row.noreelsfollow.title" = "ফলো বোতাম সরান";
 "row.noreelsrecommended.desc" = "Reels-এর মাঝে দেখানো ফুল-স্ক্রিন “সুপারিশকৃত” কার্ড লুকায়।";

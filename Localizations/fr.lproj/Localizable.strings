@@ -217,6 +217,8 @@
 "row.norecs.desc" = "Masque les publications suggérées par l’algorithme.";
 "row.norecs.title" = "Supprimer les recommandations";
 "row.noreels.title" = "Supprimer les Reels du fil";
+"row.noreelscards.desc" = "Masque les cartes plein écran entre les Reels : demandes d'amis, suggestions, Marketplace et jeux.";
+"row.noreelscards.title" = "Supprimer les cartes des Reels";
 "row.noreelsfollow.desc" = "Masque le bouton S'abonner à côté du nom de l'auteur du Reel.";
 "row.noreelsfollow.title" = "Supprimer le bouton S'abonner";
 "row.noreelsrecommended.desc" = "Masque la carte plein écran “Recommandé” affichée entre les Reels.";
