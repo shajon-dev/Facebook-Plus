@@ -114,6 +114,25 @@ static BOOL FBPIsThreadsUnit(id model) {
     return FBPModelHasUnitToken(model, FBPThreadsUnits());
 }
 
+/// The Threads card is now a quick promotion drawn by Bloks, named only by the
+/// renderer in its tracking blob: the old token is gone, the heading says
+/// Threads in English alone, and the promotion id rotates.
+static BOOL FBPIsThreadsPromotion(id model) {
+    if (![NSStringFromClass([model class]) containsString:@"QuickPromotion"])
+        return NO;
+
+    @try {
+        id tracking = [model valueForKey:@"tracking"];
+        // shortcut: substring, not JSON; the value of qp_bloks_renderer_name
+        // appears nowhere else. Revisit if a QPThreads renderer is not this card.
+        if ([tracking isKindOfClass:NSString.class] &&
+            [(NSString *)tracking containsString:@"QPThreads"]) {
+            return YES;
+        }
+    } @catch (__unused NSException *exception) {}
+    return NO;
+}
+
 static BOOL FBPIsStoriesUnit(id model) {
     return FBPModelHasUnitToken(model, FBPStoriesUnits());
 }
@@ -266,6 +285,11 @@ static BOOL FBPShouldFilterModel(id model) {
     }
 
     if (FBPEnabled(FBPKeyNoThreads) && FBPIsThreadsUnit(model)) {
+        return YES;
+    }
+
+    if (FBPEnabled(FBPKeyNoThreads) && FBPIsThreadsPromotion(model)) {
+        FBPTraceFire("feed.quickPromotion.threadsDropped");
         return YES;
     }
 
