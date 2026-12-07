@@ -1539,10 +1539,15 @@ static void FBPAdoptAppearance(UIUserInterfaceStyle style) {
         if (style == UIUserInterfaceStyleUnspecified) return;
 
         NSMutableArray<UIWindow *> *pinned = [NSMutableArray array];
+        NSMutableArray<NSNumber *> *before = [NSMutableArray array];
         for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
             if (![scene isKindOfClass:UIWindowScene.class]) continue;
             for (UIWindow *window in ((UIWindowScene *)scene).windows) {
                 if (FBPClassIsOurs(window.class)) continue;
+                // What Facebook had, so it can be handed back. Clearing to
+                // Unspecified instead is what left the app following iOS and
+                // ignoring its own Dark Mode setting from v1.1.0 on.
+                [before addObject:@(window.overrideUserInterfaceStyle)];
                 window.overrideUserInterfaceStyle = style;
                 [window setNeedsLayout];
                 [pinned addObject:window];
@@ -1557,10 +1562,12 @@ static void FBPAdoptAppearance(UIUserInterfaceStyle style) {
         // Facebook's own Dark Mode setting is never visibly ignored.
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)),
                        dispatch_get_main_queue(), ^{
-            for (UIWindow *window in pinned) {
-                window.overrideUserInterfaceStyle = UIUserInterfaceStyleUnspecified;
+            [pinned enumerateObjectsUsingBlock:^(UIWindow *window, NSUInteger index,
+                                                 __unused BOOL *stop) {
+                window.overrideUserInterfaceStyle =
+                    (UIUserInterfaceStyle)before[index].integerValue;
                 [window setNeedsLayout];
-            }
+            }];
         });
     }
 }
@@ -1582,9 +1589,13 @@ static void FBPSweepAppearance(void) {
     if (@available(iOS 13.0, *)) {
         UIUserInterfaceStyle style = FBPSystemStyleFromScenes();
         if (style != UIUserInterfaceStyleUnspecified && style != gFBPSystemStyle) {
+            // The first read of a launch is a seed, not a change, and nothing
+            // needs repainting while the feature is off. Either way the app's
+            // windows are left exactly as Facebook set them.
+            BOOL moved = gFBPSystemStyle != UIUserInterfaceStyleUnspecified;
             FBPUpdateSystemStyle(style);
             FBPOLEDLogState("sweep-style-changed");
-            FBPAdoptAppearance(style);
+            if (moved && gOLEDEnabled) FBPAdoptAppearance(style);
         }
     }
 
@@ -1668,11 +1679,12 @@ static void FBPTrackWindowStyle(UIWindow *window) {
         UIUserInterfaceStyle style = FBPSystemStyleFromScenes();
         if (style == UIUserInterfaceStyleUnspecified || style == gFBPSystemStyle) return;
 
+        BOOL moved = gFBPSystemStyle != UIUserInterfaceStyleUnspecified;
         FBPUpdateSystemStyle(style);
         FBPOLEDLogState("window-style-changed");
 
         FBPSweepAppearance();
-        FBPAdoptAppearance(style);
+        if (moved && gOLEDEnabled) FBPAdoptAppearance(style);
     }
 }
 
