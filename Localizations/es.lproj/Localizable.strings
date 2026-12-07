@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "Aparece una confirmación antes de que la acción se realice. Cancelar la detiene.";
-"footer.feedClutter" = "Oculta las secciones de “Personas que quizás conozcas”, sugerencias de grupos y “Para ti”.";
 "footer.metaplus" = "Solo vista previa. Las funciones del lado del servidor no estarán disponibles.";
 "footer.plusmode" = "Directo fuerza la activación de las funciones.\nPrueba simula un periodo de prueba activo en la app.";
 

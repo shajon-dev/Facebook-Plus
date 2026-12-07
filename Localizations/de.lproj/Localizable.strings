@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "Vor der Aktion erscheint eine Nachfrage. Mit „Abbrechen“ wird sie gestoppt.";
-"footer.feedClutter" = "Blendet die Bereiche „Personen, die du vielleicht kennst / Gruppen, denen du beitreten solltest / Für dich“ aus.";
 "footer.metaplus" = "Nur Vorschau. Serverbasierte Funktionen funktionieren nicht.";
 "footer.plusmode" = "Direkt erzwingt die Funktionen sofort.\nTestphase simuliert eine aktive Testphase in der App.";
 

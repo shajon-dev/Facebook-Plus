@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "İşlem gerçekleşmeden önce bir onay çıkar. İptal onu durdurur.";
-"footer.feedClutter" = "Akıştaki “Tanıyor Olabileceğin Kişiler / Katılabileceğin Gruplar / Senin İçin” kısımlarını gizler.";
 "footer.metaplus" = "Yalnızca önizleme. Sunucu taraflı özellikler çalışmayacaktır.";
 "footer.plusmode" = "Doğrudan modu özellikleri anında zorlayarak açar.\nDeneme modu uygulamada aktif bir deneme süresi simüle eder.";
 

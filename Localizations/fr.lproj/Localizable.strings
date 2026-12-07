@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "Une demande apparaît avant que l’action ne s’exécute. Annuler l’arrête.";
-"footer.feedClutter" = "Masque les sections “Vous connaissez peut-être”, suggestions de groupes et “Pour vous”.";
 "footer.metaplus" = "Aperçu uniquement. Les fonctionnalités dépendant des serveurs ne fonctionneront pas.";
 "footer.plusmode" = "Direct active directement les fonctionnalités.\nEssai simule une période d'essai active dans l'application.";
 

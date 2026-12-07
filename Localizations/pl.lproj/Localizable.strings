@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "Przed wykonaniem akcji pojawia się pytanie. Anuluj ją zatrzymuje.";
-"footer.feedClutter" = "Ukrywa sekcje „Osoby, które możesz znać / Grupy, do których warto dołączyć / Dla Ciebie” w aktualnościach.";
 "footer.metaplus" = "Tylko podgląd. Funkcje wymagające serwera nie będą działać.";
 "footer.plusmode" = "Metoda bezpośrednia wymusza włączenie funkcji.\nTryb próbny symuluje aktywny okres próbny w aplikacji.";
 

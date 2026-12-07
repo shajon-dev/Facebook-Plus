@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
-"footer.feedClutter" = "Hides the “you may know / should join / for you” units.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 

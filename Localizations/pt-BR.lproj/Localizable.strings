@@ -125,7 +125,6 @@
 
 
 "footer.confirm" = "Uma confirmação aparece antes de a ação acontecer. Cancelar a interrompe.";
-"footer.feedClutter" = "Oculta as seções “Pessoas que talvez você conheça”, sugestões de grupos e “Para você”.";
 "footer.metaplus" = "Apenas prévia. Recursos que dependem do servidor não funcionarão.";
 "footer.plusmode" = "Direto força a ativação imediata dos recursos.\nTeste simula um período de testes ativo no app.";
 
