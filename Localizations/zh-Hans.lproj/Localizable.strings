@@ -153,6 +153,8 @@
 "reset.title" = "重置所有设置";
 
 
+"row.allcomments.desc" = "打开帖子评论时使用“全部评论”而非“最相关”，不过滤任何评论。";
+"row.allcomments.title" = "默认显示全部评论";
 "row.anonstories.desc" = "查看快拍时不发送已读回执。";
 "row.anonstories.title" = "匿名查看快拍";
 "row.appicon.desc" = "选择其他应用图标。";

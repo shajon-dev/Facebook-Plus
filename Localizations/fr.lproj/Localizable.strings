@@ -153,6 +153,8 @@
 "reset.title" = "Réinitialiser tous les réglages";
 
 
+"row.allcomments.desc" = "Ouvre les commentaires d’une publication sur « Tous les commentaires » au lieu de « Plus pertinents », sans rien filtrer.";
+"row.allcomments.title" = "Afficher tous les commentaires par défaut";
 "row.anonstories.desc" = "Voir les stories sans envoyer d’accusé de lecture.";
 "row.anonstories.title" = "Voir les stories anonymement";
 "row.appicon.desc" = "Choisir une autre icône d’app.";

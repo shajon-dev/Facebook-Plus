@@ -153,6 +153,8 @@
 "reset.title" = "Tüm Ayarları Sıfırla";
 
 
+"row.allcomments.desc" = "Bir gönderinin yorumlarını “En alakalı” yerine “Tüm yorumlar” ile açar, hiçbiri filtrelenmez.";
+"row.allcomments.title" = "Varsayılan olarak tüm yorumları göster";
 "row.anonstories.desc" = "Okundu bilgisi göndermeden hikâyeleri izle.";
 "row.anonstories.title" = "Hikâyeleri Anonim İzle";
 "row.appicon.desc" = "Alternatif bir uygulama simgesi seç.";

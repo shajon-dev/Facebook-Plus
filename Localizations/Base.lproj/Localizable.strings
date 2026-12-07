@@ -153,6 +153,8 @@
 "reset.title" = "Reset All Settings";
 
 
+"row.allcomments.desc" = "Opens a post's comments on All comments instead of Most relevant, so nothing is filtered out.";
+"row.allcomments.title" = "Show All Comments by Default";
 "row.anonstories.desc" = "View stories without sending a read receipt.";
 "row.anonstories.title" = "Watch Stories Anonymously";
 "row.appicon.desc" = "Choose an alternate app icon.";

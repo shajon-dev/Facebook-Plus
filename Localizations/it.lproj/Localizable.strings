@@ -153,6 +153,8 @@
 "reset.title" = "Ripristina tutte le impostazioni";
 
 
+"row.allcomments.desc" = "Apre i commenti di un post su «Tutti i commenti» invece di «Più rilevanti», senza filtrarne nessuno.";
+"row.allcomments.title" = "Mostra tutti i commenti per impostazione predefinita";
 "row.anonstories.desc" = "Guarda le storie senza inviare la conferma di lettura.";
 "row.anonstories.title" = "Guarda le storie in anonimo";
 "row.appicon.desc" = "Scegli un’icona alternativa per l’app.";

@@ -153,6 +153,8 @@
 "reset.title" = "Setel Ulang Semua Pengaturan";
 
 
+"row.allcomments.desc" = "Membuka komentar kiriman dengan “Semua komentar”, bukan “Paling relevan”, sehingga tidak ada yang tersaring.";
+"row.allcomments.title" = "Tampilkan semua komentar secara default";
 "row.anonstories.desc" = "Lihat story tanpa mengirim tanda telah dibaca.";
 "row.anonstories.title" = "Lihat Story secara Anonim";
 "row.appicon.desc" = "Pilih ikon aplikasi alternatif.";

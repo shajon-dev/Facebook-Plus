@@ -153,6 +153,8 @@
 "reset.title" = "Restablecer todos los ajustes";
 
 
+"row.allcomments.desc" = "Abre los comentarios de una publicación en «Todos los comentarios» en lugar de «Más relevantes», sin filtrar ninguno.";
+"row.allcomments.title" = "Mostrar todos los comentarios por defecto";
 "row.anonstories.desc" = "Ver historias sin enviar confirmación de lectura.";
 "row.anonstories.title" = "Ver historias de forma anónima";
 "row.appicon.desc" = "Elegir un icono de app alternativo.";

@@ -153,6 +153,8 @@
 "reset.title" = "重設所有設定";
 
 
+"row.allcomments.desc" = "開啟貼文留言時使用「所有留言」而非「最相關」，不過濾任何留言。";
+"row.allcomments.title" = "預設顯示所有留言";
 "row.anonstories.desc" = "觀看限時動態時不傳送已讀回條。";
 "row.anonstories.title" = "匿名觀看限時動態";
 "row.appicon.desc" = "選擇替換的 App 圖示。";

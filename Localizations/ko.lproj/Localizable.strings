@@ -153,6 +153,8 @@
 "reset.title" = "모든 설정 초기화";
 
 
+"row.allcomments.desc" = "게시물의 댓글을 ‘관련성 높은 순’ 대신 ‘모든 댓글’로 열어 아무것도 걸러내지 않습니다.";
+"row.allcomments.title" = "기본적으로 모든 댓글 표시";
 "row.anonstories.desc" = "읽음 표시를 보내지 않고 스토리를 봅니다.";
 "row.anonstories.title" = "스토리 익명으로 보기";
 "row.appicon.desc" = "다른 앱 아이콘을 선택합니다.";

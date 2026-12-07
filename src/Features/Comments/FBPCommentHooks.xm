@@ -425,6 +425,75 @@ __asm__(
 extern "C" void FBPLayoutTrampoline(void);
 #endif
 
+#pragma mark - All comments by default
+
+/// What Facebook calls the sort its picker lists as "All comments", read off
+/// the picker's own entries: RANKED_FILTERED_INTENT_V1 is "Most relevant",
+/// REVERSE_CHRONOLOGICAL_UNFILTERED_INTENT_V1 is "Newest", and this one is the
+/// third. A stream nobody has sorted by hand carries no sort at all, which is
+/// where the "Most relevant" it opens on comes from.
+static NSString *const kFBPAllCommentsIntent = @"CHRONOLOGICAL_UNFILTERED_INTENT_V1";
+
+/// _FBCommentsQueryOptions, as the runtime spells it out. Only the first string
+/// is ours to fill; everything else is handed straight back. The field names are
+/// Facebook's own, so the layout can be read against the encoding the installer
+/// checks for.
+typedef struct {
+    BOOL shouldDisableAllCustomizations;
+    BOOL shouldFetchCreatorStudioCommentsUpsell;
+    __unsafe_unretained NSString *selectedRenderingIntent;
+    __unsafe_unretained NSString *repliesExpansionToken;
+    __unsafe_unretained NSArray *trackingCodes;
+    __unsafe_unretained id feedbackTargetInfo;
+    __unsafe_unretained NSString *commentScenarioOverride;
+    BOOL shouldForceFullFetchFeedback;
+    __unsafe_unretained NSString *replyViewScenarioOverride;
+    BOOL shouldFetchPostID;
+    BOOL showRelatedContentInPermalink;
+    __unsafe_unretained NSString *ndid;
+    __unsafe_unretained NSString *renderLocationOverride;
+    __unsafe_unretained NSString *referralSourceRenderLocation;
+    __unsafe_unretained id customizationSet;
+    __unsafe_unretained NSArray *additionalFocusedCommentIDs;
+    __unsafe_unretained NSString *replyViewVideoID;
+} FBPCommentsQueryOptions;
+
+static const char *const kFBPQueryOptionsShape = "BB@@@@@B@BB@@@@@@";
+
+%group FBPCommentOrdering
+
+%hook FBCommentStreamViewControllerConfiguration
+
+- (FBPCommentsQueryOptions)commentsQueryOptions {
+    FBPCommentsQueryOptions options = %orig;
+    // Only where the stream carries no sort of its own: one the reader chose
+    // from the sheet arrives here already filled in and has to stand.
+    if (!options.selectedRenderingIntent && FBPEnabled(FBPKeyAllComments)) {
+        options.selectedRenderingIntent = kFBPAllCommentsIntent;
+    }
+    return options;
+}
+
+%end
+
+/// The sheet's own tick and the label above the comments read the emitter, not
+/// the query, so without this the comments come back unfiltered while the
+/// button still reads "Most relevant".
+%hook FBCommentSelectedOrderingEmitter
+
+- (instancetype)init {
+    id emitter = %orig;
+    if (emitter && FBPEnabled(FBPKeyAllComments)) {
+        Ivar selected = class_getInstanceVariable([emitter class], "_selectedRenderingIntent");
+        if (selected) object_setIvar(emitter, selected, (id)kFBPAllCommentsIntent);
+    }
+    return emitter;
+}
+
+%end
+
+%end
+
 #pragma mark - Init
 
 void FBPInitCommentHooks(void) {
@@ -478,6 +547,23 @@ void FBPInitCommentHooks(void) {
             %init(FBPVideoProductBanner, FDSTouchStateComponentView = touchView);
             FBPLogOnce(@"comments: FDSTouchStateComponentView banner killer installed");
         }
+    }
+
+    // Opening a post's comments on All comments rather than Most relevant.
+    Class streamConfig = objc_getClass("FBCommentStreamViewControllerConfiguration");
+    Method options = streamConfig ? class_getInstanceMethod(streamConfig, @selector(commentsQueryOptions)) : NULL;
+    const char *shape = options ? method_getTypeEncoding(options) : NULL;
+    // The struct is read field by field, so a Facebook that reshuffles it must
+    // not be hooked: the encoding says whether this is still the same shape.
+    Class emitter = objc_getClass("FBCommentSelectedOrderingEmitter");
+    BOOL emitterKnown = emitter && class_getInstanceVariable(emitter, "_selectedRenderingIntent");
+    if (shape && strstr(shape, kFBPQueryOptionsShape) && emitterKnown) {
+        FBP_ONCE(gCommentOrdering) {
+            %init(FBPCommentOrdering);
+            FBPLogOnce(@"comments: all-comments default installed");
+        }
+    } else {
+        FBPLogOnce(@"comments: FBCommentStreamViewControllerConfiguration query options changed shape — comments open on Facebook's own sort");
     }
 
     // Comment composer quick-reaction emoji bar suppression.

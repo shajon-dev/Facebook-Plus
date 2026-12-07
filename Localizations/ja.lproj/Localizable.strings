@@ -153,6 +153,8 @@
 "reset.title" = "すべての設定をリセット";
 
 
+"row.allcomments.desc" = "投稿のコメントを「関連性が高い順」ではなく「すべてのコメント」で開き、何も除外しません。";
+"row.allcomments.title" = "デフォルトですべてのコメントを表示";
 "row.anonstories.desc" = "既読を送らずにストーリーズを見ます。";
 "row.anonstories.title" = "ストーリーズを匿名で見る";
 "row.appicon.desc" = "別のアプリアイコンを選びます。";

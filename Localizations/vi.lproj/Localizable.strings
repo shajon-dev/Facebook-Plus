@@ -153,6 +153,8 @@
 "reset.title" = "Đặt lại tất cả cài đặt";
 
 
+"row.allcomments.desc" = "Mở bình luận của bài viết ở “Tất cả bình luận” thay vì “Phù hợp nhất”, nên không bình luận nào bị lọc bỏ.";
+"row.allcomments.title" = "Mặc định hiển thị tất cả bình luận";
 "row.anonstories.desc" = "Xem tin mà không gửi xác nhận đã đọc.";
 "row.anonstories.title" = "Xem tin ẩn danh";
 "row.appicon.desc" = "Chọn biểu tượng ứng dụng thay thế.";

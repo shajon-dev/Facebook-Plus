@@ -153,6 +153,8 @@
 "reset.title" = "Zresetuj wszystkie ustawienia";
 
 
+"row.allcomments.desc" = "Otwiera komentarze posta w trybie „Wszystkie komentarze” zamiast „Najtrafniejsze”, więc nic nie jest odfiltrowywane.";
+"row.allcomments.title" = "Domyślnie pokazuj wszystkie komentarze";
 "row.anonstories.desc" = "Pozwala oglądać relacje bez wysyłania potwierdzenia odczytu.";
 "row.anonstories.title" = "Oglądaj relacje anonimowo";
 "row.appicon.desc" = "Wybierz alternatywną ikonę aplikacji.";

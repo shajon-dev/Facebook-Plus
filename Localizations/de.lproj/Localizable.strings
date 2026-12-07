@@ -153,6 +153,8 @@
 "reset.title" = "Alle Einstellungen zurücksetzen";
 
 
+"row.allcomments.desc" = "Öffnet die Kommentare eines Beitrags mit „Alle Kommentare“ statt „Relevanteste“, sodass nichts herausgefiltert wird.";
+"row.allcomments.title" = "Standardmäßig alle Kommentare zeigen";
 "row.anonstories.desc" = "Storys ansehen, ohne eine Lesebestätigung zu senden.";
 "row.anonstories.title" = "Storys anonym ansehen";
 "row.appicon.desc" = "Ein alternatives App-Symbol wählen.";
