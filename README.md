@@ -43,13 +43,14 @@
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="7">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace</td></tr>
+    <tr><td nowrap rowspan="8">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
     <tr><td>Remove survey prompts ("Are you interested in this post?")</td></tr>
     <tr><td>Remove the affiliate / product banner: under a video post, in the comment sheet and on the Reel itself</td></tr>
     <tr><td>Hide the quick reaction strip above the comment box, with no empty gap left behind</td></tr>
+    <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>
     <tr><td nowrap rowspan="6">🎬 <b>Reels</b></td><td>Cinema mode: one tap hides the overlay and the tab bar</td></tr>
@@ -226,7 +227,7 @@ certificate lives in **[`FBPNotifyBridge/README.md`](FBPNotifyBridge/README.md)*
 │   │   ├── AppIcons    # Custom app-icon picker logic
 │   │   ├── Cache       # Scheduled automatic cache cleaner and manual cache sweep
 │   │   ├── Calls       # Incoming Call Blocker (PushKit & CallKit interceptors)
-│   │   ├── Comments    # Remove the affiliate/product banner and the quick reaction strip
+│   │   ├── Comments    # Affiliate/product banner, quick reaction strip, and the sort a post opens on
 │   │   ├── Confirmation # Opt-in confirmations for like/share/follow/friend (CK forwarder) & comment/post (swizzle)
 │   │   ├── Downloads   # Quality picker, DASH manifest reader, two-stream fetch, lossless
 │   │   │               # mux, AV1/VP9->HEVC conversion, add-only Photos save, download manager
