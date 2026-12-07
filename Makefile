@@ -24,7 +24,6 @@ FacebookPlus_FILES = \
 	src/Core/FBPResources.m \
 	src/Core/FBPTrace.m \
 	src/Core/FBPEntry.xm \
-	src/Features/FBPBackgroundMusic.xm \
 	src/UI/Alert/FBPAlert.m \
 	src/UI/Toast/FBPToastWindow.m \
 	src/UI/Toast/FBPToastView.m \
@@ -41,6 +40,7 @@ FacebookPlus_FILES = \
 	src/Features/Feed/FBPFeedHooks.xm \
 	src/Features/Feed/FBPFeedSurveyHooks.xm \
 	src/Features/Ads/FBPAdsHooks.xm \
+	src/Features/Audio/FBPBackgroundMusic.xm \
 	src/Features/Comments/FBPCommentHooks.xm \
 	src/Features/Reels/FBPReelsSurveyHooks.xm \
 	src/Features/Reels/FBPReelsMidCardHooks.xm \
