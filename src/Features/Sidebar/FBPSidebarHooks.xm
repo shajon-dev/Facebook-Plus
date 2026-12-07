@@ -775,6 +775,27 @@ static void FBPSidebarInstallEntry(UIScrollView *list) {
     if (list.subviews.lastObject != row) [list bringSubviewToFront:row];
 }
 
+/// A cell lays out when its size changes, not when it merely moves, so a
+/// section opening or closing slides every row under it without the hosting
+/// cell hearing anything, and the tweak's row stays where the old layout put
+/// it: on top of whatever sits there now. The layout pass itself always runs,
+/// so the row is placed again from there, one turn later because the pass is
+/// mid-flight and placing reads the layout back.
+static void FBPSidebarSchedulePlace(UICollectionView *list) {
+    static BOOL pending = NO;
+    if (pending || !list) return;
+    pending = YES;
+
+    __weak UICollectionView *weakList = list;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        pending = NO;
+        UICollectionView *strong = weakList;
+        if (strong && strong.window && FBPSidebarIsMenuList(strong)) {
+            FBPSidebarInstallEntry((UIScrollView *)strong);
+        }
+    });
+}
+
 // FBBookmarksMasonryGridCollectionViewLayout ships in FBRarelyUsedFramework,
 // which is not loaded when the tweak starts, so this group cannot go in with
 // the rest: it installs on the first menu cell laid out under that layout.
@@ -818,6 +839,7 @@ static void FBPSidebarInstallEntry(UIScrollView *list) {
     for (UICollectionViewLayoutAttributes *attributes in items) {
         [adjusted addObject:FBPSidebarAdjusted(attributes, plan)];
     }
+    FBPSidebarSchedulePlace(list);
     return adjusted;
 }
 
