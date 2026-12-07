@@ -40,6 +40,9 @@ static const CGFloat kFBPSidebarGlyph = 24.0;
 static const CGFloat kFBPSidebarGlyphGap = 12.0;
 static const CGFloat kFBPSidebarDefaultInset = 16.0;
 static const CGFloat kFBPSidebarDefaultHeight = 57.0;
+/// Screen refreshes the row keeps following for after the list stops moving,
+/// because the cells are handed their animations a few passes into the update.
+static const NSInteger kFBPSidebarFollowIdleFrames = 2;
 
 /// The tweak's row, just above log out. The FBP prefix is deliberate: the OLED
 /// sweep and the font replacement both skip FBP-prefixed views, so this row
@@ -48,9 +51,14 @@ static const CGFloat kFBPSidebarDefaultHeight = 57.0;
 /// Facebook's own glyph inset, measured off a row beside the tweak's.
 @property (nonatomic) CGFloat leadingInset;
 @property (nonatomic) BOOL insetMeasured;
-@property (nonatomic) BOOL moveWaiting;
-@property (nonatomic) CGPoint movedFrom;
-@property (nonatomic) CGRect movedTo;
+/// Where the layout wants the row, which is also what tells a recycled
+/// neighbour from the real one.
+@property (nonatomic) CGRect placedAt;
+/// The row the tweak's row travels with, and its distance from it.
+@property (nonatomic, weak) UIView *neighbour;
+@property (nonatomic) CGFloat neighbourGap;
+@property (nonatomic, strong) CADisplayLink *follow;
+@property (nonatomic) NSInteger followIdle;
 @end
 
 @implementation FBPSidebarEntryRow {
@@ -398,6 +406,8 @@ static BOOL FBPSidebarIdentifierIsHidden(NSString *identifier, NSUInteger mask) 
 @property (nonatomic) CGFloat entryHeight;
 @property (nonatomic) CGFloat builtHeight;
 @property (nonatomic) NSUInteger builtMask;
+/// The content height the row was last placed for.
+@property (nonatomic) CGFloat placedHeight;
 @end
 
 @implementation FBPSidebarPlan
@@ -685,67 +695,118 @@ static CGFloat FBPSidebarMeasuredInset(UIScrollView *list, CGRect rowFrame) {
 
 #pragma mark - Placing the row
 
-/// The animation the list has just put on its own cells, or nil when there is
-/// none to join.
-///
-/// Opening a section puts the whole change inside one performBatchUpdates and
-/// hands every cell a 0.3s easeInEaseOut animation. A zero beginTime says those
-/// animations are still in the open transaction rather than already running,
-/// which is the only moment the row can start alongside them. Preferring a
-/// position animation picks a row that is moving over one only fading in.
-static CAAnimation *FBPSidebarListAnimation(UIScrollView *list) {
-    CAAnimation *any = nil;
+/// Whether Facebook is mid-move: it slides every row that changes place with a
+/// position animation on the hosting cell.
+static BOOL FBPSidebarListIsMoving(UIScrollView *list) {
     for (UIView *sub in list.subviews) {
         if ([sub isKindOfClass:FBPSidebarEntryRow.class]) continue;
-        for (NSString *key in sub.layer.animationKeys) {
-            CAAnimation *animation = [sub.layer animationForKey:key];
-            if (!animation || animation.beginTime != 0.0) continue;
-            if ([animation isKindOfClass:CAPropertyAnimation.class] &&
-                [[(CAPropertyAnimation *)animation keyPath] isEqualToString:@"position"]) {
-                return animation;
-            }
-            if (!any) any = animation;
-        }
+        if ([sub.layer animationForKey:@"position"]) return YES;
     }
-    return any;
+    return NO;
 }
 
-/// Moves the row to @c frame, keeping step with the list when the list is
-/// animating.
-///
-/// The row is a subview rather than a cell, so nothing animates it: its frame
-/// is set from a cell's -layoutSubviews, which the collection view runs inside
-/// its batch update with +areAnimationsEnabled NO. The row therefore lands in
-/// its final place on the first frame while Facebook's rows spend 0.3s
-/// travelling, so it joins them by taking their animation.
-///
-/// Taking it needs a second pass: the move lands on the first cell laid out in
-/// the update, and the cells are given their animations a few passes later. So
-/// the move is remembered and every later pass through the same update is
-/// another chance to catch it — which is why this runs even when the frame has
-/// not changed.
-static void FBPSidebarMoveEntry(UIScrollView *list, FBPSidebarEntryRow *row, CGRect frame) {
-    if (!CGRectEqualToRect(row.frame, frame)) {
-        CGRect was = row.frame;
-        CGPoint from = row.layer.position;
-        row.frame = frame;
-        row.moveWaiting = !CGRectIsEmpty(was) && !CGPointEqualToPoint(from, row.layer.position);
-        row.movedFrom = from;
-        row.movedTo = frame;
+/// The row the tweak's row travels with: the one directly below the gap the
+/// layout opened, or directly above it when the gap is last. The gap keeps the
+/// same neighbour whatever the menu does, so the distance measured here holds
+/// for the whole move.
+static UIView *FBPSidebarNeighbour(UIScrollView *list, CGRect frame) {
+    UIView *below = nil;
+    UIView *above = nil;
+    for (UIView *sub in list.subviews) {
+        if ([sub isKindOfClass:FBPSidebarEntryRow.class]) continue;
+        if (CGRectGetHeight(sub.frame) < kFBPSidebarMinRowHeight) continue;
+        if (fabs(CGRectGetMinY(sub.frame) - CGRectGetMaxY(frame)) <= 1.0) below = sub;
+        else if (fabs(CGRectGetMaxY(sub.frame) - CGRectGetMinY(frame)) <= 1.0) above = sub;
     }
-    // A remembered move is only the one the row is still standing at the end of.
-    if (!row.moveWaiting || !CGRectEqualToRect(row.frame, row.movedTo)) return;
+    return below ?: above;
+}
 
-    CAAnimation *pace = FBPSidebarListAnimation(list);
-    if (!pace) return;
-    row.moveWaiting = NO;
+@interface FBPSidebarEntryRow (FBPFollow)
+- (void)fbpStartFollowing;
+- (void)fbpStopFollowing;
+- (void)fbpFollowNeighbour;
+@end
 
-    CABasicAnimation *move = [CABasicAnimation animationWithKeyPath:@"position"];
-    move.fromValue = [NSValue valueWithCGPoint:row.movedFrom];
-    move.toValue = [NSValue valueWithCGPoint:row.layer.position];
-    move.duration = pace.duration;
-    move.timingFunction = pace.timingFunction;
-    [row.layer addAnimation:move forKey:@"position"];
+/// The row is a subview rather than a cell, so the collection view never
+/// animates it: its frame is set from a layout pass that the collection view
+/// runs inside its batch update with +areAnimationsEnabled NO. That lands the
+/// row where the menu is going on the very first frame, while Facebook's own
+/// rows spend a third of a second getting there, and for that third of a second
+/// the row sits on top of them. So it reads its neighbour's drawn position on
+/// every screen refresh and holds its measured distance from it instead.
+@implementation FBPSidebarEntryRow (FBPFollow)
+
+- (void)fbpFollowNeighbour {
+    UIView *neighbour = self.neighbour;
+    UIView *list = neighbour.superview;
+    if (!neighbour || !list || !self.window) {
+        [self fbpStopFollowing];
+        return;
+    }
+
+    CGFloat settled = CGRectGetMinY(neighbour.frame) + self.neighbourGap;
+    // A recycled neighbour stands for a different row now, and following it
+    // would carry the tweak's row off with it.
+    if (fabs(settled - CGRectGetMinY(self.placedAt)) > 1.0) {
+        [self fbpStopFollowing];
+        return;
+    }
+
+    CALayer *drawn = (CALayer *)neighbour.layer.presentationLayer;
+    CGFloat y = drawn ? CGRectGetMinY(drawn.frame) + self.neighbourGap : settled;
+    if (fabs(y - CGRectGetMinY(self.frame)) > 0.01) {
+        CGRect frame = self.frame;
+        frame.origin.y = y;
+        self.frame = frame;
+    }
+
+    self.followIdle =
+        FBPSidebarListIsMoving((UIScrollView *)list) ? 0 : self.followIdle + 1;
+    if (self.followIdle > kFBPSidebarFollowIdleFrames) [self fbpStopFollowing];
+}
+
+- (void)fbpStartFollowing {
+    self.followIdle = 0;
+    if (self.follow) return;
+    self.follow = [CADisplayLink displayLinkWithTarget:self
+                                             selector:@selector(fbpFollowNeighbour)];
+    [self.follow addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
+}
+
+- (void)fbpStopFollowing {
+    [self.follow invalidate];
+    self.follow = nil;
+    self.followIdle = 0;
+    if (!CGRectIsEmpty(self.placedAt) && !CGRectEqualToRect(self.frame, self.placedAt)) {
+        self.frame = self.placedAt;
+    }
+}
+
+@end
+
+/// Moves the row to @c frame and has it travel with its neighbour from there.
+static void FBPSidebarMoveEntry(UIScrollView *list, FBPSidebarEntryRow *row, CGRect frame) {
+    BOOL moved = !CGRectEqualToRect(row.placedAt, frame);
+    row.placedAt = frame;
+
+    UIView *neighbour = FBPSidebarNeighbour(list, frame);
+    if (!neighbour) {
+        // The first pass of an opening or closing section runs before the list
+        // has moved its own rows, so nothing sits beside the gap yet and the
+        // layout says only where the row is going, not where it is now. Putting
+        // it there lands it a whole move ahead of everything around it, which
+        // is the jump the eye catches. The pass after this one has a neighbour.
+        if (CGRectIsEmpty(row.frame)) row.frame = frame;
+        return;
+    }
+    row.neighbour = neighbour;
+    row.neighbourGap = CGRectGetMinY(frame) - CGRectGetMinY(neighbour.frame);
+    if (!moved && !FBPSidebarListIsMoving(list)) return;
+
+    row.frame = frame;
+    [row fbpStartFollowing];
+    // Without this the row shows at the end of the move for one frame.
+    [row fbpFollowNeighbour];
 }
 
 /// Puts the tweak's row in the gap the layout hooks opened above the log-out
@@ -784,6 +845,16 @@ static void FBPSidebarInstallEntry(UIScrollView *list) {
 static void FBPSidebarSchedulePlace(UICollectionView *list) {
     static BOOL pending = NO;
     if (pending || !list) return;
+
+    // Placing reads the whole layout back and puts the row in front again,
+    // which asks the list for another layout pass: doing that on every pass
+    // never ends. The menu's height moves whenever a section does, so it is
+    // the one thing worth waking up for.
+    UICollectionViewLayout *layout = list.collectionViewLayout;
+    FBPSidebarPlan *plan = FBPSidebarPlanFor(layout);
+    CGFloat height = FBPSidebarOriginalContentSize(layout).height;
+    if (fabs(plan.placedHeight - height) < 0.5) return;
+    plan.placedHeight = height;
     pending = YES;
 
     __weak UICollectionView *weakList = list;
