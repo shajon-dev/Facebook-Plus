@@ -60,21 +60,31 @@ static NSArray<NSString *> *FBPUnitTypeKeys(void) {
     static NSArray *keys;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        keys = @[@"feedUnitType", @"feed_unit_type", @"unitType", @"inlineUnitType"];
+        keys = @[@"feedUnitType", @"feed_unit_type", @"unitType", @"inlineUnitType",
+                 // Discover units name what they carry here; their heading
+                 // says it only in English.
+                 @"discoverUnitType", @"discover_unit_type"];
     });
     return keys;
 }
 
-static BOOL FBPValueIsThreadsToken(id value) {
-    return [value isKindOfClass:NSString.class] &&
-           [FBPThreadsUnits() containsObject:value];
+/// The in-feed stories row; the top tray is a section, see FBPStoryHooks.xm.
+static NSSet<NSString *> *FBPStoriesUnits(void) {
+    static NSSet *units;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        units = [NSSet setWithArray:@[ @"FB_STORIES" ]];
+    });
+    return units;
 }
 
-static BOOL FBPIsThreadsUnit(id model) {
+/// Is the unit's type one of @c tokens? Both paths are tried: the accessors are
+/// materialised lazily, so -respondsToSelector: is NO at -initWithFBPandoTree:
+/// time and only KVC reaches the field. An absent key throws, absorbed here.
+static BOOL FBPModelHasUnitToken(id model, NSSet<NSString *> *tokens) {
     for (NSString *key in FBPUnitTypeKeys()) {
-        // Typed send, only for a declared object-returning accessor: some of
-        // these are scalar ('Q'), and messaging that result as an id is
-        // undefined behaviour.
+        // Typed send, only for a declared object-returning accessor: some are
+        // scalar, and messaging that as an id is undefined behaviour.
         SEL selector = NSSelectorFromString(key);
         if ([model respondsToSelector:selector]) {
             NSMethodSignature *signature = [model methodSignatureForSelector:selector];
@@ -82,20 +92,30 @@ static BOOL FBPIsThreadsUnit(id model) {
             if (returnType && returnType[0] == _C_ID) {
                 @try {
                     id value = ((id (*)(id, SEL))objc_msgSend)(model, selector);
-                    if (FBPValueIsThreadsToken(value)) return YES;
+                    if ([value isKindOfClass:NSString.class] &&
+                        [tokens containsObject:value]) {
+                        return YES;
+                    }
                 } @catch (__unused NSException *exception) {}
             }
         }
 
-        // KVC reaches a Pando field whose accessor is not materialised yet, so
-        // -respondsToSelector: is NO at -initWithFBPandoTree: time and a
-        // selector-only check misses it. An absent key throws, absorbed below.
         @try {
             id value = [model valueForKey:key];
-            if (FBPValueIsThreadsToken(value)) return YES;
+            if ([value isKindOfClass:NSString.class] && [tokens containsObject:value]) {
+                return YES;
+            }
         } @catch (__unused NSException *exception) {}
     }
     return NO;
+}
+
+static BOOL FBPIsThreadsUnit(id model) {
+    return FBPModelHasUnitToken(model, FBPThreadsUnits());
+}
+
+static BOOL FBPIsStoriesUnit(id model) {
+    return FBPModelHasUnitToken(model, FBPStoriesUnits());
 }
 
 #pragma mark - Feed-unit token diagnostic
@@ -290,6 +310,12 @@ static BOOL FBPShouldFilterModel(id model) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"SingleBucketInlineViewer"] ||
             [className containsString:@"StoriesSingleBucketFeedUnit"]) {
+            return YES;
+        }
+        // The row that rides mid-feed as a discover unit: nothing in its class
+        // name says stories, so it goes by the token.
+        if (FBPIsStoriesUnit(model)) {
+            FBPTraceFire("feed.discoverUnit.storiesDropped");
             return YES;
         }
     }
