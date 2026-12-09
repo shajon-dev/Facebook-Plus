@@ -210,6 +210,57 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 	return [type isKindOfClass:NSString.class] && [type isEqualToString:@"badge_update"];
 }
 
+
+#if FBP_DIAG
+
+// Reading a block's own signature, so the completion handler can be wrapped
+// without guessing what it is called with. The layout is the published Block
+// ABI; a block compiled by clang carries the signature when BLOCK_HAS_SIGNATURE
+// is set, which every ARC block does.
+struct FBPBlockDescriptor {
+	unsigned long reserved;
+	unsigned long size;
+	// copy and dispose are present only when BLOCK_HAS_COPY_DISPOSE is set,
+	// so the signature is reached by walking rather than by a struct field.
+};
+struct FBPBlockLayout {
+	void *isa;
+	int flags;
+	int reserved;
+	void *invoke;
+	struct FBPBlockDescriptor *descriptor;
+};
+static const int kFBPBlockHasCopyDispose = (1 << 25);
+static const int kFBPBlockHasSignature   = (1 << 30);
+
+static const char *fbpBlockSignature(id block) {
+	if (!block) return NULL;
+	struct FBPBlockLayout *layout = (__bridge struct FBPBlockLayout *)block;
+	if (!(layout->flags & kFBPBlockHasSignature)) return NULL;
+	const uint8_t *cursor = (const uint8_t *)layout->descriptor;
+	cursor += sizeof(unsigned long) * 2;
+	if (layout->flags & kFBPBlockHasCopyDispose) cursor += sizeof(void *) * 2;
+	return *(const char *const *)cursor;
+}
+
+/// What came back, in one line: the class, a count where the object has one,
+/// and a prefix of its description. The full description of a GraphQL model
+/// runs to thousands of lines and would bury the answer.
+static NSString *fbpDescribeResult(id value) {
+	if (!value) return @"(nil)";
+	NSString *extra = @"";
+	if ([value respondsToSelector:@selector(count)]) {
+		extra = [NSString stringWithFormat:@" count=%lu",
+		                  (unsigned long)[(id<NSFastEnumeration, NSObject> )value
+		                      performSelector:@selector(count)]];
+	}
+	NSString *text = [value description] ?: @"";
+	if (text.length > 400) text = [[text substringToIndex:400] stringByAppendingString:@"…"];
+	return [NSString stringWithFormat:@"%@%@ %@", NSStringFromClass([value class]), extra, text];
+}
+
+#endif
+
 %group FBPClientSync
 
 %hook FBNotificationsPushNotifClientSyncBackgroundFetchObserver
@@ -236,6 +287,53 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 	fbpRememberSession(session);
 	return %orig;
 }
+
+#if FBP_DIAG
+
+// The fetch reports success and the store stays empty, so the one thing not
+// yet seen is what the server actually answered. The handler is wrapped only
+// when its signature says it is safe to: anything else is logged and passed
+// through untouched, because calling a block with the wrong shape would crash
+// the fetch this is trying to observe.
+- (void)FBPushNotifClientSyncGraphQLNetworkRequestWithTrigger:(id)trigger
+                                           completionHandler:(id)handler
+                                                       queue:(id)queue {
+	const char *signature = fbpBlockSignature(handler);
+	FBPDiag(@"notify", @"client-sync networker: trigger=%@ handler signature=%s",
+	        trigger ? NSStringFromClass([trigger class]) : @"(nil)",
+	        signature ?: "(none)");
+
+	if (!handler || !signature) {
+		%orig;
+		return;
+	}
+
+	// "v@?@" is void, the block itself, one object: the shape a result-only
+	// handler has. "v@?@@" adds a second object, usually an error.
+	if (strcmp(signature, "v16@?0@8") == 0 || strcmp(signature, "v@?@") == 0) {
+		void (^original)(id) = handler;
+		%orig(trigger, ^(id result) {
+			FBPDiag(@"notify", @"client-sync answer: %@", fbpDescribeResult(result));
+			original(result);
+		}, queue);
+		return;
+	}
+	if (strcmp(signature, "v24@?0@8@16") == 0 || strcmp(signature, "v@?@@") == 0) {
+		void (^original)(id, id) = handler;
+		%orig(trigger, ^(id result, id error) {
+			FBPDiag(@"notify", @"client-sync answer: %@ error=%@",
+			        fbpDescribeResult(result), error ?: @"(none)");
+			original(result, error);
+		}, queue);
+		return;
+	}
+
+	FBPDiag(@"notify", @"client-sync networker: handler not wrapped, shape %s is unknown",
+	        signature);
+	%orig;
+}
+
+#endif
 
 %end
 
