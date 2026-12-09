@@ -131,6 +131,7 @@
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 
 
+"info.bundleID" = "Bundle Identifier";
 "info.developer" = "Developer Name";
 "info.deviceName" = "Device";
 "info.fbPlusVersion" = "Facebook Plus Version";

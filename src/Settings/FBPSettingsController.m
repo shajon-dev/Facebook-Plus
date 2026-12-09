@@ -1388,6 +1388,10 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
         ?: [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"]
         ?: @"—";
     NSString *plusVersion = FBP_VERSION;
+    // Read from the running app rather than assumed: a re-signed or rebranded
+    // build carries a different identifier, and that is exactly what a bug
+    // report about one needs to say.
+    NSString *bundleID = NSBundle.mainBundle.bundleIdentifier ?: @"\u2014";
     NSString *osVersion = [NSString stringWithFormat:@"%@ %@",
                            UIDevice.currentDevice.systemName,
                            UIDevice.currentDevice.systemVersion];
@@ -1403,6 +1407,7 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
             FBPInfoRow(FBPL(@"info.telegram"), @"@ReFacebookPlus", @"telegram", kTelegramURL),
             FBPInfoRow(FBPL(@"info.fbPlusVersion"), plusVersion, @"logo", nil),
             FBPInfoRow(FBPL(@"info.fbVersion"), fbVersion, @"facebook", nil),
+            FBPInfoRow(FBPL(@"info.bundleID"), bundleID, @"app", nil),
             FBPInfoRow(FBPL(@"info.iosVersion"), osVersion, @"gear", nil),
             FBPInfoRow(FBPL(@"info.deviceName"), FBPDeviceDisplayName(), @"iphone", nil),
         ],
