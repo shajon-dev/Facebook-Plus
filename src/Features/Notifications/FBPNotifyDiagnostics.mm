@@ -10,6 +10,7 @@
 
 #import "FBPlus.h"
 #import "FBPResources.h"
+#import "FBPTrace.h"
 // fbpProcessHoldsAppGroup(), which already knows whether this process holds
 // Facebook's own group or a re-signed stand-in.
 #import "Header.h"
@@ -244,11 +245,20 @@ static NSString *FBPNotifyPushEnvironment(void) {
         return FBPCheck(title, FBPL(@"notifydiag.extension.unreadable"), FBPNotifyStateUnknown,
                         FBPDetail(base, FBPL(@"notifydiag.out.extUnreadable")));
     }
-    return decrypted
-        ? FBPCheck(title, FBPL(@"notifydiag.extension.decrypted"), FBPNotifyStatePass,
-                   FBPDetail(base, FBPL(@"notifydiag.out.extOk")))
-        : FBPCheck(title, FBPL(@"notifydiag.extension.encrypted"), FBPNotifyStateFail,
-                   FBPDetail(base, FBPL(@"notifydiag.out.extEncrypted")));
+    if (decrypted) {
+        return FBPCheck(title, FBPL(@"notifydiag.extension.decrypted"), FBPNotifyStatePass,
+                        FBPDetail(base, FBPL(@"notifydiag.out.extOk")));
+    }
+    // An App Store copy is encrypted and iOS decrypts it at load, so on an
+    // install that kept Facebook's own entitlements this is how it should look.
+    // It only means a broken extension on a repackaged build, which has no
+    // FairPlay ticket to open it with.
+    if (fbpProcessHasOriginalEntitlements()) {
+        return FBPCheck(title, FBPL(@"notifydiag.extension.appStore"), FBPNotifyStatePass,
+                        FBPDetail(base, FBPL(@"notifydiag.out.extAppStore")));
+    }
+    return FBPCheck(title, FBPL(@"notifydiag.extension.encrypted"), FBPNotifyStateFail,
+                    FBPDetail(base, FBPL(@"notifydiag.out.extEncrypted")));
 }
 
 + (FBPNotifyCheck *)pushEntitlementCheck {
@@ -266,32 +276,40 @@ static NSString *FBPNotifyPushEnvironment(void) {
                                                                environment]));
 }
 
-+ (FBPNotifyCheck *)sessionSharingCheck {
-    NSString *title = FBPL(@"notifydiag.session");
-    NSString *base = FBPL(@"notifydiag.session.detail");
+/// How the extension reaches the signed-in session.
+///
+/// Reversing the extension settled this: its binary never mentions
+/// group.com.facebook.Facebook at all. It reads the session out of the keychain
+/// (service com.facebook.graph, group T84QZS65DQ.platformFamily), and a
+/// keychain group survives re-signing. So the question is not whether this
+/// build holds Facebook's app group, which it cannot and does not need; it is
+/// whether the extension has the bridge that points it at the group this
+/// signature did get.
++ (FBPNotifyCheck *)bridgeCheck {
+    NSString *title = FBPL(@"notifydiag.bridge");
+    NSString *base = FBPL(@"notifydiag.bridge.detail");
 
-    // Read the groups out of this process's own signature. The extension looks
-    // in Facebook's group and nowhere else, so holding it is the whole test;
-    // a re-signed build carries the signer's stand-in groups instead.
-    id groups = FBPNotifyEntitlement(CFSTR("com.apple.security.application-groups"));
-    if (![groups isKindOfClass:NSArray.class]) {
-        return FBPCheck(title, FBPL(@"notifydiag.session.none"), FBPNotifyStateFail,
-                        FBPDetail(base, FBPL(@"notifydiag.out.sessionNone")));
+    // An install that kept Facebook's own entitlements needs none of this: the
+    // extension already holds the real groups and reads them directly.
+    if (fbpProcessHasOriginalEntitlements()) {
+        return FBPCheck(title, FBPL(@"notifydiag.bridge.native"), FBPNotifyStatePass,
+                        FBPDetail(base, FBPL(@"notifydiag.out.bridgeNative")));
     }
-    if ([groups containsObject:kFBPNotifyAppGroup] ||
-        fbpProcessHoldsAppGroup(kFBPNotifyAppGroup)) {
-        return FBPCheck(title, kFBPNotifyAppGroup, FBPNotifyStatePass,
-                        FBPDetail(base, FBPL(@"notifydiag.out.sessionOk")));
+
+    NSBundle *appex = FBPNotifyServiceExtension();
+    if (!appex) {
+        return FBPCheck(title, FBPL(@"notifydiag.extension.missing"), FBPNotifyStateFail,
+                        FBPDetail(base, FBPL(@"notifydiag.out.extMissing")));
     }
-    // Name what it holds instead: on a re-signed build that string is the
-    // signer's own group, and seeing it is what explains the generic text.
-    NSString *first = [groups firstObject];
-    NSString *outcome =
-        [NSString stringWithFormat:FBPL(@"notifydiag.out.sessionRemapped"),
-                                   first.length ? first : FBPL(@"notifydiag.session.none"),
-                                   kFBPNotifyAppGroup];
-    return FBPCheck(title, first.length ? first : FBPL(@"notifydiag.session.none"),
-                    FBPNotifyStateFail, FBPDetail(base, outcome));
+    // The extension lives inside our own bundle, so its contents are readable.
+    NSString *dylib = [appex.bundlePath
+        stringByAppendingPathComponent:@"FBPNotifyBridge.dylib"];
+    BOOL installed = [NSFileManager.defaultManager fileExistsAtPath:dylib];
+    return installed
+        ? FBPCheck(title, FBPL(@"notifydiag.bridge.installed"), FBPNotifyStatePass,
+                   FBPDetail(base, FBPL(@"notifydiag.out.bridgeOk")))
+        : FBPCheck(title, FBPL(@"notifydiag.bridge.absent"), FBPNotifyStateFail,
+                   FBPDetail(base, FBPL(@"notifydiag.out.bridgeMissing")));
 }
 
 + (FBPNotifyCheck *)keychainCheck {
@@ -398,7 +416,14 @@ static NSString *FBPNotifyPushEnvironment(void) {
     NSString *value = [NSString stringWithFormat:FBPL(@"notifydiag.entitlements.count"),
                                                  (unsigned long)granted,
                                                  (unsigned long)children.count];
-    FBPNotifyState state = (granted == children.count) ? FBPNotifyStatePass : FBPNotifyStateFail;
+    BOOL anyFailed = NO, anyUnknown = NO;
+    for (FBPNotifyCheck *child in children) {
+        if (child.state == FBPNotifyStateFail) anyFailed = YES;
+        if (child.state == FBPNotifyStateUnknown) anyUnknown = YES;
+    }
+    FBPNotifyState state = anyFailed ? FBPNotifyStateFail
+                         : anyUnknown ? FBPNotifyStateUnknown
+                                      : FBPNotifyStatePass;
 
     // Name the ones still outstanding, so the page says which of the four it
     // means rather than leaving the count to be decoded.
@@ -423,7 +448,13 @@ static NSString *FBPNotifyPushEnvironment(void) {
         if (check.state == FBPNotifyStateFail) [failed addObject:check.title];
         if (check.state == FBPNotifyStateUnknown) [unknown addObject:check.title];
     }
-    if (!failed.count && !unknown.count) return FBPL(@"notifydiag.summary.ok");
+    if (!failed.count && !unknown.count) {
+        // Worth saying even when everything passes: chat is decrypted inside
+        // the extension from a container no re-signed build can open, so a
+        // green page still does not promise Messenger text.
+        return [NSString stringWithFormat:@"%@ %@", FBPL(@"notifydiag.summary.ok"),
+                                          FBPL(@"notifydiag.summary.chat")];
+    }
 
     NSString *separator = FBPL(@"notifydiag.summary.separator");
     if (!failed.count) {
@@ -445,7 +476,7 @@ static NSString *FBPNotifyPushEnvironment(void) {
         [self signingCheck],
         [self extensionCheck],
         [self pushEntitlementCheck],
-        [self sessionSharingCheck],
+        [self bridgeCheck],
         [self keychainCheck],
         [self entitlementsCheck],
     ];
@@ -484,31 +515,63 @@ static NSString *FBPNotifyPushEnvironment(void) {
         [entries addObject:entry];
     }
 
-    NSDictionary *report = @{
+    // The same facts the About card carries, so a report names the exact phone
+    // rather than "iPhone", and both versions rather than one.
+    NSString *appVersion =
+        [NSBundle.mainBundle objectForInfoDictionaryKey:@"FBAppVersion"]
+        ?: [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"";
+    NSDictionary *about = @{
         @"generated" : [NSISO8601DateFormatter stringFromDate:NSDate.date
                                                      timeZone:NSTimeZone.systemTimeZone
                                                 formatOptions:NSISO8601DateFormatWithInternetDateTime],
-        @"tweakVersion" : FBP_VERSION,
-        @"bundleIdentifier" : NSBundle.mainBundle.bundleIdentifier ?: @"",
-        @"appVersion" :
-            [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"",
+        @"device" : FBPDeviceDisplayName() ?: @"",
         @"system" : [NSString stringWithFormat:@"%@ %@", UIDevice.currentDevice.systemName,
                                                UIDevice.currentDevice.systemVersion],
-        @"device" : UIDevice.currentDevice.model ?: @"",
+        @"bundleIdentifier" : NSBundle.mainBundle.bundleIdentifier ?: @"",
+        @"appVersion" : appVersion,
+        @"appBuild" : [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"",
+        @"tweakVersion" : FBP_VERSION,
         @"summary" : [self summaryOf:checks],
-        @"checks" : entries,
     };
 
-    NSError *error = nil;
-    NSData *json = [NSJSONSerialization dataWithJSONObject:report
-                                                   options:NSJSONWritingPrettyPrinted |
-                                                           NSJSONWritingSortedKeys
-                                                     error:&error];
-    if (!json) return nil;
+    NSData *aboutData = [NSJSONSerialization dataWithJSONObject:about
+                                                        options:NSJSONWritingPrettyPrinted |
+                                                                NSJSONWritingSortedKeys
+                                                          error:NULL];
+    NSData *checksData = [NSJSONSerialization dataWithJSONObject:entries
+                                                         options:NSJSONWritingPrettyPrinted |
+                                                                 NSJSONWritingSortedKeys
+                                                           error:NULL];
+    if (!aboutData || !checksData) return nil;
+
+    // Written in two halves rather than as one object, because the checklist
+    // belongs at the end and a dictionary has no order to ask for.
+    NSMutableString *out =
+        [[[NSString alloc] initWithData:aboutData encoding:NSUTF8StringEncoding] mutableCopy];
+    NSString *list = [[NSString alloc] initWithData:checksData encoding:NSUTF8StringEncoding];
+    if (!out.length || !list.length) return nil;
+
+    // Indent the array to sit a level in, the way the keys above it do.
+    NSMutableArray<NSString *> *indented = [NSMutableArray array];
+    [[list componentsSeparatedByString:@"\n"] enumerateObjectsUsingBlock:
+        ^(NSString *line, NSUInteger index, BOOL *stop) {
+        [indented addObject:index == 0 ? line : [@"  " stringByAppendingString:line]];
+    }];
+
+    NSRange closing = [out rangeOfString:@"}" options:NSBackwardsSearch];
+    if (closing.location == NSNotFound) return nil;
+    [out replaceCharactersInRange:closing
+                       withString:[NSString stringWithFormat:@"  \"checks\" : %@\n}",
+                                            [indented componentsJoinedByString:@"\n"]]];
+    // The last key before it needs its comma back.
+    NSRange lastBreak = [out rangeOfString:@"\n  \"checks\"" options:NSBackwardsSearch];
+    if (lastBreak.location != NSNotFound) {
+        [out insertString:@"," atIndex:lastBreak.location];
+    }
 
     NSString *path = [NSTemporaryDirectory()
         stringByAppendingPathComponent:@"facebook-plus-notifications.json"];
-    if (![json writeToFile:path atomically:YES]) return nil;
+    if (![out writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:NULL]) return nil;
     return [NSURL fileURLWithPath:path];
 }
 
