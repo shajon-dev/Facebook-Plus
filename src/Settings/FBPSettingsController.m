@@ -1607,10 +1607,15 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
     // Read from the running app rather than assumed: a re-signed or rebranded
     // build carries a different identifier, and that is exactly what a bug
     // report about one needs to say.
-    NSString *bundleID = NSBundle.mainBundle.bundleIdentifier ?: @"\u2014";
-    NSString *osVersion = [NSString stringWithFormat:@"%@ %@",
-                           UIDevice.currentDevice.systemName,
-                           UIDevice.currentDevice.systemVersion];
+    NSString *bundleID = NSBundle.mainBundle.bundleIdentifier ?: FBPL(@"common.unknown");
+
+    // The system names itself: iOS, iPadOS, visionOS, tvOS. Taking the name
+    // from the device rather than writing one in means the row is right on
+    // every platform the app runs on, and the value stays just the number
+    // instead of repeating the name beside it.
+    NSString *osName = UIDevice.currentDevice.systemName ?: FBPL(@"common.unknown");
+    NSString *osTitle = [NSString stringWithFormat:FBPL(@"info.osVersion"), osName];
+    NSString *osVersion = UIDevice.currentDevice.systemVersion ?: @"";
 
     _sections = @[
         categoryRows,
@@ -1624,7 +1629,7 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
             FBPInfoRow(FBPL(@"info.fbPlusVersion"), plusVersion, @"logo", nil),
             FBPInfoRow(FBPL(@"info.fbVersion"), fbVersion, @"facebook", nil),
             FBPInfoRow(FBPL(@"info.bundleID"), bundleID, @"app", nil),
-            FBPInfoRow(FBPL(@"info.iosVersion"), osVersion, @"gear", nil),
+            FBPInfoRow(osTitle, osVersion, @"gear", nil),
             FBPInfoRow(FBPL(@"info.deviceName"), FBPDeviceDisplayName(), @"iphone", nil),
         ],
         // Several options only take effect on a fresh launch, so this sits right

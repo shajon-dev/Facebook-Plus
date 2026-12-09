@@ -134,7 +134,7 @@
 "info.fbPlusVersion" = "Facebook Plus সংস্করণ";
 "info.fbVersion" = "Facebook সংস্করণ";
 "info.github" = "GitHub";
-"info.iosVersion" = "iOS সংস্করণ";
+"info.osVersion" = "%@ সংস্করণ";
 "info.telegram" = "Telegram চ্যানেল";
 
 

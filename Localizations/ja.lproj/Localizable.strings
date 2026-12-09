@@ -134,7 +134,7 @@
 "info.fbPlusVersion" = "Facebook Plus のバージョン";
 "info.fbVersion" = "Facebook のバージョン";
 "info.github" = "GitHub";
-"info.iosVersion" = "iOSバージョン";
+"info.osVersion" = "%@バージョン";
 "info.telegram" = "Telegram チャンネル";
 
 

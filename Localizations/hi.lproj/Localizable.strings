@@ -134,7 +134,7 @@
 "info.fbPlusVersion" = "Facebook Plus संस्करण";
 "info.fbVersion" = "Facebook संस्करण";
 "info.github" = "GitHub";
-"info.iosVersion" = "iOS संस्करण";
+"info.osVersion" = "%@ संस्करण";
 "info.telegram" = "Telegram चैनल";
 
 

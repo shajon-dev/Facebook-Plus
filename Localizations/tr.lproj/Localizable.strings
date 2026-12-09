@@ -134,7 +134,7 @@
 "info.fbPlusVersion" = "Facebook Plus Sürümü";
 "info.fbVersion" = "Facebook Sürümü";
 "info.github" = "GitHub";
-"info.iosVersion" = "iOS Sürümü";
+"info.osVersion" = "%@ Sürümü";
 "info.telegram" = "Telegram Kanalı";
 
 
