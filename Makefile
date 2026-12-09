@@ -75,6 +75,7 @@ FacebookPlus_FILES = \
 	src/Features/Calls/FBPCallBlocker.xm \
 	src/Features/Notifications/FBPNotifClientSync.xm \
 	src/Features/Notifications/FBPLocalNotify.xm \
+	src/Features/Notifications/FBPNotifListOrder.xm \
 	src/Features/Cache/FBPCacheCleaner.m \
 	src/Features/Update/FBPUpdateController.m \
 	src/Features/Update/FBPUpdateChecker.m \

@@ -68,6 +68,7 @@ NSString *const FBPKeyLogsKeep         = @"logsKeep";
 NSString *const FBPKeyOLEDGreyDiag     = @"oledGreyDiag";
 NSString *const FBPKeyKeychainRebind   = @"keychainRebind";
 NSString *const FBPKeyNotifClientSync  = @"notifClientSync";
+NSString *const FBPKeyNotifFlatList    = @"notifFlatList";
 NSString *const FBPKeyNotifyUpdates    = @"notifyUpdates";
 NSString *const FBPKeyAutoClearCache   = @"autoClearCache";
 NSString *const FBPKeyCacheSchedule    = @"cacheSchedule";

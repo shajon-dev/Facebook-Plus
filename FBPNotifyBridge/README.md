@@ -354,6 +354,155 @@ in order:
    banner arrives ~30 s late or not at all. Other tweaks ship exactly this as a
    separate passthrough dylib, and it is the one thing they have that we do not.
 
+## Where this stands — 2026-12-10
+
+A day of device captures settled most of what the sections above left open, and
+moved the problem somewhere else entirely. Read this before acting on the older
+"what happens next" list: three of its five items are now answered, and two of
+those answers are "that road is closed".
+
+### The push never reaches an extension, and never will
+
+Every like, comment and poke arrives as the same shape, read off the device:
+
+```
+alert=none  mutable-content=0  content-available=1  badge=1
+"pim": { "nt": "badge_update" }
+```
+
+`mutable-content` is 0, so **iOS does not start the service extension at all**.
+That decision is made in `apsd` before any of our code exists, from a payload
+Facebook's servers send, so there is nothing to hook and nothing to force. Every
+NSE-side idea in this file is irrelevant to this class of notification. The
+bridge still matters for what it already does — the container and keychain
+mapping — but it is not where this gets fixed.
+
+### Facebook's own fetch does not run
+
+`FBNotificationsPushNotifClientSyncBackgroundFetchObserver
+-handleBackgroundFetchRequest:` fired **zero times** across every captured push,
+while the networker and the query builder fired on every one. So Facebook's own
+notification fetch is switched off on this install, and everything downstream of
+it is ours. The `ios_moen_client_sync` gate is *not* the cause: it is read at the
+top of that selector and it passed — the networker would not have been built
+otherwise.
+
+Two corrections to the notes above, both confirmed in the binary:
+
+- `bg_fetch_app_layer_silent_push_skipped_not_badge_update` belongs to the
+  **feed** prefetch app layer (`com.facebook.feed.bgfetch_app_layer`), not to the
+  notifications observer. The Route-2 reasoning that rested on it is void.
+- No native code anywhere compares a payload's `nt` against `badge_update`; the
+  string does not exist as a standalone literal in any binary in the bundle.
+
+### The client-sync query is answered, and the answer is empty
+
+With the handler wrapped, every push now logs:
+
+```
+client-sync update accepted · cursor=…
+client-sync answer: 0 push(es)
+client-sync: SUCCEEDED
+```
+
+`update accepted` appearing once means the update passed the service-status
+guard, so nothing is being discarded before it is read. The array handed to the
+completion block is genuinely empty, and an empty array skips the whole per-push
+loop and announces success — which is exactly the trace this file has been
+puzzling over since the first capture.
+
+Why it is empty is settled enough to act on: the response's `edges` are mapped
+through a compactMap that casts each node to a push row and **silently drops
+what will not cast**. The rows this account actually has are
+`FBMemNotifPageNotificationRow` and `FBMemNotifPageNativeTemplateRow`, neither of
+which is a push row. The returned `endCursor` also creeps forward a few hundred
+seconds per call while staying hours behind the push, which is what a page of
+real edges looks like — not an empty one.
+
+**So the cursor question (item 1 above) is answered: it is not the cursor.** The
+rewrite stays because it is harmless and correct, but it changes nothing here.
+
+### The text is in the notifications list, and the list is reachable
+
+Confirmed by calling the chain by hand on the device:
+
+```
+FBNotificationsSyncManager -notificationRows
+  -> FBNotificationsPageAPIRowNodeModel
+  -> -rowContent  -> FBMemNotifPageNotificationRow
+  -> -notif       -> FBMemNotification
+  -> -title       -> FBMemTextWithEntities
+  -> -text        -> "James Ballard likes a photo you shared."
+```
+
+`FBMemNotification` also carries `-notifId`, `-notifSentTime` (an **NSDate**, not
+a number) and `-seenState`. The states seen are `UNSEEN_AND_UNREAD`,
+`SEEN_BUT_UNREAD` and `SEEN_AND_READ`, so **seen is not the test** — a
+notification can be seen in the list and still unread, and those are exactly the
+ones worth announcing.
+
+`FBNotificationsSQLiteManager` is a dead end and the claim in this file that
+"every path that persists a notification goes through it" is wrong for 590. It
+opens `FBPushNotifDebugInfo.sqlite`, its one table is `apns_events`, and nothing
+in the app sends `-saveObject:toTable:` — confirmed by a selref scan and by
+radare2 finding no xrefs at all. The hook stays because it costs nothing, but it
+cannot fire.
+
+### What is wired now
+
+`FBPLocalNotify.xm` listens on `FBNotificationsSyncManager
+-dataLoaderDidLoadNotificationsFromNetworkWithDataLoadInfo:` and
+`-dataLoaderDidLoadNotificationsFromCache`, reads the rows, keeps the unread ones
+sent in the last fifteen minutes, and posts them. `FBPNotifClientSync.xm` asks
+the list to reload when a push arrives, by walking service → sync manager →
+loader and calling `-refreshWithReason:loadSize:shouldClearCache:`, with the
+loader reached by its declared ivar name rather than an offset.
+
+In the foreground this works end to end: a load reports fourteen rows and two
+worth showing, which is what had just arrived, and declines to post because the
+app is in front.
+
+### The one thing still in the way
+
+**In the background the refresh comes back empty.** Same process, four minutes
+apart:
+
+| | rows |
+|---|---|
+| app in front | 16 |
+| app in background, woken by a push | 0 |
+
+`didLoadFromNetwork` fires, so the load completes; the manager and the loader
+both report zero rows, and still zero two seconds later on a retry. The
+notifications list itself is not harmed — it is intact when the app comes
+forward — so this is the background process's state, not data loss.
+
+`-[FBNotificationsSyncManager applicationDidEnterBackground]` exists and is the
+obvious suspect: a data source torn down on backgrounding would explain a load
+that completes with nothing.
+
+The candidate not yet tried is Facebook's own background refresher,
+`FBNotificationsBackgroundRequestObserver` — `-handleBackgroundFetchRequest:`,
+`-backgroundRequestExecutor:finishedWithResult:`, and tellingly
+`-foregroundAfterBackgroundFetch`. That last name says it is built for exactly
+this situation. Whether an instance of it exists on this install, and what
+`-handleBackgroundFetchRequest:` wants as its argument, are both unknown.
+
+### In order, from here
+
+1. **Find out whether `FBNotificationsBackgroundRequestObserver` is live**, and
+   if so drive it instead of `-refreshWithReason:`. This is the whole remaining
+   gap; everything on either side of it is proven.
+2. If it is not live, find what `applicationDidEnterBackground` tears down and
+   whether a load can be made to survive it.
+3. Only then revisit the cosmetic half: the notification carries no image and its
+   tap opens the app rather than the post.
+
+Items 2, 4 and 5 of the older list are superseded: the gate is not the cause, the
+defaults fan-out is a correctness matter unrelated to this, and the content-handler
+wrapper — now shipped, and inert unless the extension empties its content — cannot
+help a push that never starts an extension.
+
 ## Build and injection
 
 Built separately from the root tweak, the same way the Safari web extension is:

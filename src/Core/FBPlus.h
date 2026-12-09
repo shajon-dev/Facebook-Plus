@@ -117,6 +117,10 @@ extern NSString *const FBPKeyKeychainRebind;
 
 extern NSString *const FBPKeyNotifClientSync;
 
+/// Flatten the notifications page: drop Facebook's own header and
+/// "See previous notifications" rows, and put what is left newest first.
+extern NSString *const FBPKeyNotifFlatList;
+
 extern NSString *const FBPKeyNotifyUpdates;
 extern NSString *const FBPKeyAutoClearCache;    // Sweep the caches on every launch
 extern NSString *const FBPKeyCacheSchedule;     // Sweep on a UTC schedule instead: "off", "12" or "24" hours
