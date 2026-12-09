@@ -68,13 +68,10 @@ static NSHashTable<UIView *> *gFBPFollowPills = nil;
 static NSHashTable<UIView *> *gFBPSearchCapsules = nil;
 
 // Hiding the capsule leaves its row's height reserved, so the description ends a
-// band short of the bottom. Slide the description block down to reclaim that
-// band — but only when the capsule row really is the block's bottom element, and
-// never further than the band itself. The previous version reclaimed on a fixed
-// 120pt clamp, which on reels where the capsule was not the bottom row shoved the
-// author name down behind the comment bar (issue #33). FLEX on a live reel put
-// the block, the row and the ~28pt it leaves. A transform, not a frame, because
-// ComponentKit rewrites frames on every mount and would undo it.
+// band short of the bottom. Slide the block down to reclaim that band, but only
+// when the capsule is the block's bottom row and never further than the band:
+// a fixed clamp once shoved the author behind the comment bar (issue #33). A
+// transform, not a frame, since ComponentKit rewrites frames on every mount.
 static void FBPCloseCapsuleGap(UIView *capsule, BOOL hidden) {
     UIView *slot = capsule;
     while (slot.superview && slot.superview.bounds.size.height <= 60.0) {
