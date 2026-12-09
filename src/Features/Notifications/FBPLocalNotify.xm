@@ -471,125 +471,105 @@ static void fbpNotifyObserveText(NSString *text, NSString *where) {
 // delegate after a load. The receiver IS the sync manager, so no session has to
 // be found to get started.
 
-// Resolved once: plain C exports of FBSharedFramework, which the app links.
-static NSArray *(*fbpNotifyFragmentsFromRows)(id rows);
-
-static BOOL fbpNotifyResolveListExports(void) {
-	static BOOL resolved = NO;
-	static dispatch_once_t once;
-	dispatch_once(&once, ^{
-		fbpNotifyFragmentsFromRows = (NSArray *(*)(id))
-			dlsym(RTLD_DEFAULT, "FBNotificationsGetListOfNotificationFragmentsFromRows");
-		resolved = (fbpNotifyFragmentsFromRows != NULL);
-		if (!resolved) {
-			FBPDiagFail(@"notify", @"list: FBNotificationsGetListOfNotificationFragmentsFromRows "
-			                       @"not found — list route off");
-		}
-	});
-	return resolved;
-}
-
-/// The sentence on a fragment. Facebook builds it by handing the fragment's
-/// title model to FBNotificationText, so that is tried first and the generic
-/// text probe is the fallback.
-static NSString *fbpNotifyFragmentText(id fragment) {
-	id title = nil;
+/// Sends a no-argument selector that the compiler has no declaration for.
+static id fbpNotifySend(id target, SEL selector) {
+	if (!target || ![target respondsToSelector:selector]) return nil;
 	@try {
-		if ([fragment respondsToSelector:@selector(title)]) title = [fragment title];
+		return ((id (*)(id, SEL))objc_msgSend)(target, selector);
 	} @catch (NSException *exception) {
 		return nil;
 	}
+}
+
+/// The notification on a row, or nil when the row is not one.
+///
+/// Read off the device rather than guessed: a row is an
+/// FBNotificationsPageAPIRowNodeModel, its -rowContent is either an
+/// FBMemNotifPageNotificationRow or a native-template row, and only the first
+/// answers -notif. That yields an FBMemNotification, which carries the
+/// sentence, the id, the time and the seen state.
+static id fbpNotifyNotificationForRow(id row) {
+	id content = fbpNotifySend(row, @selector(rowContent));
+	return content ? fbpNotifySend(content, @selector(notif)) : nil;
+}
+
+/// The sentence a notification would show. Its -title is an
+/// FBMemTextWithEntities whose -text is the plain string.
+static NSString *fbpNotifyNotificationText(id notification) {
+	id title = fbpNotifySend(notification, @selector(title));
 	if (!title) return nil;
 	if ([title isKindOfClass:NSString.class]) return title;
 
-	Class textClass = objc_getClass("FBNotificationText");
-	SEL build = @selector(initWithMemTextWithEntities:showWorkplaceBotGlyph:);
-	if (textClass && class_getInstanceMethod(textClass, build)) {
-		@try {
-			id (*send)(id, SEL, id, BOOL) = (id (*)(id, SEL, id, BOOL))objc_msgSend;
-			id text = send([textClass alloc], build, title, NO);
-			if ([text respondsToSelector:@selector(string)]) {
-				NSString *sentence = [text string];
-				if (sentence.length) return sentence;
-			}
-		} @catch (NSException *exception) {
-			// Falls through to the probe below.
-		}
-	}
+	id text = fbpNotifySend(title, @selector(text));
+	if ([text isKindOfClass:NSString.class] && [text length]) return text;
 
 	static NSArray<NSString *> *keys;
 	static dispatch_once_t once;
-	dispatch_once(&once, ^{ keys = @[ @"string", @"text", @"title" ]; });
+	dispatch_once(&once, ^{ keys = @[ @"text", @"string", @"title" ]; });
 	return fbpNotifyFirstText(title, keys, NULL);
 }
 
-/// Posts the fragments a load brought in that are worth showing.
+/// Has the user already read this one?
 ///
-/// Two conditions beyond the duplicate claim, because a list load carries the
-/// whole page and most of it is old: the notification has to be unseen, and it
-/// has to have arrived recently. Without the second, the first load after an
-/// install would post a page of history at once.
+/// The states seen on device are UNSEEN_AND_UNREAD, SEEN_BUT_UNREAD and
+/// SEEN_AND_READ, so "seen" is not the test — a notification can be seen in
+/// the list and still unread. Unread is what deserves a banner.
+static BOOL fbpNotifyIsUnread(id notification) {
+	id state = fbpNotifySend(notification, @selector(seenState));
+	if (!state) return YES;
+	NSString *name = [state isKindOfClass:NSString.class] ? state : [state description];
+	NSString *upper = name.uppercaseString;
+	return [upper containsString:@"UNREAD"] || [upper containsString:@"UNSEEN"];
+}
+
+/// Posts whatever a list load brought in that is worth showing.
+///
+/// A load carries the whole page and most of it is old, so two conditions sit
+/// in front of the duplicate claim: unread, and sent recently. Without the
+/// second, the first load after an install would announce a page of history.
 static void fbpNotifyConsiderRows(id syncManager, NSString *source) {
 	if (!FBPEnabled(FBPKeyNotifClientSync)) return;
-	if (!fbpNotifyResolveListExports()) return;
-	if (![syncManager respondsToSelector:@selector(notificationRows)]) {
+
+	NSArray *rows = fbpNotifySend(syncManager, @selector(notificationRows));
+	if (![rows isKindOfClass:NSArray.class]) {
 		if (fbpNotifySeenOnce(@"list-rows")) {
-			FBPDiagFail(@"notify", @"list: %@ has no -notificationRows", 
+			FBPDiagFail(@"notify", @"list: %@ gave no rows",
 			            NSStringFromClass([syncManager class]));
 		}
 		return;
 	}
 
-	id rows = nil;
-	NSArray *fragments = nil;
-	@try {
-		rows = ((id (*)(id, SEL))objc_msgSend)(syncManager, @selector(notificationRows));
-		fragments = rows ? fbpNotifyFragmentsFromRows(rows) : nil;
-	} @catch (NSException *exception) {
-		FBPDiagFail(@"notify", @"list: reading rows threw %@", exception.name);
-		return;
-	}
-
-	FBPDiag(@"notify", @"list: %@ · %lu fragment(s)", source, (unsigned long)fragments.count);
-	if (!fragments.count) return;
-
 	// Fifteen minutes: long enough to cover a delayed background wake, short
 	// enough that a page of history is not announced.
 	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
 	const NSTimeInterval window = 15 * 60;
+	NSUInteger considered = 0;
 
-	for (id fragment in fragments) {
-		@try {
-			if ([fragment respondsToSelector:@selector(notifSentTime)]) {
-				NSTimeInterval sent = [[fragment valueForKey:@"notifSentTime"] doubleValue];
-				if (sent > 0 && (now - sent) > window) continue;
-			}
-			// An unseen notification is the only kind worth announcing; the
-			// accessor is absent on some builds, and then the claim and the
-			// window are what hold the line.
-			if ([fragment respondsToSelector:@selector(seenState)]) {
-				id seen = [fragment valueForKey:@"seenState"];
-				NSString *state = [seen isKindOfClass:NSString.class] ? seen : [seen description];
-				if ([state.uppercaseString containsString:@"SEEN"] &&
-				    ![state.uppercaseString containsString:@"UNSEEN"]) {
-					continue;
-				}
-			}
+	for (id row in rows) {
+		id notification = fbpNotifyNotificationForRow(row);
+		if (!notification) continue;
 
-			NSString *sentence = fbpNotifyFragmentText(fragment);
-			if (!sentence.length) continue;
-
-			NSString *identifier = nil;
-			if ([fragment respondsToSelector:@selector(notifId)]) {
-				identifier = [[fragment valueForKey:@"notifId"] description];
-			}
-			if (!identifier.length) identifier = fbpNotifyIdentifier(fragment, nil, sentence, NULL);
-
-			fbpNotifyPost(identifier, nil, sentence, source);
-		} @catch (NSException *exception) {
-			FBPDiagFail(@"notify", @"list: a fragment threw %@", exception.name);
+		id sent = fbpNotifySend(notification, @selector(notifSentTime));
+		if ([sent isKindOfClass:NSDate.class]) {
+			if ((now - [sent timeIntervalSince1970]) > window) continue;
 		}
+		if (!fbpNotifyIsUnread(notification)) continue;
+
+		NSString *sentence = fbpNotifyNotificationText(notification);
+		if (!sentence.length) continue;
+
+		id notifId = fbpNotifySend(notification, @selector(notifId));
+		NSString *identifier = notifId ? [notifId description] : nil;
+		if (!identifier.length) {
+			identifier = fbpNotifyIdentifier(notification, nil, sentence, NULL);
+		}
+
+		considered++;
+		fbpNotifyPost(identifier, nil, sentence, source);
 	}
+
+	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing", source,
+	        (unsigned long)rows.count, (unsigned long)considered);
 }
 
 %group FBPLocalNotifyList
