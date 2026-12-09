@@ -44,6 +44,8 @@
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
+#import <dlfcn.h>
+
 #import "FBPTrace.h"
 #import "Header.h"
 
@@ -454,6 +456,162 @@ static void fbpNotifyObserveText(NSString *text, NSString *where) {
 
 // Claim what Facebook posts itself, so if its pipeline starts working this
 // stands down rather than showing a second banner.
+#pragma mark - The notifications list, where the text actually lives
+
+// Reversing 590 settled where a notification's sentence is on this build, and
+// it is not the store hooked above: FBNotificationsSQLiteManager opens
+// FBPushNotifDebugInfo.sqlite, whose one table is apns_events, and nothing in
+// the app sends it -saveObject:toTable: at all. That hook cannot fire. See the
+// group's own install guard, which now says so rather than reporting the
+// feature as live.
+//
+// What does carry the text is the notifications list. Facebook's own in-app
+// beeper reads it in four steps — service, sync manager, rows, fragments — and
+// this listens at the same place, where the sync manager hands itself to its
+// delegate after a load. The receiver IS the sync manager, so no session has to
+// be found to get started.
+
+// Resolved once: plain C exports of FBSharedFramework, which the app links.
+static NSArray *(*fbpNotifyFragmentsFromRows)(id rows);
+
+static BOOL fbpNotifyResolveListExports(void) {
+	static BOOL resolved = NO;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		fbpNotifyFragmentsFromRows = (NSArray *(*)(id))
+			dlsym(RTLD_DEFAULT, "FBNotificationsGetListOfNotificationFragmentsFromRows");
+		resolved = (fbpNotifyFragmentsFromRows != NULL);
+		if (!resolved) {
+			FBPDiagFail(@"notify", @"list: FBNotificationsGetListOfNotificationFragmentsFromRows "
+			                       @"not found — list route off");
+		}
+	});
+	return resolved;
+}
+
+/// The sentence on a fragment. Facebook builds it by handing the fragment's
+/// title model to FBNotificationText, so that is tried first and the generic
+/// text probe is the fallback.
+static NSString *fbpNotifyFragmentText(id fragment) {
+	id title = nil;
+	@try {
+		if ([fragment respondsToSelector:@selector(title)]) title = [fragment title];
+	} @catch (NSException *exception) {
+		return nil;
+	}
+	if (!title) return nil;
+	if ([title isKindOfClass:NSString.class]) return title;
+
+	Class textClass = objc_getClass("FBNotificationText");
+	SEL build = @selector(initWithMemTextWithEntities:showWorkplaceBotGlyph:);
+	if (textClass && class_getInstanceMethod(textClass, build)) {
+		@try {
+			id (*send)(id, SEL, id, BOOL) = (id (*)(id, SEL, id, BOOL))objc_msgSend;
+			id text = send([textClass alloc], build, title, NO);
+			if ([text respondsToSelector:@selector(string)]) {
+				NSString *sentence = [text string];
+				if (sentence.length) return sentence;
+			}
+		} @catch (NSException *exception) {
+			// Falls through to the probe below.
+		}
+	}
+
+	static NSArray<NSString *> *keys;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{ keys = @[ @"string", @"text", @"title" ]; });
+	return fbpNotifyFirstText(title, keys, NULL);
+}
+
+/// Posts the fragments a load brought in that are worth showing.
+///
+/// Two conditions beyond the duplicate claim, because a list load carries the
+/// whole page and most of it is old: the notification has to be unseen, and it
+/// has to have arrived recently. Without the second, the first load after an
+/// install would post a page of history at once.
+static void fbpNotifyConsiderRows(id syncManager, NSString *source) {
+	if (!FBPEnabled(FBPKeyNotifClientSync)) return;
+	if (!fbpNotifyResolveListExports()) return;
+	if (![syncManager respondsToSelector:@selector(notificationRows)]) {
+		if (fbpNotifySeenOnce(@"list-rows")) {
+			FBPDiagFail(@"notify", @"list: %@ has no -notificationRows", 
+			            NSStringFromClass([syncManager class]));
+		}
+		return;
+	}
+
+	id rows = nil;
+	NSArray *fragments = nil;
+	@try {
+		rows = ((id (*)(id, SEL))objc_msgSend)(syncManager, @selector(notificationRows));
+		fragments = rows ? fbpNotifyFragmentsFromRows(rows) : nil;
+	} @catch (NSException *exception) {
+		FBPDiagFail(@"notify", @"list: reading rows threw %@", exception.name);
+		return;
+	}
+
+	FBPDiag(@"notify", @"list: %@ · %lu fragment(s)", source, (unsigned long)fragments.count);
+	if (!fragments.count) return;
+
+	// Fifteen minutes: long enough to cover a delayed background wake, short
+	// enough that a page of history is not announced.
+	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
+	const NSTimeInterval window = 15 * 60;
+
+	for (id fragment in fragments) {
+		@try {
+			if ([fragment respondsToSelector:@selector(notifSentTime)]) {
+				NSTimeInterval sent = [[fragment valueForKey:@"notifSentTime"] doubleValue];
+				if (sent > 0 && (now - sent) > window) continue;
+			}
+			// An unseen notification is the only kind worth announcing; the
+			// accessor is absent on some builds, and then the claim and the
+			// window are what hold the line.
+			if ([fragment respondsToSelector:@selector(seenState)]) {
+				id seen = [fragment valueForKey:@"seenState"];
+				NSString *state = [seen isKindOfClass:NSString.class] ? seen : [seen description];
+				if ([state.uppercaseString containsString:@"SEEN"] &&
+				    ![state.uppercaseString containsString:@"UNSEEN"]) {
+					continue;
+				}
+			}
+
+			NSString *sentence = fbpNotifyFragmentText(fragment);
+			if (!sentence.length) continue;
+
+			NSString *identifier = nil;
+			if ([fragment respondsToSelector:@selector(notifId)]) {
+				identifier = [[fragment valueForKey:@"notifId"] description];
+			}
+			if (!identifier.length) identifier = fbpNotifyIdentifier(fragment, nil, sentence, NULL);
+
+			fbpNotifyPost(identifier, nil, sentence, source);
+		} @catch (NSException *exception) {
+			FBPDiagFail(@"notify", @"list: a fragment threw %@", exception.name);
+		}
+	}
+}
+
+%group FBPLocalNotifyList
+
+%hook FBNotificationsSyncManager
+
+- (void)dataLoaderDidLoadNotificationsFromNetworkWithDataLoadInfo:(id)info {
+	%orig;
+	FBPTraceFire("notif.FBNotificationsSyncManager.didLoadFromNetwork");
+	fbpNotifyConsiderRows(self, @"list/network");
+}
+
+- (void)dataLoaderDidLoadNotificationsFromCache {
+	%orig;
+	FBPTraceFire("notif.FBNotificationsSyncManager.didLoadFromCache");
+	fbpNotifyConsiderRows(self, @"list/cache");
+}
+
+%end
+
+%end  // group FBPLocalNotifyList
+
 %group FBPLocalNotifyClaim
 
 %hook UNUserNotificationCenter
@@ -477,10 +635,16 @@ static void fbpNotifyObserveText(NSString *text, NSString *where) {
 %ctor {
 	// Verify class and selector before installing, and keep each group
 	// independent: the store hook must not be held back by a class that moved.
+
+
 	BOOL storeHooked = NO;
 	BOOL syncHooked = NO;
 	BOOL claimHooked = NO;
 
+	// Kept because it costs nothing and a later build may bring the writer
+	// back, but on 590 nothing sends this selector and the database it opens
+	// is FBPushNotifDebugInfo.sqlite — push diagnostics, not notifications. The
+	// list hook below is where the text comes from now.
 	Class store = objc_getClass("FBNotificationsSQLiteManager");
 	if (store && class_getInstanceMethod(store, @selector(saveObject:toTable:))) {
 		%init(FBPLocalNotifyStore);
@@ -503,6 +667,17 @@ static void fbpNotifyObserveText(NSString *text, NSString *where) {
 		FBPDiagFail(@"notify", @"no FBPushNotifClientSyncManager -evaluatePush: — sync hook off");
 	}
 
+	BOOL listHooked = NO;
+	Class syncList = objc_getClass("FBNotificationsSyncManager");
+	if (syncList &&
+	    class_getInstanceMethod(
+	        syncList, @selector(dataLoaderDidLoadNotificationsFromNetworkWithDataLoadInfo:))) {
+		%init(FBPLocalNotifyList);
+		listHooked = YES;
+	} else {
+		FBPDiagFail(@"notify", @"no FBNotificationsSyncManager load callback — list route off");
+	}
+
 	Class center = objc_getClass("UNUserNotificationCenter");
 	if (center &&
 	    class_getInstanceMethod(center,
@@ -522,8 +697,9 @@ static void fbpNotifyObserveText(NSString *text, NSString *where) {
 	// path even is, and FBPDiag survives a release build.
 	NSString *summary =
 		[NSString stringWithFormat:
-		             @"installed: store=%d sync=%d claim=%d, enabled=%d, entitlements=%s, process=%@",
-		             storeHooked, syncHooked, claimHooked, FBPEnabled(FBPKeyNotifClientSync),
+		             @"installed: store=%d list=%d sync=%d claim=%d, enabled=%d, entitlements=%s, process=%@",
+		             storeHooked, listHooked, syncHooked, claimHooked,
+		             FBPEnabled(FBPKeyNotifClientSync),
 		             fbpProcessHasOriginalEntitlements() ? "ORIGINAL (redirects off)"
 		                                                 : "re-signed (redirects on)",
 		             NSBundle.mainBundle.bundleIdentifier ?: @"(unknown)"];

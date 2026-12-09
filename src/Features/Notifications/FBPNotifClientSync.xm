@@ -509,21 +509,42 @@ static NSString *fbpDescribeResult(id value) {
 	Class networker = objc_getClass("FBPushNotifClientSyncGraphQLNetworker");
 	Method requestMethod = networker ? class_getInstanceMethod(networker, request) : NULL;
 	const char *encoding = requestMethod ? method_getTypeEncoding(requestMethod) : NULL;
-	// Facebook 590 declares the handler as (NSArray *, NSError *), spelled out
-	// in the method encoding. Both names must be there before it is wrapped.
-	BOOL shapeKnown = encoding && strstr(encoding, "NSArray") && strstr(encoding, "NSError");
+	// The handler is (NSArray *, NSError *) — read three ways out of the
+	// binary: the method's own type string in __TEXT, the success call site
+	// passing (array, nil), and the failure one passing (empty array, error).
+	//
+	// The runtime hands back the stripped encoding, without the class names
+	// the binary carries, so what is checked is the shape: three arguments
+	// after self and _cmd, the middle one a block, at the offsets Facebook
+	// compiled. A build that moves them leaves the wrapper out.
+	BOOL shapeKnown = encoding && strncmp(encoding, "v40@0:8@16@?24@32", 17) == 0;
 	Class helper = objc_getClass("FBPushNotifClientSyncGraphQLNetworkerHelper");
 	BOOL helperKnown =
 		helper && class_getClassMethod(helper, @selector(updateStoredPageCursor:));
 	if (shapeKnown && helperKnown) {
 		%init(FBPClientSyncAnswer);
-		FBPDiag(@"notify", @"client-sync answer logging installed · %s", encoding);
+		// Repeated on a delay for the same reason the summary in
+		// FBPLocalNotify is: FBPLogClearIfDue() runs from FBPEntry's
+		// constructor and wipes whatever the constructors wrote before it.
+		NSString *installed =
+			[NSString stringWithFormat:@"client-sync answer logging installed · %s", encoding];
+		FBPDiag(@"notify", @"%@", installed);
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8 * NSEC_PER_SEC)),
+		               dispatch_get_main_queue(), ^{
+			FBPDiag(@"notify", @"%@ (8s after launch)", installed);
+		});
 	} else if (shapeKnown) {
 		FBPDiagFail(@"notify", @"client-sync answer logging off — no "
 		                       @"FBPushNotifClientSyncGraphQLNetworkerHelper +updateStoredPageCursor:");
 	} else {
-		FBPDiagFail(@"notify", @"client-sync answer logging off — handler shape is %s",
-		            encoding ?: "(selector absent)");
+		NSString *off =
+			[NSString stringWithFormat:@"client-sync answer logging OFF — handler shape is %s",
+			                           encoding ?: "(selector absent)"];
+		FBPDiagFail(@"notify", @"%@", off);
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8 * NSEC_PER_SEC)),
+		               dispatch_get_main_queue(), ^{
+			FBPDiagFail(@"notify", @"%@ (8s after launch)", off);
+		});
 	}
 #endif
 
