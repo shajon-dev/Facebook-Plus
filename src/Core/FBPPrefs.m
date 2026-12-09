@@ -76,6 +76,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         // an active Facebook Plus trial is running. Default direct — the most
         // reliable reveal.
         FBPKeyMetaPlusMode     : @"direct",
+        FBPKeyAudioFocus       : @YES,
         FBPKeyLinksInSafari    : @YES,
         // The diagnostic log is kept across launches by default; everything the
         // tweak does is captured into it, so there are no per-feature log toggles.

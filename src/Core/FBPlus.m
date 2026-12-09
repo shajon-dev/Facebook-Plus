@@ -60,6 +60,7 @@ NSString *const FBPKeyFont             = @"uiFont";
 NSString *const FBPKeyFontScale        = @"uiFontScale";
 NSString *const FBPKeyMetaPlus         = @"metaFacebookPlus";
 NSString *const FBPKeyMetaPlusMode     = @"metaFacebookPlusMode";
+NSString *const FBPKeyAudioFocus       = @"audioFocus";
 NSString *const FBPKeyLinksInSafari    = @"linksInSafari";
 NSString *const FBPKeyLogsKeep         = @"logsKeep";
 NSString *const FBPKeyOLEDGreyDiag     = @"oledGreyDiag";
