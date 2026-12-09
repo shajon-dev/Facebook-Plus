@@ -211,100 +211,6 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 }
 
 
-#if FBP_DIAG
-
-// Reading a block's own signature, so the completion handler can be wrapped
-// without guessing what it is called with. The layout is the published Block
-// ABI; a block compiled by clang carries the signature when BLOCK_HAS_SIGNATURE
-// is set, which every ARC block does.
-struct FBPBlockDescriptor {
-	unsigned long reserved;
-	unsigned long size;
-	// copy and dispose are present only when BLOCK_HAS_COPY_DISPOSE is set,
-	// so the signature is reached by walking rather than by a struct field.
-};
-struct FBPBlockLayout {
-	void *isa;
-	int flags;
-	int reserved;
-	void *invoke;
-	struct FBPBlockDescriptor *descriptor;
-};
-static const int kFBPBlockHasCopyDispose = (1 << 25);
-static const int kFBPBlockHasSignature   = (1 << 30);
-
-static const char *fbpBlockSignature(id block) {
-	if (!block) return NULL;
-	struct FBPBlockLayout *layout = (__bridge struct FBPBlockLayout *)block;
-	if (!(layout->flags & kFBPBlockHasSignature)) return NULL;
-	const uint8_t *cursor = (const uint8_t *)layout->descriptor;
-	cursor += sizeof(unsigned long) * 2;
-	if (layout->flags & kFBPBlockHasCopyDispose) cursor += sizeof(void *) * 2;
-	return *(const char *const *)cursor;
-}
-
-/// One field of a result object, short enough to sit on a log line.
-static NSString *fbpAnswerFieldValue(id owner, NSString *key) {
-	id value = nil;
-	@try {
-		value = [owner valueForKey:key];
-	} @catch (NSException *exception) {
-		return @"(threw)";
-	}
-	if (!value) return @"nil";
-	if ([value respondsToSelector:@selector(count)]) {
-		return [NSString stringWithFormat:@"%@(%lu)", NSStringFromClass([value class]),
-		                  (unsigned long)[value count]];
-	}
-	NSString *text = [value description] ?: @"";
-	if (text.length > 80) text = [[text substringToIndex:80] stringByAppendingString:@"…"];
-	return text;
-}
-
-/// What came back, as its class and its own declared fields rather than its
-/// description. A GraphQL model's description runs to thousands of lines and
-/// would bury the answer, while an empty envelope and a populated one differ
-/// exactly in these fields. Declared properties are walked up the superclass
-/// chain, the way FBPLocalNotify probes a notification object, because these
-/// classes resolve their fields off a Pando tree and respond to little.
-static NSString *fbpDescribeResult(id value) {
-	if (!value) return @"(nil)";
-
-	NSMutableString *line =
-		[NSMutableString stringWithString:NSStringFromClass([value class])];
-	if ([value respondsToSelector:@selector(count)]) {
-		[line appendFormat:@" count=%lu", (unsigned long)[value count]];
-	}
-
-	NSMutableArray<NSString *> *fields = [NSMutableArray array];
-	Class cursor = [value class];
-	while (cursor && cursor != NSObject.class && fields.count < 24) {
-		unsigned int total = 0;
-		objc_property_t *properties = class_copyPropertyList(cursor, &total);
-		for (unsigned int i = 0; i < total && fields.count < 24; i++) {
-			NSString *key = @(property_getName(properties[i]));
-			[fields addObject:[NSString stringWithFormat:@"%@=%@", key,
-			                            fbpAnswerFieldValue(value, key)]];
-		}
-		free(properties);
-		cursor = class_getSuperclass(cursor);
-	}
-
-	if (fields.count) {
-		[line appendFormat:@" · %@", [fields componentsJoinedByString:@" "]];
-	} else {
-		// Nothing declared: a Pando-backed model declares no properties at
-		// all, so fall back to a prefix of the description rather than
-		// reporting an empty object.
-		NSString *text = [value description] ?: @"";
-		if (text.length > 300) text = [[text substringToIndex:300] stringByAppendingString:@"…"];
-		[line appendFormat:@" (no declared fields) %@", text];
-	}
-	return line;
-}
-
-#endif
-
 %group FBPClientSync
 
 %hook FBNotificationsPushNotifClientSyncBackgroundFetchObserver
@@ -438,6 +344,64 @@ static NSString *fbpDescribeResult(id value) {
 // Widest net: a push-woken launch builds a session before the delegate gets
 // the payload, which the narrower initWithSession: hooks miss.
 
+
+#if FBP_DIAG
+
+/// One field of a push row, short enough to sit on a log line.
+static NSString *fbpAnswerFieldValue(id owner, NSString *key) {
+	id value = nil;
+	@try {
+		value = [owner valueForKey:key];
+	} @catch (NSException *exception) {
+		return @"(threw)";
+	}
+	if (!value) return @"nil";
+	if ([value respondsToSelector:@selector(count)]) {
+		return [NSString stringWithFormat:@"%@(%lu)", NSStringFromClass([value class]),
+		                  (unsigned long)[value count]];
+	}
+	NSString *text = [value description] ?: @"";
+	if (text.length > 80) text = [[text substringToIndex:80] stringByAppendingString:@"…"];
+	return text;
+}
+
+/// A push the fetch returned, as its class and its own declared fields rather
+/// than its description. These models resolve their fields off a Pando tree and
+/// a full description runs to thousands of lines, so the properties are walked
+/// up the superclass chain the way FBPLocalNotify probes a notification object.
+static NSString *fbpDescribeResult(id value) {
+	if (!value) return @"(nil)";
+
+	NSMutableString *line =
+		[NSMutableString stringWithString:NSStringFromClass([value class])];
+	NSMutableArray<NSString *> *fields = [NSMutableArray array];
+	Class cursor = [value class];
+	while (cursor && cursor != NSObject.class && fields.count < 24) {
+		unsigned int total = 0;
+		objc_property_t *properties = class_copyPropertyList(cursor, &total);
+		for (unsigned int i = 0; i < total && fields.count < 24; i++) {
+			NSString *key = @(property_getName(properties[i]));
+			[fields addObject:[NSString stringWithFormat:@"%@=%@", key,
+			                            fbpAnswerFieldValue(value, key)]];
+		}
+		free(properties);
+		cursor = class_getSuperclass(cursor);
+	}
+
+	if (fields.count) {
+		[line appendFormat:@" · %@", [fields componentsJoinedByString:@" "]];
+	} else {
+		// A Pando-backed model declares no properties at all, so a prefix of
+		// the description is better than reporting an object with no fields.
+		NSString *text = [value description] ?: @"";
+		if (text.length > 300) text = [[text substringToIndex:300] stringByAppendingString:@"…"];
+		[line appendFormat:@" (no declared fields) %@", text];
+	}
+	return line;
+}
+
+#endif
+
 #if FBP_DIAG
 
 // Kept in a group of its own because it is installed only when the selector
@@ -457,39 +421,40 @@ static NSString *fbpDescribeResult(id value) {
 - (void)FBPushNotifClientSyncGraphQLNetworkRequestWithTrigger:(id)trigger
                                            completionHandler:(id)handler
                                                        queue:(id)queue {
-	const char *signature = fbpBlockSignature(handler);
-	FBPDiag(@"notify", @"client-sync networker: trigger=%@ handler signature=%s",
-	        trigger ? NSStringFromClass([trigger class]) : @"(nil)",
-	        signature ?: "(none)");
-
-	if (!handler || !signature) {
+	if (!handler) {
 		%orig;
 		return;
 	}
+	// The shape was verified at install from the method's own type encoding,
+	// which is why this wraps without asking the block: the block descriptors
+	// in this part of the binary all point their signature slot at the same
+	// empty string, so the block cannot be asked.
+	void (^original)(NSArray *, NSError *) = handler;
+	%orig(trigger, ^(NSArray *pushes, NSError *error) {
+		FBPDiag(@"notify", @"client-sync answer: %lu push(es)%@",
+		        (unsigned long)pushes.count,
+		        error ? [NSString stringWithFormat:@" error=%@", error] : @"");
+		for (id push in pushes) {
+			FBPDiag(@"notify", @"client-sync answer item: %@", fbpDescribeResult(push));
+		}
+		original(pushes, error);
+	}, queue);
+}
 
-	// "v16@?0@8" is void, the block itself, one object: the shape a
-	// result-only handler has. The longer one adds a second object, usually
-	// an error.
-	if (strcmp(signature, "v16@?0@8") == 0 || strcmp(signature, "v@?@") == 0) {
-		void (^original)(id) = handler;
-		%orig(trigger, ^(id result) {
-			FBPDiag(@"notify", @"client-sync answer: %@", fbpDescribeResult(result));
-			original(result);
-		}, queue);
-		return;
-	}
-	if (strcmp(signature, "v24@?0@8@16") == 0 || strcmp(signature, "v@?@@") == 0) {
-		void (^original)(id, id) = handler;
-		%orig(trigger, ^(id result, id error) {
-			FBPDiag(@"notify", @"client-sync answer: %@ error=%@",
-			        fbpDescribeResult(result), error ?: @"(none)");
-			original(result, error);
-		}, queue);
-		return;
-	}
+%end
 
-	FBPDiag(@"notify", @"client-sync networker: handler not wrapped, shape %s is unknown",
-	        signature);
+// The response callback reads the page cursor out of the model and stores it
+// immediately before it reads the edges, and it only gets that far when the
+// update passed the service-status guard. So counting calls here counts the
+// updates that were not discarded — which is what tells an empty answer apart
+// from an answer that was thrown away before anyone looked at it.
+//
+// It is a class method on the helper, so it is reachable by name; the callback
+// itself is a bare block with no selector and would need an address.
+%hook FBPushNotifClientSyncGraphQLNetworkerHelper
+
++ (void)updateStoredPageCursor:(id)cursor {
+	FBPDiag(@"notify", @"client-sync update accepted · cursor=%@", cursor ?: @"(nil)");
 	%orig;
 }
 
@@ -542,12 +507,23 @@ static NSString *fbpDescribeResult(id value) {
 	SEL request =
 		@selector(FBPushNotifClientSyncGraphQLNetworkRequestWithTrigger:completionHandler:queue:);
 	Class networker = objc_getClass("FBPushNotifClientSyncGraphQLNetworker");
-	if (networker && class_getInstanceMethod(networker, request)) {
+	Method requestMethod = networker ? class_getInstanceMethod(networker, request) : NULL;
+	const char *encoding = requestMethod ? method_getTypeEncoding(requestMethod) : NULL;
+	// Facebook 590 declares the handler as (NSArray *, NSError *), spelled out
+	// in the method encoding. Both names must be there before it is wrapped.
+	BOOL shapeKnown = encoding && strstr(encoding, "NSArray") && strstr(encoding, "NSError");
+	Class helper = objc_getClass("FBPushNotifClientSyncGraphQLNetworkerHelper");
+	BOOL helperKnown =
+		helper && class_getClassMethod(helper, @selector(updateStoredPageCursor:));
+	if (shapeKnown && helperKnown) {
 		%init(FBPClientSyncAnswer);
-		FBPDiag(@"notify", @"client-sync answer logging installed");
+		FBPDiag(@"notify", @"client-sync answer logging installed · %s", encoding);
+	} else if (shapeKnown) {
+		FBPDiagFail(@"notify", @"client-sync answer logging off — no "
+		                       @"FBPushNotifClientSyncGraphQLNetworkerHelper +updateStoredPageCursor:");
 	} else {
-		FBPDiagFail(@"notify", @"no FBPushNotifClientSyncGraphQLNetworker request selector — "
-		                       @"answer logging off");
+		FBPDiagFail(@"notify", @"client-sync answer logging off — handler shape is %s",
+		            encoding ?: "(selector absent)");
 	}
 #endif
 
