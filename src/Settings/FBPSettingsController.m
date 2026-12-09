@@ -33,7 +33,7 @@
 // The tweak's version is injected from the control file at build time
 // (-DFBP_VERSION in the Makefile), so it is never hardcoded here.
 #ifndef FBP_VERSION
-#define FBP_VERSION @"—"
+#define FBP_VERSION @"?"
 #endif
 
 #pragma mark - Row / section model keys
@@ -528,6 +528,12 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
     // A status glyph carries its own colour: on this page the green or red is
     // the answer, so it must not take the shared icon tint.
     UIColor *iconTint = row[kRowIconTint];
+    if (iconTint) {
+        UIImage *status = [UIImage fbp_symbolNamed:row[kRowIcon]
+                                              size:23
+                                            weight:UIImageSymbolWeightSemibold];
+        if (status) cell.iconView.image = status;
+    }
     cell.iconView.tintColor = iconTint ?: FBPIconColor();
 
     NSString *type = row[kRowType];
@@ -796,10 +802,10 @@ static NSArray *FBPNotifyCheckRows(FBPNotifyCheck *check) {
         NSString *icon = @"questionmark.circle.fill";
         UIColor *tint = UIColor.systemGrayColor;
         if (child.state == FBPNotifyStatePass) {
-            icon = @"checkmark.circle.fill";
+            icon = @"checkmark.seal.fill";
             tint = UIColor.systemGreenColor;
         } else if (child.state == FBPNotifyStateFail) {
-            icon = @"xmark.circle.fill";
+            icon = @"xmark.seal.fill";
             tint = UIColor.systemRedColor;
         }
         NSMutableDictionary *row =
@@ -815,17 +821,17 @@ static NSArray *FBPNotifyCheckRows(FBPNotifyCheck *check) {
 /// The notification diagnostics, one row per check. A tick or a cross for the
 /// icon, so the row that is wrong is the one the eye lands on; a check that
 /// could not be answered says so rather than showing either.
-static NSDictionary *FBPNotifyDiagnosticSection(void) {
+static NSArray *FBPNotifyDiagnosticSections(void) {
     NSArray<FBPNotifyCheck *> *checks = [FBPNotifyDiagnostics checks];
     NSMutableArray *rows = [NSMutableArray array];
     for (FBPNotifyCheck *check in checks) {
         NSString *icon = @"questionmark.circle.fill";
         UIColor *tint = UIColor.systemGrayColor;
         if (check.state == FBPNotifyStatePass) {
-            icon = @"checkmark.circle.fill";
+            icon = @"checkmark.seal.fill";
             tint = UIColor.systemGreenColor;
         } else if (check.state == FBPNotifyStateFail) {
-            icon = @"xmark.circle.fill";
+            icon = @"xmark.seal.fill";
             tint = UIColor.systemRedColor;
         }
         // The same status, repeated at the top of its own page so the
@@ -848,7 +854,18 @@ static NSDictionary *FBPNotifyDiagnosticSection(void) {
                                          FBPNotifyCheckRows(check) ?: @[ statusRow ]) ],
         }];
     }
-    return FBPSection([FBPNotifyDiagnostics summaryOf:checks], rows);
+    // The card ends where the checks end. One footer carries the page, under
+    // the export row, rather than a line of prose between every card.
+    NSString *footer = [NSString stringWithFormat:@"%@\n\n%@",
+                                 [FBPNotifyDiagnostics summaryOf:checks],
+                                 FBPL(@"footer.notifyexport")];
+    return @[
+        FBPSection(nil, rows),
+        FBPSection(footer, @[
+            FBPActionRow(kActionNotifyExport, FBPL(@"row.notifyexport.title"),
+                         FBPL(@"row.notifyexport.desc"), @"square.and.arrow.up", NO),
+        ]),
+    ];
 }
 
 /// The "Request Permission" row: a title with a trailing pill that asks for (or
@@ -1056,13 +1073,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
             ]),
         ]},
         @{ kRowTitle : FBPL(@"cat.notify.title"), kRowDesc : FBPL(@"cat.notify.summary"),
-           kRowIcon : @"bell.badge.fill", kRowCategory : @[
-            FBPNotifyDiagnosticSection(),
-            FBPSection(FBPL(@"footer.notifyexport"), @[
-                FBPActionRow(kActionNotifyExport, FBPL(@"row.notifyexport.title"),
-                             FBPL(@"row.notifyexport.desc"), @"square.and.arrow.up", NO),
-            ]),
-        ]},
+           kRowIcon : @"bell.badge.fill",
+           kRowCategory : FBPNotifyDiagnosticSections() },
         @{ kRowTitle : FBPL(@"cat.logs.title"), kRowDesc : FBPL(@"cat.logs.summary"),
            kRowIcon : @"ladybug.fill", kRowCategory : @[
             FBPSection(nil, @[
@@ -1494,7 +1506,7 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
     NSString *fbVersion =
         [NSBundle.mainBundle objectForInfoDictionaryKey:@"FBAppVersion"]
         ?: [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"]
-        ?: @"—";
+        ?: FBPL(@"common.unknown");
     NSString *plusVersion = FBP_VERSION;
     // Read from the running app rather than assumed: a re-signed or rebranded
     // build carries a different identifier, and that is exactly what a bug

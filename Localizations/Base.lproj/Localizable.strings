@@ -33,6 +33,7 @@
 "cat.stories.title" = "Stories";
 
 
+"common.unknown" = "Unknown";
 "common.cancel" = "Cancel";
 "common.confirm" = "Confirm";
 "common.ok" = "OK";
@@ -204,7 +205,7 @@
 "notifydiag.push.detail" = "The certificate this build was signed with has to carry push permission, or Apple never delivers the notification in the first place. Both development and production count; which one appears depends on the certificate used to sign, and neither is better than the other for this.";
 "notifydiag.push" = "Push Entitlement";
 "notifydiag.push.missing" = "Not signed for push";
-"notifydiag.session.detail" = "The extension reads your signed-in session out of Facebook's own app group, and that is the one thing re-signing cannot carry over: a new signature brings its own groups with it, and the extension finds nothing where it looks. This is the usual reason notifications read as generic text on a sideloaded build. Nothing in this tweak can grant it — only an install that keeps Facebook's original entitlements.";
+"notifydiag.session.detail" = "The extension reads your signed-in session out of Facebook's own app group, and that is the one thing re-signing cannot carry over: a new signature brings its own groups with it, and the extension finds nothing where it looks. This is the usual reason notifications read as generic text on a sideloaded build. Nothing in this tweak can grant it: only an install that keeps Facebook's original entitlements can.";
 "notifydiag.session" = "Session Sharing";
 "notifydiag.session.none" = "No app group";
 "notifydiag.session.shared" = "Shared with the extension";
