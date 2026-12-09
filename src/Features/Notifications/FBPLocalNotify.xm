@@ -527,15 +527,45 @@ static BOOL fbpNotifyIsUnread(id notification) {
 /// A load carries the whole page and most of it is old, so two conditions sit
 /// in front of the duplicate claim: unread, and sent recently. Without the
 /// second, the first load after an install would announce a page of history.
+static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL retrying);
+
 static void fbpNotifyConsiderRows(id syncManager, NSString *source) {
+	fbpNotifyConsiderRowsRetrying(syncManager, source, NO);
+}
+
+static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL retrying) {
 	if (!FBPEnabled(FBPKeyNotifClientSync)) return;
 
+	// The manager publishes its rows after it tells its listeners, so on a
+	// freshly woken process the callback can arrive before they are there.
+	// The loader it reads them from has them first, so that is the fallback.
 	NSArray *rows = fbpNotifySend(syncManager, @selector(notificationRows));
+	if (!((NSArray *)rows).count) {
+		id loader = nil;
+		@try {
+			loader = [syncManager valueForKey:@"_notificationsDataLoader"];
+		} @catch (NSException *exception) {
+			loader = nil;
+		}
+		NSArray *loaderRows = fbpNotifySend(loader, @selector(notificationRows));
+		if ([loaderRows isKindOfClass:NSArray.class] && loaderRows.count) rows = loaderRows;
+	}
 	if (![rows isKindOfClass:NSArray.class]) {
 		if (fbpNotifySeenOnce(@"list-rows")) {
 			FBPDiagFail(@"notify", @"list: %@ gave no rows",
 			            NSStringFromClass([syncManager class]));
 		}
+		return;
+	}
+	// Still nothing: a load that lands this early carries nothing yet, so ask
+	// again once rather than concluding there is nothing to show. Once only,
+	// and never from the retry itself, so a quiet list cannot spin.
+	if (!rows.count && !retrying) {
+		FBPDiag(@"notify", @"list: %@ · empty on arrival, asking again", source);
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2.0 * NSEC_PER_SEC)),
+		               dispatch_get_main_queue(), ^{
+			fbpNotifyConsiderRowsRetrying(syncManager, source, YES);
+		});
 		return;
 	}
 
