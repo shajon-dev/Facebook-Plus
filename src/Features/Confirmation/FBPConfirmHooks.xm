@@ -252,8 +252,36 @@ static const void *kFBPCentreAlert = &kFBPCentreAlert;
 
 void FBPCenterAlertText(UIAlertController *alert) {
     if (!alert) return;
+    // The viewDidLayoutSubviews walk below is a backstop. The reliable centring
+    // is an attributed title/message with a centred paragraph style: it renders
+    // centred on the first frame, whereas setting -textAlignment in layout only
+    // took on a later pass (so the card showed left until the first tap).
     objc_setAssociatedObject(alert, kFBPCentreAlert, @YES,
                              OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+
+    NSMutableParagraphStyle *centred = [NSMutableParagraphStyle new];
+    centred.alignment = NSTextAlignmentCenter;
+
+    @try {
+        if (alert.title.length) {
+            [alert setValue:[[NSAttributedString alloc]
+                                initWithString:alert.title
+                                    attributes:@{
+                NSParagraphStyleAttributeName : centred,
+                NSFontAttributeName : [UIFont boldSystemFontOfSize:17.0],
+            }] forKey:@"attributedTitle"];
+        }
+        if (alert.message.length) {
+            [alert setValue:[[NSAttributedString alloc]
+                                initWithString:alert.message
+                                    attributes:@{
+                NSParagraphStyleAttributeName : centred,
+                NSFontAttributeName : [UIFont systemFontOfSize:13.0],
+            }] forKey:@"attributedMessage"];
+        }
+    } @catch (__unused NSException *e) {
+        // Unknown key on some future iOS: the layout backstop still centres it.
+    }
 }
 
 static void FBPCentreLabelsIn(UIView *view, int depth) {
