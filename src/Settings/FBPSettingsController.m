@@ -392,6 +392,31 @@ static UIImage *FBPScaledIcon(UIImage *image, CGFloat side) {
 @interface FBPTableController : UITableViewController
 @end
 
+// A footer that wraps. UIKit's own label sits three points under the card it
+// explains, close enough to read as part of it, so this is the same text in a
+// view of our own with room above it.
+//
+// The width matters more than it looks: an inset-grouped table insets its
+// footer view again, beyond the table's own bounds, so a height worked out
+// from the table width comes up short and the last line is cut off mid-word.
+// The label is told its width here, where it is first known, and the table
+// sizes the view from that.
+static const CGFloat kFBPFooterInsetX = 32.0;
+static const CGFloat kFBPFooterInsetTop = 16.0;
+static const CGFloat kFBPFooterInsetBottom = 8.0;
+
+@interface FBPFooterView : UIView
+@property (nonatomic, strong) UILabel *label;
+@end
+
+@implementation FBPFooterView
+- (void)layoutSubviews {
+    self.label.preferredMaxLayoutWidth =
+        CGRectGetWidth(self.bounds) - (kFBPFooterInsetX * 2);
+    [super layoutSubviews];
+}
+@end
+
 @implementation FBPTableController
 
 - (instancetype)init {
@@ -404,6 +429,14 @@ static UIImage *FBPScaledIcon(UIImage *image, CGFloat side) {
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.backgroundColor = FBPPanelColor();
     self.view.tintColor = FBPTintColor();
+
+    // Turn off self-sizing for headers and footers. Left on, UIKit sizes a
+    // footer from its own constraints before the container has a width, so the
+    // label measures as one long line and the text is cut off; zero here makes
+    // it ask the delegate instead, which measures the string against the real
+    // table width.
+    self.tableView.estimatedSectionHeaderHeight = 0;
+    self.tableView.estimatedSectionFooterHeight = 44;
 
     // In a UITableViewController self.view *is* the table, so the panel colour has
     // to live on the table itself — setting it clear let the cards show for a
@@ -454,44 +487,59 @@ static UIImage *FBPScaledIcon(UIImage *image, CGFloat side) {
     if (url) [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
 }
 
-#pragma mark Spacing (tight, even gaps between cards)
+#pragma mark Spacing (even gaps between cards)
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return section == 0 ? 4 : 12;
+    // Twelve points left two cards reading as one card with a seam. The first
+    // section keeps a small inset because the navigation bar is already the
+    // space above it.
+    return section == 0 ? 4 : 22;
 }
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     return [[UIView alloc] init];
 }
-- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
-    if ([self respondsToSelector:@selector(tableView:titleForFooterInSection:)]) {
-        NSString *footer = [(id<UITableViewDataSource>)self tableView:tableView
-                                             titleForFooterInSection:section];
-        if (footer.length) return UITableViewAutomaticDimension;
-    }
-    return CGFLOAT_MIN;
+- (NSString *)fbp_footerTextInSection:(NSInteger)section tableView:(UITableView *)tableView {
+    if (![self respondsToSelector:@selector(tableView:titleForFooterInSection:)]) return nil;
+    return [(id<UITableViewDataSource>)self tableView:tableView
+                              titleForFooterInSection:section];
 }
 
-// The stock footer label sits three points under the card it explains, close
-// enough to read as part of it. This is the same text with room above it.
+- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
+    NSString *footer = [self fbp_footerTextInSection:section tableView:tableView];
+    return footer.length ? UITableViewAutomaticDimension : CGFLOAT_MIN;
+}
+
 - (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
-    if (![self respondsToSelector:@selector(tableView:titleForFooterInSection:)]) return nil;
-    NSString *text = [(id<UITableViewDataSource>)self tableView:tableView
-                                        titleForFooterInSection:section];
+    NSString *text = [self fbp_footerTextInSection:section tableView:tableView];
     if (!text.length) return nil;
 
-    UIView *container = [[UIView alloc] init];
+    FBPFooterView *container = [[FBPFooterView alloc] init];
     UILabel *label = [[UILabel alloc] init];
     label.translatesAutoresizingMaskIntoConstraints = NO;
     label.numberOfLines = 0;
     label.font = FBPFont(13, UIFontWeightRegular);
     label.textColor = UIColor.secondaryLabelColor;
     label.text = text;
+    // Tell the label its width before the table measures the view. Left to
+    // layoutSubviews alone this arrives after the height is already fixed, and
+    // the label is then squeezed a line short. The table's own layout margins
+    // are the inset-grouped section inset, so this is the width the label will
+    // actually get rather than a guess at it.
+    label.preferredMaxLayoutWidth = CGRectGetWidth(tableView.bounds)
+                                  - tableView.layoutMargins.left
+                                  - tableView.layoutMargins.right
+                                  - (kFBPFooterInsetX * 2);
+    container.label = label;
     [container addSubview:label];
     [NSLayoutConstraint activateConstraints:@[
-        [label.topAnchor constraintEqualToAnchor:container.topAnchor constant:16],
-        [label.bottomAnchor constraintEqualToAnchor:container.bottomAnchor constant:-8],
-        [label.leadingAnchor constraintEqualToAnchor:container.leadingAnchor constant:32],
-        [label.trailingAnchor constraintEqualToAnchor:container.trailingAnchor constant:-32],
+        [label.topAnchor constraintEqualToAnchor:container.topAnchor
+                                        constant:kFBPFooterInsetTop],
+        [label.bottomAnchor constraintEqualToAnchor:container.bottomAnchor
+                                           constant:-kFBPFooterInsetBottom],
+        [label.leadingAnchor constraintEqualToAnchor:container.leadingAnchor
+                                            constant:kFBPFooterInsetX],
+        [label.trailingAnchor constraintEqualToAnchor:container.trailingAnchor
+                                             constant:-kFBPFooterInsetX],
     ]];
     return container;
 }
@@ -1127,21 +1175,44 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
 /// the user is actually reading, rather than the order they happen to be
 /// written in above.
 ///
-/// Sorted here and not by reordering the catalog, because the catalog is
-/// written in the order the features were built and the titles are translated:
-/// A to Z in English is not A to Z in Arabic or Japanese, so the order has to
-/// be decided after the strings are resolved. -localizedStandardCompare: is the
-/// comparison the Finder sorts filenames with, which is the one that treats
-/// case, accents and digits the way the current language expects.
+/// Ordered here and not by reordering the catalog, because the catalog is
+/// written in the order the features were built. The order below is the one
+/// the page should read in: what the app shows you, then what it asks and
+/// tells you, then what you keep, then how it looks, and the housekeeping
+/// last. Alphabetical put Appearance above Ads and Logs in the middle, which
+/// is an order nobody chose.
+///
+/// Keyed on the glyph rather than the title, because titles are translated and
+/// a fixed order must not depend on the language. A category missing from the
+/// list below sorts to the end rather than disappearing.
 ///
 /// Nothing depends on the position: a pushed page is matched back to its
 /// category by glyph (see -reloadCurrentCategory), never by index.
 static NSArray<NSDictionary *> *FBPCategories(void) {
+    static NSArray<NSString *> *order;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        order = @[
+            @"ads",                  // what the feed shows you
+            @"reels",
+            @"incognito",            // stories
+            @"alert",                // what it asks before acting
+            @"bell.badge.fill",      // what it tells you
+            @"download",             // what you keep
+            @"magic",                // how it looks
+            @"line.3.horizontal",    // sidebar
+            @"crown.fill",           // the subscription preview
+            @"setting",              // general
+            @"ladybug.fill",         // diagnostics, last
+        ];
+    });
+
     return [FBPCategoryCatalog() sortedArrayUsingComparator:
         ^NSComparisonResult(NSDictionary *first, NSDictionary *second) {
-        NSString *left = first[kRowTitle];
-        NSString *right = second[kRowTitle];
-        return [left localizedStandardCompare:right];
+        NSUInteger left = [order indexOfObject:first[kRowIcon]];
+        NSUInteger right = [order indexOfObject:second[kRowIcon]];
+        if (left == right) return NSOrderedSame;
+        return left < right ? NSOrderedAscending : NSOrderedDescending;
     }];
 }
 

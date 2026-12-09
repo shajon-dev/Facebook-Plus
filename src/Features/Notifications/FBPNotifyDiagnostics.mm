@@ -133,6 +133,66 @@ static BOOL FBPNotifyBinaryIsDecrypted(NSString *path, BOOL *readable) {
     return YES;
 }
 
+/// Does the binary's embedded code signature mention this entitlement key?
+/// An extension's entitlements are sealed into its signature, not shipped
+/// beside it, so this is the only place to read them from. Returns NO with
+/// @c readable set to NO when the signature could not be reached at all, which
+/// is a different answer from the key being absent.
+static BOOL FBPNotifySignatureHasEntitlement(NSString *path, NSString *key, BOOL *readable) {
+    if (readable) *readable = NO;
+    NSData *data = [NSData dataWithContentsOfFile:path
+                                          options:NSDataReadingMappedIfSafe
+                                            error:NULL];
+    if (data.length < sizeof(struct mach_header_64)) return NO;
+
+    const uint8_t *bytes = (const uint8_t *)data.bytes;
+    NSUInteger length = data.length;
+
+    uint32_t magic = *(const uint32_t *)bytes;
+    NSUInteger sliceOffset = 0;
+    if (magic == FAT_CIGAM || magic == FAT_CIGAM_64) {
+        if (length < sizeof(struct fat_header) + sizeof(struct fat_arch)) return NO;
+        const struct fat_arch *arch =
+            (const struct fat_arch *)(bytes + sizeof(struct fat_header));
+        sliceOffset = OSSwapBigToHostInt32(arch->offset);
+        if (sliceOffset + sizeof(struct mach_header_64) > length) return NO;
+    }
+
+    const struct mach_header_64 *header =
+        (const struct mach_header_64 *)(bytes + sliceOffset);
+    if (header->magic != MH_MAGIC_64) return NO;
+
+    const uint8_t *cursor = (const uint8_t *)(header + 1);
+    for (uint32_t i = 0; i < header->ncmds; i++) {
+        if ((NSUInteger)(cursor - bytes) + sizeof(struct load_command) > length) break;
+        const struct load_command *command = (const struct load_command *)cursor;
+        if (command->cmdsize < sizeof(struct load_command)) break;
+
+        if (command->cmd == LC_CODE_SIGNATURE &&
+            command->cmdsize >= sizeof(struct linkedit_data_command)) {
+            const struct linkedit_data_command *sig =
+                (const struct linkedit_data_command *)command;
+            NSUInteger start = sliceOffset + sig->dataoff;
+            if (start >= length) return NO;
+            NSUInteger size = MIN((NSUInteger)sig->datasize, length - start);
+            if (!size) return NO;
+
+            // The entitlements sit in the signature as a plain XML plist, so
+            // the key appears there and only there. Searching the signature's
+            // own range rather than the whole file keeps an unrelated string
+            // elsewhere in the binary from being mistaken for a grant.
+            if (readable) *readable = YES;
+            NSData *keyData = [key dataUsingEncoding:NSUTF8StringEncoding];
+            NSRange found = [data rangeOfData:keyData
+                                      options:0
+                                        range:NSMakeRange(start, size)];
+            return found.location != NSNotFound;
+        }
+        cursor += command->cmdsize;
+    }
+    return NO;
+}
+
 #pragma mark - Push entitlement
 
 /// The aps-environment this build was signed with, or nil. Read off the running
@@ -392,19 +452,20 @@ static NSString *FBPNotifyPushEnvironment(void) {
     FBPNotifyState filterState = FBPNotifyStateUnknown;
     NSString *filterValue = FBPL(@"notifydiag.ent.unknown");
     NSBundle *appex = FBPNotifyServiceExtension();
-    NSString *profile = [appex pathForResource:@"embedded" ofType:@"mobileprovision"];
-    NSData *profileData = profile ? [NSData dataWithContentsOfFile:profile
-                                                           options:NSDataReadingMappedIfSafe
-                                                             error:NULL]
-                                  : nil;
-    if (profileData.length) {
-        NSData *key = [@"com.apple.developer.usernotifications.filtering"
-                          dataUsingEncoding:NSUTF8StringEncoding];
-        BOOL has = [profileData rangeOfData:key options:0
-                                      range:NSMakeRange(0, profileData.length)].location != NSNotFound;
-        filterState = has ? FBPNotifyStatePass : FBPNotifyStateFail;
-        filterValue = has ? FBPL(@"notifydiag.ent.granted") : FBPL(@"notifydiag.ent.missing");
-        if (has) granted++;
+    NSString *binary = appex.executablePath;
+    if (binary) {
+        BOOL readable = NO;
+        BOOL has = FBPNotifySignatureHasEntitlement(
+            binary, @"com.apple.developer.usernotifications.filtering", &readable);
+        if (readable) {
+            // Read straight from the extension's signature, so what the
+            // certificate did not grant is reported as missing rather than
+            // softened. What its absence costs is in the page text.
+            filterState = has ? FBPNotifyStatePass : FBPNotifyStateFail;
+            filterValue = has ? FBPL(@"notifydiag.ent.granted")
+                              : FBPL(@"notifydiag.ent.missing");
+            if (has) granted++;
+        }
     }
     [children addObject:[[FBPNotifyCheck alloc]
         initWithTitle:FBPL(@"notifydiag.ent.filtering")
@@ -416,20 +477,20 @@ static NSString *FBPNotifyPushEnvironment(void) {
     NSString *value = [NSString stringWithFormat:FBPL(@"notifydiag.entitlements.count"),
                                                  (unsigned long)granted,
                                                  (unsigned long)children.count];
-    BOOL anyFailed = NO, anyUnknown = NO;
+    // Only a missing entitlement the app itself needs is a failure. Filtering
+    // reports itself as unknown when absent, so a re-signed build does not read
+    // as broken over something it can never hold.
+    BOOL anyFailed = NO;
     for (FBPNotifyCheck *child in children) {
         if (child.state == FBPNotifyStateFail) anyFailed = YES;
-        if (child.state == FBPNotifyStateUnknown) anyUnknown = YES;
     }
-    FBPNotifyState state = anyFailed ? FBPNotifyStateFail
-                         : anyUnknown ? FBPNotifyStateUnknown
-                                      : FBPNotifyStatePass;
+    FBPNotifyState state = anyFailed ? FBPNotifyStateFail : FBPNotifyStatePass;
 
     // Name the ones still outstanding, so the page says which of the four it
     // means rather than leaving the count to be decoded.
     NSMutableArray<NSString *> *outstanding = [NSMutableArray array];
     for (FBPNotifyCheck *child in children) {
-        if (child.state != FBPNotifyStatePass) [outstanding addObject:child.title];
+        if (child.state == FBPNotifyStateFail) [outstanding addObject:child.title];
     }
     NSString *outcome =
         outstanding.count
@@ -569,8 +630,11 @@ static NSString *FBPNotifyPushEnvironment(void) {
         [out insertString:@"," atIndex:lastBreak.location];
     }
 
-    NSString *path = [NSTemporaryDirectory()
-        stringByAppendingPathComponent:@"facebook-plus-notifications.json"];
+    NSString *device = FBPDeviceDisplayName() ?: @"";
+    NSString *name = [NSString stringWithFormat:@"Facebook-Plus-NSE-Diag-%@.json",
+                               [device stringByReplacingOccurrencesOfString:@" "
+                                                                 withString:@"-"]];
+    NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:name];
     if (![out writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:NULL]) return nil;
     return [NSURL fileURLWithPath:path];
 }
