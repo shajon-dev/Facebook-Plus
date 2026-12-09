@@ -60,6 +60,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyDownloadQualityPicker : @YES,
         FBPKeyReelsHideOverlay : @YES,
         FBPKeyReelsPiPEnabled  : @NO,
+        FBPKeyReelsCinema      : @NO,
         FBPKeyAnonymousStories : @YES,
         FBPKeyNoAutoNext       : @YES,
         FBPKeyFeedLike         : @YES,

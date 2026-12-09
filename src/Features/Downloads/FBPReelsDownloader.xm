@@ -238,6 +238,36 @@ static void FBPCollectTabBars(UIView *root, NSMutableArray<UIView *> *out, NSInt
     for (UIView *sub in root.subviews) FBPCollectTabBars(sub, out, depth + 1);
 }
 
+#pragma mark - Cinema mode
+
+// Fades the tab bar away on Reels. The dark strip it leaves at the bottom is
+// NOT closed, and three attempts at closing it all failed on the device:
+//
+//   Growing the view chain. The collection reaches the full window, but every
+//   cell stays 878 tall, so 78pt of the NEXT reel shows along the bottom edge.
+//   The flow layout's itemSize is the untouched 50x50 default, so there is
+//   nothing to set there either.
+//
+//   Raising -[FBVideoHomeUnifiedPlayerViewController _warionFeedHeight] from
+//   the Reels tick. That method is where 878 comes from (956 less the tab bar
+//   strip, confirmed by calling it), but the pager reads it live while the
+//   cells keep the size they were measured at, so two reels end up on screen.
+//
+//   Raising it at launch instead, before the surface exists. Same result.
+//
+// ComponentKit measures a cell once and keeps that size: growing the chain and
+// then calling -surfaceRootViewDidInvalidateSize: left every cell at 878. The
+// size range it measures against is the thing to find, and it is not reachable
+// from any of the above.
+//
+// The next idea to try, and it must be proven on the device before it ships:
+// leave the pager alone at 878 and extend only the CURRENT reel's video view
+// over the strip, with the neighbouring cell kept clipped so the next reel
+// cannot appear in it.
+static BOOL FBPCinemaWanted(void) {
+    return [FBPPrefs.shared boolForKey:FBPKeyReelsCinema];
+}
+
 // Fade the window's tab bar(s) out and remember them.
 static void FBPHideTabBars(UIWindow *window) {
     if (!window) return;
@@ -1871,9 +1901,12 @@ static BOOL FBPPlusSettingsIsPresented(UIWindow *window) {
         return;
     }
 
-    // On a Reel: fade the tab bar in lock-step with cinema mode, restore it when
-    // cinema mode is off.
-    if (gOverlayHidden && hideEnabled) {
+    // On a Reel: fade the tab bar in lock-step with the hide-overlay button, or
+    // with cinema mode, and restore it when neither wants it gone. Without the
+    // cinema term this else ran on every tick and put the bar straight back,
+    // which is why the toggle looked dead.
+    BOOL cinemaWantsBarGone = FBPCinemaWanted() && !FBPPlusSettingsIsPresented(window);
+    if ((gOverlayHidden && hideEnabled) || cinemaWantsBarGone) {
         if (!gHiddenTabBars || gHiddenTabBars.count == 0) FBPHideTabBars(window);
         else FBPReassertHiddenTabBars();
     } else {
@@ -2150,6 +2183,12 @@ FBPPlayerViewDidDisappear(
     BOOL animated
 ) {
     FBPTraceFire("downloads.reels.playerViewDidDisappear");
+
+    // Switching tabs leaves Reels, and the tick that holds the bar down stops
+    // with it, so the bar comes back from here or it stays hidden over whatever
+    // tab the user moved to.
+    if (!gOverlayHidden) FBPShowTabBars();
+
     if (gOriginalPlayerViewDidDisappear) {
         gOriginalPlayerViewDidDisappear(
             self,

@@ -79,6 +79,7 @@ extern NSString *const FBPKeyDownloadQualityPicker;
 // Reels
 extern NSString *const FBPKeyReelsHideOverlay;  // Strip the Reels overlay (always on; no toggle)
 extern NSString *const FBPKeyReelsPiPEnabled;   // Show the Reels picture-in-picture button
+extern NSString *const FBPKeyReelsCinema;       // Full-screen Reels: hide the tab bar and fill the gap
 
 // Stories
 extern NSString *const FBPKeyAnonymousStories;
