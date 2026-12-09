@@ -142,7 +142,7 @@ static void fbpBeginBackgroundTask(void) {
 static FBPClientSyncListener *gListener;
 
 static void fbpRunClientSync(id observer, NSString *pnid) {
-	FBPDiagLog(@"client sync: background fetch observed");
+	FBPDiagLog(@"client sync: driven by us (pnid %@)", pnid ?: @"(none)");
 
 	if (!FBPEnabled(FBPKeyNotifClientSync)) {
 		FBPDiagLog(@"client sync: disabled in settings");
@@ -318,7 +318,10 @@ static NSString *fbpDescribeResult(id value) {
 - (void)handleBackgroundFetchRequest:(id)request {
 	FBPTraceFire("notif.FBNotificationsPushNotifClientSyncBackgroundFetchObserver.handleBackgroundFetchRequest");
 	%orig;
-	FBPDiagLog(@"client sync: background fetch observed");
+	// Facebook's own observer. Across two captured pushes this never fired,
+	// which is why the line names it: an absent one says the gate is off, and
+	// that reads very differently from our own stand-in run.
+	FBPDiag(@"notify", @"client-sync: Facebook's own background fetch observer ran");
 	fbpRunClientSync(self, nil);
 }
 
