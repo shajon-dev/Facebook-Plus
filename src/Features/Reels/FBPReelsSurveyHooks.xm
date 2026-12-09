@@ -1,6 +1,5 @@
-// Survey-prompt suppression for Reels. The tab and the full-screen viewer share
-// one injection manager, so two classes cover both: returning early from
-// FBShortsInlineSurveyInjectionManager's -maybeAddInlineSurveyComponents:
+// Survey-prompt suppression for Reels, across three renderings. Returning early
+// from FBShortsInlineSurveyInjectionManager's -maybeAddInlineSurveyComponents:
 // leaves no empty cell, and the Swift FBShortsInlineSurveyHelper's class-method
 // gates stop the survey loading at all. Each group installs only when its class
 // and selector exist, so a rename degrades one surface rather than the tweak.
@@ -52,6 +51,26 @@
 
 %end // FBPReelsSurveyGates
 
+#pragma mark - Modernized viewer cell
+
+// A newer player builds the card from its own ComponentKit spec, past both the
+// injection manager and the gates above. The card is one case of the viewer's
+// per-cell model; nil from that case's factory drops the cell, as the feed
+// drops a standalone survey unit.
+%group FBPReelsSurveyModernized
+
+%hook FBShortsViewerModelData
+
++ (id)inlineSurveyWithFragment:(id)fragment {
+    FBPTraceFire("reels.FBShortsViewerModelData.inlineSurveyWithFragment");
+    if (FBPEnabled(FBPKeyNoSurveys)) return nil;
+    return %orig;
+}
+
+%end
+
+%end // FBPReelsSurveyModernized
+
 #pragma mark - Init
 
 void FBPInitReelsSurveyHooks(void) {
@@ -69,5 +88,11 @@ void FBPInitReelsSurveyHooks(void) {
         [helper respondsToSelector:@selector(inlineSurveyLoadEnabledWithSession:)] &&
         [helper respondsToSelector:@selector(inlineSurveyLoadInjectionManagerEnabledWithSession:)]) {
         FBP_ONCE(gReelsSurveyGates) { %init(FBPReelsSurveyGates); }
+    }
+
+    Class viewerModel = objc_getClass("FBShortsViewerModelData");
+    if (viewerModel &&
+        [viewerModel respondsToSelector:@selector(inlineSurveyWithFragment:)]) {
+        FBP_ONCE(gReelsSurveyModernized) { %init(FBPReelsSurveyModernized); }
     }
 }
