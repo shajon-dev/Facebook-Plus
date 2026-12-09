@@ -5,9 +5,12 @@
 //
 // FBFeedInlineSurveyComponent is a component of the host story, not a feed
 // unit, so dropping it at the feed-model chokepoint used for standalone survey
-// units would delete the whole post. Its two short factories tail-call the long
-// one through an __objc_stubs stub, so hooking the long builder catches all
-// three. Its layout is left alone: the class declares no layout method, and the
+// units would delete the whole post. It ships more than one factory and which
+// ones exist moves between app versions, so each is hooked in its own group and
+// installed only where it is really declared. An earlier version hooked a
+// single long builder that this app no longer has, and the check that guards
+// the install then quietly took the whole feature out — the card came back on
+// Reels. Its layout is left alone: the class declares no layout method, and the
 // inherited CK entry point would need a CKComponentLayout / CKSizeRange ABI
 // this tweak does not declare.
 
@@ -21,7 +24,8 @@
 
 #pragma mark - Inline survey card
 
-%group FBPFeedInlineSurvey
+// nil is what each factory already returns for an ineligible story.
+%group FBPFeedInlineSurveyLong
 
 %hook FBFeedInlineSurveyComponent
 
@@ -30,15 +34,45 @@
       externalVariables:(id)externalVariables
 dismissalExternalVariableName:(id)dismissalName
                 toolbox:(id)toolbox {
-    FBPTraceFire("feed.FBFeedInlineSurveyComponent.newWithActionLink");
-    // nil is what the factory already returns for an ineligible story.
+    FBPTraceFire("feed.FBFeedInlineSurveyComponent.newWithActionLink.long");
     if (FBPEnabled(FBPKeyNoSurveys)) return nil;
     return %orig;
 }
 
 %end
 
-%end // FBPFeedInlineSurvey
+%end // FBPFeedInlineSurveyLong
+
+%group FBPFeedInlineSurveyExternals
+
+%hook FBFeedInlineSurveyComponent
+
++ (id)newWithActionLink:(id)actionLink
+               tracking:(id)tracking
+      externalVariables:(id)externalVariables
+                toolbox:(id)toolbox {
+    FBPTraceFire("feed.FBFeedInlineSurveyComponent.newWithActionLink.externals");
+    if (FBPEnabled(FBPKeyNoSurveys)) return nil;
+    return %orig;
+}
+
+%end
+
+%end // FBPFeedInlineSurveyExternals
+
+%group FBPFeedInlineSurveyShort
+
+%hook FBFeedInlineSurveyComponent
+
++ (id)newWithActionLink:(id)actionLink tracking:(id)tracking toolbox:(id)toolbox {
+    FBPTraceFire("feed.FBFeedInlineSurveyComponent.newWithActionLink.short");
+    if (FBPEnabled(FBPKeyNoSurveys)) return nil;
+    return %orig;
+}
+
+%end
+
+%end // FBPFeedInlineSurveyShort
 
 #pragma mark - Story bumper
 
@@ -100,10 +134,25 @@ static BOOL FBPStoryCarriesPreferenceSignal(id story) {
 void FBPInitFeedSurveyHooks(void) {
     Class component = objc_getClass("FBFeedInlineSurveyComponent");
 
-    if (component &&
-        [component respondsToSelector:@selector(newWithActionLink:tracking:externalVariables:dismissalExternalVariableName:toolbox:)]) {
-        FBP_ONCE(gFeedInlineSurvey) { %init(FBPFeedInlineSurvey); }
-    } else {
+    // A short factory may tail-call a longer one, in which case the shorter
+    // hook answers first and the longer one is never reached; hooking each is
+    // what makes the suppression independent of that.
+    BOOL anyFactory = NO;
+    if (component) {
+        if ([component respondsToSelector:@selector(newWithActionLink:tracking:externalVariables:dismissalExternalVariableName:toolbox:)]) {
+            anyFactory = YES;
+            FBP_ONCE(gFeedInlineSurveyLong) { %init(FBPFeedInlineSurveyLong); }
+        }
+        if ([component respondsToSelector:@selector(newWithActionLink:tracking:externalVariables:toolbox:)]) {
+            anyFactory = YES;
+            FBP_ONCE(gFeedInlineSurveyExternals) { %init(FBPFeedInlineSurveyExternals); }
+        }
+        if ([component respondsToSelector:@selector(newWithActionLink:tracking:toolbox:)]) {
+            anyFactory = YES;
+            FBP_ONCE(gFeedInlineSurveyShort) { %init(FBPFeedInlineSurveyShort); }
+        }
+    }
+    if (!anyFactory) {
         FBPLogOnce(@"FBFeedInlineSurveyComponent factory not found — in-post survey cards not suppressed");
     }
 
