@@ -9,6 +9,7 @@
 // pinned regardless of the host app's OLED / dark / light setting.
 
 #import "FBPSettingsController.h"
+#import "FBPNotifyDiagnostics.h"
 #import "FBPPrefs.h"
 #import "FBPResources.h"
 #import "FBPAlert.h"
@@ -46,6 +47,8 @@ static NSString *const kRowValue   = @"value";   // trailing value text (info / 
 static NSString *const kRowLink    = @"link";    // tappable URL (info rows)
 static NSString *const kRowDanger  = @"danger";
 static NSString *const kRowCategory = @"category"; // detail sections for a menu row
+static NSString *const kRowIconTint = @"iconTint";  // overrides the shared icon colour
+static NSString *const kRowGlyph    = @"glyph";     // replaces the push chevron
 static NSString *const kRowConfirm  = @"confirmOnEnable"; // {title,message,confirm} alert shown before a switch turns on
 // Set on a row whose own switch is off upstream: it is drawn in a muted colour
 // and stops responding to touch entirely, rather than offering a choice that
@@ -82,6 +85,7 @@ static NSString *const kActionLanguage    = @"language";
 static NSString *const kActionCheckUpdate = @"checkUpdate";
 static NSString *const kActionDownloads   = @"downloads";
 static NSString *const kActionLogExport  = @"logExport";
+static NSString *const kActionNotifyExport = @"notifyExport";
 static NSString *const kActionLogClear   = @"logClear";
 static NSString *const kActionPlusMode   = @"plusMode";
 
@@ -521,7 +525,10 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
 
     UIImage *icon = FBPSettingsIcon(row[kRowIcon]);
     cell.iconView.image = icon;
-    cell.iconView.tintColor = FBPIconColor();
+    // A status glyph carries its own colour: on this page the green or red is
+    // the answer, so it must not take the shared icon tint.
+    UIColor *iconTint = row[kRowIconTint];
+    cell.iconView.tintColor = iconTint ?: FBPIconColor();
 
     NSString *type = row[kRowType];
     [cell setSliderMode:[type isEqualToString:kTypeSlider]];
@@ -599,11 +606,17 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
                            [row[kRowKey] isEqualToString:kActionLanguage] ||
                            [row[kRowKey] isEqualToString:kActionDownloads] ||
                            [row[kRowKey] isEqualToString:kActionWelcome];
-        if (showChevron) {
+        NSString *glyph = row[kRowGlyph];
+        if (showChevron || glyph.length) {
+            NSString *symbol = glyph.length ? glyph
+                             : (isPicker ? @"chevron.up.chevron.down" : @"chevron.right");
             UIImageView *chevron = [[UIImageView alloc] initWithImage:
-                [UIImage fbp_symbolNamed:(isPicker ? @"chevron.up.chevron.down" : @"chevron.right")
-                                    size:13 weight:UIImageSymbolWeightSemibold]];
-            chevron.tintColor = UIColor.tertiaryLabelColor;
+                [UIImage fbp_symbolNamed:symbol
+                                    size:(glyph.length ? 18 : 13)
+                                  weight:UIImageSymbolWeightSemibold]];
+            // The info glyph is an invitation rather than a hint of depth, so
+            // it takes the tint colour the rest of the panel uses for actions.
+            chevron.tintColor = glyph.length ? FBPTintColor() : UIColor.tertiaryLabelColor;
             [chevron setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
             [chevron setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
             [pieces addObject:chevron];
@@ -772,6 +785,70 @@ static NSDictionary *FBPSection(NSString *footer, NSArray *rows) {
     NSMutableDictionary *s = [@{ kSecRows : rows } mutableCopy];
     if (footer.length) s[kSecFooter] = footer;
     return s;
+}
+
+/// A check's own sub-checks as rows, or nil when it has none. Used for the
+/// entitlement list, where the page is the breakdown rather than a repeat.
+static NSArray *FBPNotifyCheckRows(FBPNotifyCheck *check) {
+    if (!check.children.count) return nil;
+    NSMutableArray *rows = [NSMutableArray array];
+    for (FBPNotifyCheck *child in check.children) {
+        NSString *icon = @"questionmark.circle.fill";
+        UIColor *tint = UIColor.systemGrayColor;
+        if (child.state == FBPNotifyStatePass) {
+            icon = @"checkmark.circle.fill";
+            tint = UIColor.systemGreenColor;
+        } else if (child.state == FBPNotifyStateFail) {
+            icon = @"xmark.circle.fill";
+            tint = UIColor.systemRedColor;
+        }
+        NSMutableDictionary *row =
+            [FBPInfoRow(child.title, child.value, icon, nil) mutableCopy];
+        row[kRowIconTint] = tint;
+        // The entitlement's own key, so the page names what it actually read.
+        row[kRowDesc] = child.detail;
+        [rows addObject:row];
+    }
+    return rows;
+}
+
+/// The notification diagnostics, one row per check. A tick or a cross for the
+/// icon, so the row that is wrong is the one the eye lands on; a check that
+/// could not be answered says so rather than showing either.
+static NSDictionary *FBPNotifyDiagnosticSection(void) {
+    NSArray<FBPNotifyCheck *> *checks = [FBPNotifyDiagnostics checks];
+    NSMutableArray *rows = [NSMutableArray array];
+    for (FBPNotifyCheck *check in checks) {
+        NSString *icon = @"questionmark.circle.fill";
+        UIColor *tint = UIColor.systemGrayColor;
+        if (check.state == FBPNotifyStatePass) {
+            icon = @"checkmark.circle.fill";
+            tint = UIColor.systemGreenColor;
+        } else if (check.state == FBPNotifyStateFail) {
+            icon = @"xmark.circle.fill";
+            tint = UIColor.systemRedColor;
+        }
+        // The same status, repeated at the top of its own page so the
+        // explanation below it has something to be about.
+        NSMutableDictionary *statusRow =
+            [FBPInfoRow(check.title, check.value, icon, nil) mutableCopy];
+        statusRow[kRowIconTint] = tint;
+
+        // The value goes on the second line rather than in the accessory: a
+        // group identifier is far too long to sit beside the title, and the
+        // trailing space belongs to the info glyph.
+        [rows addObject:@{
+            kRowType : kTypeCategory,
+            kRowTitle : check.title,
+            kRowDesc : check.value,
+            kRowIcon : icon,
+            kRowIconTint : tint,
+            kRowGlyph : @"info.circle.fill",
+            kRowCategory : @[ FBPSection(check.detail,
+                                         FBPNotifyCheckRows(check) ?: @[ statusRow ]) ],
+        }];
+    }
+    return FBPSection([FBPNotifyDiagnostics summaryOf:checks], rows);
 }
 
 /// The "Request Permission" row: a title with a trailing pill that asks for (or
@@ -978,6 +1055,14 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPActionRow(kActionReset, FBPL(@"row.reset.title"), nil, @"arrow.counterclockwise", YES),
             ]),
         ]},
+        @{ kRowTitle : FBPL(@"cat.notify.title"), kRowDesc : FBPL(@"cat.notify.summary"),
+           kRowIcon : @"bell.badge.fill", kRowCategory : @[
+            FBPNotifyDiagnosticSection(),
+            FBPSection(FBPL(@"footer.notifyexport"), @[
+                FBPActionRow(kActionNotifyExport, FBPL(@"row.notifyexport.title"),
+                             FBPL(@"row.notifyexport.desc"), @"square.and.arrow.up", NO),
+            ]),
+        ]},
         @{ kRowTitle : FBPL(@"cat.logs.title"), kRowDesc : FBPL(@"cat.logs.summary"),
            kRowIcon : @"ladybug.fill", kRowCategory : @[
             FBPSection(nil, @[
@@ -1067,6 +1152,11 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     NSDictionary *row = [self rowsInSection:indexPath.section][indexPath.row];
+    if (row[kRowCategory]) {
+        [self.navigationController pushViewController:
+            [[FBPSettingsDetailController alloc] initWithCategory:row] animated:YES];
+        return;
+    }
     if (![row[kRowType] isEqualToString:kTypeAction]) return;
     // A frozen row already refuses the touch through userInteractionEnabled;
     // this is the guard for anything that reaches the delegate another way,
@@ -1093,6 +1183,8 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
         [self confirmReset];
     } else if ([action isEqualToString:kActionLogExport]) {
         [self exportLogs];
+    } else if ([action isEqualToString:kActionNotifyExport]) {
+        [self exportNotificationReport];
     } else if ([action isEqualToString:kActionLogClear]) {
         FBPLogClear();
         // Rebuild the page so the "Recorded Lines" row drops to 0 at once, instead
@@ -1215,6 +1307,22 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
     NSURL *file = FBPLogWriteExportFile();
     if (!file) {
         [FBPToastManager.shared showMessage:FBPL(@"toast.logEmpty") success:NO];
+        return;
+    }
+    UIActivityViewController *share =
+        [[UIActivityViewController alloc] initWithActivityItems:@[file] applicationActivities:nil];
+    share.popoverPresentationController.sourceView = self.view;
+    share.popoverPresentationController.sourceRect =
+        CGRectMake(CGRectGetMidX(self.view.bounds), CGRectGetMidY(self.view.bounds), 0, 0);
+    [self presentViewController:share animated:YES completion:nil];
+}
+
+// The same checks the page shows, as a file: a bug report is easier to read
+// than a screenshot, and the JSON keeps the entitlement strings exact.
+- (void)exportNotificationReport {
+    NSURL *file = [FBPNotifyDiagnostics writeReportFile];
+    if (!file) {
+        [FBPToastManager.shared showMessage:FBPL(@"toast.notifyExportFailed") success:NO];
         return;
     }
     UIActivityViewController *share =
