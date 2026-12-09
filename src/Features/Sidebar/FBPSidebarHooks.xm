@@ -1,5 +1,5 @@
 // Left side menu ("bookmarks"): hides the rows the user has switched off, and
-// adds the tweak's own "Facebook Plus" row above log out.
+// adds the tweak's own "Facebook Plus" row above the menu's first row.
 //
 // Facebook ships the menu in two renderings and a launch gets one or the other:
 // a Bloks panel (BKCollectionView, BKBloksCollectionCell_SyncUpdates) or a
@@ -32,25 +32,34 @@
 
 #pragma mark - Facebook Plus row
 
-// A menu row is a 1pt rule and a 24x24 glyph with the label beside it. Height
-// and leading inset differ between the two menus and are measured off a row
-// Facebook draws; these are the fallbacks before the menu lays out.
-static const CGFloat kFBPSidebarRule = 1.0;
+// A menu row is a rounded card inset from the row's edges, holding a 24x24
+// glyph and the label beside it. Measured off the row Facebook draws directly
+// below the tweak's: a 58pt row, a 372x50 card 12pt in from each side with an
+// 8pt corner, the glyph 8pt inside the card and the label 12pt past it, set in
+// the medium system face at 14pt. Height and leading inset are re-measured off
+// that row at layout; these are the fallbacks before the menu lays out.
 static const CGFloat kFBPSidebarGlyph = 24.0;
 static const CGFloat kFBPSidebarGlyphGap = 12.0;
 static const CGFloat kFBPSidebarDefaultInset = 16.0;
-static const CGFloat kFBPSidebarDefaultHeight = 57.0;
+static const CGFloat kFBPSidebarDefaultHeight = 58.0;
+/// The card inside the row, and how far the glyph sits inside the card.
+static const CGFloat kFBPSidebarCardInsetX = 12.0;
+static const CGFloat kFBPSidebarCardInsetY = 4.0;
+static const CGFloat kFBPSidebarCardRadius = 8.0;
+static const CGFloat kFBPSidebarCardGlyphInset = 8.0;
 /// Screen refreshes the row keeps following for after the list stops moving,
 /// because the cells are handed their animations a few passes into the update.
 static const NSInteger kFBPSidebarFollowIdleFrames = 2;
 
-/// The tweak's row, just above log out. The FBP prefix is deliberate: the OLED
+/// The tweak's row, at the top of the menu. The FBP prefix is deliberate: the OLED
 /// sweep and the font replacement both skip FBP-prefixed views, so this row
 /// keeps the colours set here.
 @interface FBPSidebarEntryRow : UIControl
 /// Facebook's own glyph inset, measured off a row beside the tweak's.
 @property (nonatomic) CGFloat leadingInset;
 @property (nonatomic) BOOL insetMeasured;
+/// Facebook's own row fill, measured off a neighbour.
+@property (nonatomic, strong) UIColor *cardColour;
 /// Where the layout wants the row, which is also what tells a recycled
 /// neighbour from the real one.
 @property (nonatomic) CGRect placedAt;
@@ -62,8 +71,7 @@ static const NSInteger kFBPSidebarFollowIdleFrames = 2;
 @end
 
 @implementation FBPSidebarEntryRow {
-    UIView *_rule;
-    UIView *_bottomRule;
+    UIView *_card;
     UIImageView *_glyph;
     UILabel *_label;
 }
@@ -79,15 +87,14 @@ static const NSInteger kFBPSidebarFollowIdleFrames = 2;
     self.accessibilityTraits = UIAccessibilityTraitButton;
     self.isAccessibilityElement = YES;
 
-    _rule = [[UIView alloc] initWithFrame:CGRectZero];
-    _rule.backgroundColor = [UIColor colorWithWhite:0.5 alpha:0.22];
-    [self addSubview:_rule];
-
-    // Facebook's rows each carry a rule at their top and the log-out button
-    // below has none, so this row draws the one that closes it off.
-    _bottomRule = [[UIView alloc] initWithFrame:CGRectZero];
-    _bottomRule.backgroundColor = _rule.backgroundColor;
-    [self addSubview:_bottomRule];
+    // The rounded card Facebook's own rows are drawn on. It carries no fill of
+    // its own: the menu's background shows through, as it does for them.
+    _card = [[UIView alloc] initWithFrame:CGRectZero];
+    _card.backgroundColor = UIColor.clearColor;
+    _card.layer.cornerRadius = kFBPSidebarCardRadius;
+    _card.layer.masksToBounds = YES;
+    _card.userInteractionEnabled = NO;
+    [self addSubview:_card];
 
     _glyph = [[UIImageView alloc] initWithFrame:CGRectZero];
     _glyph.contentMode = UIViewContentModeScaleAspectFit;
@@ -102,7 +109,7 @@ static const NSInteger kFBPSidebarFollowIdleFrames = 2;
 
     _label = [[UILabel alloc] initWithFrame:CGRectZero];
     _label.text = @"Facebook Plus";
-    _label.font = [UIFont systemFontOfSize:15.0 weight:UIFontWeightMedium];
+    _label.font = [UIFont systemFontOfSize:14.0 weight:UIFontWeightMedium];
     // Facebook's own primary label colour, dynamic so it follows the theme.
     _label.textColor = [UIColor colorWithDynamicProvider:^UIColor *(UITraitCollection *traits) {
         return traits.userInterfaceStyle == UIUserInterfaceStyleDark
@@ -121,15 +128,29 @@ static const NSInteger kFBPSidebarFollowIdleFrames = 2;
     [super layoutSubviews];
     CGFloat width = self.bounds.size.width;
     CGFloat height = self.bounds.size.height;
-    // Rules on the edges and the contents centred, so the row reads at its
-    // neighbours' weight whatever height it is given.
-    CGFloat inset = _leadingInset > 0.0 ? _leadingInset : kFBPSidebarDefaultInset;
-    CGFloat labelX = inset + kFBPSidebarGlyph + kFBPSidebarGlyphGap;
-    _rule.frame = CGRectMake(0, 0, width, kFBPSidebarRule);
-    _bottomRule.frame = CGRectMake(0, height - kFBPSidebarRule, width, kFBPSidebarRule);
-    _glyph.frame = CGRectMake(inset, (height - kFBPSidebarGlyph) / 2.0,
+    // The card inset from the row, then the glyph inset from the card and the
+    // label past it, so the row reads at its neighbours' weight whatever height
+    // it is given. The measured leading inset wins when the menu has laid out;
+    // it already describes where Facebook puts the glyph in this menu.
+    CGRect card = CGRectMake(kFBPSidebarCardInsetX, kFBPSidebarCardInsetY,
+                             MAX(0.0, width - kFBPSidebarCardInsetX * 2.0),
+                             MAX(0.0, height - kFBPSidebarCardInsetY * 2.0));
+    _card.frame = card;
+
+    CGFloat glyphX = _insetMeasured && _leadingInset > 0.0
+        ? _leadingInset
+        : CGRectGetMinX(card) + kFBPSidebarCardGlyphInset;
+    CGFloat labelX = glyphX + kFBPSidebarGlyph + kFBPSidebarGlyphGap;
+    _glyph.frame = CGRectMake(glyphX, (height - kFBPSidebarGlyph) / 2.0,
                               kFBPSidebarGlyph, kFBPSidebarGlyph);
-    _label.frame = CGRectMake(labelX, 0, MAX(0.0, width - labelX - inset), height);
+    _label.frame = CGRectMake(labelX, 0,
+                              MAX(0.0, CGRectGetMaxX(card) - labelX), height);
+}
+
+- (void)setCardColour:(UIColor *)cardColour {
+    if (_cardColour == cardColour || [_cardColour isEqual:cardColour]) return;
+    _cardColour = cardColour;
+    _card.backgroundColor = cardColour;
 }
 
 - (void)setLeadingInset:(CGFloat)leadingInset {
@@ -227,10 +248,10 @@ static CGSize FBPSidebarOriginalContentSize(UICollectionViewLayout *layout) {
     return size;
 }
 
-/// Where the tweak's row goes: the top of Facebook's last row, which is log
-/// out. Read from the layout rather than any row's text, so it holds in every
-/// language — the last item is a short spacer, and the last one tall enough to
-/// be a row is log out.
+/// Where the tweak's row goes: the top of Facebook's first menu row, the one
+/// the menu opens on. Read from the layout rather than any row's text, so it
+/// holds in every language — section 0 is the profile card, so the first row
+/// of any later section is the first row proper.
 static const void *kFBPSidebarHeightKey = &kFBPSidebarHeightKey;
 
 /// Rows sit between these; anything taller is a header or a card.
@@ -249,26 +270,23 @@ static void FBPSidebarMeasure(UICollectionViewLayout *layout, CGSize content) {
             CGRectMake(0, 0, MAX(content.width, 1.0), MAX(content.height, 1.0))];
     gFBPSidebarAskingOriginal = saved;
 
-    // The one before the last row is what the tweak's row sits against.
+    // The highest row that is not in the profile card's section, and the height
+    // it is drawn at so the tweak's row sits level with it.
     CGFloat anchor = -1.0, anchorHeight = 0.0;
-    CGFloat beforeTop = -1.0, beforeHeight = 0.0;
     for (UICollectionViewLayoutAttributes *attributes in items) {
         if (attributes.representedElementCategory != UICollectionElementCategoryCell) continue;
+        if (attributes.indexPath.section == 0) continue;
         CGFloat height = CGRectGetHeight(attributes.frame);
-        if (height < kFBPSidebarMinRowHeight) continue;
+        if (height < kFBPSidebarMinRowHeight || height > kFBPSidebarMaxRowHeight) continue;
         CGFloat top = CGRectGetMinY(attributes.frame);
-        if (top > anchor) {
-            beforeTop = anchor;
-            beforeHeight = anchorHeight;
+        if (anchor < 0.0 || top < anchor) {
             anchor = top;
             anchorHeight = height;
-        } else if (top > beforeTop) {
-            beforeTop = top;
-            beforeHeight = height;
         }
     }
     // An empty or still-loading menu has no row to sit above.
     if (anchor < 0.0) anchor = content.height;
+    CGFloat beforeHeight = anchorHeight;
     if (beforeHeight < kFBPSidebarMinRowHeight || beforeHeight > kFBPSidebarMaxRowHeight) {
         beforeHeight = kFBPSidebarDefaultHeight;
     }
@@ -502,7 +520,12 @@ static void FBPSidebarRebuildPlan(UICollectionViewLayout *layout,
         if (attributes.representedElementCategory != UICollectionElementCategoryCell) continue;
         CGFloat height = CGRectGetHeight(attributes.frame);
         CGFloat top = CGRectGetMinY(attributes.frame);
-        if (height >= kFBPSidebarMinRowHeight && top > anchor) anchor = top;
+        // The first row proper: section 0 is the profile card, so the
+        // highest row in any later section is the one the menu opens on.
+        if (height >= kFBPSidebarMinRowHeight && height <= kFBPSidebarMaxRowHeight &&
+            attributes.indexPath.section != 0 && (anchor < 0.0 || top < anchor)) {
+            anchor = top;
+        }
         if (!list) continue;
 
         BOOL isRule = height <= kFBPSidebarRuleMaxHeight;
@@ -657,6 +680,52 @@ static void FBPSidebarRefreshForSwitches(UICollectionView *list) {
     UICollectionViewLayout *layout = list.collectionViewLayout;
     if (FBPSidebarPlanFor(layout).builtMask == FBPSidebarHideMask()) return;
     dispatch_async(dispatch_get_main_queue(), ^{ [layout invalidateLayout]; });
+}
+
+/// The nearest row of the same height, which is what picks out a row of the
+/// same kind. Shared by the two measurements below.
+static UIView *FBPSidebarSiblingRow(UIScrollView *list, CGRect rowFrame) {
+    UIView *sibling = nil;
+    CGFloat nearest = CGFLOAT_MAX;
+    for (UIView *sub in list.subviews) {
+        if ([sub isKindOfClass:FBPSidebarEntryRow.class]) continue;
+        if (fabs(CGRectGetHeight(sub.frame) - CGRectGetHeight(rowFrame)) > 1.0) continue;
+        CGFloat distance = fabs(CGRectGetMinY(sub.frame) - CGRectGetMinY(rowFrame));
+        if (distance >= nearest) continue;
+        nearest = distance;
+        sibling = sub;
+    }
+    return sibling;
+}
+
+/// The fill Facebook paints its own rounded row on, so the tweak's row follows
+/// the theme without naming a colour of its own. Nil when there is nothing to
+/// read, and the row stays clear rather than guessing at one.
+static UIColor *FBPSidebarMeasuredCardColour(UIScrollView *list, CGRect rowFrame) {
+    UIView *sibling = FBPSidebarSiblingRow(list, rowFrame);
+    if (!sibling) return nil;
+
+    // The card is the row less its insets; match on that size rather than on a
+    // class name, which differs between the two menus.
+    CGFloat wantedWidth = CGRectGetWidth(rowFrame) - kFBPSidebarCardInsetX * 2.0;
+    CGFloat wantedHeight = CGRectGetHeight(rowFrame) - kFBPSidebarCardInsetY * 2.0;
+
+    NSMutableArray<UIView *> *queue = [NSMutableArray arrayWithObject:sibling];
+    NSInteger visited = 0;
+    while (queue.count && visited < 80) {
+        UIView *view = queue.firstObject;
+        [queue removeObjectAtIndex:0];
+        visited += 1;
+        UIColor *fill = view.backgroundColor;
+        CGFloat alpha = 0.0;
+        if (fill && [fill getRed:NULL green:NULL blue:NULL alpha:&alpha] && alpha > 0.01 &&
+            fabs(CGRectGetWidth(view.bounds) - wantedWidth) <= 2.0 &&
+            fabs(CGRectGetHeight(view.bounds) - wantedHeight) <= 2.0) {
+            return fill;
+        }
+        [queue addObjectsFromArray:view.subviews];
+    }
+    return nil;
 }
 
 /// Where Facebook starts the glyph on its own rows; 0 when there is nothing to
@@ -832,6 +901,11 @@ static void FBPSidebarInstallEntry(UIScrollView *list) {
             row.insetMeasured = YES;
         }
     }
+
+    // Re-read every pass: this one follows the theme, so a switch to dark mode
+    // has to reach it, and the read stops at the first match either way.
+    UIColor *card = FBPSidebarMeasuredCardColour(list, frame);
+    if (card) row.cardColour = card;
 
     if (list.subviews.lastObject != row) [list bringSubviewToFront:row];
 }
