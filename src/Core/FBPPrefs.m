@@ -29,7 +29,9 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
     // turns off whatever they do not want. Only onboarding state starts off.
     return @{
         FBPKeyNoAds            : @YES,
-        FBPKeyNoRecs           : @YES,
+        // Off: which suggested posts are worth seeing is a matter of taste, so
+        // the choice stays the user's rather than one the tweak makes for them.
+        FBPKeyNoRecs           : @NO,
         FBPKeyNoPYMK           : @YES,
         FBPKeyNoReels          : @YES,
         FBPKeyNoStories        : @YES,
@@ -68,7 +70,11 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyHideSidebarUpgrades     : @NO,
         FBPKeyHideSidebarAlsoFromMeta : @NO,
         FBPKeyGlassTabBar      : @NO,
-        FBPKeyDisableHDR       : @NO,
+        // On: Facebook drives the display's EDR headroom for an HDR reel, so
+        // the video is brighter in the app than in the picture-in-picture
+        // window, and leaving and re-entering the app swings the brightness
+        // back and forth. Standard range keeps it steady.
+        FBPKeyDisableHDR       : @YES,
         // Off by default: this unlocks Facebook's paid subscriber UI (and the
         // Meta AI quotas) for preview, so it stays a deliberate opt-in rather
         // than something installing the tweak silently switches on.
