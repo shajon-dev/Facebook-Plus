@@ -27,6 +27,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// not there yet or has no eligible player — the caller then tells the user.
 + (BOOL)start;
 
+/// Whether Facebook's PIP is on screen or on its way there. Anything that would
+/// take the audio session away has to ask first: PIP is the one case where
+/// backgrounding the app must leave playback running.
++ (BOOL)isActive;
+
 @end
 
 NS_ASSUME_NONNULL_END

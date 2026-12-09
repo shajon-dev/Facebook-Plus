@@ -163,6 +163,8 @@
 "row.anonstories.title" = "Watch Stories Anonymously";
 "row.appicon.desc" = "Choose an alternate app icon.";
 "row.appicon.title" = "App Icon";
+"row.audiofocus.desc" = "Passive feed videos stay muted so music or podcasts keep playing; a deliberate tap on a video, Reel or Story takes the sound.";
+"row.audiofocus.title" = "Keep Other Apps' Audio";
 "row.autoclear.title" = "Clear Cache on Launch";
 "row.cacheschedule.12h" = "12 hours";
 "row.cacheschedule.24h" = "24 hours";

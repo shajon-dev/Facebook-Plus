@@ -962,6 +962,7 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
         @{ kRowTitle : FBPL(@"cat.general.title"), kRowDesc : FBPL(@"cat.general.summary"),
            kRowIcon : @"setting", kRowCategory : @[
             FBPSection(nil, @[
+                FBPSwitchRow(FBPKeyAudioFocus, FBPL(@"row.audiofocus.title"), FBPL(@"row.audiofocus.desc"), @"speaker.wave.2.fill"),
                 FBPSwitchRow(FBPKeyLinksInSafari, FBPL(@"row.linksinsafari.title"), FBPL(@"row.linksinsafari.desc"), @"safari.fill"),
                 FBPActionRow(kActionLanguage, FBPL(@"row.language.title"), nil, @"globe", NO),
             ]),

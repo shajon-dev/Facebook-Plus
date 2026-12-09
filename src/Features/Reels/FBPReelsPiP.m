@@ -174,6 +174,14 @@ static void FBPPiPOpenGates(void) {
     }
 }
 
++ (BOOL)isActive {
+    id manager = FBPPiPManager();
+    if (!manager) return NO;
+    return FBPPiPAsk(manager, @selector(isPictureInPictureActive)) ||
+           FBPPiPAsk(manager, @selector(isPictureInPictureArmedOrCommitting)) ||
+           FBPPiPAsk(manager, @selector(isPictureInPictureCommitting));
+}
+
 + (BOOL)start {
     [self applyPreference];
 
