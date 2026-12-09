@@ -471,6 +471,31 @@ static UIImage *FBPScaledIcon(UIImage *image, CGFloat side) {
     return CGFLOAT_MIN;
 }
 
+// The stock footer label sits three points under the card it explains, close
+// enough to read as part of it. This is the same text with room above it.
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    if (![self respondsToSelector:@selector(tableView:titleForFooterInSection:)]) return nil;
+    NSString *text = [(id<UITableViewDataSource>)self tableView:tableView
+                                        titleForFooterInSection:section];
+    if (!text.length) return nil;
+
+    UIView *container = [[UIView alloc] init];
+    UILabel *label = [[UILabel alloc] init];
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    label.numberOfLines = 0;
+    label.font = FBPFont(13, UIFontWeightRegular);
+    label.textColor = UIColor.secondaryLabelColor;
+    label.text = text;
+    [container addSubview:label];
+    [NSLayoutConstraint activateConstraints:@[
+        [label.topAnchor constraintEqualToAnchor:container.topAnchor constant:16],
+        [label.bottomAnchor constraintEqualToAnchor:container.bottomAnchor constant:-8],
+        [label.leadingAnchor constraintEqualToAnchor:container.leadingAnchor constant:32],
+        [label.trailingAnchor constraintEqualToAnchor:container.trailingAnchor constant:-32],
+    ]];
+    return container;
+}
+
 #pragma mark Cell configuration (shared)
 
 static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
