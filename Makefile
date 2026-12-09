@@ -67,6 +67,7 @@ FacebookPlus_FILES = \
 	src/Features/Downloads/FBPDownloadStore.m \
 	src/Features/Downloads/FBPDownloadManagerController.m \
 	src/Features/Downloads/FBPReelsDownloader.xm \
+	src/Features/Reels/FBPReelsPiP.m \
 	src/Features/Downloads/FBPStoryDownloader.xm \
 	src/Features/Links/FBPLinkHooks.xm \
 	src/Features/Links/FBPLinkBridge.xm \
@@ -112,6 +113,7 @@ FBP_INCLUDE_DIRS = \
 	src/Features/Notifications \
 	src/Features/OLED \
 	src/Features/Onboarding \
+	src/Features/Reels \
 	src/Features/Stories \
 	src/Features/Update \
 	src/PluginsInject
@@ -130,7 +132,7 @@ ifeq ($(FBP_DIAG),1)
 FacebookPlus_CFLAGS += -DFBP_DIAG=1
 endif
 
-FacebookPlus_FRAMEWORKS = UIKit Foundation Photos QuartzCore CoreGraphics CoreText AVFoundation CoreMedia CoreVideo VideoToolbox Security PushKit CallKit UserNotifications WebKit
+FacebookPlus_FRAMEWORKS = UIKit Foundation Photos QuartzCore CoreGraphics CoreText AVFoundation AVKit CoreMedia CoreVideo VideoToolbox Security PushKit CallKit UserNotifications WebKit
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 

@@ -861,11 +861,6 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
             ]),
             FBPSection(nil, @[
                 FBPSwitchRow(FBPKeyNoRecs, FBPL(@"row.norecs.title"), FBPL(@"row.norecs.desc"), @"magic"),
-                FBPSwitchRow(FBPKeyNoReels, FBPL(@"row.noreels.title"), nil, @"reels"),
-                FBPSwitchRow(FBPKeyNoReelsRecommended, FBPL(@"row.noreelsrecommended.title"), FBPL(@"row.noreelsrecommended.desc"), @"reels"),
-                FBPSwitchRow(FBPKeyNoReelsSearchBar, FBPL(@"row.noreelssearchbar.title"), FBPL(@"row.noreelssearchbar.desc"), @"reels"),
-                FBPSwitchRow(FBPKeyNoReelsCards, FBPL(@"row.noreelscards.title"), FBPL(@"row.noreelscards.desc"), @"reels"),
-                FBPSwitchRow(FBPKeyNoReelsFollow, FBPL(@"row.noreelsfollow.title"), FBPL(@"row.noreelsfollow.desc"), @"reels"),
                 FBPSwitchRow(FBPKeyNoThreads, FBPL(@"row.nothreads.title"), FBPL(@"row.nothreads.desc"), @"at"),
             ]),
             FBPSection(nil, @[
@@ -876,6 +871,19 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyNoCommentProductBanner, FBPL(@"row.nocommentbanner.title"), FBPL(@"row.nocommentbanner.desc"), @"ads"),
                 FBPSwitchRow(FBPKeyNoCommentEmojiBar, FBPL(@"row.nocommentemojibar.title"), FBPL(@"row.nocommentemojibar.desc"), @"ads"),
                 FBPSwitchRow(FBPKeyAllComments, FBPL(@"row.allcomments.title"), FBPL(@"row.allcomments.desc"), @"eye"),
+            ]),
+        ]},
+        @{ kRowTitle : FBPL(@"cat.reels.title"), kRowDesc : FBPL(@"cat.reels.summary"),
+           kRowIcon : @"reels", kRowCategory : @[
+            FBPSection(nil, @[
+                FBPSwitchRow(FBPKeyNoReels, FBPL(@"row.noreels.title"), nil, @"reels"),
+                FBPSwitchRow(FBPKeyNoReelsRecommended, FBPL(@"row.noreelsrecommended.title"), FBPL(@"row.noreelsrecommended.desc"), @"reels"),
+                FBPSwitchRow(FBPKeyNoReelsSearchBar, FBPL(@"row.noreelssearchbar.title"), FBPL(@"row.noreelssearchbar.desc"), @"reels"),
+                FBPSwitchRow(FBPKeyNoReelsCards, FBPL(@"row.noreelscards.title"), FBPL(@"row.noreelscards.desc"), @"reels"),
+                FBPSwitchRow(FBPKeyNoReelsFollow, FBPL(@"row.noreelsfollow.title"), FBPL(@"row.noreelsfollow.desc"), @"reels"),
+            ]),
+            FBPSection(nil, @[
+                FBPSwitchRow(FBPKeyReelsPiPEnabled, FBPL(@"row.reelspip.title"), FBPL(@"row.reelspip.desc"), @"pip.enter"),
             ]),
         ]},
         @{ kRowTitle : FBPL(@"cat.confirm.title"), kRowDesc : FBPL(@"cat.confirm.summary"),

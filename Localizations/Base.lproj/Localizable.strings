@@ -23,6 +23,8 @@
 "cat.logs.title" = "Logs";
 "cat.plus.summary" = "Preview paid subscriber features";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "Clean up and control Reels";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "Tidy the left menu";
 "cat.sidebar.title" = "Sidebar";
 "cat.stories.summary" = "Hide the tray, watch privately";
@@ -145,6 +147,9 @@
 
 
 "reels.hideOverlay.a11y" = "Hide Reel overlay";
+"reels.pip.a11y" = "Picture in Picture";
+"reels.pip.noVideo" = "Start the Reel playing, then tap again.";
+"reels.pip.unsupported" = "Picture in Picture isn’t supported on this device.";
 
 
 "reset.confirm" = "Reset";
@@ -183,6 +188,8 @@
 "row.downloadquality.title" = "Ask for Quality";
 "row.downloadreels.desc" = "Show the download button while viewing Reels.";
 "row.downloadreels.title" = "Download Reels";
+"row.reelspip.desc" = "Show a Picture in Picture button on Reels, so the video keeps playing in a floating window.";
+"row.reelspip.title" = "Enable Picture In Picture";
 "row.downloadstories.desc" = "Show the download button while viewing Stories.";
 "row.downloadstories.title" = "Download Stories";
 "row.feedlike.desc" = "Asks before sending a like on feed posts and Reels.";

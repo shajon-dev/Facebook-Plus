@@ -45,6 +45,7 @@ NSString *const FBPKeyReelsDownloaderEnabled = @"reelsDownloaderEnabled";
 NSString *const FBPKeyStoryDownloaderEnabled = @"storyDownloaderEnabled";
 NSString *const FBPKeyDownloadQualityPicker = @"downloadQualityPicker";
 NSString *const FBPKeyReelsHideOverlay = @"reelsHideOverlay";
+NSString *const FBPKeyReelsPiPEnabled = @"reelsPiPEnabled";
 NSString *const FBPKeyAnonymousStories = @"anonymousStories";
 NSString *const FBPKeyNoCommentEmojiBar = @"noCommentEmojiBar";
 NSString *const FBPKeyAllComments = @"allComments";
