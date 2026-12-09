@@ -317,6 +317,16 @@ static BOOL FBPShouldFilterModel(id model) {
         if ([className containsString:@"PagesYouMayLike"]) return YES;
     }
 
+    // "People you may know" also arrives with no category token at all, so the
+    // bucket map above never sees it and the card came back. Matched on
+    // "PeopleYouMayKnowFeedUnit" rather than a bare "PeopleYouMayKnow", which
+    // would also take the dedicated People You May Know screen away from
+    // someone who went looking for it.
+    if (FBPEnabled(FBPKeyNoPYMK)) {
+        NSString *className = NSStringFromClass([model class]);
+        if ([className containsString:@"PeopleYouMayKnowFeedUnit"]) return YES;
+    }
+
     // Survey cards that arrive as a unit of their own. These two infixes, not a
     // bare "Survey", which would also catch the action-link and payload objects
     // a host post may dereference. The inline card is in FBPFeedSurveyHooks.xm.
