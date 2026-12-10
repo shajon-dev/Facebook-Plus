@@ -94,28 +94,30 @@ static id fbpIvarValue(id object, const char *name) {
 }
 
 
-/// Asks the notifications list to reload from the network.
+/// Reads what the notifications list holds when a push wakes the app.
 ///
-/// A contentless push wakes the app but nothing asks the list for anything, so
-/// the load carrying the text never happens. This walks the route Facebook's
-/// own in-app beeper walks, service to sync manager to loader, and asks the
-/// loader to refresh; FBPLocalNotify's listener then reads the rows it brought
-/// in. The loader is reached by its declared ivar name, never an offset.
-static void fbpRequestNotificationListRefresh(void) {
+/// It used to ask the list to reload, and that was a mistake with a cost. A
+/// background load answered with no nodes every single time it was measured,
+/// and Facebook's own handler replaces the whole response with what came back,
+/// nil nodes becoming an empty array. So the ask did not add the new
+/// notification: it threw away the ones the user already had. On the phone
+/// that read as "Notifications aren't available at this moment" on opening the
+/// tab, until the page's own load refilled it.
+///
+/// Nothing is asked for now; the count stays, since it is what the remaining
+/// question turns on: does a woken process still hold the rows it had?
+static void fbpReadNotificationListOnPush(void) {
 	// Background only, and Inactive counts as in front: a cold launch is
-	// Inactive, not Active. In the foreground the page loads the list itself
-	// and nothing would be posted, so putting the notifications stack on the
-	// network there only costs the launch its feed.
+	// Inactive, not Active.
 	UIApplicationState state = UIApplication.sharedApplication.applicationState;
 	if (state != UIApplicationStateBackground) {
-		FBPDiagLog(@"list refresh: app is not in the background (state=%ld), "
-		           @"leaving the list alone", (long)state);
+		FBPDiagLog(@"list read: app is not in the background (state=%ld)", (long)state);
 		return;
 	}
 
 	id session = gSession;
 	if (!fbpSessionIsUsable(session)) {
-		FBPDiag(@"notify", @"list refresh: no usable session yet");
+		FBPDiag(@"notify", @"list read: no usable session yet");
 		return;
 	}
 
@@ -128,8 +130,8 @@ static void fbpRequestNotificationListRefresh(void) {
 			dlsym(RTLD_DEFAULT, "FBNotificationsSyncManagerForNotificationsService");
 	});
 	if (!serviceWithSession || !managerForService) {
-		if (fbpNotifySeenOnceHere(@"list-refresh-exports")) {
-			FBPDiagFail(@"notify", @"list refresh: FBSharedFramework entry points not found");
+		if (fbpNotifySeenOnceHere(@"list-read-exports")) {
+			FBPDiagFail(@"notify", @"list read: FBSharedFramework entry points not found");
 		}
 		return;
 	}
@@ -138,21 +140,11 @@ static void fbpRequestNotificationListRefresh(void) {
 		id service = serviceWithSession(session);
 		id manager = service ? managerForService(service) : nil;
 		id loader = manager ? [manager valueForKey:@"_notificationsDataLoader"] : nil;
-		SEL refresh = @selector(refreshWithReason:loadSize:shouldClearCache:);
-		if (![loader respondsToSelector:refresh]) {
-			FBPDiagFail(@"notify", @"list refresh: %@ cannot refresh",
-			            loader ? NSStringFromClass([loader class]) : @"(no loader)");
-			return;
-		}
-		// Ten rows is the page size Facebook's own query asks for, and the
-		// cache is left alone: this is meant to add what is new, not to
-		// discard what the user already has.
-		((void (*)(id, SEL, long long, unsigned long long, BOOL))objc_msgSend)(
-			loader, refresh, 0, 10, NO);
-		FBPDiag(@"notify", @"list refresh: asked %@ for a reload",
-		        NSStringFromClass([loader class]));
+		NSArray *rows = ((id (*)(id, SEL))objc_msgSend)(loader, @selector(notificationRows));
+		FBPDiag(@"notify", @"list read: %lu row(s) in hand when the push arrived",
+		        (unsigned long)([rows isKindOfClass:NSArray.class] ? rows.count : 0));
 	} @catch (NSException *exception) {
-		FBPDiagFail(@"notify", @"list refresh: threw %@", exception.name);
+		FBPDiagFail(@"notify", @"list read: threw %@", exception.name);
 	}
 }
 
@@ -206,9 +198,8 @@ static FBPClientSyncListener *gListener;
 
 static void fbpRunClientSync(id observer, NSString *pnid) {
 	FBPDiagLog(@"client sync: driven by us (pnid %@)", pnid ?: @"(none)");
-	// The list is where the text actually lands, and a contentless push wakes
-	// the app without anyone asking the list for anything.
-	fbpRequestNotificationListRefresh();
+	// Read only. Asking the list to reload here emptied it; see above.
+	fbpReadNotificationListOnPush();
 
 	if (!FBPEnabled(FBPKeyNotifClientSync)) {
 		FBPDiagLog(@"client sync: disabled in settings");
