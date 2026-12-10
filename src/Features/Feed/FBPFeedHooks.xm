@@ -443,25 +443,61 @@ static BOOL FBPShouldFilterModel(id model) {
 
 %end // FBPFeedLegacy
 
-// "People you may know" is now a GraphQL-generated model alloc'd by this factory
-// and populated without -initWithFBPandoTree:, so the chokepoint above never sees
-// it. Drop it here, reading only its class name — safe on a just-alloc'd object.
-%group FBPFeedFactory
+// Many feed units are now GraphQL-generated models built by the model factory's
+// -newFrom*PandoTree: rather than the model's own -initWithFBPandoTree:, so the
+// chokepoint above never saw them — People You May Know and the inline story unit
+// among them. The factory hands back a finished model, so the same filter runs
+// here. Both the init hooks above and the alloc hook below are kept as well: a
+// later build may route a unit back onto either path, and each covers one.
+static id FBPFactoryFilter(id model) {
+    return FBPShouldFilterModel(model) ? nil : model;
+}
 
-%hook FBGraphQLGeneratedTypeModelFactory
-
-- (id)allocFromTypeId:(unsigned long long)typeId {
-    id model = %orig;
-    if (model && FBPFeedFilterOn(FBPFeedFilterPYMK) &&
-        [NSStringFromClass([model class]) containsString:@"PeopleYouMayKnowFeedUnit"]) {
+// -allocFromTypeId: returns a just-alloc'd (uninitialised) object, so only its
+// class name may be read — never a getter. Narrow to the class names the filter
+// keys on, so a half-built object of any other type is never disturbed.
+static id FBPFactoryFilterAllocated(id model) {
+    if (!model) return model;
+    NSString *cn = NSStringFromClass([model class]);
+    if ((FBPFeedFilterOn(FBPFeedFilterPYMK) && [cn containsString:@"PeopleYouMayKnow"]) ||
+        (FBPFeedFilterOn(FBPFeedFilterStories) &&
+         ([cn containsString:@"SingleBucketInlineViewer"] ||
+          [cn containsString:@"StoriesSingleBucketFeedUnit"]))) {
         return nil;
     }
     return model;
 }
 
+%group FBPFeedFactory
+
+%hook FBMemModelObjectFactory
+
+- (id)newFromFBPandoTree:(void *)tree {
+    id model = %orig;
+    return FBPFactoryFilter(model);
+}
+
+- (id)newFromGSPandoTree:(void *)tree {
+    id model = %orig;
+    return FBPFactoryFilter(model);
+}
+
 %end
 
 %end // FBPFeedFactory
+
+%group FBPFeedFactoryAlloc
+
+%hook FBGraphQLGeneratedTypeModelFactory
+
+- (id)allocFromTypeId:(unsigned long long)typeId {
+    id model = %orig;
+    return FBPFactoryFilterAllocated(model);
+}
+
+%end
+
+%end // FBPFeedFactoryAlloc
 
 void FBPInitFeedHooks(void) {
     Class model = objc_getClass("FBMemModelObject");
@@ -492,9 +528,16 @@ void FBPInitFeedHooks(void) {
     }
 
     // Factory path for GraphQL-generated feed units (see FBPFeedFactory).
-    Class factory = objc_getClass("FBGraphQLGeneratedTypeModelFactory");
+    Class factory = objc_getClass("FBMemModelObjectFactory");
     if (factory &&
-        [factory instancesRespondToSelector:@selector(allocFromTypeId:)]) {
+        [factory instancesRespondToSelector:@selector(newFromFBPandoTree:)]) {
         FBP_ONCE(gFeedFactory) { %init(FBPFeedFactory); }
+    }
+
+    // Kept alongside: the raw alloc path, in case a build routes a unit back to it.
+    Class gqlFactory = objc_getClass("FBGraphQLGeneratedTypeModelFactory");
+    if (gqlFactory &&
+        [gqlFactory instancesRespondToSelector:@selector(allocFromTypeId:)]) {
+        FBP_ONCE(gFeedFactoryAlloc) { %init(FBPFeedFactoryAlloc); }
     }
 }
