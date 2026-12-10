@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "Etkinleştir";
 "alert.metaplus.message" = "Bu işlem ücretli özellikleri yalnızca önizleme amacıyla açar. Facebook sunucularıyla iletişim kuran bir işlem yaparsanız (örneğin bir hikayede elmas veya kalp ifadesi kullanmak gibi), hesabınız askıya alınabilir.";
 "alert.metaplus.title" = "Facebook Plus etkinleştirilsin mi?";
-
-
 "appicon.applied" = "%@ simgesi uygulandı";
 "appicon.default" = "Varsayılan";
 "appicon.error.failed" = "Simge değiştirilemedi.";
 "appicon.error.unsupported" = "Bu uygulama simgesini değiştirmeye izin vermiyor.";
-
-
 "cat.ads.summary" = "Reklamları, önerileri ve karmaşayı kaldır";
 "cat.ads.title" = "Reklamlar ve Akış";
 "cat.appearance.summary" = "OLED karanlık mod ve uygulama simgesi";
@@ -21,19 +17,20 @@
 "cat.general.title" = "Genel";
 "cat.logs.summary" = "Tanılama günlüğü";
 "cat.logs.title" = "Günlükler";
+"cat.notify.summary" = "Bildirimlerin neden genel geldiğine bakın";
+"cat.notify.title" = "Bildirimler";
 "cat.plus.summary" = "Ücretli abone özelliklerini önizle";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "Reels'i temizleyin ve denetleyin";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "Soldaki menüyü düzenle";
 "cat.sidebar.title" = "Yan Menü";
 "cat.stories.summary" = "Şeridi gizle, gizlice izle";
 "cat.stories.title" = "Hikâyeler";
-
-
 "common.cancel" = "İptal";
 "common.confirm" = "Onayla";
 "common.ok" = "Tamam";
-
-
+"common.unknown" = "Bilinmiyor";
 "confirm.comment.message" = "Bu yorum şimdi yayınlansın mı?";
 "confirm.comment.title" = "Yorum yayınlansın mı?";
 "confirm.comment.verb" = "Yayınla";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "Şimdi paylaşılsın mı?";
 "confirm.share.title" = "Paylaşımı onayla";
 "confirm.share.verb" = "Paylaş";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Bu video Fotoğraflar için dönüştürülemedi.\n%@";
 "download.convert.unsupported" = "Bu iPhone bu kaliteyi dönüştüremiyor. Başka birini deneyin.";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "Görüntü akışı indirilemedi.\n%@";
 "download.toast.finished" = "İndirme tamamlandı";
 "download.toast.started" = "İndiriliyor";
-
-
 "fonts.added" = "Yazı tipi eklendi";
 "fonts.applied" = "%@ yazı tipi uygulandı";
 "fonts.default" = "Varsayılan";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "Yazı Tipi Silinsin mi?";
 "fonts.deleted" = "Yazı tipi silindi";
 "fonts.importFailed" = "Yazı tipi içe aktarılamadı.";
-
-
 "footer.confirm" = "İşlem gerçekleşmeden önce bir onay çıkar. İptal onu durdurur.";
 "footer.metaplus" = "Yalnızca önizleme. Sunucu taraflı özellikler çalışmayacaktır.";
+"footer.notifyexport" = "Yukarıdakilerin tamamını, entitlement anahtarları dahil, bir JSON dosyasına yazar; böylece hata bildirimi okumaların kendisini taşır, tarifini değil.";
 "footer.plusmode" = "Doğrudan modu özellikleri anında zorlayarak açar.\nDeneme modu uygulamada aktif bir deneme süresi simüle eder.";
-
-
+"info.bundleID" = "Paket Tanımlayıcısı";
 "info.developer" = "Geliştirici";
 "info.deviceName" = "Cihaz";
 "info.fbPlusVersion" = "Facebook Plus Sürümü";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "%@ Sürümü";
 "info.telegram" = "Telegram Kanalı";
-
-
 "logs.recordedlines" = "Kaydedilen Satırlar";
-
-
 "nav.settings" = "Tweak Tercihleri";
-
-
+"notifydiag.bridge" = "Oturum Köprüsü";
+"notifydiag.bridge.absent" = "Uzantıda yok";
+"notifydiag.bridge.detail" = "Uzantı oturumu Facebook'un kendi uygulama grubundan okumaz; ikili dosyası o grubun adını hiç anmaz bile. Oturumu anahtar zincirinden okur ve yeniden imzalamanın koruduğu tek şey anahtar zinciri grubudur: takım öneki yeniden yazılır, ad olduğu gibi kalır. Yeniden imzalanmış bir yapının ihtiyacı, uzantının içinde onu bu imzanın gerçekten aldığı gruba yönlendiren küçük bir kitaplıktır. O kitaplık derleme sırasında uzantının içine konur ve burada aranan şey odur.";
+"notifydiag.bridge.installed" = "Uzantıya kurulu";
+"notifydiag.bridge.native" = "Facebook'un kendi entitlement'ları";
+"notifydiag.checking" = "Bakılıyor…";
+"notifydiag.ent.communication" = "İletişim Bildirimleri";
+"notifydiag.ent.filtering" = "Servis Uzantısı Filtrelemesi";
+"notifydiag.ent.granted" = "Verildi";
+"notifydiag.ent.missing" = "Yok";
+"notifydiag.ent.notResigned" = "Yeniden imzalanmış yapıda değil";
+"notifydiag.ent.push" = "Anlık Bildirimler";
+"notifydiag.ent.timeSensitive" = "Zamana Duyarlı Bildirimler";
+"notifydiag.ent.unknown" = "Okunamıyor";
+"notifydiag.entitlements" = "Bildirim Entitlement'ları";
+"notifydiag.entitlements.count" = "%lu izinden %lu tanesi verildi";
+"notifydiag.entitlements.detail" = "Facebook'un bildirim yolu dört izin ister ve yapının imzalandığı sertifika bunlardan kaçını alacağını belirler. İlk üçü bu uygulamanın kendi imzasından okunur. Dördüncüsü uzantının imzasından okunur ve yeniden imzalanmış hiçbir yapının taşıyamadığı tek izin odur: Apple onu paket tanımlayıcısı başına verir, dolayısıyla üçüncü taraf bir sertifika onu asla taşımaz. O izin, uzantının bir bildirimi bastırıp bastıramayacağını belirler, yeniden yazıp yazamayacağını değil — yani yokluğu tek başına bildirimleri genel bırakmaz.";
+"notifydiag.extension" = "Servis Uzantısı";
+"notifydiag.extension.appStore" = "Var, App Store kopyası";
+"notifydiag.extension.decrypted" = "Var, şifresi çözülmüş";
+"notifydiag.extension.detail" = "Facebook bildirimlerin çoğunu içinde metin olmadan gönderir ve uygulamanın içindeki küçük bir uzantı her birini okuduğunuz cümleye dönüştürür. O uzantı olmadan yeniden paketlenmiş bir yapıda, ya da kopyası hâlâ şifreli olan bir yapıda, dönüştürmeyi yapacak bir şey yoktur ve her bildirim sunucunun gönderdiği yer tutucu metinle kalır.";
+"notifydiag.extension.encrypted" = "Hâlâ şifreli";
+"notifydiag.extension.missing" = "Bu yapıda yok";
+"notifydiag.extension.unreadable" = "Okunamıyor";
+"notifydiag.keychain" = "Anahtar Zinciri Paylaşımı";
+"notifydiag.keychain.detail" = "Uygulama grubunun yanında uzantı, kimlik bilgilerini paylaşılan bir anahtar zinciri grubundan okur. Bu, yeniden imzalamadan sağ çıkar: önündeki takım öneki yeniden yazılır ama ad korunur ve uygulama ile uzantısı birlikte yeniden imzalanır. Eşleşmesi gereken addır, dolayısıyla önekin kime ait olduğu burada önemli değildir.";
+"notifydiag.keychain.none" = "Anahtar zinciri grubu yok";
+"notifydiag.out.bridgeMissing" = "Bu yapı yeniden imzalanmış ve uzantıda köprü yok, bu yüzden oturumu bu imzanın hiç almadığı bir grubun altında arıyor ve hiçbir şey bulamıyor. Bu projenin ürettiği bir yapıyı yeniden kurmak köprüyü geri getirir.";
+"notifydiag.out.bridgeNative" = "Bu kurulum Facebook'un kendi entitlement'larını korumuş, dolayısıyla uzantı gerçek grupları zaten elinde tutuyor ve oturumu doğrudan okuyor. Köprülenecek bir şey yok.";
+"notifydiag.out.bridgeOk" = "Köprü uzantının içinde, dolayısıyla oturumu bu imzanın elinde tuttuğu anahtar zinciri grubundan okuyor.";
+"notifydiag.out.checking" = "iOS henüz yanıt vermedi. Bu sayfadan çıkıp biraz sonra dönün.";
+"notifydiag.out.denied" = "Şu anda bu yapı hiçbir şey gösteremiyor. iOS Ayarlar uygulamasını açın, Bildirimler'e gidin, Facebook'u bulun ve izin verin. Buradan yapılamaz.";
+"notifydiag.out.entMissing" = "Hâlâ eksik: %@.";
+"notifydiag.out.entOk" = "Bu yapıda dördü de verilmiş.";
+"notifydiag.out.extAppStore" = "Uzantı burada ve şifreli; bir App Store kopyası böyle görünür, iOS yüklerken şifresini çözer. Bu yalnızca yeniden paketlenmiş bir yapıda önemlidir, çünkü onu açacak bir bileti yoktur.";
+"notifydiag.out.extEncrypted" = "Uzantı burada ama ikili dosyası hâlâ şifreli, bu yüzden iOS onu çalıştıramıyor ve her bildirim sunucunun gönderdiği metinle kalıyor. Bunu düzelten şey uygulamanın şifresi çözülmüş bir kopyasıdır, bir ayar değil.";
+"notifydiag.out.extMissing" = "Bu yapıda servis uzantısı yok, dolayısıyla bir bildirimi yeniden yazacak hiçbir şey yok. Uygulama yeniden paketlenirken düşmüş; gerçek metni yalnızca onu koruyan bir yapı gösterir.";
+"notifydiag.out.extOk" = "Uzantı burada ve çalıştırılabilir.";
+"notifydiag.out.extUnreadable" = "İkili dosyası okunamadı, dolayısıyla çalışıp çalışmayacağı bilinmiyor. Bu genellikle bir sandbox kısıtlamasıdır, bozuk bir yapı değil.";
+"notifydiag.out.keychainMismatch" = "Bu yapıda %@ var, uygulama ise %@ bekliyor. Uzantı getirdiği şeyin kilidini açamıyor, bu yüzden aldığı bir bildirim bile metinsiz gelebilir.";
+"notifydiag.out.keychainNone" = "Burada hiçbir şey bir anahtar zinciri grubunu adlandırmıyor: ya bu yapı hiç grup olmadan imzalandı ya da uygulama hangisini kullandığını söylemiyor. Uzantının oturumu okuyabileceği paylaşılan bir yer yok, bu yüzden aldığı bir bildirim bile metinsiz gelebilir.";
+"notifydiag.out.keychainOk" = "%@, uygulamanın beklediğiyle (%@) eşleşiyor, dolayısıyla uzantı ihtiyacı olanı okuyabiliyor.";
+"notifydiag.out.keychainWildcard" = "%@ bir joker: bu takımın altındaki her anahtar zinciri grubunu, uygulamanın beklediği (%@) dahil, kapsıyor. Bu, onu adıyla anmak kadar iyidir.";
+"notifydiag.out.noAlerts" = "İzin verilmiş ama uyarılar kapalı, bu yüzden bildirimler ekranda görünmeden geliyor. iOS Ayarlar uygulamasında Bildirimler altında Facebook için uyarıları yeniden açın.";
+"notifydiag.out.notAsked" = "Facebook henüz izin istemedi. Bir dahaki sefere ihtiyaç duyduğunda isteyecek ya da iOS Ayarlar uygulamasında Bildirimler altından siz verebilirsiniz.";
+"notifydiag.out.permissionOk" = "Değiştirilecek bir şey yok: iOS bu yapının bildirim göstermesine izin veriyor.";
+"notifydiag.out.pushMissing" = "Bu yapı anlık bildirim entitlement'ı taşımıyor, bu yüzden Apple ona en baştan hiçbir bildirim iletmiyor. Bunu imzalandığı sertifika belirler.";
+"notifydiag.out.pushOk" = "%@ anlık bildirim ortamı için imzalanmış.";
+"notifydiag.out.quiet" = "Geçici izin sessizce bildirim merkezine iletir, kilit ekranına asla. Gelen bir bildirimden ya da iOS Ayarlar uygulamasından düzgünce izin vermek bunu kaldırır.";
+"notifydiag.out.signDevelopment" = "Development imzası, cihaz jetonunun Apple'ın sandbox ağ geçidine ait olduğu anlamına gelir; oysa Facebook'un sunucuları production'a gönderir. İkisi hiç buluşmaz, dolayısıyla hiçbir bildirim gelmez. Bunun için distribution sertifikası gerekir.";
+"notifydiag.out.signDistribution" = "Distribution ile imzalanmış, production anlık bildiriminin gerektirdiği budur.";
+"notifydiag.out.signUnsigned" = "Bu imzada anlık bildirim entitlement'ı bulunamadı, dolayısıyla Apple bu yapıya hiçbir şey iletmiyor.";
+"notifydiag.permission" = "Bildirim İzni";
+"notifydiag.permission.allowed" = "İzin verildi";
+"notifydiag.permission.denied" = "Ayarlar'da kapalı";
+"notifydiag.permission.detail" = "Facebook'un herhangi bir şey gösterip gösteremeyeceğine iOS karar verir. İzin reddedildiyse ya da uyarılar sonradan kapatıldıysa bu sayfadaki başka hiçbir şeyin önemi yoktur: bildirim, Facebook onu görmeden atılır. Bu, iOS Ayarlar uygulamasında Bildirimler altından değiştirilir, buradan değil.";
+"notifydiag.permission.noAlerts" = "İzinli, uyarılar kapalı";
+"notifydiag.permission.notAsked" = "Henüz istenmedi";
+"notifydiag.permission.quiet" = "Yalnızca sessiz iletim";
+"notifydiag.push" = "Anlık Bildirim Entitlement'ı";
+"notifydiag.push.detail" = "Bu yapının imzalandığı sertifikanın anlık bildirim izni taşıması gerekir, yoksa Apple bildirimi en baştan iletmez. Development da production da geçerlidir; hangisinin görüneceği imzalamada kullanılan sertifikaya bağlıdır ve bunun için biri diğerinden daha iyi değildir.";
+"notifydiag.push.missing" = "Anlık bildirim için imzalanmamış";
+"notifydiag.signing" = "İmzalama Sertifikası";
+"notifydiag.signing.detail" = "Development sertifikası bu cihazı Apple'ın sandbox anlık bildirim ağ geçidine kaydeder; oysa Facebook'un sunucuları production'a gönderir. İkisi hiç buluşmaz, dolayısıyla development ile imzalanmış bir yapı, bu sayfadaki her şey ne kadar sağlıklı görünürse görünsün hiç bildirim almaz. Production anlık bildirimi distribution sertifikası taşır. Bu, imzadan okunur; yapının nasıl üretildiğinden değil.";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "Anlık bildirim için imzalanmamış";
+"notifydiag.summary.chat" = "Messenger sohbetleri istisnadır ve genel kalır: metinleri uzantının içinde, yalnızca Facebook'un kendi entitlement'larının açabildiği bir kapsayıcıdan çözülür.";
+"notifydiag.summary.failed" = "Hazır değil: %@. Bu düzeltilene kadar bildirimler sunucunun gönderdiği yer tutucu metinle gelir.";
+"notifydiag.summary.ok" = "Ayrıntılı bildirim yolunun ihtiyaç duyduğu her şey bu yapıda yerinde.";
+"notifydiag.summary.separator" = ", ";
+"notifydiag.summary.unknown" = "Okunabilen her şey yerinde. Buradan okunamayan: %@.";
 "reels.hideOverlay.a11y" = "Reel yer paylaşımını gizle";
-
-
+"reels.pip.a11y" = "Pencere İçinde Pencere";
+"reels.pip.noVideo" = "Reel'i oynatın, sonra yeniden dokunun.";
+"reels.pip.unsupported" = "Bu cihazda Pencere İçinde Pencere desteklenmiyor.";
 "reset.confirm" = "Sıfırla";
 "reset.message" = "Her seçenek varsayılanına döner. Bu işlem geri alınamaz.";
 "reset.title" = "Tüm Ayarları Sıfırla";
-
-
 "row.allcomments.desc" = "Bir gönderinin yorumlarını “En alakalı” yerine “Tüm yorumlar” ile açar, hiçbiri filtrelenmez.";
 "row.allcomments.title" = "Varsayılan olarak tüm yorumları göster";
 "row.anonstories.desc" = "Okundu bilgisi göndermeden hikâyeleri izle.";
 "row.anonstories.title" = "Hikâyeleri Anonim İzle";
 "row.appicon.desc" = "Alternatif bir uygulama simgesi seç.";
 "row.appicon.title" = "Uygulama Simgesi";
+"row.audiofocus.desc" = "Akışta kendiliğinden oynayan videolar sessiz kalır, böylece müzik ya da podcast devam eder; bir videoya, Reel'e veya hikâyeye bilerek dokunmak sesi oraya taşır.";
+"row.audiofocus.title" = "Diğer Uygulamaların Sesini Koru";
 "row.autoclear.title" = "Açılışta Önbelleği Temizle";
 "row.cacheschedule.12h" = "12 saat";
 "row.cacheschedule.24h" = "24 saat";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "Günlükleri Temizle";
 "row.logexport.desc" = "Tanılama günlüğünü metin dosyası olarak paylaşın.";
 "row.logexport.title" = "Günlükleri Dışa Aktar";
+"row.logfeedunits.desc" = "Her akış birimini oluşturulurken adlandır. Uygulamayı çok yavaşlatır";
+"row.logfeedunits.title" = "Akış Birimlerini Kaydet";
+"row.logkeychain.desc" = "Uygulamanın yaptığı her anahtar zinciri çağrısını kaydet. Uygulamayı çok yavaşlatır";
+"row.logkeychain.title" = "Anahtar Zinciri Çağrılarını Kaydet";
 "row.logskeep.desc" = "Uygulama yeniden başlatıldığında tanılama günlüğünü saklayın.";
 "row.logskeep.title" = "Yeniden Başlatmada Günlükleri Koru";
 "row.metaplus.desc" = "Tüm ücretli özellikleri abone olmadan önizle.";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "Anketleri Kaldır";
 "row.nothreads.desc" = "Threads tanıtım kartını gizler.";
 "row.nothreads.title" = "Threads Tanıtımını Kaldır";
+"row.notifnewest.desc" = "Her grubu geliş zamanına göre sırala";
+"row.notifnewest.title" = "Önce En Yeniler";
+"row.notifunfold.desc" = "Önceki bildirimler satırı olmadan hepsini göster";
+"row.notifunfold.title" = "Tam Bildirim Listesi";
+"row.notifyexport.desc" = "Bu sonuçları JSON dosyası olarak kaydet";
+"row.notifyexport.title" = "Raporu Dışa Aktar";
 "row.oled.desc" = "Tüm uygulamayı gerçek siyaha çevirir.";
 "row.oled.title" = "OLED Karanlık Mod";
 "row.oleddividers.desc" = "OLED modunda gönderiler arasındaki ince çizgileri korur. Tamamen siyah bir akış için kapatın.";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "Doğrudan hook";
 "row.plusmode.title" = "Kilit Açma Yöntemi";
 "row.plusmode.trial" = "Deneme";
+"row.reelscinema.desc" = "Reels izlerken sekme çubuğunu gizler ve videoyu boşalan alana doğru büyütür.";
+"row.reelscinema.title" = "Tam Ekran Reels";
+"row.reelspip.desc" = "Reels'te Pencere İçinde Pencere düğmesi gösterir, böylece video yüzen bir pencerede oynamaya devam eder.";
+"row.reelspip.title" = "Pencere İçinde Pencereyi Aç";
 "row.reset.title" = "Tüm Ayarları Sıfırla";
 "row.suspend.desc" = "Facebook’u zorla kapatır; değişiklikleri uygulamak için yeniden açın.";
 "row.suspend.title" = "Uygulamayı Kapat";
 "row.welcome.title" = "Karşılama Ekranını Göster";
-
-
 "save.photos.denied" = "Facebook Plus’ın Fotoğraflar’a ekleme izni gerekiyor. Ayarlar’dan açın.";
-
-
 "search.empty" = "Eşleşen bir şey yok.";
 "search.placeholder" = "Ayarlarda ara";
-
-
 "toast.cacheCleared" = "Önbellek temizlendi";
 "toast.logCleared" = "Günlükler temizlendi.";
 "toast.logEmpty" = "Henüz kayıtlı günlük yok.";
+"toast.notifyExportFailed" = "Rapor yazılamadı";
 "toast.settingsReset" = "Ayarlar sıfırlandı";
-
-
 "update.failed" = "Güncellemeler denetlenemedi.";
 "update.github" = "GitHub'dan indir";
 "update.later" = "Sonra";
@@ -273,8 +338,6 @@
 "update.title" = "Güncelleme mevcut";
 "update.uptodate" = "En son sürümü kullanıyorsun.";
 "update.whatsnew" = "Yenilikler";
-
-
 "vp9.error.badArguments" = "Video veya kayıt konumu eksikti.";
 "vp9.error.cancelled" = "Dönüştürme iptal edildi.";
 "vp9.error.encoder" = "Bu iPhone bu kodlayıcı ayarlarını kabul etmedi.";

@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "Activer";
 "alert.metaplus.message" = "Cette option débloque les fonctions payantes pour un aperçu uniquement. Si vous effectuez une action transmise aux serveurs de Facebook (comme une réaction diamant ou cœur sur une story), votre compte peut être suspendu.";
 "alert.metaplus.title" = "Activer Facebook Plus ?";
-
-
 "appicon.applied" = "Icône %@ appliquée";
 "appicon.default" = "Défaut";
 "appicon.error.failed" = "Impossible de changer l’icône.";
 "appicon.error.unsupported" = "Cette app n’autorise pas le changement d’icône.";
-
-
 "cat.ads.summary" = "Supprimer pubs, recommandations et fouillis";
 "cat.ads.title" = "Publicités et fil";
 "cat.appearance.summary" = "Mode sombre OLED et icône de l’app";
@@ -21,19 +17,20 @@
 "cat.general.title" = "Général";
 "cat.logs.summary" = "Journal de diagnostic";
 "cat.logs.title" = "Journaux";
+"cat.notify.summary" = "Voir pourquoi les notifications arrivent génériques";
+"cat.notify.title" = "Notifications";
 "cat.plus.summary" = "Aperçu des fonctions payantes d'abonné";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "Nettoyer et contrôler les Reels";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "Ranger le menu de gauche";
 "cat.sidebar.title" = "Menu latéral";
 "cat.stories.summary" = "Masquer le bandeau, regarder en privé";
 "cat.stories.title" = "Stories";
-
-
 "common.cancel" = "Annuler";
 "common.confirm" = "Confirmer";
 "common.ok" = "OK";
-
-
+"common.unknown" = "Inconnu";
 "confirm.comment.message" = "Publier ce commentaire maintenant ?";
 "confirm.comment.title" = "Publier le commentaire ?";
 "confirm.comment.verb" = "Publier";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "Partager maintenant ?";
 "confirm.share.title" = "Confirmer le partage";
 "confirm.share.verb" = "Partager";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Impossible de convertir cette vidéo pour Photos.\n%@";
 "download.convert.unsupported" = "Cet iPhone ne peut pas convertir cette qualité. Essayez-en une autre.";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "Le flux vidéo n’a pas été téléchargé.\n%@";
 "download.toast.finished" = "Téléchargement terminé";
 "download.toast.started" = "Téléchargement";
-
-
 "fonts.added" = "Police ajoutée";
 "fonts.applied" = "Police %@ appliquée";
 "fonts.default" = "Défaut";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "Supprimer la police ?";
 "fonts.deleted" = "Police supprimée";
 "fonts.importFailed" = "Impossible d’importer la police.";
-
-
 "footer.confirm" = "Une demande apparaît avant que l’action ne s’exécute. Annuler l’arrête.";
 "footer.metaplus" = "Aperçu uniquement. Les fonctionnalités dépendant des serveurs ne fonctionneront pas.";
+"footer.notifyexport" = "Écrit tout ce qui précède dans un fichier JSON, clés d'entitlement comprises, pour qu'un rapport de bug porte les relevés eux-mêmes plutôt qu'une description.";
 "footer.plusmode" = "Direct active directement les fonctionnalités.\nEssai simule une période d'essai active dans l'application.";
-
-
+"info.bundleID" = "Identifiant de l'app";
 "info.developer" = "Développeur";
 "info.deviceName" = "Appareil";
 "info.fbPlusVersion" = "Version de Facebook Plus";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "Version d'%@";
 "info.telegram" = "Chaîne Telegram";
-
-
 "logs.recordedlines" = "Lignes enregistrées";
-
-
 "nav.settings" = "Préférences du tweak";
-
-
+"notifydiag.bridge" = "Pont de session";
+"notifydiag.bridge.absent" = "Absent de l'extension";
+"notifydiag.bridge.detail" = "L'extension ne lit pas la session dans le groupe d'apps de Facebook ; son binaire ne nomme même jamais ce groupe. Elle la lit dans le trousseau, et un groupe de trousseau est la seule chose qu'une resignature conserve : le préfixe d'équipe est réécrit, le nom reste. Ce qu'il faut donc à une version resignée, c'est une petite bibliothèque dans l'extension qui la dirige vers le groupe que cette signature a réellement obtenu. Cette bibliothèque est placée dans l'extension à la compilation, et c'est elle qui est vérifiée ici.";
+"notifydiag.bridge.installed" = "Installé dans l'extension";
+"notifydiag.bridge.native" = "Entitlements propres à Facebook";
+"notifydiag.checking" = "Vérification…";
+"notifydiag.ent.communication" = "Notifications de communication";
+"notifydiag.ent.filtering" = "Filtrage par l'extension";
+"notifydiag.ent.granted" = "Accordé";
+"notifydiag.ent.missing" = "Absent";
+"notifydiag.ent.notResigned" = "Pas sur une version resignée";
+"notifydiag.ent.push" = "Notifications push";
+"notifydiag.ent.timeSensitive" = "Notifications urgentes";
+"notifydiag.ent.unknown" = "Illisible";
+"notifydiag.entitlements" = "Entitlements de notification";
+"notifydiag.entitlements.count" = "%lu sur %lu accordés";
+"notifydiag.entitlements.detail" = "Le chemin des notifications de Facebook demande quatre autorisations, et le certificat avec lequel une version est signée décide combien elle en obtient. Les trois premières sont lues dans la signature de cette app. La quatrième est lue dans celle de l'extension, et c'est la seule qu'aucune version resignée ne peut détenir : Apple l'accorde par identifiant d'app, un certificat tiers ne la porte donc jamais. Celle-là décide si l'extension peut supprimer une notification, pas si elle peut la réécrire : son absence ne laisse donc pas, à elle seule, les notifications génériques.";
+"notifydiag.extension" = "Extension de service";
+"notifydiag.extension.appStore" = "Présente, copie App Store";
+"notifydiag.extension.decrypted" = "Présente, déchiffrée";
+"notifydiag.extension.detail" = "Facebook envoie la plupart des notifications sans texte et laisse une petite extension dans l'app réécrire chacune dans la phrase que vous lisez. Une version reconditionnée sans cette extension, ou qui en porte une copie encore chiffrée, n'a rien pour faire la réécriture, et chaque notification garde le texte générique envoyé par le serveur.";
+"notifydiag.extension.encrypted" = "Encore chiffrée";
+"notifydiag.extension.missing" = "Absente de cette version";
+"notifydiag.extension.unreadable" = "Illisible";
+"notifydiag.keychain" = "Partage de trousseau";
+"notifydiag.keychain.detail" = "À côté du groupe d'apps, l'extension lit des identifiants dans un groupe de trousseau partagé. Celui-ci survit bien à la resignature : le préfixe d'équipe qui le précède est réécrit, mais le nom est conservé, et l'app et son extension sont resignées ensemble. C'est le nom qui doit correspondre : peu importe donc ici de qui vient le préfixe.";
+"notifydiag.keychain.none" = "Aucun groupe de trousseau";
+"notifydiag.out.bridgeMissing" = "Cette version a été resignée et l'extension n'a pas de pont : elle cherche la session sous un groupe que cette signature n'a jamais reçu et ne trouve rien. Réinstaller une version produite par ce projet le remet en place.";
+"notifydiag.out.bridgeNative" = "Cette installation a gardé les entitlements propres à Facebook : l'extension détient déjà les vrais groupes et lit la session directement. Il n'y a rien à ponter.";
+"notifydiag.out.bridgeOk" = "Le pont est dans l'extension : elle lit donc la session dans le groupe de trousseau que cette signature détient.";
+"notifydiag.out.checking" = "iOS n'a pas encore répondu. Quittez cette page et revenez dans un instant.";
+"notifydiag.out.denied" = "Pour l'instant cette version ne peut rien afficher du tout. Ouvrez les Réglages iOS, allez dans Notifications, trouvez Facebook et autorisez-les. Rien ici ne peut le faire à votre place.";
+"notifydiag.out.entMissing" = "Encore en attente : %@.";
+"notifydiag.out.entOk" = "Les quatre sont accordés sur cette version.";
+"notifydiag.out.extAppStore" = "L'extension est là et chiffrée, ce à quoi ressemble une copie App Store ; iOS la déchiffre au chargement. Cela ne compte que sur une version reconditionnée, qui n'a rien pour l'ouvrir.";
+"notifydiag.out.extEncrypted" = "L'extension est là mais son binaire est encore chiffré : iOS ne peut pas l'exécuter et chaque notification garde le texte envoyé par le serveur. Ce qui corrige cela, c'est une copie déchiffrée de l'app, pas un réglage.";
+"notifydiag.out.extMissing" = "Cette version n'a pas d'extension de service : rien ne peut réécrire une notification. Elle a été perdue au reconditionnement de l'app ; seule une version qui la conserve affichera le vrai texte.";
+"notifydiag.out.extOk" = "L'extension est là et exécutable.";
+"notifydiag.out.extUnreadable" = "Son binaire n'a pas pu être lu : on ignore donc si elle fonctionnerait. C'est en général une restriction du bac à sable, pas une version cassée.";
+"notifydiag.out.keychainMismatch" = "Cette version détient %@, et l'app attend %@. L'extension ne peut pas ouvrir ce qu'elle a récupéré : une notification qu'elle reçoit peut donc quand même arriver sans son texte.";
+"notifydiag.out.keychainNone" = "Rien ici ne nomme de groupe de trousseau : soit cette version a été signée sans aucun, soit l'app ne dit pas lequel elle utilise. L'extension n'a aucun endroit partagé où lire la session : une notification qu'elle reçoit peut donc quand même arriver sans son texte.";
+"notifydiag.out.keychainOk" = "%@ correspond à ce que l'app attend (%@) : l'extension peut donc lire ce qu'il lui faut.";
+"notifydiag.out.keychainWildcard" = "%@ est un joker : il couvre tous les groupes de trousseau de cette équipe, y compris celui que l'app attend (%@). Cela revient à le nommer.";
+"notifydiag.out.noAlerts" = "L'autorisation est accordée, mais les alertes sont désactivées : les notifications arrivent donc sans apparaître à l'écran. Réactivez les alertes dans les Réglages iOS, sous Notifications, pour Facebook.";
+"notifydiag.out.notAsked" = "Facebook n'a pas encore demandé l'autorisation. Il le fera la prochaine fois qu'il en aura besoin, ou vous pouvez l'accorder dans les Réglages iOS, sous Notifications.";
+"notifydiag.out.permissionOk" = "Rien à changer : iOS laisse cette version afficher des notifications.";
+"notifydiag.out.pushMissing" = "Cette version ne porte aucun entitlement push : Apple ne lui livre donc jamais de notification, tout simplement. C'est le certificat de signature qui en décide.";
+"notifydiag.out.pushOk" = "Signée pour l'environnement push %@.";
+"notifydiag.out.quiet" = "L'autorisation provisoire livre en silence dans le centre de notifications et jamais sur l'écran verrouillé. L'autoriser pleinement depuis une notification reçue, ou dans les Réglages iOS, lève cette limite.";
+"notifydiag.out.signDevelopment" = "Une signature de développement signifie que le jeton de l'appareil appartient à la passerelle bac à sable d'Apple, alors que les serveurs de Facebook poussent vers celle de production. Les deux ne se rencontrent jamais : aucune notification n'arrive. Il faut pour cela un certificat de distribution.";
+"notifydiag.out.signDistribution" = "Signée en distribution, ce qu'exige le push de production.";
+"notifydiag.out.signUnsigned" = "Aucun entitlement push n'a été trouvé sur cette signature : Apple ne livre donc rien à cette version.";
+"notifydiag.permission" = "Autorisation des notifications";
+"notifydiag.permission.allowed" = "Autorisé";
+"notifydiag.permission.denied" = "Désactivé dans les Réglages";
+"notifydiag.permission.detail" = "iOS décide si Facebook peut afficher quoi que ce soit. Si l'autorisation a été refusée, ou si les alertes ont été désactivées ensuite, rien d'autre sur cette page n'a d'importance : la notification est écartée avant même que Facebook la voie. Cela se change dans les Réglages iOS, sous Notifications, pas ici.";
+"notifydiag.permission.noAlerts" = "Autorisé, alertes désactivées";
+"notifydiag.permission.notAsked" = "Pas encore demandé";
+"notifydiag.permission.quiet" = "Livraison silencieuse seulement";
+"notifydiag.push" = "Entitlement push";
+"notifydiag.push.detail" = "Le certificat avec lequel cette version a été signée doit porter l'autorisation push, sinon Apple ne livre tout simplement pas la notification. Développement et production comptent tous deux ; lequel apparaît dépend du certificat utilisé, et aucun n'est meilleur que l'autre pour cela.";
+"notifydiag.push.missing" = "Non signée pour le push";
+"notifydiag.signing" = "Certificat de signature";
+"notifydiag.signing.detail" = "Un certificat de développement enregistre cet appareil auprès de la passerelle push bac à sable d'Apple, alors que les serveurs de Facebook envoient vers celle de production. Les deux ne se rencontrent jamais : une version signée en développement ne reçoit donc aucune notification, aussi saine que paraisse le reste de cette page. C'est un certificat de distribution qui porte le push de production. Cela se lit dans la signature, pas dans la façon dont la version a été produite.";
+"notifydiag.signing.development" = "Développement";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "Non signée pour le push";
+"notifydiag.summary.chat" = "Les conversations Messenger font exception et restent génériques : leur texte est déchiffré dans l'extension depuis un conteneur que seuls les entitlements propres à Facebook peuvent ouvrir.";
+"notifydiag.summary.failed" = "Pas prêt : %@. Tant que ce n'est pas corrigé, les notifications arrivent avec le texte générique envoyé par le serveur.";
+"notifydiag.summary.ok" = "Tout ce qu'exige le chemin des notifications détaillées est en place sur cette version.";
+"notifydiag.summary.separator" = ", ";
+"notifydiag.summary.unknown" = "Tout ce qui a pu être lu est en place. Illisible d'ici : %@.";
 "reels.hideOverlay.a11y" = "Masquer l’interface du Reel";
-
-
+"reels.pip.a11y" = "Image dans l'image";
+"reels.pip.noVideo" = "Lancez le Reel, puis touchez à nouveau.";
+"reels.pip.unsupported" = "L'image dans l'image n'est pas prise en charge sur cet appareil.";
 "reset.confirm" = "Réinitialiser";
 "reset.message" = "Chaque option revient à sa valeur par défaut. Action irréversible.";
 "reset.title" = "Réinitialiser tous les réglages";
-
-
 "row.allcomments.desc" = "Ouvre les commentaires d’une publication sur « Tous les commentaires » au lieu de « Plus pertinents », sans rien filtrer.";
 "row.allcomments.title" = "Afficher tous les commentaires par défaut";
 "row.anonstories.desc" = "Voir les stories sans envoyer d’accusé de lecture.";
 "row.anonstories.title" = "Voir les stories anonymement";
 "row.appicon.desc" = "Choisir une autre icône d’app.";
 "row.appicon.title" = "Icône de l’app";
+"row.audiofocus.desc" = "Les vidéos du fil qui se lancent seules restent muettes pour que la musique ou les podcasts continuent ; toucher délibérément une vidéo, un Reel ou une story y amène le son.";
+"row.audiofocus.title" = "Garder le son des autres apps";
 "row.autoclear.title" = "Vider le cache au lancement";
 "row.cacheschedule.12h" = "12 heures";
 "row.cacheschedule.24h" = "24 heures";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "Effacer les journaux";
 "row.logexport.desc" = "Partage le journal de diagnostic au format texte.";
 "row.logexport.title" = "Exporter les journaux";
+"row.logfeedunits.desc" = "Nommer chaque unité du fil à sa construction. Ralentit beaucoup l'app";
+"row.logfeedunits.title" = "Journaliser les unités du fil";
+"row.logkeychain.desc" = "Journaliser chaque appel au trousseau fait par l'app. Ralentit beaucoup l'app";
+"row.logkeychain.title" = "Journaliser les appels au trousseau";
 "row.logskeep.desc" = "Conserve le journal de diagnostic après avoir relancé l'application.";
 "row.logskeep.title" = "Conserver les journaux au redémarrage";
 "row.metaplus.desc" = "Aperçu de toutes les fonctions payantes sans abonnement.";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "Supprimer les sondages";
 "row.nothreads.desc" = "Masque la carte promotionnelle Threads.";
 "row.nothreads.title" = "Supprimer la promo Threads";
+"row.notifnewest.desc" = "Classer chaque groupe par heure d'arrivée";
+"row.notifnewest.title" = "Plus récentes d'abord";
+"row.notifunfold.desc" = "Afficher toutes les notifications, sans la ligne des précédentes";
+"row.notifunfold.title" = "Liste complète des notifications";
+"row.notifyexport.desc" = "Enregistrer ces résultats dans un fichier JSON";
+"row.notifyexport.title" = "Exporter le rapport";
 "row.oled.desc" = "Rend toute l’app vraiment noire.";
 "row.oled.title" = "Mode sombre OLED";
 "row.oleddividers.desc" = "Garde les fines lignes entre les publications en mode OLED. Désactivez pour un fil entièrement noir.";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "Hook direct";
 "row.plusmode.title" = "Méthode de déblocage";
 "row.plusmode.trial" = "Essai";
+"row.reelscinema.desc" = "Masque la barre d'onglets pendant les Reels et agrandit la vidéo dans l'espace libéré.";
+"row.reelscinema.title" = "Reels en plein écran";
+"row.reelspip.desc" = "Affiche un bouton image dans l'image sur les Reels, pour que la vidéo continue dans une fenêtre flottante.";
+"row.reelspip.title" = "Activer l'image dans l'image";
 "row.reset.title" = "Réinitialiser tous les réglages";
 "row.suspend.desc" = "Force la fermeture de Facebook ; rouvre-le pour appliquer les changements.";
 "row.suspend.title" = "Fermer l’app";
 "row.welcome.title" = "Afficher l’écran d’accueil";
-
-
 "save.photos.denied" = "Facebook Plus a besoin de l’autorisation d’ajouter à Photos. Activez-la dans Réglages.";
-
-
 "search.empty" = "Aucun résultat.";
 "search.placeholder" = "Rechercher dans les réglages";
-
-
 "toast.cacheCleared" = "Cache vidé";
 "toast.logCleared" = "Journaux effacés.";
 "toast.logEmpty" = "Aucun journal enregistré.";
+"toast.notifyExportFailed" = "Impossible d'écrire le rapport";
 "toast.settingsReset" = "Réglages réinitialisés";
-
-
 "update.failed" = "Impossible de vérifier les mises à jour.";
 "update.github" = "Télécharger depuis GitHub";
 "update.later" = "Plus tard";
@@ -273,8 +338,6 @@
 "update.title" = "Mise à jour disponible";
 "update.uptodate" = "Vous avez la dernière version.";
 "update.whatsnew" = "Nouveautés";
-
-
 "vp9.error.badArguments" = "La vidéo ou l’emplacement d’enregistrement manquait.";
 "vp9.error.cancelled" = "La conversion a été annulée.";
 "vp9.error.encoder" = "Cet iPhone n’a pas accepté ces réglages d’encodage.";

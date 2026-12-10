@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "启用";
 "alert.metaplus.message" = "此操作解锁付费功能仅供预览。如果您使用了需要连接 Facebook 服务器的功能（例如在快拍中使用钻石或爱心反应），您的帐户可能会被封禁。";
 "alert.metaplus.title" = "启用 Facebook Plus？";
-
-
 "appicon.applied" = "已应用“%@”图标";
 "appicon.default" = "默认";
 "appicon.error.failed" = "无法更改图标。";
 "appicon.error.unsupported" = "此应用不允许更改图标。";
-
-
 "cat.ads.summary" = "移除广告、推荐和杂乱内容";
 "cat.ads.title" = "广告与动态";
 "cat.appearance.summary" = "OLED 深色模式与应用图标";
@@ -21,19 +17,20 @@
 "cat.general.title" = "通用";
 "cat.logs.summary" = "诊断日志";
 "cat.logs.title" = "日志";
+"cat.notify.summary" = "查看通知为何只显示笼统内容";
+"cat.notify.title" = "通知";
 "cat.plus.summary" = "预览付费订阅功能";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "清理并掌控 Reels";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "整理左侧菜单";
 "cat.sidebar.title" = "侧边菜单";
 "cat.stories.summary" = "隐藏快拍栏，匿名查看";
 "cat.stories.title" = "快拍";
-
-
 "common.cancel" = "取消";
 "common.confirm" = "确认";
 "common.ok" = "好";
-
-
+"common.unknown" = "未知";
 "confirm.comment.message" = "现在就发布这条评论吗？";
 "confirm.comment.title" = "发表评论？";
 "confirm.comment.verb" = "发表";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "现在就分享吗？";
 "confirm.share.title" = "确认分享";
 "confirm.share.verb" = "分享";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "无法将此视频转换为“照片”可保存的格式。\n%@";
 "download.convert.unsupported" = "此 iPhone 无法转换该画质，请选择其他画质。";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "画面流未能下载。\n%@";
 "download.toast.finished" = "下载完成";
 "download.toast.started" = "正在下载";
-
-
 "fonts.added" = "已添加字体";
 "fonts.applied" = "已应用“%@”字体";
 "fonts.default" = "默认";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "删除字体？";
 "fonts.deleted" = "已删除字体";
 "fonts.importFailed" = "无法导入字体。";
-
-
 "footer.confirm" = "操作执行前会先弹出确认，点“取消”即可中止。";
 "footer.metaplus" = "仅供预览，服务端功能将无法使用。";
+"footer.notifyexport" = "把上面的一切连同 entitlement 键一起写入 JSON 文件，让错误报告带上读数本身，而不是对读数的描述。";
 "footer.plusmode" = "直接挂钩会直接强制开启功能。\n试用模式会让应用模拟处于有效试用期。";
-
-
+"info.bundleID" = "Bundle 标识符";
 "info.developer" = "开发者";
 "info.deviceName" = "设备";
 "info.fbPlusVersion" = "Facebook Plus 版本";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "%@ 版本";
 "info.telegram" = "Telegram 频道";
-
-
 "logs.recordedlines" = "已记录行数";
-
-
 "nav.settings" = "插件偏好设置";
-
-
+"notifydiag.bridge" = "会话桥";
+"notifydiag.bridge.absent" = "扩展中没有";
+"notifydiag.bridge.detail" = "扩展并不从 Facebook 自己的 App 群组读取会话，它的二进制里根本没有出现那个群组的名字。它从钥匙串读取会话，而钥匙串群组是重新签名后唯一能留下来的东西：团队前缀会被改写，名称保持不变。因此一个重新签名的版本需要的是扩展内部的一个小库，把它指向这份签名真正拿到的那个群组。那个库在构建时放进扩展，这里检查的就是它。";
+"notifydiag.bridge.installed" = "已装入扩展";
+"notifydiag.bridge.native" = "Facebook 自己的 entitlement";
+"notifydiag.checking" = "正在检查…";
+"notifydiag.ent.communication" = "通信类通知";
+"notifydiag.ent.filtering" = "服务扩展过滤";
+"notifydiag.ent.granted" = "已授予";
+"notifydiag.ent.missing" = "缺少";
+"notifydiag.ent.notResigned" = "并非重新签名的版本";
+"notifydiag.ent.push" = "推送通知";
+"notifydiag.ent.timeSensitive" = "时效性通知";
+"notifydiag.ent.unknown" = "无法读取";
+"notifydiag.entitlements" = "通知 entitlement";
+"notifydiag.entitlements.count" = "%lu 项中已授予 %lu 项";
+"notifydiag.entitlements.detail" = "Facebook 的通知路径要四项权限，而给版本签名的证书决定它能拿到几项。前三项从本应用自己的签名读取。第四项从扩展的签名读取，也是任何重新签名的版本都拿不到的一项：Apple 按 Bundle 标识符发放，第三方证书绝不会带着它。那一项决定扩展能否压下一条通知，而不是能否改写它——所以单是缺了它，并不会让通知停留在笼统内容上。";
+"notifydiag.extension" = "服务扩展";
+"notifydiag.extension.appStore" = "存在，App Store 版本";
+"notifydiag.extension.decrypted" = "存在，已解密";
+"notifydiag.extension.detail" = "Facebook 发出的大多数通知里没有文字，由应用内部一个小扩展把每一条改写成你读到的句子。重新打包时丢掉那个扩展的版本，或者带着仍处于加密状态副本的版本，就没有东西来做改写，每条通知都只会留下服务器发来的占位文字。";
+"notifydiag.extension.encrypted" = "仍处于加密状态";
+"notifydiag.extension.missing" = "此版本中没有";
+"notifydiag.extension.unreadable" = "无法读取";
+"notifydiag.keychain" = "钥匙串共享";
+"notifydiag.keychain.detail" = "除了 App 群组，扩展还从一个共享钥匙串群组读取凭据。这一个确实能熬过重新签名：前面的团队前缀会被改写，但名称保留，而且应用和它的扩展是一起重新签名的。必须对上的是名称，所以这里前缀归谁并不重要。";
+"notifydiag.keychain.none" = "没有钥匙串群组";
+"notifydiag.out.bridgeMissing" = "此版本经过重新签名，而扩展里没有桥，于是它到一个这份签名从未拿到的群组下去找会话，什么也找不到。重新安装本项目构建的版本就能把桥放回去。";
+"notifydiag.out.bridgeNative" = "此次安装保留了 Facebook 自己的 entitlement，扩展本来就持有真正的群组，可以直接读取会话。无需任何桥接。";
+"notifydiag.out.bridgeOk" = "桥就在扩展里面，因此它从这份签名持有的钥匙串群组读取会话。";
+"notifydiag.out.checking" = "iOS 还没有回应。先离开这一页，过一会儿再回来。";
+"notifydiag.out.denied" = "眼下此版本什么都显示不了。打开 iOS 的“设置”，进入“通知”，找到 Facebook 并允许。这里无法替你完成。";
+"notifydiag.out.entMissing" = "仍然欠缺：%@。";
+"notifydiag.out.entOk" = "此版本上四项都已授予。";
+"notifydiag.out.extAppStore" = "扩展在这里，并且是加密的，App Store 版本本来就是这样，iOS 在加载时会解密。只有重新打包的版本才会受影响，因为它没有可以用来打开的凭证。";
+"notifydiag.out.extEncrypted" = "扩展在这里，但它的二进制仍处于加密状态，iOS 无法运行它，每条通知都只会保留服务器发来的文字。解决这个问题的是一份已解密的应用副本，而不是某个设置。";
+"notifydiag.out.extMissing" = "此版本没有服务扩展，因此没有东西能改写通知。它在应用重新打包时被丢掉了；只有保留它的版本才会显示真正的文字。";
+"notifydiag.out.extOk" = "扩展在这里，并且可以运行。";
+"notifydiag.out.extUnreadable" = "它的二进制读不出来，因此无法确定它能否运行。这通常是沙盒限制，而不是版本损坏。";
+"notifydiag.out.keychainMismatch" = "此版本持有 %@，而应用期望的是 %@。扩展打不开它取回的东西，所以即便收到了通知，也可能仍然没有文字。";
+"notifydiag.out.keychainNone" = "这里没有任何地方点名一个钥匙串群组：要么此版本签名时就没有群组，要么应用没有说明自己用的是哪一个。扩展没有可共享的地方来读取会话，所以即便收到了通知，也可能仍然没有文字。";
+"notifydiag.out.keychainOk" = "%@ 与应用期望的（%@）一致，因此扩展能读到它需要的东西。";
+"notifydiag.out.keychainWildcard" = "%@ 是通配符：它涵盖这个团队下的每一个钥匙串群组，包括应用期望的那个（%@）。这跟直接点名一样管用。";
+"notifydiag.out.noAlerts" = "权限已授予，但横幅被关掉了，所以通知到达时不会出现在屏幕上。请到 iOS 的“设置”—“通知”里，为 Facebook 重新打开横幅。";
+"notifydiag.out.notAsked" = "Facebook 还没有请求权限。下次需要时它会请求，你也可以在 iOS 的“设置”—“通知”里授予。";
+"notifydiag.out.permissionOk" = "无需更改：iOS 允许此版本显示通知。";
+"notifydiag.out.pushMissing" = "此版本不带推送 entitlement，因此 Apple 根本不会向它投递任何通知。这是由签名所用的证书决定的。";
+"notifydiag.out.pushOk" = "已为 %@ 推送环境签名。";
+"notifydiag.out.quiet" = "临时权限只会安静地送到通知中心，绝不会上锁屏。从一条已送达的通知里，或者在 iOS 的“设置”里正式允许，就能解除这个限制。";
+"notifydiag.out.signDevelopment" = "development 签名意味着设备令牌属于 Apple 的沙盒网关，而 Facebook 的服务器推送到生产网关。两者永远不会相遇，所以根本收不到任何通知。这需要一张 distribution 证书。";
+"notifydiag.out.signDistribution" = "以 distribution 签名，生产推送要的正是这个。";
+"notifydiag.out.signUnsigned" = "这份签名上找不到任何推送 entitlement，因此 Apple 不会向此版本投递任何东西。";
+"notifydiag.permission" = "通知权限";
+"notifydiag.permission.allowed" = "已允许";
+"notifydiag.permission.denied" = "已在设置中关闭";
+"notifydiag.permission.detail" = "Facebook 能否显示任何东西由 iOS 决定。如果权限被拒绝，或者横幅后来被关掉，这一页上其他的一切都不重要：通知在 Facebook 看到之前就被丢弃了。这要在 iOS 的“设置”—“通知”里更改，而不是在这里。";
+"notifydiag.permission.noAlerts" = "已允许，横幅已关";
+"notifydiag.permission.notAsked" = "尚未请求";
+"notifydiag.permission.quiet" = "仅安静送达";
+"notifydiag.push" = "推送 entitlement";
+"notifydiag.push.detail" = "给此版本签名的证书必须带着推送权限，否则 Apple 根本不会投递通知。development 和 production 都算；出现哪一个取决于签名所用的证书，就这件事而言两者并无高下。";
+"notifydiag.push.missing" = "未为推送签名";
+"notifydiag.signing" = "签名证书";
+"notifydiag.signing.detail" = "development 证书把这台设备注册到 Apple 的沙盒推送网关，而 Facebook 的服务器发往生产网关。两者永远不会相遇，所以用 development 签名的版本根本收不到通知，无论这一页上其他部分看起来多么正常。承载生产推送的是 distribution 证书。这是从签名读出来的，而不是从版本如何构建读出来的。";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "未为推送签名";
+"notifydiag.summary.chat" = "Messenger 聊天是例外，仍然只有笼统内容：它们的文字是在扩展内部，从一个只有 Facebook 自己的 entitlement 才打得开的容器里解密出来的。";
+"notifydiag.summary.failed" = "尚未就绪：%@。在这一点修好之前，通知都会带着服务器发来的占位文字到达。";
+"notifydiag.summary.ok" = "丰富通知路径所需的一切，在此版本上都已齐备。";
+"notifydiag.summary.separator" = "、";
+"notifydiag.summary.unknown" = "凡是能读到的都已齐备。从这里读不到的：%@。";
 "reels.hideOverlay.a11y" = "隐藏 Reel 浮层";
-
-
+"reels.pip.a11y" = "画中画";
+"reels.pip.noVideo" = "先让 Reel 播放起来，再点一次。";
+"reels.pip.unsupported" = "此设备不支持画中画。";
 "reset.confirm" = "重置";
 "reset.message" = "所有选项将恢复默认值，此操作无法撤销。";
 "reset.title" = "重置所有设置";
-
-
 "row.allcomments.desc" = "打开帖子评论时使用“全部评论”而非“最相关”，不过滤任何评论。";
 "row.allcomments.title" = "默认显示全部评论";
 "row.anonstories.desc" = "查看快拍时不发送已读回执。";
 "row.anonstories.title" = "匿名查看快拍";
 "row.appicon.desc" = "选择其他应用图标。";
 "row.appicon.title" = "应用图标";
+"row.audiofocus.desc" = "动态里自动播放的视频保持静音，好让音乐或播客继续；特意点一下视频、Reel 或快拍，声音才会转过去。";
+"row.audiofocus.title" = "保留其他应用的声音";
 "row.autoclear.title" = "启动时清理缓存";
 "row.cacheschedule.12h" = "12 小时";
 "row.cacheschedule.24h" = "24 小时";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "清除日志";
 "row.logexport.desc" = "将诊断日志共享为文本文件。";
 "row.logexport.title" = "导出日志";
+"row.logfeedunits.desc" = "在每个动态单元构建时记下它的名字。会让应用慢很多";
+"row.logfeedunits.title" = "记录动态单元";
+"row.logkeychain.desc" = "记录应用发出的每一次钥匙串调用。会让应用慢很多";
+"row.logkeychain.title" = "记录钥匙串调用";
 "row.logskeep.desc" = "应用重启时保留诊断日志。";
 "row.logskeep.title" = "重启后保留日志";
 "row.metaplus.desc" = "无需订阅即可预览所有付费功能。";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "移除调查问卷";
 "row.nothreads.desc" = "隐藏 Threads 推广卡片。";
 "row.nothreads.title" = "移除 Threads 推广";
+"row.notifnewest.desc" = "按到达时间排列每一组";
+"row.notifnewest.title" = "最新在前";
+"row.notifunfold.desc" = "显示全部通知，不再有“查看以前的通知”一行";
+"row.notifunfold.title" = "完整通知列表";
+"row.notifyexport.desc" = "把这些结果存成 JSON 文件";
+"row.notifyexport.title" = "导出报告";
 "row.oled.desc" = "将整个应用变为纯黑。";
 "row.oled.title" = "OLED 深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留帖子之间的浅色分隔线。关闭则整个信息流全黑。";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "直接挂钩";
 "row.plusmode.title" = "解锁方式";
 "row.plusmode.trial" = "试用";
+"row.reelscinema.desc" = "观看 Reels 时隐藏标签栏，并把视频放大填进空出来的位置。";
+"row.reelscinema.title" = "全屏 Reels";
+"row.reelspip.desc" = "在 Reels 上显示画中画按钮，让视频在悬浮窗口里继续播放。";
+"row.reelspip.title" = "开启画中画";
 "row.reset.title" = "重置所有设置";
 "row.suspend.desc" = "强制关闭 Facebook；重新打开以应用更改。";
 "row.suspend.title" = "关闭应用";
 "row.welcome.title" = "显示欢迎界面";
-
-
 "save.photos.denied" = "Facebook Plus 需要权限才能添加到“照片”。请在“设置”中开启。";
-
-
 "search.empty" = "没有匹配的结果。";
 "search.placeholder" = "搜索设置";
-
-
 "toast.cacheCleared" = "缓存已清理";
 "toast.logCleared" = "日志已清除。";
 "toast.logEmpty" = "暂无记录的日志。";
+"toast.notifyExportFailed" = "无法写入报告";
 "toast.settingsReset" = "设置已重置";
-
-
 "update.failed" = "无法检查更新。";
 "update.github" = "从 GitHub 下载";
 "update.later" = "稍后";
@@ -273,8 +338,6 @@
 "update.title" = "有可用更新";
 "update.uptodate" = "你使用的是最新版本。";
 "update.whatsnew" = "更新内容";
-
-
 "vp9.error.badArguments" = "缺少视频或保存位置。";
 "vp9.error.cancelled" = "已取消转换。";
 "vp9.error.encoder" = "此 iPhone 不接受这些编码器设置。";

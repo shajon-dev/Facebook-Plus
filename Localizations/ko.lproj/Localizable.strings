@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "사용";
 "alert.metaplus.message" = "유료 기능을 미리보기 전용으로 잠금 해제합니다. 스토리에 다이아몬드나 하트 리액션을 보내는 등 Facebook 서버와 통신하는 기능을 사용하면 계정이 정지될 수 있습니다.";
 "alert.metaplus.title" = "Facebook Plus를 사용할까요?";
-
-
 "appicon.applied" = "%@ 아이콘 적용됨";
 "appicon.default" = "기본";
 "appicon.error.failed" = "아이콘을 변경할 수 없습니다.";
 "appicon.error.unsupported" = "이 앱은 아이콘 변경을 지원하지 않습니다.";
-
-
 "cat.ads.summary" = "광고, 추천, 잡다한 항목 제거";
 "cat.ads.title" = "광고 및 피드";
 "cat.appearance.summary" = "OLED 다크 모드와 앱 아이콘";
@@ -21,19 +17,20 @@
 "cat.general.title" = "일반";
 "cat.logs.summary" = "진단 로그";
 "cat.logs.title" = "로그";
+"cat.notify.summary" = "알림이 내용 없이 오는 이유 확인";
+"cat.notify.title" = "알림";
 "cat.plus.summary" = "유료 구독 기능 미리 보기";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "릴스 정리 및 제어";
+"cat.reels.title" = "릴스";
 "cat.sidebar.summary" = "왼쪽 메뉴 정리";
 "cat.sidebar.title" = "사이드 메뉴";
 "cat.stories.summary" = "트레이 숨기기, 익명으로 보기";
 "cat.stories.title" = "스토리";
-
-
 "common.cancel" = "취소";
 "common.confirm" = "확인";
 "common.ok" = "확인";
-
-
+"common.unknown" = "알 수 없음";
 "confirm.comment.message" = "이 댓글을 지금 게시할까요?";
 "confirm.comment.title" = "댓글을 게시할까요?";
 "confirm.comment.verb" = "게시";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "지금 공유할까요?";
 "confirm.share.title" = "공유 확인";
 "confirm.share.verb" = "공유";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "이 동영상을 사진 앱용으로 변환할 수 없습니다.\n%@";
 "download.convert.unsupported" = "이 iPhone은 이 화질을 변환할 수 없습니다. 다른 화질을 선택하세요.";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "영상 스트림을 다운로드하지 못했습니다.\n%@";
 "download.toast.finished" = "다운로드 완료";
 "download.toast.started" = "다운로드 중";
-
-
 "fonts.added" = "글꼴 추가됨";
 "fonts.applied" = "%@ 글꼴 적용됨";
 "fonts.default" = "기본";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "글꼴을 삭제할까요?";
 "fonts.deleted" = "글꼴 삭제됨";
 "fonts.importFailed" = "글꼴을 가져오지 못했습니다.";
-
-
 "footer.confirm" = "동작이 실행되기 전에 확인 창이 표시됩니다. 취소하면 중단됩니다.";
 "footer.metaplus" = "미리보기 전용입니다. 서버 측 기능은 작동하지 않습니다.";
+"footer.notifyexport" = "위의 모든 내용을 entitlement 키까지 포함해 JSON 파일로 기록합니다. 버그 신고에 설명 대신 실제 판독값을 그대로 담을 수 있습니다.";
 "footer.plusmode" = "다이렉트는 기능을 즉시 강제로 활성화합니다.\n체험판은 앱에서 활성 체험판 상태를 시뮬레이션합니다.";
-
-
+"info.bundleID" = "번들 식별자";
 "info.developer" = "개발자";
 "info.deviceName" = "기기";
 "info.fbPlusVersion" = "Facebook Plus 버전";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "%@ 버전";
 "info.telegram" = "Telegram 채널";
-
-
 "logs.recordedlines" = "기록된 줄 수";
-
-
 "nav.settings" = "트윅 환경설정";
-
-
+"notifydiag.bridge" = "세션 브리지";
+"notifydiag.bridge.absent" = "확장에 없음";
+"notifydiag.bridge.detail" = "확장은 Facebook 자체 앱 그룹에서 세션을 읽지 않습니다. 바이너리에 그 그룹 이름조차 나오지 않습니다. 세션은 키체인에서 읽으며, 재서명을 견디는 유일한 것이 키체인 그룹입니다. 팀 접두사는 바뀌지만 이름은 그대로 남습니다. 그래서 재서명된 빌드에 필요한 것은, 이 서명이 실제로 받은 그룹을 가리켜 주는 작은 라이브러리를 확장 안에 두는 일입니다. 그 라이브러리는 빌드 과정에서 확장 안에 들어가며, 여기서 확인하는 것이 바로 그것입니다.";
+"notifydiag.bridge.installed" = "확장에 설치됨";
+"notifydiag.bridge.native" = "Facebook 자체 entitlement";
+"notifydiag.checking" = "확인 중…";
+"notifydiag.ent.communication" = "커뮤니케이션 알림";
+"notifydiag.ent.filtering" = "서비스 확장 필터링";
+"notifydiag.ent.granted" = "부여됨";
+"notifydiag.ent.missing" = "없음";
+"notifydiag.ent.notResigned" = "재서명된 빌드가 아님";
+"notifydiag.ent.push" = "푸시 알림";
+"notifydiag.ent.timeSensitive" = "시간 민감 알림";
+"notifydiag.ent.unknown" = "읽을 수 없음";
+"notifydiag.entitlements" = "알림 entitlement";
+"notifydiag.entitlements.count" = "%lu개 중 %lu개 부여됨";
+"notifydiag.entitlements.detail" = "Facebook의 알림 경로는 네 가지 권한을 요구하며, 빌드에 서명한 인증서가 그중 몇 개를 받을지 정합니다. 앞의 세 개는 이 앱 자체 서명에서 읽습니다. 네 번째는 확장의 서명에서 읽으며, 재서명된 빌드가 결코 가질 수 없는 유일한 권한입니다. Apple이 번들 식별자 단위로 부여하므로 제삼자 인증서는 절대 이를 지니지 못합니다. 이 권한은 확장이 알림을 억제할 수 있는지를 정하는 것이지 다시 쓸 수 있는지를 정하는 것이 아니므로, 없다는 사실만으로 알림이 내용 없이 남는 것은 아닙니다.";
+"notifydiag.extension" = "서비스 확장";
+"notifydiag.extension.appStore" = "있음, App Store 사본";
+"notifydiag.extension.decrypted" = "있음, 복호화됨";
+"notifydiag.extension.detail" = "Facebook은 대부분의 알림을 본문 없이 보내고, 앱 안의 작은 확장이 각각을 여러분이 읽는 문장으로 다시 씁니다. 그 확장 없이 다시 포장된 빌드나, 아직 암호화된 사본을 지닌 빌드에는 다시 쓸 수단이 없어, 모든 알림이 서버가 보낸 자리표시 문구 그대로 남습니다.";
+"notifydiag.extension.encrypted" = "아직 암호화됨";
+"notifydiag.extension.missing" = "이 빌드에 없음";
+"notifydiag.extension.unreadable" = "읽을 수 없음";
+"notifydiag.keychain" = "키체인 공유";
+"notifydiag.keychain.detail" = "앱 그룹과 더불어 확장은 공유 키체인 그룹에서 자격 증명을 읽습니다. 이것은 재서명을 견딥니다. 앞에 붙은 팀 접두사는 바뀌지만 이름은 유지되고, 앱과 확장은 함께 재서명되기 때문입니다. 일치해야 하는 것은 이름이므로, 여기서는 접두사가 누구 것인지는 문제가 되지 않습니다.";
+"notifydiag.keychain.none" = "키체인 그룹 없음";
+"notifydiag.out.bridgeMissing" = "이 빌드는 재서명되었고 확장에 브리지가 없어, 이 서명이 한 번도 받은 적 없는 그룹에서 세션을 찾다가 아무것도 찾지 못합니다. 이 프로젝트가 만든 빌드를 다시 설치하면 되돌아옵니다.";
+"notifydiag.out.bridgeNative" = "이 설치본은 Facebook 자체 entitlement를 유지하고 있어 확장이 이미 진짜 그룹을 가지고 있고 세션을 직접 읽습니다. 다리를 놓을 필요가 없습니다.";
+"notifydiag.out.bridgeOk" = "브리지가 확장 안에 있어, 이 서명이 가진 키체인 그룹에서 세션을 읽습니다.";
+"notifydiag.out.checking" = "iOS가 아직 답하지 않았습니다. 이 페이지를 나갔다가 잠시 후 다시 오세요.";
+"notifydiag.out.denied" = "지금 이 빌드는 아무것도 표시할 수 없습니다. iOS 설정 앱을 열어 알림으로 가서 Facebook을 찾아 허용하세요. 여기서는 할 수 없습니다.";
+"notifydiag.out.entMissing" = "아직 남은 항목: %@.";
+"notifydiag.out.entOk" = "이 빌드에서는 네 가지 모두 부여되었습니다.";
+"notifydiag.out.extAppStore" = "확장이 있고 암호화되어 있습니다. App Store 사본이 바로 이런 모습이며 iOS가 불러올 때 복호화합니다. 문제가 되는 것은 다시 포장된 빌드뿐으로, 그쪽에는 열 수단이 없습니다.";
+"notifydiag.out.extEncrypted" = "확장은 있지만 바이너리가 아직 암호화되어 있어 iOS가 실행할 수 없고, 모든 알림이 서버가 보낸 문구 그대로 남습니다. 이를 고치는 것은 복호화된 앱 사본이지 설정이 아닙니다.";
+"notifydiag.out.extMissing" = "이 빌드에는 서비스 확장이 없어 알림을 다시 쓸 수단이 없습니다. 앱을 다시 포장할 때 빠졌습니다. 진짜 문구는 그것을 유지하는 빌드만 보여 줍니다.";
+"notifydiag.out.extOk" = "확장이 있고 실행할 수 있습니다.";
+"notifydiag.out.extUnreadable" = "바이너리를 읽을 수 없어 실행될지 알 수 없습니다. 대개 샌드박스 제한이지 망가진 빌드는 아닙니다.";
+"notifydiag.out.keychainMismatch" = "이 빌드는 %@을(를) 가지고 있고 앱은 %@을(를) 기대합니다. 확장이 가져온 것을 열 수 없으므로, 받은 알림이라도 본문 없이 도착할 수 있습니다.";
+"notifydiag.out.keychainNone" = "여기서는 어떤 키체인 그룹도 이름 지어지지 않았습니다. 이 빌드가 그룹 없이 서명되었거나, 앱이 어느 것을 쓰는지 밝히지 않는 것입니다. 확장에는 세션을 읽을 공유 공간이 없으므로, 받은 알림이라도 본문 없이 도착할 수 있습니다.";
+"notifydiag.out.keychainOk" = "%@은(는) 앱이 기대하는 것(%@)과 일치하므로 확장이 필요한 것을 읽을 수 있습니다.";
+"notifydiag.out.keychainWildcard" = "%@은(는) 와일드카드입니다. 이 팀 아래의 모든 키체인 그룹을 포괄하며, 앱이 기대하는 것(%@)도 포함합니다. 이름을 직접 적는 것과 같습니다.";
+"notifydiag.out.noAlerts" = "권한은 있지만 배너가 꺼져 있어 알림이 화면에 나타나지 않은 채 도착합니다. iOS 설정 앱의 알림에서 Facebook의 배너를 다시 켜세요.";
+"notifydiag.out.notAsked" = "Facebook이 아직 권한을 요청하지 않았습니다. 다음에 필요할 때 요청하거나, iOS 설정 앱의 알림에서 직접 허용할 수 있습니다.";
+"notifydiag.out.permissionOk" = "바꿀 것이 없습니다. iOS가 이 빌드의 알림 표시를 허용하고 있습니다.";
+"notifydiag.out.pushMissing" = "이 빌드에는 푸시 entitlement가 없어 Apple이 애초에 알림을 전달하지 않습니다. 이를 정하는 것은 서명에 쓰인 인증서입니다.";
+"notifydiag.out.pushOk" = "%@ 푸시 환경용으로 서명되었습니다.";
+"notifydiag.out.quiet" = "임시 권한은 알림 센터에만 조용히 전달하고 잠금 화면에는 절대 보내지 않습니다. 도착한 알림에서, 또는 iOS 설정 앱에서 제대로 허용하면 이 제한이 풀립니다.";
+"notifydiag.out.signDevelopment" = "development 서명은 기기 토큰이 Apple 샌드박스 게이트웨이의 것임을 뜻하는 반면, Facebook 서버는 운영 게이트웨이로 보냅니다. 둘은 결코 만나지 않으므로 알림이 전혀 도착하지 않습니다. 이를 위해서는 distribution 인증서가 필요합니다.";
+"notifydiag.out.signDistribution" = "distribution으로 서명되었으며, 운영 푸시에 필요한 것이 바로 이것입니다.";
+"notifydiag.out.signUnsigned" = "이 서명에서 푸시 entitlement를 찾지 못했으므로 Apple은 이 빌드에 아무것도 전달하지 않습니다.";
+"notifydiag.permission" = "알림 권한";
+"notifydiag.permission.allowed" = "허용됨";
+"notifydiag.permission.denied" = "설정에서 꺼짐";
+"notifydiag.permission.detail" = "Facebook이 무언가를 표시할 수 있는지는 iOS가 정합니다. 권한이 거부되었거나 나중에 배너를 껐다면 이 페이지의 다른 항목은 의미가 없습니다. 알림은 Facebook이 보기도 전에 버려지기 때문입니다. 이것은 iOS 설정 앱의 알림에서 바꾸는 것이지 여기서가 아닙니다.";
+"notifydiag.permission.noAlerts" = "허용됨, 배너 꺼짐";
+"notifydiag.permission.notAsked" = "아직 요청하지 않음";
+"notifydiag.permission.quiet" = "조용한 전달만";
+"notifydiag.push" = "푸시 entitlement";
+"notifydiag.push.detail" = "이 빌드에 서명한 인증서가 푸시 권한을 지니고 있어야 합니다. 그렇지 않으면 Apple이 애초에 알림을 전달하지 않습니다. development와 production 둘 다 유효하며, 어느 쪽이 나타나는지는 서명에 쓴 인증서에 달려 있습니다. 이 점에서 어느 하나가 더 낫지는 않습니다.";
+"notifydiag.push.missing" = "푸시용으로 서명되지 않음";
+"notifydiag.signing" = "서명 인증서";
+"notifydiag.signing.detail" = "development 인증서는 이 기기를 Apple의 샌드박스 푸시 게이트웨이에 등록하지만, Facebook 서버는 운영 게이트웨이로 보냅니다. 둘은 결코 만나지 않으므로, development로 서명된 빌드는 이 페이지의 다른 모든 항목이 아무리 멀쩡해 보여도 알림을 전혀 받지 못합니다. 운영 푸시를 지니는 것은 distribution 인증서입니다. 이것은 서명에서 읽는 것이지 빌드를 어떻게 만들었는지에서 읽는 것이 아닙니다.";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "푸시용으로 서명되지 않음";
+"notifydiag.summary.chat" = "Messenger 대화는 예외로 내용 없이 남습니다. 그 본문은 확장 안에서, Facebook 자체 entitlement로만 열 수 있는 컨테이너로부터 복호화되기 때문입니다.";
+"notifydiag.summary.failed" = "준비되지 않음: %@. 이것이 해결될 때까지 알림은 서버가 보낸 자리표시 문구로 도착합니다.";
+"notifydiag.summary.ok" = "풍부한 알림 경로에 필요한 모든 것이 이 빌드에 갖춰져 있습니다.";
+"notifydiag.summary.separator" = ", ";
+"notifydiag.summary.unknown" = "읽을 수 있었던 것은 모두 갖춰져 있습니다. 여기서 읽을 수 없는 항목: %@.";
 "reels.hideOverlay.a11y" = "릴 오버레이 숨기기";
-
-
+"reels.pip.a11y" = "화면 속 화면";
+"reels.pip.noVideo" = "릴스를 재생한 뒤 다시 탭하세요.";
+"reels.pip.unsupported" = "이 기기에서는 화면 속 화면을 지원하지 않습니다.";
 "reset.confirm" = "초기화";
 "reset.message" = "모든 옵션이 기본값으로 돌아갑니다. 되돌릴 수 없습니다.";
 "reset.title" = "모든 설정 초기화";
-
-
 "row.allcomments.desc" = "게시물의 댓글을 ‘관련성 높은 순’ 대신 ‘모든 댓글’로 열어 아무것도 걸러내지 않습니다.";
 "row.allcomments.title" = "기본적으로 모든 댓글 표시";
 "row.anonstories.desc" = "읽음 표시를 보내지 않고 스토리를 봅니다.";
 "row.anonstories.title" = "스토리 익명으로 보기";
 "row.appicon.desc" = "다른 앱 아이콘을 선택합니다.";
 "row.appicon.title" = "앱 아이콘";
+"row.audiofocus.desc" = "피드에서 저절로 재생되는 동영상은 음소거로 두어 음악이나 팟캐스트가 계속 재생되게 합니다. 동영상, 릴스, 스토리를 직접 탭하면 그쪽으로 소리가 넘어갑니다.";
+"row.audiofocus.title" = "다른 앱 소리 유지";
 "row.autoclear.title" = "실행 시 캐시 지우기";
 "row.cacheschedule.12h" = "12시간";
 "row.cacheschedule.24h" = "24시간";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "로그 삭제";
 "row.logexport.desc" = "진단 로그를 텍스트 파일로 공유합니다.";
 "row.logexport.title" = "로그 내보내기";
+"row.logfeedunits.desc" = "피드의 각 단위를 만들어질 때마다 기록합니다. 앱이 많이 느려집니다";
+"row.logfeedunits.title" = "피드 단위 기록";
+"row.logkeychain.desc" = "앱이 하는 키체인 호출을 모두 기록합니다. 앱이 많이 느려집니다";
+"row.logkeychain.title" = "키체인 호출 기록";
 "row.logskeep.desc" = "앱을 다시 시작해도 진단 로그를 유지합니다.";
 "row.logskeep.title" = "재실행 시에도 로그 유지";
 "row.metaplus.desc" = "모든 유료 기능을 구독 없이 미리 보기.";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "설문 카드 제거";
 "row.nothreads.desc" = "Threads 프로모션 카드를 숨깁니다.";
 "row.nothreads.title" = "스레드 홍보 제거";
+"row.notifnewest.desc" = "각 묶음을 도착한 시각 순으로 정렬합니다";
+"row.notifnewest.title" = "최신순";
+"row.notifunfold.desc" = "이전 알림 보기 행 없이 모든 알림을 표시합니다";
+"row.notifunfold.title" = "전체 알림 목록";
+"row.notifyexport.desc" = "이 결과를 JSON 파일로 저장합니다";
+"row.notifyexport.title" = "보고서 내보내기";
 "row.oled.desc" = "앱 전체를 완전한 검은색으로 만듭니다.";
 "row.oled.title" = "OLED 다크 모드";
 "row.oleddividers.desc" = "OLED 모드에서 게시물 사이의 옅은 선을 유지합니다. 끄면 피드가 완전히 검게 됩니다.";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "직접 후크";
 "row.plusmode.title" = "잠금 해제 방식";
 "row.plusmode.trial" = "체험판";
+"row.reelscinema.desc" = "릴스를 보는 동안 탭 막대를 숨기고 그 공간만큼 동영상을 키웁니다.";
+"row.reelscinema.title" = "릴스 전체 화면";
+"row.reelspip.desc" = "릴스에 화면 속 화면 버튼을 표시해 동영상이 떠 있는 창에서 계속 재생되게 합니다.";
+"row.reelspip.title" = "화면 속 화면 켜기";
 "row.reset.title" = "모든 설정 초기화";
 "row.suspend.desc" = "Facebook을 강제 종료합니다. 변경 사항을 적용하려면 다시 염니다.";
 "row.suspend.title" = "앱 종료";
 "row.welcome.title" = "시작 화면 표시";
-
-
 "save.photos.denied" = "사진에 추가하려면 Facebook Plus 권한이 필요합니다. 설정에서 켜 주세요.";
-
-
 "search.empty" = "일치하는 항목이 없습니다.";
 "search.placeholder" = "설정 검색";
-
-
 "toast.cacheCleared" = "캐시를 지웠습니다";
 "toast.logCleared" = "로그가 삭제되었습니다.";
 "toast.logEmpty" = "기록된 로그가 없습니다.";
+"toast.notifyExportFailed" = "보고서를 기록하지 못했습니다";
 "toast.settingsReset" = "설정을 초기화했습니다";
-
-
 "update.failed" = "업데이트를 확인하지 못했습니다.";
 "update.github" = "GitHub에서 다운로드";
 "update.later" = "나중에";
@@ -273,8 +338,6 @@
 "update.title" = "업데이트 있음";
 "update.uptodate" = "최신 버전을 사용 중입니다.";
 "update.whatsnew" = "새로운 기능";
-
-
 "vp9.error.badArguments" = "동영상 또는 저장 위치가 없습니다.";
 "vp9.error.cancelled" = "변환이 취소되었습니다.";
 "vp9.error.encoder" = "이 iPhone이 이 인코더 설정을 수락하지 않았습니다.";

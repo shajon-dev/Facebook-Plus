@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "有効化";
 "alert.metaplus.message" = "有料機能をプレビュー専用として解放します。ストーリーでのダイヤやハートのリアクションなど、Facebookのサーバーに送信される操作を行うと、アカウントが停止される恐れがあります。";
 "alert.metaplus.title" = "Facebook Plus を有効にしますか？";
-
-
 "appicon.applied" = "%@ アイコンを適用しました";
 "appicon.default" = "デフォルト";
 "appicon.error.failed" = "アイコンを変更できませんでした。";
 "appicon.error.unsupported" = "このアプリはアイコンの変更を許可していません。";
-
-
 "cat.ads.summary" = "広告・おすすめ・雑多な表示を削除";
 "cat.ads.title" = "広告とフィード";
 "cat.appearance.summary" = "OLED ダークモードとアプリアイコン";
@@ -21,19 +17,20 @@
 "cat.general.title" = "一般";
 "cat.logs.summary" = "診断ログ";
 "cat.logs.title" = "ログ";
+"cat.notify.summary" = "通知が内容なしで届く理由を調べる";
+"cat.notify.title" = "通知";
 "cat.plus.summary" = "有料サブスク機能をプレビュー";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "リールを整理して制御する";
+"cat.reels.title" = "リール";
 "cat.sidebar.summary" = "左のメニューを整える";
 "cat.sidebar.title" = "サイドメニュー";
 "cat.stories.summary" = "トレイを非表示、匿名で視聴";
 "cat.stories.title" = "ストーリーズ";
-
-
 "common.cancel" = "キャンセル";
 "common.confirm" = "確認";
 "common.ok" = "OK";
-
-
+"common.unknown" = "不明";
 "confirm.comment.message" = "このコメントを今すぐ投稿しますか？";
 "confirm.comment.title" = "コメントを投稿しますか？";
 "confirm.comment.verb" = "投稿";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "今すぐシェアしますか？";
 "confirm.share.title" = "シェアの確認";
 "confirm.share.verb" = "シェア";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "この動画を「写真」用に変換できませんでした。\n%@";
 "download.convert.unsupported" = "この iPhone ではこの画質を変換できません。別の画質を選んでください。";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "映像ストリームをダウンロードできませんでした。\n%@";
 "download.toast.finished" = "ダウンロード完了";
 "download.toast.started" = "ダウンロード中";
-
-
 "fonts.added" = "フォントを追加しました";
 "fonts.applied" = "%@ フォントを適用しました";
 "fonts.default" = "デフォルト";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "フォントを削除しますか？";
 "fonts.deleted" = "フォントを削除しました";
 "fonts.importFailed" = "フォントを読み込めませんでした。";
-
-
 "footer.confirm" = "操作が実行される前に確認が表示されます。キャンセルで中止できます。";
 "footer.metaplus" = "プレビュー専用です。サーバー側で処理される機能は動作しません。";
+"footer.notifyexport" = "上記のすべてを entitlement キーごと JSON ファイルに書き出します。バグ報告に説明ではなく実際の読み取り結果をそのまま添えられます。";
 "footer.plusmode" = "ダイレクトは機能を直接強制有効化します。\nトライアルはアプリ内で無料トライアル状態を模擬します。";
-
-
+"info.bundleID" = "バンドル識別子";
 "info.developer" = "開発者";
 "info.deviceName" = "デバイス";
 "info.fbPlusVersion" = "Facebook Plus のバージョン";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "%@バージョン";
 "info.telegram" = "Telegram チャンネル";
-
-
 "logs.recordedlines" = "記録された行数";
-
-
 "nav.settings" = "Tweak 設定";
-
-
+"notifydiag.bridge" = "セッションブリッジ";
+"notifydiag.bridge.absent" = "拡張機能にありません";
+"notifydiag.bridge.detail" = "拡張機能は Facebook 自身の App グループからセッションを読みません。バイナリにそのグループ名すら現れません。読むのはキーチェーンからで、再署名を生き延びる唯一のものがキーチェーングループです。チーム接頭辞は書き換えられますが、名前はそのまま残ります。つまり再署名されたビルドに必要なのは、この署名が実際に受け取ったグループを指し示す小さなライブラリを拡張機能の中に置くことです。そのライブラリはビルド時に拡張機能へ組み込まれ、ここで確認しているのはそれです。";
+"notifydiag.bridge.installed" = "拡張機能に組み込み済み";
+"notifydiag.bridge.native" = "Facebook 自身の entitlement";
+"notifydiag.checking" = "確認中…";
+"notifydiag.ent.communication" = "コミュニケーション通知";
+"notifydiag.ent.filtering" = "サービス拡張によるフィルタリング";
+"notifydiag.ent.granted" = "付与済み";
+"notifydiag.ent.missing" = "なし";
+"notifydiag.ent.notResigned" = "再署名ビルドではありません";
+"notifydiag.ent.push" = "プッシュ通知";
+"notifydiag.ent.timeSensitive" = "時間指定通知";
+"notifydiag.ent.unknown" = "読み取れません";
+"notifydiag.entitlements" = "通知の entitlement";
+"notifydiag.entitlements.count" = "%lu 件中 %lu 件が付与";
+"notifydiag.entitlements.detail" = "Facebook の通知経路は 4 つの権限を求め、ビルドの署名に使った証明書がいくつ得られるかを決めます。最初の 3 つはこのアプリ自身の署名から読み取ります。4 つ目は拡張機能の署名から読み取り、これだけは再署名されたビルドが決して持てません。Apple はバンドル識別子ごとに付与するため、第三者の証明書がこれを帯びることはないからです。この権限が決めるのは拡張機能が通知を抑制できるかどうかであって、書き換えられるかどうかではありません。したがってこれが無いこと自体が通知を内容なしのままにするわけではありません。";
+"notifydiag.extension" = "サービス拡張";
+"notifydiag.extension.appStore" = "あり、App Store 版";
+"notifydiag.extension.decrypted" = "あり、復号済み";
+"notifydiag.extension.detail" = "Facebook はほとんどの通知を本文なしで送り、アプリ内の小さな拡張機能が一つひとつをあなたが読む文に書き換えます。その拡張機能を外して再パッケージされたビルドや、暗号化されたままの複製を抱えたビルドには書き換える手段がなく、どの通知もサーバーが送った仮の文言のままになります。";
+"notifydiag.extension.encrypted" = "まだ暗号化されています";
+"notifydiag.extension.missing" = "このビルドにありません";
+"notifydiag.extension.unreadable" = "読み取れません";
+"notifydiag.keychain" = "キーチェーン共有";
+"notifydiag.keychain.detail" = "App グループと並んで、拡張機能は共有キーチェーングループから認証情報を読みます。こちらは再署名を生き延びます。前に付くチーム接頭辞は書き換えられますが名前は保たれ、アプリと拡張機能は一緒に再署名されるからです。一致すべきは名前なので、ここでは接頭辞が誰のものかは問題になりません。";
+"notifydiag.keychain.none" = "キーチェーングループなし";
+"notifydiag.out.bridgeMissing" = "このビルドは再署名されており拡張機能にブリッジがないため、この署名が一度も受け取っていないグループの下でセッションを探し、何も見つけられません。このプロジェクトが作ったビルドを入れ直せば元に戻ります。";
+"notifydiag.out.bridgeNative" = "このインストールは Facebook 自身の entitlement を保っているため、拡張機能はすでに本物のグループを持っており、セッションを直接読みます。橋渡しの必要はありません。";
+"notifydiag.out.bridgeOk" = "ブリッジは拡張機能の中にあり、この署名が持つキーチェーングループからセッションを読んでいます。";
+"notifydiag.out.checking" = "iOS はまだ応答していません。このページを離れて少ししてから戻ってください。";
+"notifydiag.out.denied" = "今のところこのビルドは何も表示できません。iOS の「設定」アプリを開き、「通知」から Facebook を探して許可してください。ここからは行えません。";
+"notifydiag.out.entMissing" = "未解決: %@。";
+"notifydiag.out.entOk" = "このビルドでは 4 つとも付与されています。";
+"notifydiag.out.extAppStore" = "拡張機能はあり暗号化されています。App Store 版はこう見えるもので、iOS が読み込み時に復号します。問題になるのは再パッケージされたビルドだけで、そちらには開くための鍵がありません。";
+"notifydiag.out.extEncrypted" = "拡張機能はありますがバイナリがまだ暗号化されているため iOS が実行できず、どの通知もサーバーが送った文言のままになります。これを直すのは復号済みのアプリであって、設定ではありません。";
+"notifydiag.out.extMissing" = "このビルドにはサービス拡張がないため、通知を書き換えられるものがありません。アプリの再パッケージ時に失われました。本当の文面を表示できるのは、それを保っているビルドだけです。";
+"notifydiag.out.extOk" = "拡張機能はあり、実行できます。";
+"notifydiag.out.extUnreadable" = "バイナリを読み取れなかったため、動作するかどうかは不明です。多くはサンドボックスの制限であって、壊れたビルドではありません。";
+"notifydiag.out.keychainMismatch" = "このビルドは %@ を持ち、アプリは %@ を期待しています。拡張機能は取得したものを開けないため、受け取った通知でも本文なしで届くことがあります。";
+"notifydiag.out.keychainNone" = "ここではキーチェーングループの名前がどこにもありません。このビルドがグループなしで署名されたか、アプリがどれを使うか明かしていないかのどちらかです。拡張機能にはセッションを読む共有の場所がないため、受け取った通知でも本文なしで届くことがあります。";
+"notifydiag.out.keychainOk" = "%@ はアプリが期待するもの（%@）と一致するため、拡張機能は必要なものを読めます。";
+"notifydiag.out.keychainWildcard" = "%@ はワイルドカードです。このチーム配下のすべてのキーチェーングループを含み、アプリが期待するもの（%@）も含まれます。名指しするのと同じことです。";
+"notifydiag.out.noAlerts" = "許可はされていますが通知バナーが切られているため、通知は画面に現れないまま届きます。iOS の「設定」アプリの「通知」で Facebook のバナーを入れ直してください。";
+"notifydiag.out.notAsked" = "Facebook はまだ許可を求めていません。次に必要になったときに求めますし、iOS の「設定」アプリの「通知」から与えることもできます。";
+"notifydiag.out.permissionOk" = "変更する点はありません。iOS はこのビルドに通知の表示を許しています。";
+"notifydiag.out.pushMissing" = "このビルドはプッシュの entitlement を帯びていないため、Apple はそもそも通知を届けません。これを決めるのは署名に使った証明書です。";
+"notifydiag.out.pushOk" = "%@ のプッシュ環境向けに署名されています。";
+"notifydiag.out.quiet" = "仮の許可では通知センターへ静かに届くだけで、ロック画面には決して出ません。届いた通知から、あるいは iOS の「設定」アプリからきちんと許可すれば、この制限は外れます。";
+"notifydiag.out.signDevelopment" = "development 署名は、デバイストークンが Apple のサンドボックス用ゲートウェイのものであることを意味します。一方 Facebook のサーバーは本番用へ送ります。両者は決して交わらないため、通知はまったく届きません。これには distribution 証明書が必要です。";
+"notifydiag.out.signDistribution" = "distribution で署名されており、本番プッシュに必要なのはこれです。";
+"notifydiag.out.signUnsigned" = "この署名にはプッシュの entitlement が見つからないため、Apple はこのビルドに何も届けません。";
+"notifydiag.permission" = "通知の許可";
+"notifydiag.permission.allowed" = "許可済み";
+"notifydiag.permission.denied" = "設定でオフ";
+"notifydiag.permission.detail" = "Facebook が何かを表示できるかどうかは iOS が決めます。許可が拒否された場合や、後からバナーを切った場合、このページの他の項目は意味を持ちません。通知は Facebook が目にする前に捨てられるからです。これは iOS の「設定」アプリの「通知」で変更するもので、ここではありません。";
+"notifydiag.permission.noAlerts" = "許可済み、バナーはオフ";
+"notifydiag.permission.notAsked" = "まだ求めていません";
+"notifydiag.permission.quiet" = "静かな配信のみ";
+"notifydiag.push" = "プッシュの entitlement";
+"notifydiag.push.detail" = "このビルドの署名に使った証明書はプッシュの権限を帯びている必要があり、そうでなければ Apple はそもそも通知を届けません。development と production のどちらでも構いません。どちらが表示されるかは署名に使った証明書次第で、この点ではどちらが優れているということもありません。";
+"notifydiag.push.missing" = "プッシュ向けに署名されていません";
+"notifydiag.signing" = "署名証明書";
+"notifydiag.signing.detail" = "development 証明書はこの端末を Apple のサンドボックス用プッシュゲートウェイに登録しますが、Facebook のサーバーは本番用へ送ります。両者は決して交わらないため、development で署名されたビルドはこのページの他がどれだけ健全に見えても通知を一切受け取りません。本番プッシュを担うのは distribution 証明書です。これは署名から読み取るものであり、ビルドの作り方からではありません。";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "プッシュ向けに署名されていません";
+"notifydiag.summary.chat" = "Messenger のチャットは例外で、内容なしのままです。その本文は拡張機能の中で、Facebook 自身の entitlement でしか開けないコンテナから復号されるためです。";
+"notifydiag.summary.failed" = "準備ができていません: %@。これが直るまで、通知はサーバーが送った仮の文言で届きます。";
+"notifydiag.summary.ok" = "詳しい通知の経路に必要なものは、このビルドにすべて揃っています。";
+"notifydiag.summary.separator" = "、";
+"notifydiag.summary.unknown" = "読み取れたものはすべて揃っています。ここからは読み取れません: %@。";
 "reels.hideOverlay.a11y" = "リールのオーバーレイを非表示";
-
-
+"reels.pip.a11y" = "ピクチャ・イン・ピクチャ";
+"reels.pip.noVideo" = "リールを再生してから、もう一度タップしてください。";
+"reels.pip.unsupported" = "この端末ではピクチャ・イン・ピクチャに対応していません。";
 "reset.confirm" = "リセット";
 "reset.message" = "すべての項目が初期値に戻ります。この操作は取り消せません。";
 "reset.title" = "すべての設定をリセット";
-
-
 "row.allcomments.desc" = "投稿のコメントを「関連性が高い順」ではなく「すべてのコメント」で開き、何も除外しません。";
 "row.allcomments.title" = "デフォルトですべてのコメントを表示";
 "row.anonstories.desc" = "既読を送らずにストーリーズを見ます。";
 "row.anonstories.title" = "ストーリーズを匿名で見る";
 "row.appicon.desc" = "別のアプリアイコンを選びます。";
 "row.appicon.title" = "アプリアイコン";
+"row.audiofocus.desc" = "フィードで勝手に再生される動画は消音のままなので、音楽やポッドキャストが途切れません。動画・リール・ストーリーズを自分でタップしたときだけ、音がそちらへ移ります。";
+"row.audiofocus.title" = "他アプリの音を止めない";
 "row.autoclear.title" = "起動時にキャッシュを消去";
 "row.cacheschedule.12h" = "12時間";
 "row.cacheschedule.24h" = "24時間";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "ログを消去";
 "row.logexport.desc" = "診断ログをテキストファイルとして共有します。";
 "row.logexport.title" = "ログをエクスポート";
+"row.logfeedunits.desc" = "フィードの各ユニットを生成時に記録します。アプリがかなり遅くなります";
+"row.logfeedunits.title" = "フィードユニットを記録";
+"row.logkeychain.desc" = "アプリが行うキーチェーン呼び出しをすべて記録します。アプリがかなり遅くなります";
+"row.logkeychain.title" = "キーチェーン呼び出しを記録";
 "row.logskeep.desc" = "アプリ再起動時も診断ログを保持します。";
 "row.logskeep.title" = "起動間でログを保持";
 "row.metaplus.desc" = "すべての有料機能を登録なしでプレビュー。";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "アンケートを削除";
 "row.nothreads.desc" = "Threadsのプロモーションカードを非表示にします。";
 "row.nothreads.title" = "Threads の宣伝を削除";
+"row.notifnewest.desc" = "各グループを届いた順に並べます";
+"row.notifnewest.title" = "新しい順";
+"row.notifunfold.desc" = "「以前の通知」の行なしで、すべての通知を表示します";
+"row.notifunfold.title" = "通知を全件表示";
+"row.notifyexport.desc" = "この結果を JSON ファイルとして保存します";
+"row.notifyexport.title" = "レポートを書き出す";
 "row.oled.desc" = "アプリ全体を真っ黒にします。";
 "row.oled.title" = "OLED ダークモード";
 "row.oleddividers.desc" = "OLEDモードで投稿間の薄い線を残します。オフにするとフィード全体が黒になります。";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "直接フック";
 "row.plusmode.title" = "解除方法";
 "row.plusmode.trial" = "トライアル";
+"row.reelscinema.desc" = "リールの視聴中はタブバーを隠し、空いた分だけ動画を大きくします。";
+"row.reelscinema.title" = "リールを全画面に";
+"row.reelspip.desc" = "リールにピクチャ・イン・ピクチャのボタンを表示し、動画がフローティングウインドウで再生され続けるようにします。";
+"row.reelspip.title" = "ピクチャ・イン・ピクチャを有効にする";
 "row.reset.title" = "すべての設定をリセット";
 "row.suspend.desc" = "Facebook を強制終了します。変更を適用するには開き直してください。";
 "row.suspend.title" = "アプリを終了";
 "row.welcome.title" = "ようこそ画面を表示";
-
-
 "save.photos.denied" = "「写真」に追加するには Facebook Plus の許可が必要です。「設定」でオンにしてください。";
-
-
 "search.empty" = "一致するものはありません。";
 "search.placeholder" = "設定を検索";
-
-
 "toast.cacheCleared" = "キャッシュを消去しました";
 "toast.logCleared" = "ログを消去しました。";
 "toast.logEmpty" = "記録されたログはありません。";
+"toast.notifyExportFailed" = "レポートを書き出せませんでした";
 "toast.settingsReset" = "設定をリセットしました";
-
-
 "update.failed" = "アップデートを確認できませんでした。";
 "update.github" = "GitHub からダウンロード";
 "update.later" = "後で";
@@ -273,8 +338,6 @@
 "update.title" = "アップデートがあります";
 "update.uptodate" = "最新バージョンを使用中です。";
 "update.whatsnew" = "新機能";
-
-
 "vp9.error.badArguments" = "動画または保存先がありませんでした。";
 "vp9.error.cancelled" = "変換をキャンセルしました。";
 "vp9.error.encoder" = "この iPhone はこのエンコーダ設定を受け付けませんでした。";

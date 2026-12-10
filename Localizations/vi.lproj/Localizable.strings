@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "Bật";
 "alert.metaplus.message" = "Tùy chọn này mở khóa các tính năng trả phí chỉ để xem trước. Nếu bạn sử dụng tính năng gửi dữ liệu đến máy chủ Facebook (chẳng hạn như thả cảm xúc kim cương hoặc tim trên tin), tài khoản của bạn có thể bị tạm khóa.";
 "alert.metaplus.title" = "Bật Facebook Plus?";
-
-
 "appicon.applied" = "Đã áp dụng biểu tượng %@";
 "appicon.default" = "Mặc định";
 "appicon.error.failed" = "Không thể thay đổi biểu tượng.";
 "appicon.error.unsupported" = "Ứng dụng này không cho phép thay đổi biểu tượng.";
-
-
 "cat.ads.summary" = "Xóa quảng cáo, đề xuất và nội dung rối";
 "cat.ads.title" = "Quảng cáo & Bảng tin";
 "cat.appearance.summary" = "Chế độ tối OLED và biểu tượng ứng dụng";
@@ -21,19 +17,20 @@
 "cat.general.title" = "Chung";
 "cat.logs.summary" = "Nhật ký chẩn đoán";
 "cat.logs.title" = "Nhật ký";
+"cat.notify.summary" = "Xem vì sao thông báo đến mà không có nội dung";
+"cat.notify.title" = "Thông báo";
 "cat.plus.summary" = "Xem trước tính năng trả phí";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "Dọn dẹp và kiểm soát Reels";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "Dọn gọn menu bên trái";
 "cat.sidebar.title" = "Menu bên";
 "cat.stories.summary" = "Ẩn thanh tin, xem ẩn danh";
 "cat.stories.title" = "Tin";
-
-
 "common.cancel" = "Hủy";
 "common.confirm" = "Xác nhận";
 "common.ok" = "OK";
-
-
+"common.unknown" = "Không rõ";
 "confirm.comment.message" = "Đăng bình luận này ngay bây giờ?";
 "confirm.comment.title" = "Đăng bình luận?";
 "confirm.comment.verb" = "Đăng";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "Chia sẻ ngay bây giờ?";
 "confirm.share.title" = "Xác nhận chia sẻ";
 "confirm.share.verb" = "Chia sẻ";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Không thể chuyển đổi video này cho Ảnh.\n%@";
 "download.convert.unsupported" = "iPhone này không chuyển đổi được chất lượng này. Hãy chọn mức khác.";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "Không tải được luồng hình ảnh.\n%@";
 "download.toast.finished" = "Đã tải xuống xong";
 "download.toast.started" = "Đang tải xuống";
-
-
 "fonts.added" = "Đã thêm phông chữ";
 "fonts.applied" = "Đã áp dụng phông chữ %@";
 "fonts.default" = "Mặc định";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "Xóa phông chữ?";
 "fonts.deleted" = "Đã xóa phông chữ";
 "fonts.importFailed" = "Không thể nhập phông chữ.";
-
-
 "footer.confirm" = "Một lời nhắc xuất hiện trước khi thao tác diễn ra. Hủy sẽ dừng lại.";
 "footer.metaplus" = "Chỉ xem trước. Các tính năng phía máy chủ sẽ không hoạt động.";
+"footer.notifyexport" = "Ghi toàn bộ nội dung ở trên ra một tệp JSON, kể cả các khóa entitlement, để báo cáo lỗi mang theo chính các số đọc được thay vì lời mô tả.";
 "footer.plusmode" = "Trực tiếp kích hoạt tính năng ngay lập tức.\nDùng thử mô phỏng thời gian dùng thử đang hoạt động trong ứng dụng.";
-
-
+"info.bundleID" = "Mã định danh gói";
 "info.developer" = "Nhà phát triển";
 "info.deviceName" = "Thiết bị";
 "info.fbPlusVersion" = "Phiên bản Facebook Plus";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "Phiên bản %@";
 "info.telegram" = "Kênh Telegram";
-
-
 "logs.recordedlines" = "Số dòng đã ghi";
-
-
 "nav.settings" = "Tùy chọn tinh chỉnh";
-
-
+"notifydiag.bridge" = "Cầu nối phiên";
+"notifydiag.bridge.absent" = "Không có trong tiện ích";
+"notifydiag.bridge.detail" = "Tiện ích không đọc phiên từ nhóm ứng dụng của Facebook; tệp nhị phân của nó thậm chí không hề nhắc tên nhóm đó. Nó đọc phiên từ keychain, và nhóm keychain là thứ duy nhất sống sót qua việc ký lại: tiền tố nhóm phát triển bị viết lại, còn tên thì giữ nguyên. Vì vậy thứ một bản dựng đã ký lại cần là một thư viện nhỏ nằm trong tiện ích, chỉ cho nó nhóm mà chữ ký này thực sự nhận được. Thư viện đó được đặt vào tiện ích khi dựng, và đây chính là thứ được kiểm tra.";
+"notifydiag.bridge.installed" = "Đã cài trong tiện ích";
+"notifydiag.bridge.native" = "Entitlement của chính Facebook";
+"notifydiag.checking" = "Đang kiểm tra…";
+"notifydiag.ent.communication" = "Thông báo liên lạc";
+"notifydiag.ent.filtering" = "Lọc bởi tiện ích dịch vụ";
+"notifydiag.ent.granted" = "Đã cấp";
+"notifydiag.ent.missing" = "Không có";
+"notifydiag.ent.notResigned" = "Không phải bản dựng đã ký lại";
+"notifydiag.ent.push" = "Thông báo đẩy";
+"notifydiag.ent.timeSensitive" = "Thông báo khẩn";
+"notifydiag.ent.unknown" = "Không đọc được";
+"notifydiag.entitlements" = "Entitlement thông báo";
+"notifydiag.entitlements.count" = "Đã cấp %lu trên %lu";
+"notifydiag.entitlements.detail" = "Đường đi thông báo của Facebook đòi bốn quyền, và chứng chỉ dùng để ký bản dựng quyết định nó nhận được bao nhiêu. Ba quyền đầu đọc từ chữ ký của chính ứng dụng này. Quyền thứ tư đọc từ chữ ký của tiện ích, và đó là quyền duy nhất không một bản dựng ký lại nào giữ được: Apple cấp theo từng mã định danh gói, nên chứng chỉ của bên thứ ba không bao giờ mang nó. Quyền đó quyết định tiện ích có được chặn một thông báo hay không, chứ không phải có được viết lại nó hay không — nên việc thiếu nó tự nó không làm thông báo trống nội dung.";
+"notifydiag.extension" = "Tiện ích dịch vụ";
+"notifydiag.extension.appStore" = "Có, bản App Store";
+"notifydiag.extension.decrypted" = "Có, đã giải mã";
+"notifydiag.extension.detail" = "Facebook gửi phần lớn thông báo mà không kèm chữ, rồi để một tiện ích nhỏ bên trong ứng dụng viết lại từng cái thành câu bạn đọc. Một bản dựng đóng gói lại mà thiếu tiện ích đó, hoặc mang một bản sao vẫn còn mã hóa, thì không có gì để viết lại, và mọi thông báo đều giữ nguyên dòng chữ tạm mà máy chủ gửi.";
+"notifydiag.extension.encrypted" = "Vẫn còn mã hóa";
+"notifydiag.extension.missing" = "Không có trong bản dựng này";
+"notifydiag.extension.unreadable" = "Không đọc được";
+"notifydiag.keychain" = "Chia sẻ keychain";
+"notifydiag.keychain.detail" = "Bên cạnh nhóm ứng dụng, tiện ích đọc thông tin đăng nhập từ một nhóm keychain dùng chung. Nhóm này sống sót qua việc ký lại: tiền tố nhóm phát triển ở đầu bị viết lại, nhưng tên được giữ, và ứng dụng cùng tiện ích của nó được ký lại cùng nhau. Thứ phải khớp là cái tên, nên ở đây tiền tố thuộc về ai không quan trọng.";
+"notifydiag.keychain.none" = "Không có nhóm keychain";
+"notifydiag.out.bridgeMissing" = "Bản dựng này đã được ký lại và tiện ích không có cầu nối, nên nó tìm phiên dưới một nhóm mà chữ ký này chưa từng nhận được và không thấy gì. Cài lại một bản dựng do dự án này tạo sẽ đưa cầu nối trở lại.";
+"notifydiag.out.bridgeNative" = "Bản cài này giữ nguyên entitlement của chính Facebook, nên tiện ích đã có sẵn các nhóm thật và đọc phiên trực tiếp. Không cần bắc cầu gì cả.";
+"notifydiag.out.bridgeOk" = "Cầu nối nằm trong tiện ích, nên nó đọc phiên từ nhóm keychain mà chữ ký này đang giữ.";
+"notifydiag.out.checking" = "iOS chưa trả lời. Hãy rời trang này rồi quay lại sau giây lát.";
+"notifydiag.out.denied" = "Ngay lúc này bản dựng này không thể hiện gì cả. Mở ứng dụng Cài đặt của iOS, vào Thông báo, tìm Facebook và cho phép. Từ đây không làm được.";
+"notifydiag.out.entMissing" = "Vẫn còn thiếu: %@.";
+"notifydiag.out.entOk" = "Cả bốn đều được cấp trên bản dựng này.";
+"notifydiag.out.extAppStore" = "Tiện ích có ở đây và đang mã hóa, đúng như một bản App Store; iOS giải mã khi nạp. Điều đó chỉ đáng kể với bản dựng đóng gói lại, vốn không có gì để mở nó ra.";
+"notifydiag.out.extEncrypted" = "Tiện ích có ở đây nhưng tệp nhị phân vẫn còn mã hóa, nên iOS không chạy được và mọi thông báo đều giữ nguyên chữ máy chủ gửi. Thứ sửa được điều này là một bản sao ứng dụng đã giải mã, không phải một tùy chọn.";
+"notifydiag.out.extMissing" = "Bản dựng này không có tiện ích dịch vụ, nên không gì có thể viết lại một thông báo. Nó bị bỏ rơi khi ứng dụng được đóng gói lại; chỉ bản dựng giữ được nó mới hiện chữ thật.";
+"notifydiag.out.extOk" = "Tiện ích có ở đây và chạy được.";
+"notifydiag.out.extUnreadable" = "Không đọc được tệp nhị phân của nó, nên không rõ nó có chạy hay không. Thường thì đây là hạn chế của sandbox chứ không phải bản dựng hỏng.";
+"notifydiag.out.keychainMismatch" = "Bản dựng này giữ %@, còn ứng dụng mong %@. Tiện ích không mở được thứ nó lấy về, nên một thông báo dù nhận được vẫn có thể đến mà không có chữ.";
+"notifydiag.out.keychainNone" = "Ở đây không có gì nêu tên một nhóm keychain: hoặc bản dựng này được ký mà không có nhóm nào, hoặc ứng dụng không nói nó dùng nhóm nào. Tiện ích không có chỗ dùng chung nào để đọc phiên, nên một thông báo dù nhận được vẫn có thể đến mà không có chữ.";
+"notifydiag.out.keychainOk" = "%@ khớp với thứ ứng dụng mong đợi (%@), nên tiện ích đọc được thứ nó cần.";
+"notifydiag.out.keychainWildcard" = "%@ là ký tự đại diện: nó bao trùm mọi nhóm keychain dưới nhóm phát triển này, kể cả nhóm ứng dụng mong đợi (%@). Thế là tốt ngang với việc nêu đích danh.";
+"notifydiag.out.noAlerts" = "Quyền đã được cấp, nhưng cảnh báo bị tắt, nên thông báo đến mà không hiện lên màn hình. Hãy bật lại cảnh báo trong ứng dụng Cài đặt của iOS, mục Thông báo, cho Facebook.";
+"notifydiag.out.notAsked" = "Facebook chưa xin quyền. Lần tới cần đến nó sẽ xin, hoặc bạn có thể cấp trong ứng dụng Cài đặt của iOS, mục Thông báo.";
+"notifydiag.out.permissionOk" = "Không có gì phải đổi: iOS đang cho bản dựng này hiện thông báo.";
+"notifydiag.out.pushMissing" = "Bản dựng này không mang entitlement đẩy, nên ngay từ đầu Apple không chuyển thông báo nào tới nó. Chứng chỉ dùng để ký quyết định điều này.";
+"notifydiag.out.pushOk" = "Đã ký cho môi trường đẩy %@.";
+"notifydiag.out.quiet" = "Quyền tạm thời chuyển lặng lẽ vào trung tâm thông báo và không bao giờ lên màn hình khóa. Cho phép hẳn từ một thông báo đã nhận, hoặc trong ứng dụng Cài đặt của iOS, sẽ gỡ bỏ giới hạn đó.";
+"notifydiag.out.signDevelopment" = "Chữ ký development nghĩa là mã thiết bị thuộc cổng sandbox của Apple, trong khi máy chủ Facebook đẩy sang cổng production. Hai bên không bao giờ gặp nhau, nên chẳng thông báo nào đến cả. Việc này cần một chứng chỉ distribution.";
+"notifydiag.out.signDistribution" = "Ký bằng distribution, đúng thứ mà đẩy production đòi hỏi.";
+"notifydiag.out.signUnsigned" = "Không tìm thấy entitlement đẩy nào trên chữ ký này, nên Apple không chuyển gì tới bản dựng này.";
+"notifydiag.permission" = "Quyền thông báo";
+"notifydiag.permission.allowed" = "Được phép";
+"notifydiag.permission.denied" = "Đã tắt trong Cài đặt";
+"notifydiag.permission.detail" = "iOS quyết định Facebook có được hiện bất cứ thứ gì hay không. Nếu quyền bị từ chối, hoặc cảnh báo bị tắt sau đó, thì mọi thứ khác trên trang này đều vô nghĩa: thông báo bị bỏ đi trước khi Facebook kịp thấy. Điều này đổi trong ứng dụng Cài đặt của iOS, mục Thông báo, không phải ở đây.";
+"notifydiag.permission.noAlerts" = "Được phép, cảnh báo tắt";
+"notifydiag.permission.notAsked" = "Chưa xin";
+"notifydiag.permission.quiet" = "Chỉ chuyển lặng lẽ";
+"notifydiag.push" = "Entitlement đẩy";
+"notifydiag.push.detail" = "Chứng chỉ dùng để ký bản dựng này phải mang quyền đẩy, nếu không ngay từ đầu Apple sẽ không chuyển thông báo. Cả development lẫn production đều tính; cái nào hiện ra tùy chứng chỉ dùng để ký, và với việc này không cái nào hơn cái nào.";
+"notifydiag.push.missing" = "Chưa ký cho thông báo đẩy";
+"notifydiag.signing" = "Chứng chỉ ký";
+"notifydiag.signing.detail" = "Chứng chỉ development đăng ký thiết bị này với cổng đẩy sandbox của Apple, trong khi máy chủ Facebook gửi sang cổng production. Hai bên không bao giờ gặp nhau, nên bản dựng ký bằng development không nhận được thông báo nào cả, dù mọi thứ khác trên trang này trông lành lặn đến đâu. Đẩy production do chứng chỉ distribution mang. Điều này đọc từ chữ ký, không phải từ cách bản dựng được tạo ra.";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "Chưa ký cho thông báo đẩy";
+"notifydiag.summary.chat" = "Trò chuyện Messenger là ngoại lệ và vẫn trống nội dung: chữ của chúng được giải mã bên trong tiện ích từ một vùng chứa mà chỉ entitlement của chính Facebook mới mở được.";
+"notifydiag.summary.failed" = "Chưa sẵn sàng: %@. Cho đến khi sửa được, thông báo sẽ đến với dòng chữ tạm mà máy chủ gửi.";
+"notifydiag.summary.ok" = "Mọi thứ mà đường đi thông báo đầy đủ cần đều đã sẵn sàng trên bản dựng này.";
+"notifydiag.summary.separator" = ", ";
+"notifydiag.summary.unknown" = "Mọi thứ đọc được đều đã sẵn sàng. Không đọc được từ đây: %@.";
 "reels.hideOverlay.a11y" = "Ẩn lớp phủ Reel";
-
-
+"reels.pip.a11y" = "Hình trong hình";
+"reels.pip.noVideo" = "Hãy cho Reel chạy rồi chạm lại.";
+"reels.pip.unsupported" = "Thiết bị này không hỗ trợ Hình trong hình.";
 "reset.confirm" = "Đặt lại";
 "reset.message" = "Mọi tùy chọn sẽ trở về mặc định. Không thể hoàn tác thao tác này.";
 "reset.title" = "Đặt lại tất cả cài đặt";
-
-
 "row.allcomments.desc" = "Mở bình luận của bài viết ở “Tất cả bình luận” thay vì “Phù hợp nhất”, nên không bình luận nào bị lọc bỏ.";
 "row.allcomments.title" = "Mặc định hiển thị tất cả bình luận";
 "row.anonstories.desc" = "Xem tin mà không gửi xác nhận đã đọc.";
 "row.anonstories.title" = "Xem tin ẩn danh";
 "row.appicon.desc" = "Chọn biểu tượng ứng dụng thay thế.";
 "row.appicon.title" = "Biểu tượng ứng dụng";
+"row.audiofocus.desc" = "Video trong bảng tin tự chạy sẽ im tiếng để nhạc hoặc podcast tiếp tục; chạm có chủ ý vào một video, Reel hay tin sẽ đưa tiếng sang đó.";
+"row.audiofocus.title" = "Giữ âm thanh của ứng dụng khác";
 "row.autoclear.title" = "Xóa bộ nhớ đệm khi khởi chạy";
 "row.cacheschedule.12h" = "12 giờ";
 "row.cacheschedule.24h" = "24 giờ";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "Xóa nhật ký";
 "row.logexport.desc" = "Chia sẻ nhật ký chẩn đoán dưới dạng tệp văn bản.";
 "row.logexport.title" = "Xuất nhật ký";
+"row.logfeedunits.desc" = "Ghi tên từng đơn vị bảng tin khi được dựng. Làm ứng dụng chậm đi nhiều";
+"row.logfeedunits.title" = "Ghi nhật ký đơn vị bảng tin";
+"row.logkeychain.desc" = "Ghi mọi lời gọi keychain mà ứng dụng thực hiện. Làm ứng dụng chậm đi nhiều";
+"row.logkeychain.title" = "Ghi nhật ký lời gọi keychain";
 "row.logskeep.desc" = "Giữ lại nhật ký chẩn đoán sau khi ứng dụng khởi động lại.";
 "row.logskeep.title" = "Giữ nhật ký khi khởi động lại";
 "row.metaplus.desc" = "Xem trước mọi tính năng trả phí mà không cần đăng ký.";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "Xóa thẻ khảo sát";
 "row.nothreads.desc" = "Ẩn thẻ quảng bá Threads.";
 "row.nothreads.title" = "Xóa quảng bá Threads";
+"row.notifnewest.desc" = "Sắp xếp từng nhóm theo lúc đến";
+"row.notifnewest.title" = "Mới nhất trước";
+"row.notifunfold.desc" = "Hiện mọi thông báo, không còn dòng xem trước đó";
+"row.notifunfold.title" = "Danh sách thông báo đầy đủ";
+"row.notifyexport.desc" = "Lưu các kết quả này thành tệp JSON";
+"row.notifyexport.title" = "Xuất báo cáo";
 "row.oled.desc" = "Chuyển toàn bộ ứng dụng sang màu đen thực sự.";
 "row.oled.title" = "Chế độ tối OLED";
 "row.oleddividers.desc" = "Giữ các đường mảnh giữa các bài viết ở chế độ OLED. Tắt để có bảng tin đen hoàn toàn.";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "Hook trực tiếp";
 "row.plusmode.title" = "Cách mở khóa";
 "row.plusmode.trial" = "Dùng thử";
+"row.reelscinema.desc" = "Ẩn thanh thẻ khi xem Reels và phóng video lấp vào khoảng trống đó.";
+"row.reelscinema.title" = "Reels toàn màn hình";
+"row.reelspip.desc" = "Hiện nút Hình trong hình trên Reels, để video tiếp tục chạy trong một cửa sổ nổi.";
+"row.reelspip.title" = "Bật Hình trong hình";
 "row.reset.title" = "Đặt lại tất cả cài đặt";
 "row.suspend.desc" = "Buộc đóng Facebook; mở lại để áp dụng thay đổi.";
 "row.suspend.title" = "Thoát ứng dụng";
 "row.welcome.title" = "Hiển thị màn hình chào mừng";
-
-
 "save.photos.denied" = "Facebook Plus cần quyền để thêm vào Ảnh. Hãy bật trong Cài đặt.";
-
-
 "search.empty" = "Không có gì khớp.";
 "search.placeholder" = "Tìm trong cài đặt";
-
-
 "toast.cacheCleared" = "Đã xóa bộ nhớ đệm";
 "toast.logCleared" = "Đã xóa nhật ký.";
 "toast.logEmpty" = "Chưa có nhật ký nào được ghi.";
+"toast.notifyExportFailed" = "Không ghi được báo cáo";
 "toast.settingsReset" = "Đã đặt lại cài đặt";
-
-
 "update.failed" = "Không thể kiểm tra cập nhật.";
 "update.github" = "Tải từ GitHub";
 "update.later" = "Để sau";
@@ -273,8 +338,6 @@
 "update.title" = "Đã có bản cập nhật";
 "update.uptodate" = "Bạn đang dùng phiên bản mới nhất.";
 "update.whatsnew" = "Có gì mới";
-
-
 "vp9.error.badArguments" = "Thiếu video hoặc vị trí lưu.";
 "vp9.error.cancelled" = "Đã hủy chuyển đổi.";
 "vp9.error.encoder" = "iPhone này không chấp nhận các thiết lập mã hóa này.";

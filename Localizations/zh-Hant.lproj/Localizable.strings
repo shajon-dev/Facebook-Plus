@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "啟用";
 "alert.metaplus.message" = "此操作解鎖付費功能僅供預覽。若您使用需連線至 Facebook 伺服器的功能（例如在限時動態中使用鑽石或愛心表情），您的帳號可能會遭到停權。";
 "alert.metaplus.title" = "啟用 Facebook Plus？";
-
-
 "appicon.applied" = "已套用「%@」圖示";
 "appicon.default" = "預設";
 "appicon.error.failed" = "無法更換圖示。";
 "appicon.error.unsupported" = "此 App 不支援更換圖示。";
-
-
 "cat.ads.summary" = "移除廣告、推薦與雜亂內容";
 "cat.ads.title" = "廣告與動態";
 "cat.appearance.summary" = "OLED 深色模式與 App 圖示";
@@ -21,19 +17,20 @@
 "cat.general.title" = "一般";
 "cat.logs.summary" = "診斷記錄";
 "cat.logs.title" = "記錄檔";
+"cat.notify.summary" = "查看通知為何只顯示籠統內容";
+"cat.notify.title" = "通知";
 "cat.plus.summary" = "預覽付費訂閱功能";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "整理並掌控 Reels";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "整理左側選單";
 "cat.sidebar.title" = "側邊選單";
 "cat.stories.summary" = "隱藏限時動態列，匿名觀看";
 "cat.stories.title" = "限時動態";
-
-
 "common.cancel" = "取消";
 "common.confirm" = "確認";
 "common.ok" = "好";
-
-
+"common.unknown" = "未知";
 "confirm.comment.message" = "要現在發佈這則留言嗎？";
 "confirm.comment.title" = "發表留言？";
 "confirm.comment.verb" = "發表";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "要現在分享嗎？";
 "confirm.share.title" = "確認分享";
 "confirm.share.verb" = "分享";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "無法將此影片轉換為「照片」可儲存的格式。\n%@";
 "download.convert.unsupported" = "此 iPhone 無法轉換此畫質，請選擇其他畫質。";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "畫面串流未能下載。\n%@";
 "download.toast.finished" = "下載完成";
 "download.toast.started" = "正在下載";
-
-
 "fonts.added" = "已新增字型";
 "fonts.applied" = "已套用「%@」字型";
 "fonts.default" = "預設";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "刪除字型？";
 "fonts.deleted" = "已刪除字型";
 "fonts.importFailed" = "無法匯入字型。";
-
-
 "footer.confirm" = "操作送出前會先跳出確認，點「取消」即可中止。";
 "footer.metaplus" = "僅供預覽，伺服器端功能將無法使用。";
+"footer.notifyexport" = "把上面的一切連同 entitlement 鍵一併寫入 JSON 檔，讓錯誤回報帶上讀數本身，而不是對讀數的描述。";
 "footer.plusmode" = "直接掛鉤會直接強制開啟功能。\n試用模式會讓應用程式模擬處於有效試用期。";
-
-
+"info.bundleID" = "Bundle 識別碼";
 "info.developer" = "開發者";
 "info.deviceName" = "裝置";
 "info.fbPlusVersion" = "Facebook Plus 版本";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "%@ 版本";
 "info.telegram" = "Telegram 頻道";
-
-
 "logs.recordedlines" = "已記錄行數";
-
-
 "nav.settings" = "插件偏好設定";
-
-
+"notifydiag.bridge" = "工作階段橋接";
+"notifydiag.bridge.absent" = "擴充功能中沒有";
+"notifydiag.bridge.detail" = "擴充功能並不從 Facebook 自己的 App 群組讀取工作階段，它的二進位檔裡根本沒有出現那個群組的名稱。它從鑰匙圈讀取工作階段，而鑰匙圈群組是重新簽署後唯一留得下來的東西：團隊前綴會被改寫，名稱保持不變。因此一個重新簽署的版本需要的，是擴充功能內部的一個小型程式庫，把它指向這份簽署真正拿到的那個群組。那個程式庫在建置時放進擴充功能，這裡檢查的就是它。";
+"notifydiag.bridge.installed" = "已裝入擴充功能";
+"notifydiag.bridge.native" = "Facebook 自己的 entitlement";
+"notifydiag.checking" = "正在檢查…";
+"notifydiag.ent.communication" = "通訊類通知";
+"notifydiag.ent.filtering" = "服務擴充功能過濾";
+"notifydiag.ent.granted" = "已授予";
+"notifydiag.ent.missing" = "缺少";
+"notifydiag.ent.notResigned" = "並非重新簽署的版本";
+"notifydiag.ent.push" = "推播通知";
+"notifydiag.ent.timeSensitive" = "時效性通知";
+"notifydiag.ent.unknown" = "無法讀取";
+"notifydiag.entitlements" = "通知 entitlement";
+"notifydiag.entitlements.count" = "%lu 項中已授予 %lu 項";
+"notifydiag.entitlements.detail" = "Facebook 的通知路徑要四項權限，而替版本簽署的憑證決定它能拿到幾項。前三項從本應用程式自己的簽署讀取。第四項從擴充功能的簽署讀取，也是任何重新簽署的版本都拿不到的一項：Apple 按 Bundle 識別碼發放，第三方憑證絕不會帶著它。那一項決定擴充功能能否壓下一則通知，而不是能否改寫它——所以單是缺了它，並不會讓通知停留在籠統內容上。";
+"notifydiag.extension" = "服務擴充功能";
+"notifydiag.extension.appStore" = "存在，App Store 版本";
+"notifydiag.extension.decrypted" = "存在，已解密";
+"notifydiag.extension.detail" = "Facebook 發出的大多數通知裡沒有文字，由應用程式內部一個小型擴充功能把每一則改寫成你讀到的句子。重新打包時丟掉那個擴充功能的版本，或者帶著仍處於加密狀態副本的版本，就沒有東西來做改寫，每則通知都只會留下伺服器送來的佔位文字。";
+"notifydiag.extension.encrypted" = "仍處於加密狀態";
+"notifydiag.extension.missing" = "此版本中沒有";
+"notifydiag.extension.unreadable" = "無法讀取";
+"notifydiag.keychain" = "鑰匙圈共享";
+"notifydiag.keychain.detail" = "除了 App 群組，擴充功能還從一個共享鑰匙圈群組讀取憑證。這一個確實熬得過重新簽署：前面的團隊前綴會被改寫，但名稱保留，而且應用程式和它的擴充功能是一起重新簽署的。必須對上的是名稱，所以這裡前綴歸誰並不重要。";
+"notifydiag.keychain.none" = "沒有鑰匙圈群組";
+"notifydiag.out.bridgeMissing" = "此版本經過重新簽署，而擴充功能裡沒有橋接，於是它到一個這份簽署從未拿到的群組底下找工作階段，什麼也找不到。重新安裝本專案建置的版本就能把橋接放回去。";
+"notifydiag.out.bridgeNative" = "這次安裝保留了 Facebook 自己的 entitlement，擴充功能本來就持有真正的群組，可以直接讀取工作階段。不需要任何橋接。";
+"notifydiag.out.bridgeOk" = "橋接就在擴充功能裡面，因此它從這份簽署持有的鑰匙圈群組讀取工作階段。";
+"notifydiag.out.checking" = "iOS 還沒有回應。先離開這一頁，過一會兒再回來。";
+"notifydiag.out.denied" = "目前此版本什麼都顯示不了。打開 iOS 的「設定」，進入「通知」，找到 Facebook 並允許。這裡無法替你完成。";
+"notifydiag.out.entMissing" = "仍然欠缺：%@。";
+"notifydiag.out.entOk" = "此版本上四項都已授予。";
+"notifydiag.out.extAppStore" = "擴充功能在這裡，而且是加密的，App Store 版本本來就是這樣，iOS 會在載入時解密。只有重新打包的版本才會受影響，因為它沒有可以用來打開的憑證。";
+"notifydiag.out.extEncrypted" = "擴充功能在這裡，但它的二進位檔仍處於加密狀態，iOS 無法執行它，每則通知都只會保留伺服器送來的文字。解決這件事的是一份已解密的應用程式副本，而不是某個設定。";
+"notifydiag.out.extMissing" = "此版本沒有服務擴充功能，因此沒有東西能改寫通知。它在應用程式重新打包時被丟掉了；只有保留它的版本才會顯示真正的文字。";
+"notifydiag.out.extOk" = "擴充功能在這裡，而且可以執行。";
+"notifydiag.out.extUnreadable" = "它的二進位檔讀不出來，因此無法確定它能否執行。這通常是沙盒限制，而不是版本損壞。";
+"notifydiag.out.keychainMismatch" = "此版本持有 %@，而應用程式期望的是 %@。擴充功能打不開它取回的東西，所以即使收到了通知，也可能仍然沒有文字。";
+"notifydiag.out.keychainNone" = "這裡沒有任何地方點名一個鑰匙圈群組：要麼此版本簽署時就沒有群組，要麼應用程式沒有說明自己用的是哪一個。擴充功能沒有可共享的地方來讀取工作階段，所以即使收到了通知，也可能仍然沒有文字。";
+"notifydiag.out.keychainOk" = "%@ 與應用程式期望的（%@）一致，因此擴充功能能讀到它需要的東西。";
+"notifydiag.out.keychainWildcard" = "%@ 是萬用字元：它涵蓋這個團隊底下的每一個鑰匙圈群組，包括應用程式期望的那一個（%@）。這跟直接點名一樣管用。";
+"notifydiag.out.noAlerts" = "權限已授予，但橫幅被關掉了，所以通知抵達時不會出現在螢幕上。請到 iOS 的「設定」—「通知」裡，替 Facebook 重新打開橫幅。";
+"notifydiag.out.notAsked" = "Facebook 還沒有要求權限。下次需要時它會要求，你也可以在 iOS 的「設定」—「通知」裡授予。";
+"notifydiag.out.permissionOk" = "無需更改：iOS 允許此版本顯示通知。";
+"notifydiag.out.pushMissing" = "此版本不帶推播 entitlement，因此 Apple 根本不會向它遞送任何通知。這是由簽署所用的憑證決定的。";
+"notifydiag.out.pushOk" = "已為 %@ 推播環境簽署。";
+"notifydiag.out.quiet" = "臨時權限只會安靜地送到通知中心，絕不會上鎖定畫面。從一則已送達的通知裡，或者在 iOS 的「設定」裡正式允許，就能解除這個限制。";
+"notifydiag.out.signDevelopment" = "development 簽署意味著裝置權杖屬於 Apple 的沙盒閘道，而 Facebook 的伺服器推播到正式閘道。兩者永遠不會相遇，所以根本收不到任何通知。這需要一張 distribution 憑證。";
+"notifydiag.out.signDistribution" = "以 distribution 簽署，正式推播要的正是這個。";
+"notifydiag.out.signUnsigned" = "這份簽署上找不到任何推播 entitlement，因此 Apple 不會向此版本遞送任何東西。";
+"notifydiag.permission" = "通知權限";
+"notifydiag.permission.allowed" = "已允許";
+"notifydiag.permission.denied" = "已在設定中關閉";
+"notifydiag.permission.detail" = "Facebook 能否顯示任何東西由 iOS 決定。如果權限被拒絕，或者橫幅後來被關掉，這一頁上其他的一切都不重要：通知在 Facebook 看到之前就被丟棄了。這要在 iOS 的「設定」—「通知」裡更改，而不是在這裡。";
+"notifydiag.permission.noAlerts" = "已允許，橫幅已關";
+"notifydiag.permission.notAsked" = "尚未要求";
+"notifydiag.permission.quiet" = "僅安靜送達";
+"notifydiag.push" = "推播 entitlement";
+"notifydiag.push.detail" = "替此版本簽署的憑證必須帶著推播權限，否則 Apple 根本不會遞送通知。development 和 production 都算；出現哪一個取決於簽署所用的憑證，就這件事而言兩者並無高下。";
+"notifydiag.push.missing" = "未為推播簽署";
+"notifydiag.signing" = "簽署憑證";
+"notifydiag.signing.detail" = "development 憑證把這台裝置註冊到 Apple 的沙盒推播閘道，而 Facebook 的伺服器發往正式閘道。兩者永遠不會相遇，所以用 development 簽署的版本根本收不到通知，無論這一頁上其他部分看起來多麼正常。承載正式推播的是 distribution 憑證。這是從簽署讀出來的，而不是從版本如何建置讀出來的。";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "未為推播簽署";
+"notifydiag.summary.chat" = "Messenger 聊天是例外，仍然只有籠統內容：它們的文字是在擴充功能內部，從一個只有 Facebook 自己的 entitlement 才打得開的容器裡解密出來的。";
+"notifydiag.summary.failed" = "尚未就緒：%@。在這一點修好之前，通知都會帶著伺服器送來的佔位文字抵達。";
+"notifydiag.summary.ok" = "豐富通知路徑所需的一切，在此版本上都已齊備。";
+"notifydiag.summary.separator" = "、";
+"notifydiag.summary.unknown" = "凡是讀得到的都已齊備。從這裡讀不到的：%@。";
 "reels.hideOverlay.a11y" = "隱藏 Reels 畫面資訊";
-
-
+"reels.pip.a11y" = "子母畫面";
+"reels.pip.noVideo" = "先讓 Reel 播放起來，再點一次。";
+"reels.pip.unsupported" = "此裝置不支援子母畫面。";
 "reset.confirm" = "重設";
 "reset.message" = "所有選項皆會恢復為預設值，此操作無法復原。";
 "reset.title" = "重設所有設定";
-
-
 "row.allcomments.desc" = "開啟貼文留言時使用「所有留言」而非「最相關」，不過濾任何留言。";
 "row.allcomments.title" = "預設顯示所有留言";
 "row.anonstories.desc" = "觀看限時動態時不傳送已讀回條。";
 "row.anonstories.title" = "匿名觀看限時動態";
 "row.appicon.desc" = "選擇替換的 App 圖示。";
 "row.appicon.title" = "App 圖示";
+"row.audiofocus.desc" = "動態消息裡自動播放的影片保持靜音，好讓音樂或 Podcast 繼續；特意點一下影片、Reel 或限時動態，聲音才會轉過去。";
+"row.audiofocus.title" = "保留其他 App 的聲音";
 "row.autoclear.title" = "啟動時清除快取";
 "row.cacheschedule.12h" = "12 小時";
 "row.cacheschedule.24h" = "24 小時";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "清除記錄";
 "row.logexport.desc" = "將診斷記錄以文字檔格式分享。";
 "row.logexport.title" = "匯出記錄";
+"row.logfeedunits.desc" = "在每個動態單元建構時記下它的名稱。會讓 App 慢很多";
+"row.logfeedunits.title" = "記錄動態單元";
+"row.logkeychain.desc" = "記錄 App 發出的每一次鑰匙圈呼叫。會讓 App 慢很多";
+"row.logkeychain.title" = "記錄鑰匙圈呼叫";
 "row.logskeep.desc" = "應用程式重新啟動時保留診斷記錄。";
 "row.logskeep.title" = "重新啟動時保留記錄";
 "row.metaplus.desc" = "無需訂閱即可預覽所有付費功能。";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "移除問卷調查";
 "row.nothreads.desc" = "隱藏 Threads 推廣卡片。";
 "row.nothreads.title" = "移除 Threads 推廣";
+"row.notifnewest.desc" = "依抵達時間排列每一組";
+"row.notifnewest.title" = "最新在前";
+"row.notifunfold.desc" = "顯示全部通知，不再有「查看先前的通知」一列";
+"row.notifunfold.title" = "完整通知清單";
+"row.notifyexport.desc" = "把這些結果存成 JSON 檔";
+"row.notifyexport.title" = "匯出報告";
 "row.oled.desc" = "將整個 App 背景轉為純黑色。";
 "row.oled.title" = "OLED 純黑深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留貼文之間的淺色分隔線。關閉則整個動態消息全黑。";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "直接掛鉤";
 "row.plusmode.title" = "解鎖方式";
 "row.plusmode.trial" = "試用";
+"row.reelscinema.desc" = "觀看 Reels 時隱藏標籤列，並把影片放大填進空出來的位置。";
+"row.reelscinema.title" = "全螢幕 Reels";
+"row.reelspip.desc" = "在 Reels 上顯示子母畫面按鈕，讓影片在浮動視窗裡繼續播放。";
+"row.reelspip.title" = "開啟子母畫面";
 "row.reset.title" = "重設所有設定";
 "row.suspend.desc" = "強制關閉 Facebook；重新開啟以套用變更。";
 "row.suspend.title" = "關閉 App";
 "row.welcome.title" = "顯示歡迎畫面";
-
-
 "save.photos.denied" = "Facebook Plus 需要權限才能加入「照片」。請在「設定」中開啟。";
-
-
 "search.empty" = "沒有符合的結果。";
 "search.placeholder" = "搜尋設定";
-
-
 "toast.cacheCleared" = "已清除快取";
 "toast.logCleared" = "記錄已清除。";
 "toast.logEmpty" = "尚未有任何記錄。";
+"toast.notifyExportFailed" = "無法寫入報告";
 "toast.settingsReset" = "已重設設定";
-
-
 "update.failed" = "無法檢查更新。";
 "update.github" = "從 GitHub 下載";
 "update.later" = "稍後";
@@ -273,8 +338,6 @@
 "update.title" = "有可用的更新";
 "update.uptodate" = "目前已是最新版本。";
 "update.whatsnew" = "新功能";
-
-
 "vp9.error.badArguments" = "缺少影片或儲存位置。";
 "vp9.error.cancelled" = "已取消轉換。";
 "vp9.error.encoder" = "此 iPhone 不接受這些編碼器設定。";

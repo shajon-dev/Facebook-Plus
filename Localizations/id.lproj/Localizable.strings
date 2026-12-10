@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "Aktifkan";
 "alert.metaplus.message" = "Ini membuka fitur berbayar hanya untuk pratinjau. Jika Anda menggunakan fitur yang terhubung ke server Facebook (seperti reaksi berlian atau hati di cerita), akun Anda mungkin ditangguhkan.";
 "alert.metaplus.title" = "Aktifkan Facebook Plus?";
-
-
 "appicon.applied" = "Ikon %@ diterapkan";
 "appicon.default" = "Bawaan";
 "appicon.error.failed" = "Ikon tidak dapat diganti.";
 "appicon.error.unsupported" = "Aplikasi ini tidak mengizinkan penggantian ikon.";
-
-
 "cat.ads.summary" = "Hapus iklan, rekomendasi, dan kekacauan";
 "cat.ads.title" = "Iklan & Beranda";
 "cat.appearance.summary" = "Mode gelap OLED dan ikon aplikasi";
@@ -21,19 +17,20 @@
 "cat.general.title" = "Umum";
 "cat.logs.summary" = "Log diagnostik";
 "cat.logs.title" = "Log";
+"cat.notify.summary" = "Lihat kenapa notifikasi datang tanpa isi";
+"cat.notify.title" = "Notifikasi";
 "cat.plus.summary" = "Pratinjau fitur berbayar pelanggan";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "Bersihkan dan kendalikan Reels";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "Rapikan menu kiri";
 "cat.sidebar.title" = "Menu Samping";
 "cat.stories.summary" = "Sembunyikan baris, tonton diam-diam";
 "cat.stories.title" = "Cerita";
-
-
 "common.cancel" = "Batal";
 "common.confirm" = "Konfirmasi";
 "common.ok" = "OK";
-
-
+"common.unknown" = "Tidak diketahui";
 "confirm.comment.message" = "Terbitkan komentar ini sekarang?";
 "confirm.comment.title" = "Kirim komentar?";
 "confirm.comment.verb" = "Kirim";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "Bagikan sekarang?";
 "confirm.share.title" = "Konfirmasi bagikan";
 "confirm.share.verb" = "Bagikan";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Tidak bisa mengonversi video ini untuk Foto.\n%@";
 "download.convert.unsupported" = "iPhone ini tidak bisa mengonversi kualitas ini. Coba yang lain.";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "Aliran video gagal diunduh.\n%@";
 "download.toast.finished" = "Unduhan selesai";
 "download.toast.started" = "Mengunduh";
-
-
 "fonts.added" = "Font ditambahkan";
 "fonts.applied" = "Font %@ diterapkan";
 "fonts.default" = "Bawaan";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "Hapus Font?";
 "fonts.deleted" = "Font dihapus";
 "fonts.importFailed" = "Gagal mengimpor font.";
-
-
 "footer.confirm" = "Konfirmasi muncul sebelum tindakan dijalankan. Batal menghentikannya.";
 "footer.metaplus" = "Hanya pratinjau. Fitur sisi server tidak akan berfungsi.";
+"footer.notifyexport" = "Menulis semua di atas ke berkas JSON, termasuk kunci entitlement, agar laporan bug membawa hasil bacaannya sendiri, bukan penjelasannya.";
 "footer.plusmode" = "Langsung mengaktifkan fitur secara langsung.\nUji Coba membuat aplikasi mensimulasikan uji coba aktif.";
-
-
+"info.bundleID" = "Pengenal Bundel";
 "info.developer" = "Pengembang";
 "info.deviceName" = "Perangkat";
 "info.fbPlusVersion" = "Versi Facebook Plus";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "Versi %@";
 "info.telegram" = "Saluran Telegram";
-
-
 "logs.recordedlines" = "Baris Tercatat";
-
-
 "nav.settings" = "Preferensi Tweak";
-
-
+"notifydiag.bridge" = "Jembatan Sesi";
+"notifydiag.bridge.absent" = "Tidak ada di ekstensi";
+"notifydiag.bridge.detail" = "Ekstensi tidak membaca sesi dari grup aplikasi milik Facebook; binernya bahkan tidak menyebut grup itu sama sekali. Ia membaca sesi dari keychain, dan grup keychain adalah satu-satunya hal yang bertahan saat ditandatangani ulang: awalan tim ditulis ulang, namanya tetap. Jadi yang dibutuhkan build yang ditandatangani ulang adalah pustaka kecil di dalam ekstensi yang mengarahkannya ke grup yang memang diterima tanda tangan ini. Pustaka itu diletakkan di dalam ekstensi saat build, dan itulah yang diperiksa di sini.";
+"notifydiag.bridge.installed" = "Terpasang di ekstensi";
+"notifydiag.bridge.native" = "Entitlement milik Facebook sendiri";
+"notifydiag.checking" = "Memeriksa…";
+"notifydiag.ent.communication" = "Notifikasi Komunikasi";
+"notifydiag.ent.filtering" = "Penyaringan Ekstensi Layanan";
+"notifydiag.ent.granted" = "Diberikan";
+"notifydiag.ent.missing" = "Tidak ada";
+"notifydiag.ent.notResigned" = "Bukan pada build yang ditandatangani ulang";
+"notifydiag.ent.push" = "Notifikasi Push";
+"notifydiag.ent.timeSensitive" = "Notifikasi Peka Waktu";
+"notifydiag.ent.unknown" = "Tidak terbaca";
+"notifydiag.entitlements" = "Entitlement Notifikasi";
+"notifydiag.entitlements.count" = "%lu dari %lu diberikan";
+"notifydiag.entitlements.detail" = "Jalur notifikasi Facebook meminta empat izin, dan sertifikat penanda tangan build menentukan berapa yang didapat. Tiga yang pertama dibaca dari tanda tangan aplikasi ini sendiri. Yang keempat dibaca dari tanda tangan ekstensi, dan itulah satu-satunya yang tidak bisa dimiliki build yang ditandatangani ulang: Apple memberikannya per pengenal bundel, jadi sertifikat pihak ketiga tidak pernah membawanya. Yang itu menentukan apakah ekstensi boleh menekan sebuah notifikasi, bukan apakah boleh menulis ulangnya — jadi ketiadaannya sendiri tidak membuat notifikasi tetap tanpa isi.";
+"notifydiag.extension" = "Ekstensi Layanan";
+"notifydiag.extension.appStore" = "Ada, salinan App Store";
+"notifydiag.extension.decrypted" = "Ada, sudah didekripsi";
+"notifydiag.extension.detail" = "Facebook mengirim sebagian besar notifikasi tanpa teks dan membiarkan ekstensi kecil di dalam aplikasi menulis ulang tiap notifikasi menjadi kalimat yang Anda baca. Build yang dikemas ulang tanpa ekstensi itu, atau yang salinannya masih terenkripsi, tidak punya apa pun untuk menulis ulang, dan setiap notifikasi tetap memakai teks pengganti dari server.";
+"notifydiag.extension.encrypted" = "Masih terenkripsi";
+"notifydiag.extension.missing" = "Tidak ada di build ini";
+"notifydiag.extension.unreadable" = "Tidak terbaca";
+"notifydiag.keychain" = "Berbagi Keychain";
+"notifydiag.keychain.detail" = "Selain grup aplikasi, ekstensi membaca kredensial dari grup keychain bersama. Yang ini bertahan saat ditandatangani ulang: awalan tim di depannya ditulis ulang, tetapi namanya tetap, dan aplikasi beserta ekstensinya ditandatangani ulang bersama. Yang harus cocok adalah namanya, jadi di sini tidak penting awalan siapa yang dibawanya.";
+"notifydiag.keychain.none" = "Tidak ada grup keychain";
+"notifydiag.out.bridgeMissing" = "Build ini ditandatangani ulang dan ekstensinya tidak punya jembatan, jadi ia mencari sesi di grup yang tidak pernah diterima tanda tangan ini dan tidak menemukan apa pun. Memasang ulang build buatan proyek ini mengembalikannya.";
+"notifydiag.out.bridgeNative" = "Pemasangan ini mempertahankan entitlement milik Facebook sendiri, jadi ekstensi sudah memegang grup yang sebenarnya dan membaca sesi secara langsung. Tidak ada yang perlu dijembatani.";
+"notifydiag.out.bridgeOk" = "Jembatan ada di dalam ekstensi, jadi ia membaca sesi dari grup keychain yang dipegang tanda tangan ini.";
+"notifydiag.out.checking" = "iOS belum menjawab. Tinggalkan halaman ini dan kembali sebentar lagi.";
+"notifydiag.out.denied" = "Saat ini build ini tidak bisa menampilkan apa pun. Buka aplikasi Pengaturan iOS, masuk ke Notifikasi, cari Facebook, lalu izinkan. Dari sini tidak bisa dilakukan.";
+"notifydiag.out.entMissing" = "Masih tertunda: %@.";
+"notifydiag.out.entOk" = "Keempatnya diberikan pada build ini.";
+"notifydiag.out.extAppStore" = "Ekstensinya ada dan terenkripsi, begitulah salinan App Store terlihat; iOS mendekripsinya saat memuat. Itu hanya berarti pada build yang dikemas ulang, yang tidak punya tiket untuk membukanya.";
+"notifydiag.out.extEncrypted" = "Ekstensinya ada tetapi binernya masih terenkripsi, jadi iOS tidak bisa menjalankannya dan setiap notifikasi tetap memakai teks dari server. Yang memperbaikinya adalah salinan aplikasi yang sudah didekripsi, bukan sebuah pengaturan.";
+"notifydiag.out.extMissing" = "Build ini tidak punya ekstensi layanan, jadi tidak ada yang bisa menulis ulang notifikasi. Ia hilang saat aplikasi dikemas ulang; hanya build yang mempertahankannya yang akan menampilkan teks sebenarnya.";
+"notifydiag.out.extOk" = "Ekstensinya ada dan bisa dijalankan.";
+"notifydiag.out.extUnreadable" = "Binernya tidak bisa dibaca, jadi tidak diketahui apakah ia akan berjalan. Biasanya ini batasan sandbox, bukan build yang rusak.";
+"notifydiag.out.keychainMismatch" = "Build ini memegang %@, sedangkan aplikasi mengharapkan %@. Ekstensi tidak bisa membuka apa yang sudah diambilnya, jadi notifikasi yang memang diterimanya pun bisa tetap datang tanpa teks.";
+"notifydiag.out.keychainNone" = "Tidak ada yang menyebut grup keychain di sini: entah build ini ditandatangani tanpa grup, entah aplikasi tidak menyebut yang mana yang dipakainya. Ekstensi tidak punya tempat bersama untuk membaca sesi, jadi notifikasi yang memang diterimanya pun bisa tetap datang tanpa teks.";
+"notifydiag.out.keychainOk" = "%@ cocok dengan yang diharapkan aplikasi (%@), jadi ekstensi bisa membaca apa yang dibutuhkannya.";
+"notifydiag.out.keychainWildcard" = "%@ adalah wildcard: ia mencakup setiap grup keychain di bawah tim ini, termasuk yang diharapkan aplikasi (%@). Itu sama baiknya dengan menyebutkannya.";
+"notifydiag.out.noAlerts" = "Izin sudah diberikan, tetapi peringatan dimatikan, jadi notifikasi datang tanpa muncul di layar. Hidupkan lagi peringatan di aplikasi Pengaturan iOS, pada Notifikasi, untuk Facebook.";
+"notifydiag.out.notAsked" = "Facebook belum meminta izin. Ia akan meminta saat berikutnya membutuhkan, atau Anda bisa memberikannya di aplikasi Pengaturan iOS pada Notifikasi.";
+"notifydiag.out.permissionOk" = "Tidak ada yang perlu diubah: iOS membiarkan build ini menampilkan notifikasi.";
+"notifydiag.out.pushMissing" = "Build ini tidak membawa entitlement push, jadi Apple sama sekali tidak mengantarkan notifikasi kepadanya. Sertifikat penanda tangannya yang menentukan ini.";
+"notifydiag.out.pushOk" = "Ditandatangani untuk lingkungan push %@.";
+"notifydiag.out.quiet" = "Izin sementara mengantar diam-diam ke pusat notifikasi dan tidak pernah ke layar terkunci. Mengizinkannya sepenuhnya dari notifikasi yang masuk, atau di aplikasi Pengaturan iOS, menghapus batas itu.";
+"notifydiag.out.signDevelopment" = "Tanda tangan development berarti token perangkat milik gerbang sandbox Apple, sementara server Facebook mendorong ke gerbang produksi. Keduanya tidak pernah bertemu, jadi tidak ada notifikasi yang sampai sama sekali. Untuk ini dibutuhkan sertifikat distribution.";
+"notifydiag.out.signDistribution" = "Ditandatangani distribution, yang memang dibutuhkan push produksi.";
+"notifydiag.out.signUnsigned" = "Tidak ditemukan entitlement push pada tanda tangan ini, jadi Apple tidak mengantar apa pun ke build ini.";
+"notifydiag.permission" = "Izin Notifikasi";
+"notifydiag.permission.allowed" = "Diizinkan";
+"notifydiag.permission.denied" = "Dimatikan di Pengaturan";
+"notifydiag.permission.detail" = "iOS yang menentukan apakah Facebook boleh menampilkan apa pun. Jika izin ditolak, atau peringatan dimatikan belakangan, tidak ada lagi di halaman ini yang berarti: notifikasi dibuang sebelum Facebook sempat melihatnya. Ini diubah di aplikasi Pengaturan iOS pada Notifikasi, bukan di sini.";
+"notifydiag.permission.noAlerts" = "Diizinkan, peringatan mati";
+"notifydiag.permission.notAsked" = "Belum diminta";
+"notifydiag.permission.quiet" = "Hanya pengantaran senyap";
+"notifydiag.push" = "Entitlement Push";
+"notifydiag.push.detail" = "Sertifikat penanda tangan build ini harus membawa izin push, kalau tidak Apple sama sekali tidak mengantarkan notifikasinya. Development dan production sama-sama berlaku; yang mana yang muncul tergantung sertifikat yang dipakai, dan untuk hal ini tidak ada yang lebih baik dari yang lain.";
+"notifydiag.push.missing" = "Tidak ditandatangani untuk push";
+"notifydiag.signing" = "Sertifikat Penanda Tangan";
+"notifydiag.signing.detail" = "Sertifikat development mendaftarkan perangkat ini ke gerbang push sandbox Apple, sementara server Facebook mengirim ke gerbang produksi. Keduanya tidak pernah bertemu, jadi build yang ditandatangani development tidak menerima notifikasi sama sekali, sesehat apa pun tampilan lain di halaman ini. Push produksi dibawa sertifikat distribution. Ini dibaca dari tanda tangan, bukan dari cara build dibuat.";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "Tidak ditandatangani untuk push";
+"notifydiag.summary.chat" = "Obrolan Messenger adalah pengecualian dan tetap tanpa isi: teksnya didekripsi di dalam ekstensi dari wadah yang hanya bisa dibuka entitlement milik Facebook sendiri.";
+"notifydiag.summary.failed" = "Belum siap: %@. Sampai itu diperbaiki, notifikasi datang dengan teks pengganti dari server.";
+"notifydiag.summary.ok" = "Semua yang dibutuhkan jalur notifikasi lengkap sudah ada pada build ini.";
+"notifydiag.summary.separator" = ", ";
+"notifydiag.summary.unknown" = "Semua yang bisa dibaca sudah ada. Tidak terbaca dari sini: %@.";
 "reels.hideOverlay.a11y" = "Sembunyikan overlay Reel";
-
-
+"reels.pip.a11y" = "Picture in Picture";
+"reels.pip.noVideo" = "Mainkan Reel-nya dulu, lalu ketuk lagi.";
+"reels.pip.unsupported" = "Picture in Picture tidak didukung di perangkat ini.";
 "reset.confirm" = "Setel Ulang";
 "reset.message" = "Setiap opsi kembali ke default. Tindakan ini tidak dapat dibatalkan.";
 "reset.title" = "Setel Ulang Semua Pengaturan";
-
-
 "row.allcomments.desc" = "Membuka komentar kiriman dengan “Semua komentar”, bukan “Paling relevan”, sehingga tidak ada yang tersaring.";
 "row.allcomments.title" = "Tampilkan semua komentar secara default";
 "row.anonstories.desc" = "Lihat story tanpa mengirim tanda telah dibaca.";
 "row.anonstories.title" = "Lihat Story secara Anonim";
 "row.appicon.desc" = "Pilih ikon aplikasi alternatif.";
 "row.appicon.title" = "Ikon Aplikasi";
+"row.audiofocus.desc" = "Video feed yang jalan sendiri tetap bisu agar musik atau podcast terus berjalan; ketukan sengaja pada video, Reel, atau Story memindahkan suaranya ke sana.";
+"row.audiofocus.title" = "Pertahankan Audio Aplikasi Lain";
 "row.autoclear.title" = "Bersihkan Cache saat Dibuka";
 "row.cacheschedule.12h" = "12 jam";
 "row.cacheschedule.24h" = "24 jam";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "Hapus Log";
 "row.logexport.desc" = "Bagikan log diagnostik sebagai file teks.";
 "row.logexport.title" = "Ekspor Log";
+"row.logfeedunits.desc" = "Catat nama setiap unit feed saat dibangun. Sangat memperlambat aplikasi";
+"row.logfeedunits.title" = "Catat Unit Feed";
+"row.logkeychain.desc" = "Catat setiap panggilan keychain yang dibuat aplikasi. Sangat memperlambat aplikasi";
+"row.logkeychain.title" = "Catat Panggilan Keychain";
 "row.logskeep.desc" = "Simpan log diagnostik saat aplikasi dimulai ulang.";
 "row.logskeep.title" = "Pertahankan Log Saat Mulai Ulang";
 "row.metaplus.desc" = "Pratinjau semua fitur berbayar tanpa berlangganan.";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "Hapus Survei";
 "row.nothreads.desc" = "Sembunyikan kartu promo Threads.";
 "row.nothreads.title" = "Hapus Promo Threads";
+"row.notifnewest.desc" = "Urutkan tiap kelompok berdasarkan waktu datangnya";
+"row.notifnewest.title" = "Terbaru Dulu";
+"row.notifunfold.desc" = "Tampilkan semua notifikasi, tanpa baris lihat sebelumnya";
+"row.notifunfold.title" = "Daftar Notifikasi Lengkap";
+"row.notifyexport.desc" = "Simpan hasil ini sebagai berkas JSON";
+"row.notifyexport.title" = "Ekspor Laporan";
 "row.oled.desc" = "Membuat seluruh aplikasi benar-benar hitam.";
 "row.oled.title" = "Mode Gelap OLED";
 "row.oleddividers.desc" = "Mempertahankan garis tipis antar postingan di mode OLED. Matikan untuk feed sepenuhnya hitam.";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "Hook langsung";
 "row.plusmode.title" = "Metode Buka";
 "row.plusmode.trial" = "Uji coba";
+"row.reelscinema.desc" = "Menyembunyikan bilah tab saat menonton Reels dan memperbesar videonya mengisi ruang itu.";
+"row.reelscinema.title" = "Reels Layar Penuh";
+"row.reelspip.desc" = "Menampilkan tombol Picture in Picture di Reels, agar videonya terus berjalan di jendela mengambang.";
+"row.reelspip.title" = "Aktifkan Picture In Picture";
 "row.reset.title" = "Setel Ulang Semua Pengaturan";
 "row.suspend.desc" = "Menutup paksa Facebook; buka lagi untuk menerapkan perubahan.";
 "row.suspend.title" = "Tutup Paksa Aplikasi";
 "row.welcome.title" = "Tampilkan Layar Selamat Datang";
-
-
 "save.photos.denied" = "Facebook Plus perlu izin untuk menambah ke Foto. Aktifkan di Pengaturan.";
-
-
 "search.empty" = "Tidak ada yang cocok.";
 "search.placeholder" = "Cari pengaturan";
-
-
 "toast.cacheCleared" = "Cache dibersihkan";
 "toast.logCleared" = "Log berhasil dihapus.";
 "toast.logEmpty" = "Belum ada log yang tercatat.";
+"toast.notifyExportFailed" = "Laporan tidak bisa ditulis";
 "toast.settingsReset" = "Pengaturan disetel ulang";
-
-
 "update.failed" = "Tidak dapat memeriksa pembaruan.";
 "update.github" = "Unduh dari GitHub";
 "update.later" = "Nanti";
@@ -273,8 +338,6 @@
 "update.title" = "Pembaruan Tersedia";
 "update.uptodate" = "Anda menggunakan versi terbaru.";
 "update.whatsnew" = "Yang Baru";
-
-
 "vp9.error.badArguments" = "Video atau lokasi penyimpanan tidak ada.";
 "vp9.error.cancelled" = "Konversi dibatalkan.";
 "vp9.error.encoder" = "iPhone ini tidak menerima pengaturan encoder ini.";

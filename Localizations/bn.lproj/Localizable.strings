@@ -1,14 +1,10 @@
 "alert.metaplus.confirm" = "চালু করুন";
 "alert.metaplus.message" = "এটি শুধুমাত্র প্রিভিউয়ের জন্য পেইড ফিচার আনলক করে। সার্ভারের সাথে যুক্ত কোনো ফিচার ব্যবহার করলে (যেমন স্টোরিতে ডায়মন্ড বা হার্ট রিঅ্যাকশন), আপনার অ্যাকাউন্ট স্থগিত হতে পারে।";
 "alert.metaplus.title" = "Facebook Plus চালু করবেন?";
-
-
 "appicon.applied" = "%@ আইকন প্রয়োগ হয়েছে";
 "appicon.default" = "ডিফল্ট";
 "appicon.error.failed" = "আইকন পরিবর্তন করা যায়নি।";
 "appicon.error.unsupported" = "এই অ্যাপ আইকন পরিবর্তনের অনুমতি দেয় না।";
-
-
 "cat.ads.summary" = "বিজ্ঞাপন, সুপারিশ ও অপ্রয়োজনীয় জিনিস সরান";
 "cat.ads.title" = "বিজ্ঞাপন ও ফিড";
 "cat.appearance.summary" = "OLED ডার্ক মোড ও অ্যাপ আইকন";
@@ -21,19 +17,20 @@
 "cat.general.title" = "সাধারণ";
 "cat.logs.summary" = "ডায়াগনস্টিক লগ";
 "cat.logs.title" = "লগ";
+"cat.notify.summary" = "নোটিফিকেশন কেন সাধারণ আসে দেখুন";
+"cat.notify.title" = "নোটিফিকেশন";
 "cat.plus.summary" = "পেইড সাবস্ক্রাইবার ফিচার প্রিভিউ করুন";
 "cat.plus.title" = "Facebook Plus";
+"cat.reels.summary" = "Reels পরিষ্কার ও নিয়ন্ত্রণ করুন";
+"cat.reels.title" = "Reels";
 "cat.sidebar.summary" = "বাঁ দিকের মেনু গোছান";
 "cat.sidebar.title" = "সাইডবার";
 "cat.stories.summary" = "ট্রে লুকান, গোপনে দেখুন";
 "cat.stories.title" = "স্টোরি";
-
-
 "common.cancel" = "বাতিল";
 "common.confirm" = "নিশ্চিত করুন";
 "common.ok" = "ঠিক আছে";
-
-
+"common.unknown" = "অজানা";
 "confirm.comment.message" = "এই কমেন্টটি এখনই প্রকাশ করবেন?";
 "confirm.comment.title" = "কমেন্ট পোস্ট করবেন?";
 "confirm.comment.verb" = "পোস্ট";
@@ -50,8 +47,6 @@
 "confirm.share.message" = "এখনই শেয়ার করবেন?";
 "confirm.share.title" = "শেয়ার নিশ্চিত করুন";
 "confirm.share.verb" = "শেয়ার";
-
-
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "এই ভিডিওটি Photos-এর জন্য রূপান্তর করা গেল না।\n%@";
 "download.convert.unsupported" = "এই iPhone এই কোয়ালিটি রূপান্তর করতে পারে না। অন্য একটি বেছে নিন।";
@@ -112,8 +107,6 @@
 "download.stream.videoFailed" = "ছবির স্ট্রিম ডাউনলোড হয়নি।\n%@";
 "download.toast.finished" = "ডাউনলোড সম্পন্ন";
 "download.toast.started" = "ডাউনলোড হচ্ছে";
-
-
 "fonts.added" = "ফন্ট যোগ হয়েছে";
 "fonts.applied" = "%@ ফন্ট প্রয়োগ হয়েছে";
 "fonts.default" = "ডিফল্ট";
@@ -122,13 +115,11 @@
 "fonts.delete.title" = "ফন্ট মুছবেন?";
 "fonts.deleted" = "ফন্ট সরানো হয়েছে";
 "fonts.importFailed" = "ফন্ট ইম্পোর্ট করা যায়নি।";
-
-
 "footer.confirm" = "কাজটি হওয়ার আগে একটি নিশ্চিতকরণ দেখায়। বাতিল করলে থেমে যায়।";
 "footer.metaplus" = "শুধুমাত্র প্রিভিউ। সার্ভার-নির্ভর ফিচারগুলো কাজ করবে না।";
+"footer.notifyexport" = "উপরের সবকিছু একটি JSON ফাইলে লেখা হয়, entitlement key সহ, যাতে বাগ রিপোর্টে বর্ণনার বদলে আসল পাঠ থাকে।";
 "footer.plusmode" = "ডিরেক্ট সরাসরি ফিচার চালু করে।\nট্রায়াল অ্যাপে একটি সক্রিয় ট্রায়াল সিমুলেট করে।";
-
-
+"info.bundleID" = "বান্ডল আইডেন্টিফায়ার";
 "info.developer" = "ডেভেলপার";
 "info.deviceName" = "ডিভাইস";
 "info.fbPlusVersion" = "Facebook Plus সংস্করণ";
@@ -136,28 +127,95 @@
 "info.github" = "GitHub";
 "info.osVersion" = "%@ সংস্করণ";
 "info.telegram" = "Telegram চ্যানেল";
-
-
 "logs.recordedlines" = "রেকর্ড করা লাইন";
-
-
 "nav.settings" = "টুইক পছন্দসমূহ";
-
-
+"notifydiag.bridge" = "সেশন ব্রিজ";
+"notifydiag.bridge.absent" = "এক্সটেনশনে নেই";
+"notifydiag.bridge.detail" = "এক্সটেনশন Facebook-এর নিজস্ব অ্যাপ গ্রুপ থেকে সেশন পড়ে না; তার বাইনারিতে ওই গ্রুপের নামই নেই। সে সেশন পড়ে keychain থেকে, আর keychain গ্রুপই একমাত্র জিনিস যা re-sign টিকিয়ে রাখে — টিম প্রিফিক্স বদলায়, নাম অক্ষত থাকে। তাই re-signed বিল্ডের দরকার এক্সটেনশনের ভেতরে ছোট একটা লাইব্রেরি, যা তাকে এই স্বাক্ষর যে গ্রুপ পেয়েছে সেদিকে নির্দেশ করে। সেই লাইব্রেরি বিল্ডের সময় এক্সটেনশনে ঢোকানো হয়, আর এখানে সেটাই দেখা হয়।";
+"notifydiag.bridge.installed" = "এক্সটেনশনে বসানো আছে";
+"notifydiag.bridge.native" = "Facebook-এর নিজস্ব entitlement";
+"notifydiag.checking" = "দেখা হচ্ছে…";
+"notifydiag.ent.communication" = "কমিউনিকেশন নোটিফিকেশন";
+"notifydiag.ent.filtering" = "সার্ভিস এক্সটেনশন ফিল্টারিং";
+"notifydiag.ent.granted" = "অনুমোদিত";
+"notifydiag.ent.missing" = "নেই";
+"notifydiag.ent.notResigned" = "re-signed বিল্ডে নয়";
+"notifydiag.ent.push" = "পুশ নোটিফিকেশন";
+"notifydiag.ent.timeSensitive" = "টাইম সেনসিটিভ নোটিফিকেশন";
+"notifydiag.ent.unknown" = "পড়া যাচ্ছে না";
+"notifydiag.entitlements" = "নোটিফিকেশন entitlement";
+"notifydiag.entitlements.count" = "%lu-এর মধ্যে %lu অনুমোদিত";
+"notifydiag.entitlements.detail" = "Facebook-এর নোটিফিকেশন পথ চারটি অনুমতি চায়, আর বিল্ড যে সার্টিফিকেট দিয়ে সই করা তা ঠিক করে কয়টি মেলে। প্রথম তিনটি পড়া হয় এই অ্যাপের নিজের স্বাক্ষর থেকে। চতুর্থটি পড়া হয় এক্সটেনশনের স্বাক্ষর থেকে, আর সেটিই কোনো re-signed বিল্ড ধরে রাখতে পারে না: Apple এটি বান্ডল আইডেন্টিফায়ার ধরে দেয়, তাই তৃতীয় পক্ষের সার্টিফিকেটে কখনো থাকে না। ওটি ঠিক করে এক্সটেনশন কোনো নোটিফিকেশন চেপে দিতে পারবে কি না, লেখা বদলাতে পারবে কি না তা নয় — তাই ওটির অনুপস্থিতি নিজে থেকে নোটিফিকেশনকে সাধারণ করে রাখে না।";
+"notifydiag.extension" = "সার্ভিস এক্সটেনশন";
+"notifydiag.extension.appStore" = "আছে, App Store কপি";
+"notifydiag.extension.decrypted" = "আছে, ডিক্রিপ্ট করা";
+"notifydiag.extension.detail" = "Facebook বেশিরভাগ নোটিফিকেশন লেখা ছাড়াই পাঠায়, আর অ্যাপের ভেতরের একটি ছোট এক্সটেনশন প্রতিটিকে আপনি যে বাক্য পড়েন তাতে বদলে দেয়। ওই এক্সটেনশন ছাড়া রিপ্যাকেজ করা বিল্ডে, বা যেখানে কপিটি এখনো এনক্রিপ্টেড, বদলে দেওয়ার কিছু থাকে না — প্রতিটি নোটিফিকেশনে সার্ভারের পাঠানো প্লেসহোল্ডারই থেকে যায়।";
+"notifydiag.extension.encrypted" = "এখনো এনক্রিপ্টেড";
+"notifydiag.extension.missing" = "এই বিল্ডে নেই";
+"notifydiag.extension.unreadable" = "পড়া যাচ্ছে না";
+"notifydiag.keychain" = "Keychain শেয়ারিং";
+"notifydiag.keychain.detail" = "অ্যাপ গ্রুপের পাশাপাশি এক্সটেনশন একটি শেয়ার করা keychain গ্রুপ থেকে পরিচয়পত্র পড়ে। এটি re-sign টিকিয়ে রাখে: সামনের টিম প্রিফিক্স বদলে যায়, কিন্তু নামটি থাকে, আর অ্যাপ ও তার এক্সটেনশন একসঙ্গে re-sign হয়। নামটাই মিলতে হবে, তাই কার প্রিফিক্স তাতে কিছু যায় আসে না।";
+"notifydiag.keychain.none" = "কোনো keychain গ্রুপ নেই";
+"notifydiag.out.bridgeMissing" = "এই বিল্ড re-signed আর এক্সটেনশনে ব্রিজ নেই, তাই সে এমন একটি গ্রুপে সেশন খোঁজে যা এই স্বাক্ষর কখনো পায়নি, আর কিছুই পায় না। এই প্রকল্পের তৈরি বিল্ড আবার ইনস্টল করলে ফিরে আসে।";
+"notifydiag.out.bridgeNative" = "এই ইনস্টল Facebook-এর নিজস্ব entitlement ধরে রেখেছে, তাই এক্সটেনশনের কাছে আসল গ্রুপই আছে আর সে সরাসরি সেশন পড়ে। ব্রিজের দরকার নেই।";
+"notifydiag.out.bridgeOk" = "ব্রিজ এক্সটেনশনের ভেতরেই আছে, তাই এই স্বাক্ষর যে keychain গ্রুপ ধরে রাখে সেখান থেকেই সে সেশন পড়ে।";
+"notifydiag.out.checking" = "iOS এখনো উত্তর দেয়নি। এই পাতা ছেড়ে একটু পরে আবার আসুন।";
+"notifydiag.out.denied" = "এই মুহূর্তে এই বিল্ড কিছুই দেখাতে পারে না। iOS-এর Settings অ্যাপ খুলে Notifications-এ যান, Facebook খুঁজে অনুমতি দিন। এখান থেকে এটি করা যায় না।";
+"notifydiag.out.entMissing" = "এখনো বাকি: %@।";
+"notifydiag.out.entOk" = "এই বিল্ডে চারটিই অনুমোদিত।";
+"notifydiag.out.extAppStore" = "এক্সটেনশন আছে আর এনক্রিপ্টেড, যা App Store কপির স্বাভাবিক চেহারা; iOS লোড করার সময় ডিক্রিপ্ট করে। এটি কেবল রিপ্যাকেজ করা বিল্ডে সমস্যা, কারণ সেখানে খোলার টিকিট থাকে না।";
+"notifydiag.out.extEncrypted" = "এক্সটেনশন আছে কিন্তু তার বাইনারি এখনো এনক্রিপ্টেড, তাই iOS সেটি চালাতে পারে না আর প্রতিটি নোটিফিকেশনে সার্ভারের পাঠানো লেখাই থাকে। অ্যাপের ডিক্রিপ্ট করা কপিই এর সমাধান, কোনো সেটিং নয়।";
+"notifydiag.out.extMissing" = "এই বিল্ডে সার্ভিস এক্সটেনশন নেই, তাই নোটিফিকেশন বদলে দেওয়ার কিছু নেই। অ্যাপ রিপ্যাকেজ করার সময় এটি বাদ পড়েছে; যে বিল্ড এটি রাখে কেবল সেটিই আসল লেখা দেখাবে।";
+"notifydiag.out.extOk" = "এক্সটেনশন আছে আর চালানোর উপযুক্ত।";
+"notifydiag.out.extUnreadable" = "এর বাইনারি পড়া যায়নি, তাই এটি চলবে কি না অজানা। সাধারণত এটি sandbox-এর বিধিনিষেধ, ভাঙা বিল্ড নয়।";
+"notifydiag.out.keychainMismatch" = "এই বিল্ডে আছে %@, আর অ্যাপ চায় %@। এক্সটেনশন যা এনেছে তা খুলতে পারে না, তাই যে নোটিফিকেশন সে পায় সেটিও লেখা ছাড়াই আসতে পারে।";
+"notifydiag.out.keychainNone" = "এখানে কোনো keychain গ্রুপের নামই নেই: হয় এই বিল্ড কোনোটি ছাড়াই সই হয়েছে, নয়তো অ্যাপ বলে না সে কোনটি ব্যবহার করে। এক্সটেনশনের সেশন পড়ার শেয়ার করা জায়গা নেই, তাই যে নোটিফিকেশন সে পায় সেটিও লেখা ছাড়াই আসতে পারে।";
+"notifydiag.out.keychainOk" = "%@ অ্যাপের চাওয়া (%@) এর সঙ্গে মেলে, তাই এক্সটেনশন যা দরকার তা পড়তে পারে।";
+"notifydiag.out.keychainWildcard" = "%@ একটি ওয়াইল্ডকার্ড: এই টিমের অধীনে প্রতিটি keychain গ্রুপ এর আওতায় পড়ে, অ্যাপ যেটি চায় (%@) সেটিও। নাম ধরে বলার সমানই।";
+"notifydiag.out.noAlerts" = "অনুমতি আছে, কিন্তু alert বন্ধ, তাই নোটিফিকেশন পর্দায় না ফুটেই আসে। iOS-এর Settings অ্যাপে Notifications-এ গিয়ে Facebook-এর জন্য alert আবার চালু করুন।";
+"notifydiag.out.notAsked" = "Facebook এখনো অনুমতি চায়নি। পরের বার দরকার হলে চাইবে, নয়তো iOS-এর Settings অ্যাপে Notifications থেকে আপনি দিতে পারেন।";
+"notifydiag.out.permissionOk" = "বদলানোর কিছু নেই: iOS এই বিল্ডকে নোটিফিকেশন দেখাতে দিচ্ছে।";
+"notifydiag.out.pushMissing" = "এই বিল্ডে পুশ entitlement নেই, তাই Apple শুরুতেই এতে কোনো নোটিফিকেশন পৌঁছায় না। যে সার্টিফিকেট দিয়ে সই হয়েছে সেটিই এটি ঠিক করে।";
+"notifydiag.out.pushOk" = "%@ পুশ পরিবেশের জন্য সই করা।";
+"notifydiag.out.quiet" = "অস্থায়ী অনুমতি নীরবে নোটিফিকেশন সেন্টারে পৌঁছায়, লক স্ক্রিনে কখনো নয়। কোনো আসা নোটিফিকেশন থেকে, বা iOS-এর Settings অ্যাপ থেকে ঠিকভাবে অনুমতি দিলে এটি ওঠে।";
+"notifydiag.out.signDevelopment" = "development স্বাক্ষরের মানে ডিভাইস টোকেনটি Apple-এর sandbox গেটওয়ের, অথচ Facebook-এর সার্ভার production-এ পুশ করে। দুটি কখনো মেলে না, তাই কোনো নোটিফিকেশনই আসে না। এর জন্য distribution সার্টিফিকেট দরকার।";
+"notifydiag.out.signDistribution" = "Distribution দিয়ে সই করা, production পুশের জন্য যা দরকার।";
+"notifydiag.out.signUnsigned" = "এই স্বাক্ষরে কোনো পুশ entitlement পাওয়া যায়নি, তাই Apple এই বিল্ডে কিছুই পৌঁছায় না।";
+"notifydiag.permission" = "নোটিফিকেশন অনুমতি";
+"notifydiag.permission.allowed" = "অনুমোদিত";
+"notifydiag.permission.denied" = "Settings-এ বন্ধ করা";
+"notifydiag.permission.detail" = "Facebook আদৌ কিছু দেখাতে পারবে কি না তা iOS ঠিক করে। অনুমতি না দিলে, বা পরে alert বন্ধ করে দিলে, এই পাতার আর কিছুতেই কিছু যায় আসে না: Facebook দেখার আগেই নোটিফিকেশন বাতিল হয়ে যায়। এটি বদলানো হয় iOS-এর Settings অ্যাপে Notifications থেকে, এখানে নয়।";
+"notifydiag.permission.noAlerts" = "অনুমোদিত, alert বন্ধ";
+"notifydiag.permission.notAsked" = "এখনো চাওয়া হয়নি";
+"notifydiag.permission.quiet" = "শুধু নীরব বিতরণ";
+"notifydiag.push" = "পুশ entitlement";
+"notifydiag.push.detail" = "এই বিল্ড যে সার্টিফিকেট দিয়ে সই হয়েছে তাতে পুশের অনুমতি থাকতে হবে, নইলে Apple শুরুতেই নোটিফিকেশন পৌঁছায় না। development আর production দুটিই চলে; কোনটি দেখা যাবে তা নির্ভর করে সই করার সার্টিফিকেটের উপর, আর এর জন্য একটি অন্যটির চেয়ে ভালো নয়।";
+"notifydiag.push.missing" = "পুশের জন্য সই করা নয়";
+"notifydiag.signing" = "সাইনিং সার্টিফিকেট";
+"notifydiag.signing.detail" = "development সার্টিফিকেট এই ডিভাইসকে Apple-এর sandbox পুশ গেটওয়েতে নিবন্ধন করে, অথচ Facebook-এর সার্ভার production-এ পাঠায়। দুটি কখনো মেলে না, তাই development দিয়ে সই করা বিল্ডে কোনো নোটিফিকেশনই আসে না, এই পাতার বাকি সব যত ভালোই দেখাক। production পুশ বহন করে distribution সার্টিফিকেট। এটি পড়া হয় স্বাক্ষর থেকে, বিল্ড কীভাবে বানানো হয়েছে তা থেকে নয়।";
+"notifydiag.signing.development" = "Development";
+"notifydiag.signing.distribution" = "Distribution";
+"notifydiag.signing.unsigned" = "পুশের জন্য সই করা নয়";
+"notifydiag.summary.chat" = "Messenger চ্যাট ব্যতিক্রম, সেগুলি সাধারণই থাকে: তাদের লেখা এক্সটেনশনের ভেতরে এমন একটি কনটেইনার থেকে ডিক্রিপ্ট হয় যা কেবল Facebook-এর নিজস্ব entitlement খুলতে পারে।";
+"notifydiag.summary.failed" = "প্রস্তুত নয়: %@। এটি না সারানো পর্যন্ত নোটিফিকেশনে সার্ভারের পাঠানো প্লেসহোল্ডার লেখাই আসবে।";
+"notifydiag.summary.ok" = "রিচ নোটিফিকেশন পথের যা যা দরকার, এই বিল্ডে সবই আছে।";
+"notifydiag.summary.separator" = ", ";
+"notifydiag.summary.unknown" = "যা পড়া গেছে সবই ঠিক আছে। এখান থেকে পড়া যায়নি: %@।";
 "reels.hideOverlay.a11y" = "Reel ওভারলে লুকান";
-
-
+"reels.pip.a11y" = "পিকচার ইন পিকচার";
+"reels.pip.noVideo" = "Reel চালু করে আবার ট্যাপ করুন।";
+"reels.pip.unsupported" = "এই ডিভাইসে পিকচার ইন পিকচার সমর্থিত নয়।";
 "reset.confirm" = "রিসেট";
 "reset.message" = "প্রতিটি অপশন ডিফল্টে ফিরে যাবে। এটি আর ফেরানো যাবে না।";
 "reset.title" = "সব সেটিং রিসেট করুন";
-
-
 "row.allcomments.desc" = "পোস্টের মন্তব্য ‘সবচেয়ে প্রাসঙ্গিক’ নয়, ‘সব মন্তব্য’ দিয়ে খোলে, তাই কোনো মন্তব্য বাদ পড়ে না।";
 "row.allcomments.title" = "ডিফল্টে সব মন্তব্য দেখান";
 "row.anonstories.desc" = "পড়ার রসিদ না পাঠিয়ে স্টোরি দেখুন।";
 "row.anonstories.title" = "স্টোরি বেনামে দেখুন";
 "row.appicon.desc" = "বিকল্প একটি অ্যাপ আইকন বেছে নিন।";
 "row.appicon.title" = "অ্যাপ আইকন";
+"row.audiofocus.desc" = "ফিডের ভিডিও নিজে থেকে চললে নিঃশব্দ থাকে, যাতে গান বা পডকাস্ট চলতে থাকে; কোনো ভিডিও, Reel বা Story-তে ইচ্ছে করে ট্যাপ করলে শব্দ সেখানে যায়।";
+"row.audiofocus.title" = "অন্য অ্যাপের অডিও চালু রাখুন";
 "row.autoclear.title" = "চালু হলে ক্যাশ পরিষ্কার করুন";
 "row.cacheschedule.12h" = "১২ ঘণ্টা";
 "row.cacheschedule.24h" = "২৪ ঘণ্টা";
@@ -200,6 +258,10 @@
 "row.logclear.title" = "লগ মুছুন";
 "row.logexport.desc" = "ডায়াগনস্টিক লগ টেক্সট ফাইল হিসেবে শেয়ার করুন।";
 "row.logexport.title" = "লগ রপ্তানি করুন";
+"row.logfeedunits.desc" = "ফিডের প্রতিটি ইউনিট তৈরি হওয়ার সময় নাম লেখা হয়। অ্যাপ অনেক ধীর করে";
+"row.logfeedunits.title" = "ফিড ইউনিট লগ করুন";
+"row.logkeychain.desc" = "অ্যাপের প্রতিটি keychain কল লগ করা হয়। অ্যাপ অনেক ধীর করে";
+"row.logkeychain.title" = "Keychain কল লগ করুন";
 "row.logskeep.desc" = "অ্যাপ পুনরায় চালু হলেও ডায়াগনস্টিক লগ মুছে যাবে না।";
 "row.logskeep.title" = "অ্যাপ রিস্টার্টেও লগ রাখুন";
 "row.metaplus.desc" = "সাবস্ক্রাইব ছাড়াই সব পেইড ফিচার প্রিভিউ করুন।";
@@ -235,6 +297,12 @@
 "row.nosurveys.title" = "সার্ভে কার্ড সরান";
 "row.nothreads.desc" = "“নতুন Threads খুঁজুন” কার্ড লুকায়।";
 "row.nothreads.title" = "Threads প্রোমো সরান";
+"row.notifnewest.desc" = "প্রতিটি গুচ্ছ কখন এসেছে সেই অনুযায়ী সাজান";
+"row.notifnewest.title" = "নতুনটি আগে";
+"row.notifunfold.desc" = "প্রতিটি নোটিফিকেশন দেখান, আগেরগুলি দেখার সারি ছাড়াই";
+"row.notifunfold.title" = "পূর্ণ নোটিফিকেশন তালিকা";
+"row.notifyexport.desc" = "এই ফলাফল JSON ফাইল হিসেবে সংরক্ষণ করুন";
+"row.notifyexport.title" = "রিপোর্ট এক্সপোর্ট";
 "row.oled.desc" = "পুরো অ্যাপকে খাঁটি কালো করে।";
 "row.oled.title" = "OLED ডার্ক মোড";
 "row.oleddividers.desc" = "OLED মোডে পোস্টের মাঝের হালকা লাইনগুলো রাখে। বন্ধ করলে পুরো ফিড কালো হয়।";
@@ -245,25 +313,22 @@
 "row.plusmode.direct" = "ডিরেক্ট হুক";
 "row.plusmode.title" = "আনলক পদ্ধতি";
 "row.plusmode.trial" = "ট্রায়াল";
+"row.reelscinema.desc" = "Reels দেখার সময় ট্যাব বার লুকিয়ে রাখে আর ভিডিওটিকে সেই জায়গায় বড় করে দেয়।";
+"row.reelscinema.title" = "পূর্ণ পর্দায় Reels";
+"row.reelspip.desc" = "Reels-এ পিকচার ইন পিকচার বোতাম দেখায়, যাতে ভিডিওটি ভাসমান উইন্ডোতে চলতে থাকে।";
+"row.reelspip.title" = "পিকচার ইন পিকচার চালু করুন";
 "row.reset.title" = "সব সেটিং রিসেট করুন";
 "row.suspend.desc" = "Facebook জোর করে বন্ধ করে; পরিবর্তন প্রয়োগ করতে আবার খুলুন।";
 "row.suspend.title" = "অ্যাপ বন্ধ করুন";
 "row.welcome.title" = "স্বাগত স্ক্রিন দেখান";
-
-
 "save.photos.denied" = "Photos-এ যোগ করতে Facebook Plus-এর অনুমতি দরকার। Settings থেকে চালু করুন।";
-
-
 "search.empty" = "এর সাথে কিছু মেলেনি।";
 "search.placeholder" = "সেটিং খুঁজুন";
-
-
 "toast.cacheCleared" = "ক্যাশ পরিষ্কার হয়েছে";
 "toast.logCleared" = "লগ মুছে ফেলা হয়েছে।";
 "toast.logEmpty" = "এখনও কোনো লগ রেকর্ড করা হয়নি।";
+"toast.notifyExportFailed" = "রিপোর্ট লেখা গেল না";
 "toast.settingsReset" = "সেটিং রিসেট হয়েছে";
-
-
 "update.failed" = "আপডেট চেক করা যায়নি।";
 "update.github" = "GitHub থেকে ডাউনলোড";
 "update.later" = "পরে";
@@ -273,8 +338,6 @@
 "update.title" = "আপডেট উপলব্ধ";
 "update.uptodate" = "আপনি সর্বশেষ সংস্করণে আছেন।";
 "update.whatsnew" = "নতুন কী আছে";
-
-
 "vp9.error.badArguments" = "ভিডিও বা সেভ করার জায়গা পাওয়া যায়নি।";
 "vp9.error.cancelled" = "রূপান্তর বাতিল করা হয়েছে।";
 "vp9.error.encoder" = "এই iPhone এই এনকোডার সেটিংস গ্রহণ করল না।";
