@@ -620,7 +620,7 @@ class StringCheck(Check):
                     self.name, f'FBPL(@"{key}") has no entry in Base.lproj',
                     path=ctx.repo.rel(path), line=line))
 
-        untranslated = []
+        untranslated: dict[str, int] = {}
         for catalogue in sorted(localizations.glob("*.lproj/Localizable.strings")):
             if catalogue == base:
                 continue
@@ -663,12 +663,25 @@ class StringCheck(Check):
 
             missing = len(catalog - set(translated))
             if missing:
-                untranslated.append(f"{language.removesuffix('.lproj')} {missing}")
+                untranslated[language.removesuffix(".lproj")] = missing
 
-        if untranslated:
-            # Not a fault: a missing line falls back to Base. Said once so the
-            # backlog is visible without being a finding on every run.
-            ctx.detail("keys still on Base: " + ", ".join(untranslated))
+        # Not a fault: a missing line falls back to Base, which is what lets a
+        # language ship before it is finished. Said plainly anyway, because a
+        # backlog nobody is shown is a backlog nobody clears.
+        if not untranslated:
+            ctx.note(f"all {len(catalog)} keys are translated in every language")
+        else:
+            counts = set(untranslated.values())
+            languages = len(untranslated)
+            if len(counts) == 1:
+                behind = counts.pop()
+                ctx.note(f"{behind} of {len(catalog)} keys are still untranslated, "
+                         f"in all {languages} languages")
+            else:
+                worst = ", ".join(f"{name} {behind}" for name, behind
+                                  in sorted(untranslated.items(),
+                                            key=lambda pair: -pair[1]))
+                ctx.note(f"untranslated of {len(catalog)} keys, by language: {worst}")
         return findings
 
 
@@ -1254,6 +1267,15 @@ class Doctor:
         """Progress, printed only when asked for. A clean run should say little."""
         if self.verbose:
             plus(message)
+
+    def note(self, message: str) -> None:
+        """Something true that is not a fault, and still has to be seen.
+
+        A translation backlog is the case this exists for: reporting it as a
+        finding would mean the run is never clean, and hiding it behind -v
+        means nobody ever learns of it.
+        """
+        plus(message)
 
     def skip(self, reason: str) -> None:
         plus(f"Skipped: {reason}")
