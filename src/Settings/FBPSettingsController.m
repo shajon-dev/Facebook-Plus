@@ -387,27 +387,6 @@ static UIImage *FBPSettingsIcon(NSString *name) {
 
 #pragma mark - Base table controller
 
-/// Redrawn at a given point size: a bundle glyph carries its own, and a bar
-/// item shows an image whatever size it arrives at.
-static UIImage *FBPScaledIcon(UIImage *image, CGFloat side) {
-    if (!image) return nil;
-    UIGraphicsImageRenderer *renderer =
-        [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)];
-    UIImage *scaled = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
-        [image drawInRect:CGRectMake(0, 0, side, side)];
-    }];
-    return [scaled imageWithRenderingMode:image.renderingMode];
-}
-
-@interface FBPBarButtonItem : UIBarButtonItem
-/// YES drops the glass capsule iOS 26 puts behind a bar item.
-@property (nonatomic) BOOL fbpPlain;
-@end
-
-@implementation FBPBarButtonItem
-- (BOOL)hidesSharedBackground { return self.fbpPlain; }
-@end
-
 @interface FBPTableController : UITableViewController
 @end
 
@@ -487,18 +466,9 @@ static const CGFloat kFBPFooterInsetBottom = 8.0;
     self.navigationController.navigationBar.tintColor = FBPTintColor();
 
     // The repository sits opposite the back button on every page, so it is
-    // reachable from wherever the user happens to be. The artwork is 40pt
-    // square, which a bar item would otherwise show at its full size.
-    UIImage *mark = [FBPScaledIcon(FBPSettingsIcon(@"github"), 22)
-        imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-    FBPBarButtonItem *repository =
-        [[FBPBarButtonItem alloc] initWithImage:mark style:UIBarButtonItemStylePlain
-                                         target:self action:@selector(openRepository)];
-    // The glyph is a disc with the mark cut out of it, so the icon colour paints
-    // the disc, the way the about card carries it.
-    repository.tintColor = FBPIconColor();
-    repository.fbpPlain = YES;
-    self.navigationItem.rightBarButtonItem = repository;
+    // reachable from wherever the user happens to be.
+    self.navigationItem.rightBarButtonItem =
+        FBPRepositoryBarButtonItem(self, @selector(openRepository));
 }
 
 - (void)openRepository {

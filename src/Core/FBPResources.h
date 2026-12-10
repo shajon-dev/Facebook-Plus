@@ -35,6 +35,11 @@ extern UIFont *FBPFont(CGFloat size, UIFontWeight weight);
 /// Centres an alert's title and message, which iOS 26 lays out leading-aligned.
 extern void FBPCenterAlertText(UIAlertController *alert);
 
+/// The repository mark that sits opposite the back button on every page of the
+/// tweak's own UI: the bundle artwork redrawn at bar size, tinted to match, and
+/// without the glass capsule iOS 26 puts behind a bar item.
+extern UIBarButtonItem *FBPRepositoryBarButtonItem(id target, SEL action);
+
 extern NSString *FBPLocalizedString(NSString *key);
 
 #define FBPL(key) FBPLocalizedString(key)

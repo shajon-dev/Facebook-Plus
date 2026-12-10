@@ -4,6 +4,7 @@
 #import "FBPResources.h"
 #import "FBPAlert.h"
 #import "FBPToast.h"
+#import "FBPUpdateChecker.h"
 
 #import <objc/runtime.h>
 
@@ -54,27 +55,137 @@ static NSString *const kName  = @"name";
 static NSString *const kTitle = @"title";
 static NSString *const kImage = @"image";
 
-static NSString *const kCell = @"fbp.appicon.row";
+static NSString *const kCell = @"fbp.appicon.gridrow";
 
-#pragma mark - Cell
+#pragma mark - Tiles
 
-/// FBP-prefixed so the OLED sweep leaves its card colour alone (a plain
-/// UITableViewCell would be blackened to invisibility in OLED mode). Painted and
-/// typed to match the main settings rows.
-@interface FBPAppIconCell : UITableViewCell
+static const CGFloat kTileSpacing = 12.0;
+static const CGFloat kTileInset   = 12.0;
+static const CGFloat kTileArt     = 84.0;
+
+static UIColor *FBPTileFill(void)   { return [UIColor colorWithWhite:1.0 alpha:0.06]; }
+static UIColor *FBPTileBorder(void) { return [UIColor colorWithWhite:1.0 alpha:0.09]; }
+
+/// One icon's own card: the artwork, its name under it, and a tick in the
+/// corner when it is the one in use. A control rather than a view, so the whole
+/// square is the tap target and the highlight comes for free.
+@interface FBPAppIconTile : UIControl
+@property (nonatomic, strong) UIImageView *art;
+@property (nonatomic, strong) UILabel *name;
+@property (nonatomic, strong) UIImageView *tick;
 @end
-@implementation FBPAppIconCell
+
+@implementation FBPAppIconTile
+
+- (instancetype)initWithFrame:(CGRect)frame {
+    if ((self = [super initWithFrame:frame])) {
+        self.backgroundColor = FBPTileFill();
+        self.layer.cornerRadius = 16.0;
+        self.layer.cornerCurve = kCACornerCurveContinuous;
+        self.layer.borderWidth = 1.0;
+        self.layer.borderColor = FBPTileBorder().CGColor;
+
+        _art = [[UIImageView alloc] init];
+        _art.contentMode = UIViewContentModeScaleAspectFill;
+        _art.clipsToBounds = YES;
+        // The home screen's own corner on a 84pt icon.
+        _art.layer.cornerRadius = 19.0;
+        _art.layer.cornerCurve = kCACornerCurveContinuous;
+        _art.userInteractionEnabled = NO;
+        _art.translatesAutoresizingMaskIntoConstraints = NO;
+        [self addSubview:_art];
+
+        _name = [[UILabel alloc] init];
+        _name.font = FBPFont(13, UIFontWeightMedium);
+        _name.textColor = UIColor.labelColor;
+        _name.textAlignment = NSTextAlignmentCenter;
+        _name.numberOfLines = 1;
+        _name.adjustsFontSizeToFitWidth = YES;
+        _name.minimumScaleFactor = 0.75;
+        _name.translatesAutoresizingMaskIntoConstraints = NO;
+        [self addSubview:_name];
+
+        _tick = [[UIImageView alloc] initWithImage:
+            [UIImage fbp_symbolNamed:@"checkmark.circle.fill" size:21]];
+        _tick.tintColor = FBPTintColor();
+        _tick.hidden = YES;
+        _tick.translatesAutoresizingMaskIntoConstraints = NO;
+        [self addSubview:_tick];
+
+        [NSLayoutConstraint activateConstraints:@[
+            [_art.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
+            [_art.widthAnchor constraintEqualToConstant:kTileArt],
+            [_art.heightAnchor constraintEqualToConstant:kTileArt],
+            [_art.topAnchor constraintEqualToAnchor:self.topAnchor constant:18],
+
+            [_name.topAnchor constraintEqualToAnchor:_art.bottomAnchor constant:11],
+            [_name.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:8],
+            [_name.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-8],
+
+            [_tick.topAnchor constraintEqualToAnchor:self.topAnchor constant:8],
+            [_tick.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-8],
+        ]];
+    }
+    return self;
+}
+
+- (void)setSelected:(BOOL)selected {
+    [super setSelected:selected];
+    self.tick.hidden = !selected;
+    self.layer.borderWidth = selected ? 2.0 : 1.0;
+    self.layer.borderColor = selected ? FBPTintColor().CGColor : FBPTileBorder().CGColor;
+}
+
+- (void)setHighlighted:(BOOL)highlighted {
+    [super setHighlighted:highlighted];
+    self.alpha = highlighted ? 0.6 : 1.0;
+}
+
+@end
+
+/// Two tiles abreast. The grid is a table of these rather than a collection
+/// view: the page is already a table, and the card behind it, the dark override
+/// and the navigation chrome all come with that.
+@interface FBPAppIconRowCell : UITableViewCell
+@property (nonatomic, copy) NSArray<FBPAppIconTile *> *tiles;
+@end
+
+@implementation FBPAppIconRowCell
+
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:UITableViewCellStyleDefault
                      reuseIdentifier:reuseIdentifier])) {
+        // FBP-prefixed classes are what the OLED sweep leaves alone; a plain
+        // UITableViewCell would be blackened to invisibility in OLED mode.
         self.backgroundColor = FBPCardColor();
-        self.textLabel.font = FBPFont(16, UIFontWeightRegular);
-        self.textLabel.textColor = UIColor.labelColor;   // white under the dark override
         self.selectionStyle = UITableViewCellSelectionStyleNone;
+
+        _tiles = @[[[FBPAppIconTile alloc] init], [[FBPAppIconTile alloc] init]];
+
+        UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:_tiles];
+        row.axis = UILayoutConstraintAxisHorizontal;
+        row.distribution = UIStackViewDistributionFillEqually;
+        row.spacing = kTileSpacing;
+        row.translatesAutoresizingMaskIntoConstraints = NO;
+        [self.contentView addSubview:row];
+
+        [NSLayoutConstraint activateConstraints:@[
+            [row.leadingAnchor constraintEqualToAnchor:self.contentView.leadingAnchor
+                                              constant:kTileInset],
+            [row.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor
+                                               constant:-kTileInset],
+            [row.topAnchor constraintEqualToAnchor:self.contentView.topAnchor
+                                          constant:kTileInset],
+            [row.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor
+                                             constant:-kTileInset],
+            // Square, which is what sets the row's height.
+            [_tiles[0].heightAnchor constraintEqualToAnchor:_tiles[0].widthAnchor],
+        ]];
     }
     return self;
 }
+
 @end
 
 @interface FBPAppIconController ()
@@ -151,11 +262,14 @@ static NSString *const kCell = @"fbp.appicon.row";
     self.tableView.backgroundColor = FBPPanelColor();
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
-    [self.tableView registerClass:FBPAppIconCell.class forCellReuseIdentifier:kCell];
+    [self.tableView registerClass:FBPAppIconRowCell.class forCellReuseIdentifier:kCell];
+    self.tableView.rowHeight = UITableViewAutomaticDimension;
+    self.tableView.estimatedRowHeight = 210.0;
+    // The same mark every other page of the tweak carries. It used to be a
+    // Done item, which on a pushed page sat where the mark does everywhere
+    // else and dismissed the whole settings sheet rather than going back.
     self.navigationItem.rightBarButtonItem =
-        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
-                                                      target:self
-                                                      action:@selector(closeTapped)];
+        FBPRepositoryBarButtonItem(self, @selector(openRepository));
     [self applyNavigationChrome];
 }
 
@@ -181,8 +295,9 @@ static NSString *const kCell = @"fbp.appicon.row";
     }
 }
 
-- (void)closeTapped {
-    [self dismissViewControllerAnimated:YES completion:nil];
+- (void)openRepository {
+    NSURL *url = [NSURL URLWithString:[FBPUpdateChecker githubRepoURL]];
+    if (url) [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
 }
 
 /// The value -setAlternateIconName: expects for the currently applied icon, or
@@ -193,75 +308,86 @@ static NSString *const kCell = @"fbp.appicon.row";
 
 #pragma mark - Table
 
-// One icon per section, so the inset-grouped style leaves a gap between each row.
+// One section, so the inset-grouped style draws one card, and the tiles are
+// the cards inside it.
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return (NSInteger)self.icons.count;
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return 1;
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
-    return 8.0;   // the gap between icon cards
-}
-
-- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
-    return [[UIView alloc] init];
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return (NSInteger)((self.icons.count + 1) / 2);
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return section == 0 ? 4.0 : CGFLOAT_MIN;
+    return 4.0;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     return [[UIView alloc] init];
 }
 
+- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
+    return 8.0;
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    return [[UIView alloc] init];
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView
          cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kCell
-                                                            forIndexPath:indexPath];
-    NSDictionary *entry = self.icons[indexPath.section];
-
-    // Only the default entry's title is localized; the alternate icons are proper
-    // names (Chill, Dreamy, …) and stay as-is.
-    cell.textLabel.text = entry[kName] ? entry[kTitle] : FBPL(@"appicon.default");
-
-    // The preview is the icon art from Facebook's own bundle, rounded like a home
-    // screen icon.
-    UIImage *preview = [UIImage imageNamed:entry[kImage]];
-    cell.imageView.image = preview;
-    cell.imageView.layer.cornerRadius = 9.0;
-    cell.imageView.layer.cornerCurve = kCACornerCurveContinuous;
-    cell.imageView.clipsToBounds = YES;
-    cell.imageView.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
-    cell.imageView.layer.borderColor =
-        [UIColor.separatorColor colorWithAlphaComponent:0.5].CGColor;
-
-    NSString *name = entry[kName]; // nil for default
+    FBPAppIconRowCell *cell = [tableView dequeueReusableCellWithIdentifier:kCell
+                                                             forIndexPath:indexPath];
     NSString *current = [self currentIconName];
-    BOOL selected = (name == nil) ? (current == nil) : [name isEqualToString:current];
-    cell.accessoryType = selected ? UITableViewCellAccessoryCheckmark
-                                  : UITableViewCellAccessoryNone;
+
+    for (NSUInteger slot = 0; slot < cell.tiles.count; slot++) {
+        FBPAppIconTile *tile = cell.tiles[slot];
+        [tile removeTarget:nil action:NULL forControlEvents:UIControlEventAllEvents];
+
+        NSUInteger index = (NSUInteger)indexPath.row * cell.tiles.count + slot;
+        if (index >= self.icons.count) {
+            // Emptied rather than hidden: a hidden view leaves the stack, and
+            // the one tile left would then stretch across the whole row.
+            tile.alpha = 0.0;
+            tile.userInteractionEnabled = NO;
+            tile.art.image = nil;
+            tile.name.text = nil;
+            tile.selected = NO;
+            continue;
+        }
+
+        NSDictionary *entry = self.icons[index];
+        NSString *name = entry[kName];   // nil for the default icon
+        tile.alpha = 1.0;
+        tile.userInteractionEnabled = YES;
+        tile.tag = (NSInteger)index;
+        // Only the default entry's title is localized; the alternates are
+        // proper names (Chill, Dreamy, …) and stay as they are.
+        tile.name.text = name ? entry[kTitle] : FBPL(@"appicon.default");
+        tile.art.image = [UIImage imageNamed:entry[kImage]];
+        tile.selected = name ? [name isEqualToString:current] : (current == nil);
+        [tile addTarget:self action:@selector(tileTapped:)
+       forControlEvents:UIControlEventTouchUpInside];
+    }
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+- (void)tileTapped:(FBPAppIconTile *)tile {
+    NSUInteger index = (NSUInteger)tile.tag;
+    if (index >= self.icons.count) return;
 
-    NSString *name = self.icons[indexPath.section][kName]; // nil = default
+    NSString *name = self.icons[index][kName];   // nil = default
     if (![UIApplication.sharedApplication supportsAlternateIcons]) {
         [self showError:FBPL(@"appicon.error.unsupported")];
         return;
     }
 
-    NSString *title = name ? self.icons[indexPath.section][kTitle] : FBPL(@"appicon.default");
+    NSString *title = name ? self.icons[index][kTitle] : FBPL(@"appicon.default");
     NSString *previous = self.selectedName;
     if (previous == name || [previous isEqualToString:name]) return;   // already applied
 
-    // Move the checkmark immediately, then apply. Suppress the stock alert; a
-    // toast confirms the change instead.
+    // Move the tick immediately, then apply. Suppress the stock alert; a toast
+    // confirms the change instead.
     self.selectedName = name;
     [self.tableView reloadData];
 
@@ -281,8 +407,9 @@ static NSString *const kCell = @"fbp.appicon.row";
                 [self.tableView reloadData];
                 [self showError:FBPL(@"appicon.error.failed")];
             } else {
-                [FBPToastManager.shared showMessage:[NSString stringWithFormat:FBPL(@"appicon.applied"), title]
-                                            success:YES];
+                [FBPToastManager.shared
+                    showMessage:[NSString stringWithFormat:FBPL(@"appicon.applied"), title]
+                        success:YES];
             }
         });
     }];

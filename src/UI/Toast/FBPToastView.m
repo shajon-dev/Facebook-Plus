@@ -101,6 +101,13 @@ static const CGFloat kBadgeRadius   = 7.0;
     _toastLabel.numberOfLines = 3;
     _toastLabel.textAlignment = NSTextAlignmentLeft;
     _toastLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    [_toastLabel setContentHuggingPriority:UILayoutPriorityRequired
+                                   forAxis:UILayoutConstraintAxisHorizontal];
+    // Hugging required, resistance left at its default. Together with the
+    // low-priority narrow width below, that reads as: be the width of one line
+    // of this message, unless the manager's cap says the screen is not that
+    // wide, in which case give way and wrap. Lower the resistance too and the
+    // pill shrinks to its minimum and wraps a three-word message.
 
     UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:@[_badge, _toastLabel]];
     row.axis = UILayoutConstraintAxisHorizontal;
@@ -129,6 +136,16 @@ static const CGFloat kBadgeRadius   = 7.0;
     [content addSubview:_toastButton];
 
     _widthConstraint = [self.widthAnchor constraintGreaterThanOrEqualToConstant:kToastMinWidth];
+
+    // Be as narrow as everything else allows. Between the minimum above, the
+    // maximum the manager sets and the room the message needs, the width was
+    // otherwise free, and a free width settles at the widest: a three-word
+    // message sat in a card the width of the screen. A width of nothing, asked
+    // for quietly enough that every real constraint beats it, is what makes
+    // the pill close on its text.
+    NSLayoutConstraint *narrow = [self.widthAnchor constraintEqualToConstant:0];
+    narrow.priority = UILayoutPriorityDefaultLow;
+    narrow.active = YES;
     _iconWidth  = [_toastIcon.widthAnchor constraintEqualToConstant:kBadgeSize];
     _iconHeight = [_toastIcon.heightAnchor constraintEqualToConstant:kBadgeSize];
 

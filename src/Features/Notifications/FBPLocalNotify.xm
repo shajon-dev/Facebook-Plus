@@ -520,6 +520,49 @@ static BOOL fbpNotifyIsUnread(id notification) {
 /// A load carries the whole page and most of it is old, so two conditions sit
 /// in front of the duplicate claim: unread, and sent recently. Without the
 /// second, the first load after an install would announce a page of history.
+/// What a load brought back: the numbers that tell an answer that was empty
+/// apart from one that was emptied.
+///
+/// Rows are only ever the observable's _latestResponse.notificationsRows, and
+/// that is empty for one of two reasons: a refresh asking for a cleared cache,
+/// or carrying a retry reason, blanks it to a loading placeholder before the
+/// network is called; or the response carried no nodes. isLoading separates
+/// them, YES being the one we caused.
+static BOOL fbpNotifyAskBool(id target, SEL selector) {
+	if (!target || ![target respondsToSelector:selector]) return NO;
+	@try {
+		return ((BOOL (*)(id, SEL))objc_msgSend)(target, selector);
+	} @catch (NSException *exception) {
+		return NO;
+	}
+}
+
+static void fbpNotifyLogLoadShape(id syncManager, id info) {
+	NSNumber *count = nil;
+	NSNumber *result = nil;
+	@try {
+		count = [info valueForKey:@"loadCount"];
+		result = [info valueForKey:@"loadResult"];
+	} @catch (NSException *exception) {
+	}
+
+	id latest = nil;
+	@try {
+		id loader = [syncManager valueForKey:@"_notificationsDataLoader"];
+		id observable = fbpNotifySend(loader, @selector(notificationsDataObservable));
+		latest = observable ? [observable valueForKey:@"_latestResponse"] : nil;
+	} @catch (NSException *exception) {
+		latest = nil;
+	}
+	int loading = latest ? (int)fbpNotifyAskBool(latest, @selector(isLoading)) : -1;
+
+	UIApplicationState state = UIApplication.sharedApplication.applicationState;
+	FBPDiag(@"notify", @"list load: count=%@ result=%@ isLoading=%d state=%@",
+	        count ?: @"(unread)", result ?: @"(unread)", loading,
+	        state == UIApplicationStateBackground ? @"BACKGROUND"
+	            : state == UIApplicationStateInactive ? @"inactive" : @"active");
+}
+
 static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL retrying);
 
 static void fbpNotifyConsiderRows(id syncManager, NSString *source) {
@@ -602,6 +645,7 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 - (void)dataLoaderDidLoadNotificationsFromNetworkWithDataLoadInfo:(id)info {
 	%orig;
 	FBPTraceFire("notif.FBNotificationsSyncManager.didLoadFromNetwork");
+	fbpNotifyLogLoadShape(self, info);
 	fbpNotifyConsiderRows(self, @"list/network");
 }
 

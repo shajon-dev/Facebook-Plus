@@ -117,6 +117,41 @@ UIColor *FBPCardColor(void) {
 
 UIColor *FBPIconColor(void) { return UIColor.whiteColor; }
 
+#pragma mark - Navigation bar
+
+/// YES drops the glass capsule iOS 26 puts behind a bar item.
+@interface FBPBarButtonItem : UIBarButtonItem
+@property (nonatomic) BOOL fbpPlain;
+@end
+
+@implementation FBPBarButtonItem
+- (BOOL)hidesSharedBackground { return self.fbpPlain; }
+@end
+
+UIBarButtonItem *FBPRepositoryBarButtonItem(id target, SEL action) {
+    // The artwork is 40pt square, which a bar item would otherwise show at its
+    // full size, so it is redrawn at bar size first.
+    UIImage *art = [UIImage fbp_imageNamed:@"github"];
+    UIImage *mark = art;
+    if (art) {
+        UIGraphicsImageRenderer *renderer =
+            [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(22, 22)];
+        mark = [[renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+            [art drawInRect:CGRectMake(0, 0, 22, 22)];
+        }] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    }
+
+    FBPBarButtonItem *item = [[FBPBarButtonItem alloc] initWithImage:mark
+                                                               style:UIBarButtonItemStylePlain
+                                                              target:target
+                                                              action:action];
+    // The glyph is a disc with the mark cut out of it, so the icon colour paints
+    // the disc, the way the about card carries it.
+    item.tintColor = FBPIconColor();
+    item.fbpPlain = YES;
+    return item;
+}
+
 #pragma mark - Localization
 
 // Loads <lang>.lproj/Localizable.strings from the resource bundle for the
