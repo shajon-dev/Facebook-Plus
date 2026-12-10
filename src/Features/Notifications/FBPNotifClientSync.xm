@@ -121,6 +121,17 @@ static id fbpIvarValue(id object, const char *name) {
 /// name rather than an offset, and -refreshWithReason:loadSize:shouldClearCache:
 /// is declared on FBNotificationsDataFetchPageAPIDataSource.
 static void fbpRequestNotificationListRefresh(void) {
+	// Only where it is the only way to see the text. In the foreground the
+	// list loads when the user opens the page, and nothing would be posted
+	// anyway, so forcing the notifications stack up and on to the network
+	// there costs a launch its feed and buys nothing. That was a real
+	// regression, reported as the app opening slowly.
+	UIApplicationState state = UIApplication.sharedApplication.applicationState;
+	if (state == UIApplicationStateActive) {
+		FBPDiagLog(@"list refresh: app is in front, leaving the list alone");
+		return;
+	}
+
 	id session = gSession;
 	if (!fbpSessionIsUsable(session)) {
 		FBPDiag(@"notify", @"list refresh: no usable session yet");

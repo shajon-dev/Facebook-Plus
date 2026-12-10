@@ -1147,7 +1147,12 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
         ]},
         @{ kRowTitle : FBPL(@"cat.notify.title"), kRowDesc : FBPL(@"cat.notify.summary"),
            kRowIcon : @"bell.badge.fill",
-           kRowCategory : FBPNotifyDiagnosticSections() },
+           kRowCategory : [@[
+            FBPSection(FBPL(@"footer.notifunfold"), @[
+                FBPSwitchRow(FBPKeyNotifFlatList, FBPL(@"row.notifunfold.title"),
+                             FBPL(@"row.notifunfold.desc"), @"list.bullet"),
+            ]),
+           ] arrayByAddingObjectsFromArray:FBPNotifyDiagnosticSections()] },
         @{ kRowTitle : FBPL(@"cat.logs.title"), kRowDesc : FBPL(@"cat.logs.summary"),
            kRowIcon : @"ladybug.fill", kRowCategory : @[
             FBPSection(nil, @[

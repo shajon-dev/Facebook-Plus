@@ -134,6 +134,7 @@
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 
 
+"footer.notifunfold" = "Facebook ends the notifications page at a \"See previous notifications\" row and gives nothing below it to the screen, even though it has already been loaded. With this on, every loaded notification is shown and the page keeps filling as you scroll.";
 "footer.notifyexport" = "Writes everything above to a JSON file, entitlement keys and all, so a bug report can carry the readings rather than a description of them.";
 "info.bundleID" = "Bundle Identifier";
 "info.developer" = "Developer Name";
@@ -224,6 +225,8 @@
 "notifydiag.summary.ok" = "Everything the rich notification path needs is in place on this build.";
 "notifydiag.summary.separator" = ", ";
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
+"row.notifunfold.desc" = "Show every notification, with no See previous row";
+"row.notifunfold.title" = "Full Notifications List";
 "row.notifyexport.desc" = "Save these results as a JSON file";
 "row.notifyexport.title" = "Export Report";
 "toast.notifyExportFailed" = "Could not write the report";

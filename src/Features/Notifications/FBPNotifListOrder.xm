@@ -32,6 +32,7 @@
 // a separate change with a real risk attached; this one has none.
 
 #import <Foundation/Foundation.h>
+#import <dlfcn.h>
 #import <mach-o/dyld.h>
 #import <objc/runtime.h>
 
@@ -85,6 +86,12 @@ static void fbpInstallUnfold(void) {
 }
 
 static void fbpUnfoldImageLoaded(const struct mach_header *header, intptr_t slide) {
+	// Facebook loads hundreds of images, and this runs for every one of them
+	// until the class turns up. Looking at the name first keeps the cost to a
+	// string compare on a launch path that is already tight.
+	Dl_info info;
+	if (!dladdr(header, &info) || !info.dli_fname) return;
+	if (!strstr(info.dli_fname, "FBSharedFramework")) return;
 	fbpInstallUnfold();
 }
 
