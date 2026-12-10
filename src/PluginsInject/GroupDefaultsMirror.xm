@@ -16,9 +16,11 @@
 // already answer. Additive in both directions: nothing is moved, nothing is
 // overwritten, and with the mirror absent the build behaves exactly as before.
 //
-// Two tweaks for other Meta apps, both from the same upstream as this file's
-// neighbours, carry the same idea — one through the keychain, one through the
-// container. See THIRD_PARTY_NOTICES.md.
+// Carrying a process's defaults to its extension is not a new idea, and it has
+// been solved both of the obvious ways, through the keychain and through the
+// container. The route is the keychain because this project already redirects
+// the main app, and moving its state would be a migration. Every line below is
+// this project's own.
 
 #import <Foundation/Foundation.h>
 #import <Security/Security.h>
