@@ -121,6 +121,9 @@ extern NSString *const FBPKeyNotifClientSync;
 /// "See previous notifications" rows, and put what is left newest first.
 extern NSString *const FBPKeyNotifFlatList;
 
+/// Put the notifications page newest-first within each of its groups.
+extern NSString *const FBPKeyNotifNewestFirst;
+
 extern NSString *const FBPKeyNotifyUpdates;
 extern NSString *const FBPKeyAutoClearCache;    // Sweep the caches on every launch
 extern NSString *const FBPKeyCacheSchedule;     // Sweep on a UTC schedule instead: "off", "12" or "24" hours

@@ -225,6 +225,8 @@
 "notifydiag.summary.ok" = "Everything the rich notification path needs is in place on this build.";
 "notifydiag.summary.separator" = ", ";
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
+"row.notifnewest.desc" = "Order each group by when it arrived";
+"row.notifnewest.title" = "Newest First";
 "row.notifunfold.desc" = "Show every notification, with no See previous row";
 "row.notifunfold.title" = "Full Notifications List";
 "row.notifyexport.desc" = "Save these results as a JSON file";

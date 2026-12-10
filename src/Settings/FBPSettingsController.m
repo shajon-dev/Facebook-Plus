@@ -1151,6 +1151,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
             FBPSection(FBPL(@"footer.notifunfold"), @[
                 FBPSwitchRow(FBPKeyNotifFlatList, FBPL(@"row.notifunfold.title"),
                              FBPL(@"row.notifunfold.desc"), @"list.bullet"),
+                FBPSwitchRow(FBPKeyNotifNewestFirst, FBPL(@"row.notifnewest.title"),
+                             FBPL(@"row.notifnewest.desc"), @"arrow.up.arrow.down"),
             ]),
            ] arrayByAddingObjectsFromArray:FBPNotifyDiagnosticSections()] },
         @{ kRowTitle : FBPL(@"cat.logs.title"), kRowDesc : FBPL(@"cat.logs.summary"),
