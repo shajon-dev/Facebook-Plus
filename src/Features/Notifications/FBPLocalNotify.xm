@@ -605,24 +605,28 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		return;
 	}
 
-	// Fifteen minutes: long enough to cover a delayed background wake, short
-	// enough that a page of history is not announced.
+	// Fifteen minutes covers a delayed background wake without announcing history.
 	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
 	const NSTimeInterval window = 15 * 60;
 	NSUInteger considered = 0;
 
+	// Why each row was passed over, counted: every test below returns in
+	// silence, so "none worth showing" read the same whether the page was
+	// quiet or nothing on it could be read at all.
+	NSUInteger unreadable = 0, stale = 0, alreadyRead = 0, textless = 0;
+
 	for (id row in rows) {
 		id notification = fbpNotifyNotificationForRow(row);
-		if (!notification) continue;
+		if (!notification) { unreadable++; continue; }
 
 		id sent = fbpNotifySend(notification, @selector(notifSentTime));
 		if ([sent isKindOfClass:NSDate.class]) {
-			if ((now - [sent timeIntervalSince1970]) > window) continue;
+			if ((now - [sent timeIntervalSince1970]) > window) { stale++; continue; }
 		}
-		if (!fbpNotifyIsUnread(notification)) continue;
+		if (!fbpNotifyIsUnread(notification)) { alreadyRead++; continue; }
 
 		NSString *sentence = fbpNotifyNotificationText(notification);
-		if (!sentence.length) continue;
+		if (!sentence.length) { textless++; continue; }
 
 		id notifId = fbpNotifySend(notification, @selector(notifId));
 		NSString *identifier = notifId ? [notifId description] : nil;
@@ -634,8 +638,12 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		fbpNotifyPost(identifier, nil, sentence, source);
 	}
 
-	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing", source,
-	        (unsigned long)rows.count, (unsigned long)considered);
+	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing "
+	                   @"(unreadable %lu, older than the window %lu, already read %lu, "
+	                   @"no text %lu)",
+	        source, (unsigned long)rows.count, (unsigned long)considered,
+	        (unsigned long)unreadable, (unsigned long)stale,
+	        (unsigned long)alreadyRead, (unsigned long)textless);
 }
 
 %group FBPLocalNotifyList
