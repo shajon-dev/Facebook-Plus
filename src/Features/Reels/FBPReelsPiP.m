@@ -167,17 +167,34 @@ static void FBPPiPHoldEnableOpen(Class cls) {
     Method method = class_getInstanceMethod(cls, sel);
     if (!method) return;
 
-    // This one does call through, and safely: the manager is an ordinary
-    // Objective-C class, not Swift.
     IMP original = method_getImplementation(method);
     if (FBPPiPIsForwarding(original)) {
         FBPLogOnce(@"pip: enablePictureInPicture: is resolved dynamically — left alone");
         return;
     }
 
+    // This one has to call through: it is the method that actually turns PIP
+    // on, so answering in its place would leave the feature dead.
+    //
+    // The manager is Swift too — FBVideoPictureInPicture is a Swift module,
+    // which the mangled class name above says — so the original is not called
+    // as a captured C function, the way FBUddConfig's flags were. It is parked
+    // under a selector of its own on the same class and sent as an ordinary
+    // message instead: objc_msgSend then enters it exactly as the runtime
+    // would, which is the one entry an @objc thunk, or a forwarding
+    // trampoline, is entitled to assume.
+    //
+    // Parking also makes a second install harmless: the selector is already
+    // there, class_addMethod refuses, and the wrapper is not wrapped again.
+    SEL origSel = sel_getUid("fbp_orig_enablePictureInPicture:isUserInitiated:");
+    if (!class_addMethod(cls, origSel, original, method_getTypeEncoding(method))) {
+        FBPLogOnce(@"pip: enablePictureInPicture: original cannot be parked — left alone");
+        return;
+    }
+
     IMP replacement = imp_implementationWithBlock(^(id self, BOOL enable, BOOL userInitiated) {
         if (!enable && !userInitiated && FBPPiPWanted()) enable = YES;
-        ((void (*)(id, SEL, BOOL, BOOL))original)(self, sel, enable, userInitiated);
+        ((void (*)(id, SEL, BOOL, BOOL))objc_msgSend)(self, origSel, enable, userInitiated);
     });
     method_setImplementation(method, replacement);
 }
