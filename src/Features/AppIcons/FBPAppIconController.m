@@ -60,7 +60,7 @@ static NSString *const kCell = @"fbp.appicon.gridrow";
 #pragma mark - Tiles
 
 static const CGFloat kTileSpacing = 12.0;
-static const CGFloat kTileInset   = 12.0;
+static const CGFloat kTileInset   = 4.0;
 static const CGFloat kTileArt     = 84.0;
 
 static UIColor *FBPTileFill(void)   { return [UIColor colorWithWhite:1.0 alpha:0.06]; }
@@ -116,11 +116,14 @@ static UIColor *FBPTileBorder(void) { return [UIColor colorWithWhite:1.0 alpha:0
             [_art.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
             [_art.widthAnchor constraintEqualToConstant:kTileArt],
             [_art.heightAnchor constraintEqualToConstant:kTileArt],
-            [_art.topAnchor constraintEqualToAnchor:self.topAnchor constant:18],
+            [_art.topAnchor constraintEqualToAnchor:self.topAnchor constant:14],
 
-            [_name.topAnchor constraintEqualToAnchor:_art.bottomAnchor constant:11],
+            [_name.topAnchor constraintEqualToAnchor:_art.bottomAnchor constant:10],
             [_name.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:8],
             [_name.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-8],
+            // The card ends under the name. It used to be squared off instead,
+            // which left a band of nothing below every icon.
+            [self.bottomAnchor constraintEqualToAnchor:_name.bottomAnchor constant:14],
 
             [_tick.topAnchor constraintEqualToAnchor:self.topAnchor constant:8],
             [_tick.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-8],
@@ -156,9 +159,10 @@ static UIColor *FBPTileBorder(void) { return [UIColor colorWithWhite:1.0 alpha:0
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:UITableViewCellStyleDefault
                      reuseIdentifier:reuseIdentifier])) {
-        // FBP-prefixed classes are what the OLED sweep leaves alone; a plain
-        // UITableViewCell would be blackened to invisibility in OLED mode.
-        self.backgroundColor = FBPCardColor();
+        // No card behind the grid. A card around a row of cards was a frame
+        // around a frame, and the one that carries meaning is the tile.
+        self.backgroundColor = UIColor.clearColor;
+        self.backgroundView = [[UIView alloc] init];
         self.selectionStyle = UITableViewCellSelectionStyleNone;
 
         _tiles = @[[[FBPAppIconTile alloc] init], [[FBPAppIconTile alloc] init]];
@@ -175,12 +179,9 @@ static UIColor *FBPTileBorder(void) { return [UIColor colorWithWhite:1.0 alpha:0
                                               constant:kTileInset],
             [row.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor
                                                constant:-kTileInset],
-            [row.topAnchor constraintEqualToAnchor:self.contentView.topAnchor
-                                          constant:kTileInset],
+            [row.topAnchor constraintEqualToAnchor:self.contentView.topAnchor],
             [row.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor
-                                             constant:-kTileInset],
-            // Square, which is what sets the row's height.
-            [_tiles[0].heightAnchor constraintEqualToAnchor:_tiles[0].widthAnchor],
+                                             constant:-kTileSpacing],
         ]];
     }
     return self;
