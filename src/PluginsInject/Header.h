@@ -28,6 +28,10 @@ extern NSString *bundleId;
 
 extern void rebindSecFuncs();
 
+// Mirrors the keychain-tracing preference into the atomic the shims read.
+// A no-op outside a diagnostic build.
+extern void fbpRefreshSecTracing(void);
+
 extern BOOL fbpClaimProcessOnce(const char *name);
 extern BOOL fbpIsAppExtensionProcess(void);
 extern BOOL createDirectoryIfNotExists(NSString *path);

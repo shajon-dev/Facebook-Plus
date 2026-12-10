@@ -1168,6 +1168,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                              FBPL(@"row.oledgreydiag.desc"), @"ladybug.fill"),
                 FBPSwitchRow(FBPKeyLogFeedUnits, FBPL(@"row.logfeedunits.title"),
                              FBPL(@"row.logfeedunits.desc"), @"ladybug.fill"),
+                FBPSwitchRow(FBPKeyLogKeychain, FBPL(@"row.logkeychain.title"),
+                             FBPL(@"row.logkeychain.desc"), @"ladybug.fill"),
 #endif
             ]),
             FBPSection(nil, @[

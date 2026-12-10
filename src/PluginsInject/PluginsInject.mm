@@ -2,6 +2,9 @@
 #import <objc/runtime.h>
 
 #import "Header.h"
+#if !FBP_NOTIFY_BRIDGE
+#import "../Core/FBPlus.h"
+#endif
 
 NSString *bundleId;
 
@@ -9,6 +12,7 @@ NSString *bundleId;
 #import <os/log.h>
 
 #import "../Core/FBPTrace.h"
+
 
 void FBPDiagLogv(NSString *format, ...) {
 	static os_log_t log;
@@ -86,6 +90,19 @@ __attribute__((constructor)) static void PluginsInjectInit() {
 	// Must come first: the access-group probe calls the *original* SecItem*
 	// functions, which only exist once the rebinds have been installed.
 	rebindSecFuncs();
+	fbpRefreshSecTracing();
+#if !FBP_NOTIFY_BRIDGE
+	// The shims are installed before the preference can be changed, so the
+	// mirror is kept current from the same notification the rest of the tweak
+	// listens to. The extension has no settings to listen for.
+	[NSNotificationCenter.defaultCenter
+	    addObserverForName:FBPSettingsDidChangeNotification
+	                object:nil
+	                 queue:nil
+	            usingBlock:^(__unused NSNotification *note) {
+		fbpRefreshSecTracing();
+	}];
+#endif
 
 	// Warmed here; a failure is retried on first use.
 	__attribute__((unused)) NSString *group = fbpResolvedAccessGroup();

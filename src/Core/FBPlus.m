@@ -71,6 +71,7 @@ NSString *const FBPKeyNotifClientSync  = @"notifClientSync";
 NSString *const FBPKeyNotifFlatList    = @"notifFlatList";
 NSString *const FBPKeyNotifNewestFirst = @"notifNewestFirst";
 NSString *const FBPKeyLogFeedUnits     = @"logFeedUnits";
+NSString *const FBPKeyLogKeychain      = @"logKeychain";
 NSString *const FBPKeyNotifyUpdates    = @"notifyUpdates";
 NSString *const FBPKeyAutoClearCache   = @"autoClearCache";
 NSString *const FBPKeyCacheSchedule    = @"cacheSchedule";

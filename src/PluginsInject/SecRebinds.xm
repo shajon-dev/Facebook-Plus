@@ -19,8 +19,14 @@
 
 #import <Security/Security.h>
 
+#import <stdatomic.h>
+
 #import "Header.h"
 #import "../Core/fishhook/fishhook.h"
+#if !FBP_NOTIFY_BRIDGE
+#import "../Core/FBPlus.h"
+#import "../Core/FBPPrefs.h"
+#endif
 
 static OSStatus (*origSecItemAdd)(CFDictionaryRef attributes, CFTypeRef *result);
 static OSStatus (*origSecItemCopyMatching)(CFDictionaryRef query, CFTypeRef *result);
@@ -252,8 +258,36 @@ static NSString *describeAction(FBPAccessGroupAction action) {
 	}
 }
 
+// Off unless asked for, and the test is a relaxed atomic load.
+//
+// These shims see EVERY SecItem call in the process, Facebook's auth and
+// session path included, and that path is upstream of the feed query. Writing
+// a line per call puts a file write, under a lock shared with every other
+// logger, in front of work the app is waiting on — which read as the app
+// opening slowly and the feed never arriving. The group decision is also
+// worked out a second time here purely to name it.
+//
+// Mirrored from the preference by fbpRefreshSecTracing() rather than read per
+// call: a defaults lookup on this path would be the same mistake in a smaller
+// hat.
+static atomic_bool gFBPTraceSecItem = false;
+
+void fbpRefreshSecTracing(void) {
+#if FBP_NOTIFY_BRIDGE
+	// The extension links none of the tweak's settings code, and its own
+	// launch is a few hundred milliseconds that nobody is watching a feed
+	// through, so it simply never traces.
+	atomic_store_explicit(&gFBPTraceSecItem, false, memory_order_relaxed);
+#else
+	atomic_store_explicit(&gFBPTraceSecItem, FBPEnabled(FBPKeyLogKeychain),
+	                      memory_order_relaxed);
+#endif
+}
+
 // FBP_DIAG also names service and account, to tell one call from another.
 static void logSecCall(const char *name, CFDictionaryRef query, OSStatus status) {
+	if (!atomic_load_explicit(&gFBPTraceSecItem, memory_order_relaxed)) return;
+
 	NSDictionary *incoming = (__bridge NSDictionary *)query;
 	if (![incoming isKindOfClass:NSDictionary.class]) return;
 
@@ -268,6 +302,7 @@ static void logSecCall(const char *name, CFDictionaryRef query, OSStatus status)
 }
 #else
 #define logSecCall(name, query, status) do {} while (0)
+void fbpRefreshSecTracing(void) {}
 #endif
 
 #pragma mark - Shims

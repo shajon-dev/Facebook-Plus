@@ -128,6 +128,10 @@ extern NSString *const FBPKeyNotifNewestFirst;
 /// that say what it is. Costs a launch when left on, so it defaults off.
 extern NSString *const FBPKeyLogFeedUnits;
 
+/// Diagnostic builds only: log every SecItem call the process makes. These
+/// shims see the whole app's keychain traffic, so it defaults off.
+extern NSString *const FBPKeyLogKeychain;
+
 extern NSString *const FBPKeyNotifyUpdates;
 extern NSString *const FBPKeyAutoClearCache;    // Sweep the caches on every launch
 extern NSString *const FBPKeyCacheSchedule;     // Sweep on a UTC schedule instead: "off", "12" or "24" hours

@@ -296,6 +296,8 @@
 "row.logexport.title" = "Export Logs";
 "row.logfeedunits.desc" = "Name every feed unit as it is built. Slows the app down a lot";
 "row.logfeedunits.title" = "Log Feed Units";
+"row.logkeychain.desc" = "Log every keychain call the app makes. Slows the app down a lot";
+"row.logkeychain.title" = "Log Keychain Calls";
 "row.logskeep.desc" = "Keep the diagnostic log when the app restarts.";
 "row.logskeep.title" = "Keep Logs Across Launches";
 "row.metaplus.desc" = "Preview every paid feature without subscribing.";
