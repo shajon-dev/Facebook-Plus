@@ -18,7 +18,7 @@ NS_FORMAT_FUNCTION(1, 2) NS_INLINE void FBPDiagLogSink(NSString *format, ...) {}
 #define FBPDiagLog(fmt, ...) do { if (0) FBPDiagLogSink(fmt, ##__VA_ARGS__); } while (0)
 #endif
 
-// Resolved lazily and RETRIED until it succeeds; nil means unresolved, not final.
+// Resolved lazily and RETRIED; nil means unresolved, not final.
 extern NSString *fbpResolvedAccessGroup(void);
 
 extern NSString *fbpAccessGroupFromEntitlements(void);
@@ -28,7 +28,6 @@ extern NSString *bundleId;
 extern void rebindSecFuncs();
 
 // Mirrors the keychain-tracing preference into the atomic the shims read.
-// A no-op outside a diagnostic build.
 extern void fbpRefreshSecTracing(void);
 
 extern BOOL fbpClaimProcessOnce(const char *name);
@@ -44,6 +43,9 @@ extern BOOL fbpProcessHoldsAppGroup(NSString *group);
 extern BOOL fbpProcessHoldsKeychainGroup(NSString *group);
 extern BOOL fbpProcessHasOriginalEntitlements(void);
 extern BOOL fbpShouldLeaveAppGroupAlone(NSString *group);
+
+// See GroupDefaultsMirror.xm.
+extern void fbpInstallGroupDefaultsMirror(void);
 
 @interface LSBundleProxy: NSObject
 @property(nonatomic, assign, readonly) NSDictionary *entitlements;

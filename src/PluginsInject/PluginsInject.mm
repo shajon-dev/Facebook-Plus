@@ -79,11 +79,9 @@ __attribute__((constructor)) static void PluginsInjectInit() {
 
 	bundleId = [[NSBundle mainBundle] bundleIdentifier];
 
-	// Settle this before the rebinds: the SecItem shims consult it on every
-	// call and it reads entitlements through LSBundleProxy, an XPC round trip
-	// to lsd, which must not start from inside a keychain call. It also decides
-	// whether this layer acts at all — where Facebook's own entitlements are
-	// intact, every redirect here is destructive.
+	// Settle this before the rebinds: the shims consult it on every call, it
+	// reads entitlements through an XPC round trip that must not start from
+	// inside a keychain call, and it decides whether this layer acts at all.
 	__attribute__((unused)) BOOL original = fbpProcessHasOriginalEntitlements();
 
 	// Must come first: the access-group probe calls the *original* SecItem*
@@ -96,6 +94,10 @@ __attribute__((constructor)) static void PluginsInjectInit() {
 	// Warmed here; a failure is retried on first use.
 	__attribute__((unused)) NSString *group = fbpResolvedAccessGroup();
 	PILog(@"access group at launch: %@", group ?: @"(unresolved, will retry)");
+
+	// After the probe, which decides the group every mirrored item is filed
+	// under; before anything reads a group suite.
+	fbpInstallGroupDefaultsMirror();
 	FBPDiagLog(@"process %@: access group at launch %@", bundleId ?: @"(unknown)",
 	           group ?: @"(unresolved, will retry)");
 

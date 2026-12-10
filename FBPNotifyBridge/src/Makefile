@@ -34,6 +34,7 @@ FBPNotifyBridge_FILES = \
 	../../src/PluginsInject/Paths.mm \
 	../../src/PluginsInject/PluginsInject.mm \
 	../../src/PluginsInject/SecRebinds.xm \
+	../../src/PluginsInject/GroupDefaultsMirror.xm \
 	../../src/Core/fishhook/fishhook.c
 
 # Diagnostic builds also compile the tweak's own log record, so the extension

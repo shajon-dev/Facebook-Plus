@@ -84,6 +84,7 @@ FacebookPlus_FILES = \
 	src/PluginsInject/Paths.mm \
 	src/PluginsInject/SecRebinds.xm \
 	src/PluginsInject/SideloadFix.xm \
+	src/PluginsInject/GroupDefaultsMirror.xm \
 	src/PluginsInject/NotifDiag.mm \
 	src/Core/fishhook/fishhook.c
 
