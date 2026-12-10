@@ -134,7 +134,6 @@
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 
 
-"footer.notifunfold" = "Facebook ends the notifications page at a \"See previous notifications\" row and gives nothing below it to the screen, even though it has already been loaded. With this on, every loaded notification is shown and the page keeps filling as you scroll.";
 "footer.notifyexport" = "Writes everything above to a JSON file, entitlement keys and all, so a bug report can carry the readings rather than a description of them.";
 "info.bundleID" = "Bundle Identifier";
 "info.developer" = "Developer Name";
@@ -195,6 +194,7 @@
 "notifydiag.out.extOk" = "The extension is here and runnable.";
 "notifydiag.out.extUnreadable" = "Its binary could not be read, so whether it would run is unknown. This is usually a sandbox restriction rather than a broken build.";
 "notifydiag.out.keychainMismatch" = "This build holds %@, and the app expects %@. The extension cannot unlock what it fetched, so a notification it does receive may still arrive without its text.";
+"notifydiag.out.keychainNone" = "Nothing here names a keychain group: either this build was signed without one, or the app does not say which one it uses. The extension has no shared place to read the session from, so a notification it does receive may still arrive without its text.";
 "notifydiag.out.keychainOk" = "%@ matches what the app expects (%@), so the extension can read what it needs.";
 "notifydiag.out.keychainWildcard" = "%@ is a wildcard: it covers every keychain group under this team, including the one the app expects (%@). That is as good as naming it.";
 "notifydiag.out.noAlerts" = "Permission is granted, but alerts are switched off, so notifications arrive without appearing on screen. Turn alerts back on in the iOS Settings app, under Notifications, for Facebook.";
@@ -215,7 +215,6 @@
 "notifydiag.push.detail" = "The certificate this build was signed with has to carry push permission, or Apple never delivers the notification in the first place. Both development and production count; which one appears depends on the certificate used to sign, and neither is better than the other for this.";
 "notifydiag.push" = "Push Entitlement";
 "notifydiag.push.missing" = "Not signed for push";
-"notifydiag.session.shared" = "Shared with the extension";
 "notifydiag.signing" = "Signing Certificate";
 "notifydiag.signing.detail" = "A development certificate registers this device with Apple's sandbox push gateway, while Facebook's servers send to the production one. The two never meet, so a development-signed build receives no notifications at all, however healthy everything else on this page looks. A distribution certificate is what carries production push. This is read from the signature, not from how the build was made.";
 "notifydiag.signing.development" = "Development";
