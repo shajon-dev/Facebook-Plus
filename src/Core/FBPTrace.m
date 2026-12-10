@@ -313,6 +313,31 @@ static BOOL FBPLogWindowRolledOver(NSString *logPath) {
     return YES;
 }
 
+/// How much of a kept log is read back at launch. Bounded on purpose: see
+/// FBPLogLines().
+static const NSUInteger kFBPLogTailBytes = 64 * 1024;
+
+/// The last @c kFBPLogTailBytes of a file, or all of it when it is smaller.
+static NSString *FBPLogTailOfFile(NSString *path) {
+    if (!path.length) return nil;
+
+    NSFileHandle *handle = [NSFileHandle fileHandleForReadingAtPath:path];
+    if (!handle) return nil;
+
+    NSData *data = nil;
+    @try {
+        unsigned long long size = [handle seekToEndOfFile];
+        unsigned long long offset = size > kFBPLogTailBytes ? size - kFBPLogTailBytes : 0;
+        [handle seekToFileOffset:offset];
+        data = [handle readDataToEndOfFile];
+    } @catch (NSException *exception) {
+        data = nil;
+    }
+    [handle closeFile];
+
+    return data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : nil;
+}
+
 static NSMutableArray<NSString *> *FBPLogLines(void) {
     static NSMutableArray<NSString *> *lines;
     static dispatch_once_t once;
@@ -328,12 +353,21 @@ static NSMutableArray<NSString *> *FBPLogLines(void) {
         if (FBPLogWindowRolledOver(path)) {
             if (path.length) (void)truncate(path.fileSystemRepresentation, 0);
         } else if (FBPLogsKeepAcrossLaunches()) {
-            NSString *existing = path.length ? [NSString stringWithContentsOfFile:path
-                                                                         encoding:NSUTF8StringEncoding
-                                                                            error:nil]
-                                             : nil;
-            for (NSString *line in [existing componentsSeparatedByString:@"\n"]) {
-                if (line.length) [lines addObject:line];
+            // The tail, not the whole file. This runs before main, from the
+            // first log call a constructor makes, and the record is allowed to
+            // reach ten thousand lines — reading all of it meant a file read
+            // and that many string allocations on every launch, growing with
+            // every session until the app opened visibly slowly.
+            //
+            // What anyone wants from a kept log is the recent end of it, so
+            // only the last chunk is read back. The rest stays in the file and
+            // an export still carries it.
+            NSString *existing = FBPLogTailOfFile(path);
+            NSArray<NSString *> *read = [existing componentsSeparatedByString:@"\n"];
+            // The first line of a tail is usually half a line.
+            NSUInteger start = (read.count > 1 && existing.length >= kFBPLogTailBytes) ? 1 : 0;
+            for (NSUInteger i = start; i < read.count; i++) {
+                if (read[i].length) [lines addObject:read[i]];
             }
             // Inline rather than through FBPLogClearLocked(), which would
             // call back into this dispatch_once and deadlock.

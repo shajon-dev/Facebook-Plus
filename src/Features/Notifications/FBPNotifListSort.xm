@@ -103,6 +103,25 @@ static NSArray *fbpSortRows(NSArray *rows) {
 
 - (id)notificationsRows {
 	id list = %orig;
+
+	// Said once, before every test below, because each of those returns
+	// silently and an absent line was read as "the hook never ran" when it
+	// could as easily have meant "it ran and bailed". Those are opposite
+	// conclusions and the log could not tell them apart.
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		id first = [list isKindOfClass:NSArray.class] && [list count] ? list[0] : nil;
+		id content = fbpSortSend(first, @selector(rowContent));
+		FBPDiag(@"notify", @"list sort: reached · list=%@ count=%lu first=%@ type=%@ "
+		                   @"content=%@ notif=%d",
+		        NSStringFromClass([list class]),
+		        [list isKindOfClass:NSArray.class] ? (unsigned long)[list count] : 0,
+		        first ? NSStringFromClass([first class]) : @"(none)",
+		        fbpSortSend(first, @selector(type)) ?: @"(none)",
+		        content ? NSStringFromClass([content class]) : @"(none)",
+		        content && [content respondsToSelector:@selector(notif)]);
+	});
+
 	if (!FBPEnabled(FBPKeyNotifNewestFirst)) return list;
 	if (![list isKindOfClass:NSArray.class] || [list count] < 2) return list;
 
