@@ -69,9 +69,17 @@ static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classM
     }
 
     IMP original = method_getImplementation(method);
-    IMP replacement = imp_implementationWithBlock(^BOOL(id self, ...) {
+    // No varargs. A block reached through imp_implementationWithBlock is
+    // called with the method's own argument list, and on arm64 a variadic
+    // block does not take its arguments the same way a non-variadic one does:
+    // self lands in the wrong place and the value handed back is whatever was
+    // left there. The device said so twice, in swift_unknownObjectRetain on a
+    // job queue and in objc_lookUpImpOrForward during a ComponentKit mount.
+    //
+    // These selectors take no arguments, so self is the whole list.
+    IMP replacement = imp_implementationWithBlock(^BOOL(id blockSelf) {
         if (FBPPiPWanted()) return value;
-        return ((BOOL (*)(id, SEL))original)(self, sel);
+        return ((BOOL (*)(id, SEL))original)(blockSelf, sel);
     });
     method_setImplementation(method, replacement);
 }
@@ -95,9 +103,10 @@ static void FBPPiPForceNil(Class cls, const char *name) {
     }
 
     IMP original = method_getImplementation(method);
-    IMP replacement = imp_implementationWithBlock(^id(id self, ...) {
+    // No varargs, for the reason spelled out in FBPPiPForceBool above.
+    IMP replacement = imp_implementationWithBlock(^id(id blockSelf) {
         if (FBPPiPWanted()) return nil;
-        return ((id (*)(id, SEL))original)(self, sel);
+        return ((id (*)(id, SEL))original)(blockSelf, sel);
     });
     method_setImplementation(method, replacement);
 }
