@@ -37,6 +37,7 @@ import base64
 import re
 import shutil
 import subprocess
+import zipfile
 import sys
 import tempfile
 from pathlib import Path
@@ -726,10 +727,56 @@ class HostApp:
     image changes.
     """
 
+    # The IPA the app is extracted from, when it is still around. It names
+    # every image the bundle really has, which is the only way to tell a class
+    # that is gone from one that is in an image nobody unzipped.
+    IPA = REPO / "test" / "com.facebook.Facebook.ipa"
+
     def __init__(self, root: Path = REPO / ".temp" / "facebook"):
         self.root = root
         self.cache = root / ".doctor-classes.json"
         self._classes: set[str] | None = None
+
+    def missing_images(self, prefixes: tuple[str, ...]) -> list[str]:
+        """Images the IPA carries that the extraction does not.
+
+        Only the ones that could hold a class this check would judge: the app
+        itself and the frameworks named for the owner of those prefixes. The
+        vendored libraries beside them carry nobody's classes but their own, and
+        demanding those would stand the check down on every run.
+
+        A class lives in exactly one image, so a half-unzipped bundle answers
+        "no such class" for every class in the half that is not there. That is
+        not a weaker check, it is a wrong one: it put a live sidebar hook on the
+        execution list, whose class ships in FBRarelyUsedFramework and whose own
+        comment says so. Where the IPA is still here the extraction is held to
+        it, and the check stands down rather than guessing.
+
+        App extensions are not required. Their classes are their own, the tweak
+        hooks none of them, and demanding them would mean the check never runs.
+        """
+        if not self.IPA.is_file():
+            return []
+        try:
+            with zipfile.ZipFile(self.IPA) as ipa:
+                names = ipa.namelist()
+        except (OSError, zipfile.BadZipFile):
+            return []
+
+        wanted = []
+        for name in names:
+            parts = name.split("/")
+            if not parts or parts[0] != "Payload":
+                continue
+            # A bundle's binary carries the bundle's own name, which is what
+            # tells it apart from the plists and assets beside it.
+            if len(parts) == 3 and parts[1].endswith(".app"):
+                if parts[2] == parts[1][: -len(".app")]:
+                    wanted.append(name)
+            elif len(parts) == 5 and parts[2] == "Frameworks" and parts[3].endswith(".framework"):
+                if parts[4] == parts[3][: -len(".framework")] and parts[4].startswith(prefixes):
+                    wanted.append(name)
+        return sorted(n for n in wanted if not (self.root / n).is_file())
 
     @property
     def available(self) -> bool:
@@ -823,6 +870,14 @@ class HookCheck(Check):
             return []
         if not app.available:
             ctx.skip("radare2 is not on PATH, so the class list cannot be read")
+            return []
+        missing = app.missing_images(self.OWNED_PREFIXES)
+        if missing:
+            names = ", ".join(Path(name).name for name in missing[:3])
+            if len(missing) > 3:
+                names += f", and {len(missing) - 3} more"
+            ctx.skip(f"the extracted app is missing {names}; a class living "
+                     f"there would read here as absent")
             return []
         ctx.detail("indexing the host app's classes (cached after the first run)")
         classes = app.classes()
