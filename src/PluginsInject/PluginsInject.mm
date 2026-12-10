@@ -90,19 +90,11 @@ __attribute__((constructor)) static void PluginsInjectInit() {
 	// Must come first: the access-group probe calls the *original* SecItem*
 	// functions, which only exist once the rebinds have been installed.
 	rebindSecFuncs();
-	fbpRefreshSecTracing();
-#if !FBP_NOTIFY_BRIDGE
-	// The shims are installed before the preference can be changed, so the
-	// mirror is kept current from the same notification the rest of the tweak
-	// listens to. The extension has no settings to listen for.
-	[NSNotificationCenter.defaultCenter
-	    addObserverForName:FBPSettingsDidChangeNotification
-	                object:nil
-	                 queue:nil
-	            usingBlock:^(__unused NSNotification *note) {
-		fbpRefreshSecTracing();
-	}];
-#endif
+	// Deliberately NOT reading the preference here. This constructor runs
+	// before main, before the prefs suite is anything, and it has just
+	// rebound the SecItem functions — so a defaults read from this point goes
+	// out through machinery that is still being assembled. The mirror starts
+	// at its safe value, off, and FBPEntry refreshes it once the hooks are in.
 
 	// Warmed here; a failure is retried on first use.
 	__attribute__((unused)) NSString *group = fbpResolvedAccessGroup();

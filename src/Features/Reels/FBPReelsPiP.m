@@ -52,6 +52,22 @@ static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classM
     Method method = class_getInstanceMethod(target, sel);
     if (!method) return;
 
+    // Only where the method really answers a BOOL.
+    //
+    // These are read off a config object by name, and a name that looks like a
+    // flag is not a promise. Where one of them answers an object instead,
+    // replacing it with a BOOL hands the caller a small integer where a
+    // pointer belongs — and the next retain of it trapped the app on a
+    // background job queue, inside swift_unknownObjectRetain. A char is BOOL's
+    // encoding; B is C99 _Bool; both are safe to answer.
+    char *returnType = method_copyReturnType(method);
+    BOOL answersBool = returnType && (returnType[0] == 'c' || returnType[0] == 'B');
+    free(returnType);
+    if (!answersBool) {
+        FBPLogOnce(@"pip: %s does not answer a BOOL on this build — left alone", name);
+        return;
+    }
+
     IMP original = method_getImplementation(method);
     IMP replacement = imp_implementationWithBlock(^BOOL(id self, ...) {
         if (FBPPiPWanted()) return value;
@@ -67,6 +83,16 @@ static void FBPPiPForceNil(Class cls, const char *name) {
     SEL sel = sel_getUid(name);
     Method method = class_getInstanceMethod(cls, sel);
     if (!method) return;
+
+    // The same check the other way round: answering nil is only safe where an
+    // object was expected.
+    char *returnType = method_copyReturnType(method);
+    BOOL answersObject = returnType && (returnType[0] == '@');
+    free(returnType);
+    if (!answersObject) {
+        FBPLogOnce(@"pip: %s does not answer an object on this build — left alone", name);
+        return;
+    }
 
     IMP original = method_getImplementation(method);
     IMP replacement = imp_implementationWithBlock(^id(id self, ...) {
