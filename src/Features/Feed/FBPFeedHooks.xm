@@ -159,6 +159,43 @@ static os_log_t FBPFeedUnitLog(void) {
 /// NSUserDefaults lookup per model would be scroll jank.
 static atomic_bool gFBPLogFeedUnits = false;
 
+/// The filter's switches, mirrored.
+///
+/// FBPShouldFilterModel runs for every object the Pando tree materialises, and
+/// it asked NSUserDefaults up to eight times for each one. The rule against
+/// that is written three lines above and was being kept only for the
+/// diagnostic. They are read once here instead, on the same notification that
+/// already refreshes the diagnostic, and tested as a relaxed load.
+typedef NS_OPTIONS(uint32_t, FBPFeedFilterFlag) {
+    FBPFeedFilterThreads          = 1u << 0,
+    FBPFeedFilterGroupSuggestions = 1u << 1,
+    FBPFeedFilterReelsCards       = 1u << 2,
+    FBPFeedFilterSuggestedPages   = 1u << 3,
+    FBPFeedFilterPYMK             = 1u << 4,
+    FBPFeedFilterSurveys          = 1u << 5,
+    FBPFeedFilterStories          = 1u << 6,
+    FBPFeedFilterStoryPYMK        = 1u << 7,
+};
+
+static atomic_uint gFBPFeedFilterFlags = 0;
+
+static inline BOOL FBPFeedFilterOn(FBPFeedFilterFlag flag) {
+    return (atomic_load_explicit(&gFBPFeedFilterFlags, memory_order_relaxed) & flag) != 0;
+}
+
+static void FBPRefreshFeedFilterFlags(void) {
+    uint32_t flags = 0;
+    if (FBPFeedFilterOn(FBPFeedFilterThreads))          flags |= FBPFeedFilterThreads;
+    if (FBPFeedFilterOn(FBPFeedFilterGroupSuggestions)) flags |= FBPFeedFilterGroupSuggestions;
+    if (FBPFeedFilterOn(FBPFeedFilterReelsCards))       flags |= FBPFeedFilterReelsCards;
+    if (FBPFeedFilterOn(FBPFeedFilterSuggestedPages))   flags |= FBPFeedFilterSuggestedPages;
+    if (FBPFeedFilterOn(FBPFeedFilterPYMK))             flags |= FBPFeedFilterPYMK;
+    if (FBPFeedFilterOn(FBPFeedFilterSurveys))          flags |= FBPFeedFilterSurveys;
+    if (FBPFeedFilterOn(FBPFeedFilterStories))          flags |= FBPFeedFilterStories;
+    if (FBPFeedFilterOn(FBPFeedFilterStoryPYMK))        flags |= FBPFeedFilterStoryPYMK;
+    atomic_store_explicit(&gFBPFeedFilterFlags, flags, memory_order_relaxed);
+}
+
 static void FBPRefreshFeedUnitLogging(void) {
     // Diagnostic builds only, and off even there unless it is asked for.
     //
@@ -298,11 +335,11 @@ static BOOL FBPShouldFilterModel(id model) {
         }
     }
 
-    if (FBPEnabled(FBPKeyNoThreads) && FBPIsThreadsUnit(model)) {
+    if (FBPFeedFilterOn(FBPFeedFilterThreads) && FBPIsThreadsUnit(model)) {
         return YES;
     }
 
-    if (FBPEnabled(FBPKeyNoThreads) && FBPIsThreadsPromotion(model)) {
+    if (FBPFeedFilterOn(FBPFeedFilterThreads) && FBPIsThreadsPromotion(model)) {
         FBPTraceFire("feed.quickPromotion.threadsDropped");
         return YES;
     }
@@ -310,7 +347,7 @@ static BOOL FBPShouldFilterModel(id model) {
     // Group suggestions arrive as their own FBMem* class, not under a category
     // token, so they match by name; the generated model does not override
     // -initWithFBPandoTree:, so it still reaches this base hook.
-    if (FBPEnabled(FBPKeyNoGroupSuggestions)) {
+    if (FBPFeedFilterOn(FBPFeedFilterGroupSuggestions)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"GroupsYouShouldJoin"]) return YES;
     }
@@ -319,14 +356,14 @@ static BOOL FBPShouldFilterModel(id model) {
     // know, marketplace, games, trending searches. Every kind arrives as this one
     // generated class and the field naming the kind is readable only from
     // Facebook's own C++ render path, so the unit goes as a whole.
-    if (FBPEnabled(FBPKeyNoReelsCards)) {
+    if (FBPFeedFilterOn(FBPFeedFilterReelsCards)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"ShortsMidCardFeedUnit"]) return YES;
     }
 
     // "Suggested Pages for you", likewise by class name: the plain, Paginated
     // and Creative variants all share the "PagesYouMayLike" infix.
-    if (FBPEnabled(FBPKeyNoSuggestedPages)) {
+    if (FBPFeedFilterOn(FBPFeedFilterSuggestedPages)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"PagesYouMayLike"]) return YES;
     }
@@ -336,7 +373,7 @@ static BOOL FBPShouldFilterModel(id model) {
     // "PeopleYouMayKnowFeedUnit" rather than a bare "PeopleYouMayKnow", which
     // would also take the dedicated People You May Know screen away from
     // someone who went looking for it.
-    if (FBPEnabled(FBPKeyNoPYMK)) {
+    if (FBPFeedFilterOn(FBPFeedFilterPYMK)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"PeopleYouMayKnowFeedUnit"]) return YES;
     }
@@ -344,7 +381,7 @@ static BOOL FBPShouldFilterModel(id model) {
     // Survey cards that arrive as a unit of their own. These two infixes, not a
     // bare "Survey", which would also catch the action-link and payload objects
     // a host post may dereference. The inline card is in FBPFeedSurveyHooks.xm.
-    if (FBPEnabled(FBPKeyNoSurveys)) {
+    if (FBPFeedFilterOn(FBPFeedFilterSurveys)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"PositionalFeedSurvey"] ||
             [className containsString:@"SurveyFeedUnit"]) {
@@ -354,7 +391,7 @@ static BOOL FBPShouldFilterModel(id model) {
 
     // A single story inline in the feed, distinct from the horizontal tray. It
     // arrives under an ORGANIC edge, so it is matched by class name.
-    if (FBPEnabled(FBPKeyNoStories)) {
+    if (FBPFeedFilterOn(FBPFeedFilterStories)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"SingleBucketInlineViewer"] ||
             [className containsString:@"StoriesSingleBucketFeedUnit"]) {
@@ -373,7 +410,7 @@ static BOOL FBPShouldFilterModel(id model) {
     // respondsToSelector:@selector(storyBucketType) is always NO here.
     // FBMemPymkStoryData is the leaf of such a bucket and is never dropped,
     // since removing a leaf risks a parent dereference.
-    if (FBPEnabled(FBPKeyNoStoryPYMK) &&
+    if (FBPFeedFilterOn(FBPFeedFilterStoryPYMK) &&
         ![NSStringFromClass([model class]) containsString:@"PymkStoryData"]) {
         @try {
             id raw = [model valueForKey:@"storyBucketType"];
@@ -431,12 +468,14 @@ void FBPInitFeedHooks(void) {
     // The installer re-runs on every dyld image load, so this needs a latch.
     FBP_ONCE(gFeedUnitLogging) {
         FBPRefreshFeedUnitLogging();
+        FBPRefreshFeedFilterFlags();
         [NSNotificationCenter.defaultCenter
             addObserverForName:FBPSettingsDidChangeNotification
                         object:nil
                          queue:nil
                     usingBlock:^(__unused NSNotification *note) {
             FBPRefreshFeedUnitLogging();
+            FBPRefreshFeedFilterFlags();
         }];
     }
 

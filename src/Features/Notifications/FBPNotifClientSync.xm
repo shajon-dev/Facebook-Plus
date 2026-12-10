@@ -126,9 +126,15 @@ static void fbpRequestNotificationListRefresh(void) {
 	// anyway, so forcing the notifications stack up and on to the network
 	// there costs a launch its feed and buys nothing. That was a real
 	// regression, reported as the app opening slowly.
+	// Background only, and Inactive counts as in front. A cold launch is
+	// Inactive, not Active, so testing only for Active let a push arriving
+	// during startup put the notifications stack on the network against the
+	// feed — the regression this guard exists to prevent, through the one
+	// state it did not cover.
 	UIApplicationState state = UIApplication.sharedApplication.applicationState;
-	if (state == UIApplicationStateActive) {
-		FBPDiagLog(@"list refresh: app is in front, leaving the list alone");
+	if (state != UIApplicationStateBackground) {
+		FBPDiagLog(@"list refresh: app is not in the background (state=%ld), "
+		           @"leaving the list alone", (long)state);
 		return;
 	}
 
