@@ -443,6 +443,26 @@ static BOOL FBPShouldFilterModel(id model) {
 
 %end // FBPFeedLegacy
 
+// "People you may know" is now a GraphQL-generated model alloc'd by this factory
+// and populated without -initWithFBPandoTree:, so the chokepoint above never sees
+// it. Drop it here, reading only its class name — safe on a just-alloc'd object.
+%group FBPFeedFactory
+
+%hook FBGraphQLGeneratedTypeModelFactory
+
+- (id)allocFromTypeId:(unsigned long long)typeId {
+    id model = %orig;
+    if (model && FBPFeedFilterOn(FBPFeedFilterPYMK) &&
+        [NSStringFromClass([model class]) containsString:@"PeopleYouMayKnowFeedUnit"]) {
+        return nil;
+    }
+    return model;
+}
+
+%end
+
+%end // FBPFeedFactory
+
 void FBPInitFeedHooks(void) {
     Class model = objc_getClass("FBMemModelObject");
     if (!model) {
@@ -469,5 +489,12 @@ void FBPInitFeedHooks(void) {
     }
     if ([model instancesRespondToSelector:@selector(initWithFBTree:)]) {
         FBP_ONCE(gFeedLegacy) { %init(FBPFeedLegacy); }
+    }
+
+    // Factory path for GraphQL-generated feed units (see FBPFeedFactory).
+    Class factory = objc_getClass("FBGraphQLGeneratedTypeModelFactory");
+    if (factory &&
+        [factory instancesRespondToSelector:@selector(allocFromTypeId:)]) {
+        FBP_ONCE(gFeedFactory) { %init(FBPFeedFactory); }
     }
 }
