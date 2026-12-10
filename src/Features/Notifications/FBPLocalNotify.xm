@@ -476,12 +476,14 @@ static id fbpNotifySend(id target, SEL selector) {
 
 /// The notification on a row, or nil when the row is not one.
 ///
-/// A row's -rowContent is either an FBMemNotifPageNotificationRow or a
-/// native-template row, and only the first answers -notif. That yields an
-/// FBMemNotification, carrying the sentence, the id, the time and seen state.
+/// The row answers -notif itself, giving an FBMemNotification that carries the
+/// sentence, the id, the time and the seen state; a native-template row, which
+/// is what a caption or the see-more button is, answers nothing. -rowContent is
+/// tried after it, for a build that still wraps rows in node models.
 static id fbpNotifyNotificationForRow(id row) {
-	id content = fbpNotifySend(row, @selector(rowContent));
-	return content ? fbpNotifySend(content, @selector(notif)) : nil;
+	id notification = fbpNotifySend(row, @selector(notif));
+	if (notification) return notification;
+	return fbpNotifySend(fbpNotifySend(row, @selector(rowContent)), @selector(notif));
 }
 
 /// The sentence a notification would show. Its -title is an

@@ -8,9 +8,8 @@
 // Two things make this more delicate than a sort:
 //
 // The "New", "Today" and "Earlier" captions are not sections but rows in the
-// same flat array, of type NotifPageBucketHeaderRow, so sorting the whole array
-// would move notifications across their own captions. Each run between two
-// captions is sorted on its own and the captions stay put.
+// same flat array, so sorting the whole array would move notifications across
+// their own captions. Each run between two of them is sorted on its own.
 //
 // The array is a PNPandoPaginableList, and that same object is what Facebook
 // calls -loadNextPageWithService: on, so handing back a different one risks
@@ -38,58 +37,57 @@ static id fbpSortSend(id target, SEL selector) {
 	}
 }
 
-/// Is this one of the captions the page groups by?
-static BOOL fbpSortIsBucketHeader(id row) {
-	id type = fbpSortSend(row, @selector(type));
-	if (![type isKindOfClass:NSString.class]) return NO;
-	return [(NSString *)type isEqualToString:@"NotifPageBucketHeaderRow"];
-}
-
 /// When a row's notification was sent, or nil for anything that is not one.
+///
+/// The row answers -notif itself: -notificationsRows hands back the content
+/// rows, not the node models that used to wrap them. -rowContent is tried
+/// after it so a build that still wraps them keeps working.
 static NSDate *fbpSortSentTime(id row) {
-	id content = fbpSortSend(row, @selector(rowContent));
-	id notification = fbpSortSend(content, @selector(notif));
+	id notification = fbpSortSend(row, @selector(notif));
+	if (!notification) {
+		notification = fbpSortSend(fbpSortSend(row, @selector(rowContent)), @selector(notif));
+	}
 	id sent = fbpSortSend(notification, @selector(notifSentTime));
 	return [sent isKindOfClass:NSDate.class] ? sent : nil;
 }
 
-/// Newest first within each run, captions left where they are.
+/// Newest first within each run of notifications.
 ///
-/// A row whose time cannot be read keeps its position relative to the others
-/// that cannot either, and sorts after those that can: an unreadable date is
-/// not a reason to move a row to the top.
+/// A row with no sent time is a fence: a bucket caption, the see-more button,
+/// anything else the page keeps in the same flat array. It stays exactly where
+/// it is and the rows on either side are sorted apart, so nothing can move
+/// across its own caption, and a row whose date cannot be read is left alone
+/// rather than swept to one end.
 static NSArray *fbpSortRows(NSArray *rows) {
 	NSMutableArray *out = [NSMutableArray arrayWithCapacity:rows.count];
-	NSMutableArray *run = [NSMutableArray array];
+	NSMutableArray<NSArray *> *run = [NSMutableArray array];
 	__block BOOL changed = NO;
 
 	void (^flush)(void) = ^{
-		if (run.count < 2) {
-			[out addObjectsFromArray:run];
-			[run removeAllObjects];
-			return;
+		NSArray *ordered = run;
+		if (run.count > 1) {
+			ordered = [run sortedArrayWithOptions:NSSortStable
+			                      usingComparator:^NSComparisonResult(NSArray *a, NSArray *b) {
+				return [b[1] compare:a[1]];
+			}];
+			// By identity: these are model objects, and -isEqual: on one of them
+			// answers by value, which would read a real reorder as no change.
+			for (NSUInteger i = 0; i < ordered.count; i++) {
+				if (ordered[i] != run[i]) { changed = YES; break; }
+			}
 		}
-		NSArray *sorted = [run sortedArrayWithOptions:NSSortStable
-		                              usingComparator:^NSComparisonResult(id a, id b) {
-			NSDate *left = fbpSortSentTime(a);
-			NSDate *right = fbpSortSentTime(b);
-			if (left && right) return [right compare:left];
-			if (left) return NSOrderedAscending;
-			if (right) return NSOrderedDescending;
-			return NSOrderedSame;
-		}];
-		if (![sorted isEqualToArray:run]) changed = YES;
-		[out addObjectsFromArray:sorted];
+		for (NSArray *pair in ordered) [out addObject:pair[0]];
 		[run removeAllObjects];
 	};
 
 	for (id row in rows) {
-		if (fbpSortIsBucketHeader(row)) {
+		NSDate *sent = fbpSortSentTime(row);
+		if (!sent) {
 			flush();
 			[out addObject:row];
 			continue;
 		}
-		[run addObject:row];
+		[run addObject:@[row, sent]];
 	}
 	flush();
 
@@ -107,16 +105,17 @@ static NSArray *fbpSortRows(NSArray *rows) {
 	// absent line cannot tell "never ran" from "ran and bailed".
 	static dispatch_once_t once;
 	dispatch_once(&once, ^{
-		id first = [list isKindOfClass:NSArray.class] && [list count] ? list[0] : nil;
-		id content = fbpSortSend(first, @selector(rowContent));
-		FBPDiag(@"notify", @"list sort: reached · list=%@ count=%lu first=%@ type=%@ "
-		                   @"content=%@ notif=%d",
-		        NSStringFromClass([list class]),
-		        [list isKindOfClass:NSArray.class] ? (unsigned long)[list count] : 0,
-		        first ? NSStringFromClass([first class]) : @"(none)",
-		        fbpSortSend(first, @selector(type)) ?: @"(none)",
-		        content ? NSStringFromClass([content class]) : @"(none)",
-		        content && [content respondsToSelector:@selector(notif)]);
+		NSUInteger count = [list isKindOfClass:NSArray.class] ? [list count] : 0;
+		NSUInteger dated = 0;
+		for (NSUInteger i = 0; i < count; i++) {
+			if (fbpSortSentTime([list objectAtIndex:i])) dated++;
+		}
+		// How many rows a time could be read from is the whole question: a page
+		// whose shape has moved reads zero, and every other test here is silent.
+		FBPDiag(@"notify", @"list sort: reached · list=%@ count=%lu dated=%lu first=%@",
+		        NSStringFromClass([list class]), (unsigned long)count,
+		        (unsigned long)dated,
+		        count ? NSStringFromClass([[list objectAtIndex:0] class]) : @"(none)");
 	});
 
 	if (!FBPEnabled(FBPKeyNotifNewestFirst)) return list;
