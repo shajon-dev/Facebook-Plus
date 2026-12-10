@@ -19,12 +19,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - Deferred hook installation
 
-/// Installs a hook group once. FBPEntry re-runs the installers per dyld image,
-/// because Facebook dlopens most of its frameworks long after %ctor.
+/// Installs a hook group once: FBPEntry re-runs the installers per dyld image.
 #define FBP_ONCE(name) static BOOL name = NO; if (!name && (name = YES))
 
-/// Every report inside an FBPInit* uses this, not FBPLog: the installers re-run
-/// per image, failure branches included.
+/// Used inside an FBPInit*, not FBPLog: installers re-run per dyld image.
 #define FBPLogOnce(fmt, ...)                                                   \
     do {                                                                       \
         static BOOL _fbp_logged_once = NO;                                     \
@@ -124,8 +122,7 @@ extern NSString *const FBPKeyNotifFlatList;
 /// Put the notifications page newest-first within each of its groups.
 extern NSString *const FBPKeyNotifNewestFirst;
 
-/// Diagnostic builds only: probe every materialised feed model for the keys
-/// that say what it is. Costs a launch when left on, so it defaults off.
+/// Diagnostic only: probes every feed model, costs a launch, defaults off.
 extern NSString *const FBPKeyLogFeedUnits;
 
 /// Diagnostic builds only: log every SecItem call the process makes. These

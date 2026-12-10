@@ -31,10 +31,9 @@ void FBPDiagLogv(NSString *format, ...) {
 }
 #endif
 
-// Fallback for when the keychain cannot answer, above all a locked device.
-// iOS places an item with no explicit access group in the FIRST entry of the
-// keychain-access-groups entitlement, so reading that entitlement gives the
-// same answer; application-identifier is the last resort.
+// Fallback for when the keychain cannot answer, above all a locked device: iOS
+// files an item with no explicit group under the FIRST keychain-access-groups
+// entry, so the entitlement gives the same answer. Then application-identifier.
 NSString *fbpAccessGroupFromEntitlements(void) {
 	LSBundleProxy *bundleProxy = [objc_getClass("LSBundleProxy") bundleProxyForCurrentProcess];
 	NSDictionary *entitlements = bundleProxy.entitlements;
@@ -90,11 +89,9 @@ __attribute__((constructor)) static void PluginsInjectInit() {
 	// Must come first: the access-group probe calls the *original* SecItem*
 	// functions, which only exist once the rebinds have been installed.
 	rebindSecFuncs();
-	// Deliberately NOT reading the preference here. This constructor runs
-	// before main, before the prefs suite is anything, and it has just
-	// rebound the SecItem functions — so a defaults read from this point goes
-	// out through machinery that is still being assembled. The mirror starts
-	// at its safe value, off, and FBPEntry refreshes it once the hooks are in.
+	// Deliberately NOT reading the preference here: this runs before main and
+	// has just rebound SecItem, so a defaults read would go out through
+	// machinery still being assembled. FBPEntry refreshes the mirror later.
 
 	// Warmed here; a failure is retried on first use.
 	__attribute__((unused)) NSString *group = fbpResolvedAccessGroup();

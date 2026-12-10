@@ -1,13 +1,12 @@
 // Rebinds the SecItem* keychain functions (via fishhook) so a re-signed app's
-// keychain I/O lands in an access group it actually holds. THE RULE: never
-// leave a query asking for a group this process cannot hold, and never move a
-// query that already asks for one it can.
+// keychain I/O lands in a group it holds. THE RULE: never leave a query asking
+// for a group this process cannot hold, nor move one that asks for a group it can.
 //
 // fishhook rebinds process-wide, so these shims also see the system and auth
 // frameworks' keychain traffic; moving one of their groups turns a hit into
 // errSecItemNotFound or -34018, which a system caller may treat as fatal
-// (suspected cause of issue #13). A com.apple.* group, or any group the
-// entitlement really grants, is therefore left exactly as given. Another
+// (issue #13). A com.apple.* group, or any the entitlement really grants, is
+// left exactly as given. Another
 // team's group is pinned to the resolved group, or STRIPPED when none
 // resolved, so the keychain searches every group the process does hold;
 // leaving such a query alone would guarantee failure. A query with NO group is
@@ -260,16 +259,11 @@ static NSString *describeAction(FBPAccessGroupAction action) {
 
 // Off unless asked for, and the test is a relaxed atomic load.
 //
-// These shims see EVERY SecItem call in the process, Facebook's auth and
-// session path included, and that path is upstream of the feed query. Writing
-// a line per call puts a file write, under a lock shared with every other
-// logger, in front of work the app is waiting on — which read as the app
-// opening slowly and the feed never arriving. The group decision is also
-// worked out a second time here purely to name it.
-//
-// Mirrored from the preference by fbpRefreshSecTracing() rather than read per
-// call: a defaults lookup on this path would be the same mistake in a smaller
-// hat.
+// These shims see EVERY SecItem call in the process, including the auth path
+// upstream of the feed query. A line per call puts a file write, under a lock
+// shared with every other logger, in front of work the app is waiting on.
+// Mirrored by fbpRefreshSecTracing() rather than read per call, which would be
+// the same mistake in a smaller hat.
 static atomic_bool gFBPTraceSecItem = false;
 
 void fbpRefreshSecTracing(void) {

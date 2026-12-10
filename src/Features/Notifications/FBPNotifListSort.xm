@@ -7,11 +7,10 @@
 //
 // Two things make this more delicate than a sort:
 //
-// The "New", "Today" and "Earlier" captions are not sections. They are rows
-// inside the same flat array, of type NotifPageBucketHeaderRow. Sorting the
-// array as a whole would move notifications across their own captions, so each
-// run between two captions is sorted on its own and the captions stay where
-// they are.
+// The "New", "Today" and "Earlier" captions are not sections but rows in the
+// same flat array, of type NotifPageBucketHeaderRow, so sorting the whole array
+// would move notifications across their own captions. Each run between two
+// captions is sorted on its own and the captions stay put.
 //
 // The array is a PNPandoPaginableList, and that same object is what Facebook
 // calls -loadNextPageWithService: on, so handing back a different one risks
@@ -104,10 +103,8 @@ static NSArray *fbpSortRows(NSArray *rows) {
 - (id)notificationsRows {
 	id list = %orig;
 
-	// Said once, before every test below, because each of those returns
-	// silently and an absent line was read as "the hook never ran" when it
-	// could as easily have meant "it ran and bailed". Those are opposite
-	// conclusions and the log could not tell them apart.
+	// Said once, before every test below: each of those returns silently, so an
+	// absent line cannot tell "never ran" from "ran and bailed".
 	static dispatch_once_t once;
 	dispatch_once(&once, ^{
 		id first = [list isKindOfClass:NSArray.class] && [list count] ? list[0] : nil;

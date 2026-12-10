@@ -1,25 +1,15 @@
 // Make Facebook fetch and show a notification that its server only hinted at.
 //
-// Facebook sends two kinds of APNs push. A real notification carries an alert
-// and mutable-content:1, so iOS runs the service extension. A Facebook
-// notification (like, comment, tag, friend request) arrives as
-// content-available:1 with no alert and "pim":{"nt":"badge_update"}, which iOS
-// refuses to present (UNErrorDomain 2002) and so never runs the extension for
-// either. Only the badge moves.
-//
-// That push is not meant to carry the text; the text is fetched.
-// -[FBNotificationsPushNotifClientSyncBackgroundFetchObserver
-// handleBackgroundFetchRequest:] wakes on the push, reads the MobileConfig pair
-// silent_push_app_layer_badge_update_only / …_use_pim_nt, sees nt ==
-// badge_update and takes the badge-only branch, so
-// FBPushNotifClientSyncManager — which would fetch the notification by pnid and
-// post it through Facebook's own display pipeline, dedup included — never runs.
-//
-// So after the observer has done its badge-only work, that client sync is run
-// with the session the observer already holds. The fetch, the filters, the
-// dedup and the posting are all Facebook's own code; the only thing added is
-// the trigger it declined to pull. If any class, selector or ivar is missing
-// the hook does not install.
+// A real notification carries an alert and mutable-content:1, so iOS runs the
+// service extension. A Facebook notification arrives as content-available:1
+// with no alert and "pim":{"nt":"badge_update"}, which iOS refuses to present
+// (UNErrorDomain 2002), so the extension never runs and only the badge moves.
+// The text is meant to be fetched, but the background-fetch observer sees
+// nt == badge_update, takes the badge-only branch, and never reaches
+// FBPushNotifClientSyncManager, which would fetch by pnid and post through
+// Facebook's own pipeline. So that sync is run afterwards with the session the
+// observer already holds. Everything but the trigger is Facebook's own code,
+// and a missing class, selector or ivar means no hook at all.
 
 #import <objc/runtime.h>
 #import <objc/message.h>
@@ -56,16 +46,12 @@
 // rate limiter sits behind it.
 static id gInFlightManager;
 
-// FBPushNotifClientSyncQueryBuilder is a *page* query — count, cursor and page
-// extra-data alongside the pnids — and the pnids it carries are notifications
-// the client has already seen, so splicing the push's own pnid in made no
-// difference. The pnid-*targeted* query is not in this binary at all; it exists
-// only inside the notification service extension, the process iOS refuses to
-// start for a contentless push.
-//
-// `count` is an OBJECT, not an NSInteger: the builder retains its first
-// declared argument. All five are 64-bit register arguments, so the
-// declaration only affects printing and forwarding them is safe.
+// FBPushNotifClientSyncQueryBuilder is a *page* query, carrying pnids the
+// client has already seen, so splicing the push's own pnid in changes nothing;
+// the pnid-targeted query lives only in the service extension, the process iOS
+// will not start for a contentless push. `count` is an OBJECT, not an
+// NSInteger: the builder retains its first declared argument. All five are
+// register arguments, so forwarding them is safe either way.
 
 // YES while the sync WE started is in flight, so the query hook below never
 // alters a fetch Facebook made for its own reasons.
@@ -111,26 +97,15 @@ static id fbpIvarValue(id object, const char *name) {
 /// Asks the notifications list to reload from the network.
 ///
 /// A contentless push wakes the app but nothing asks the list for anything, so
-/// the load that carries the text never happens on its own. This walks the
-/// route Facebook's own in-app beeper walks — service, sync manager, loader —
-/// and asks the loader to refresh. Our listener in FBPLocalNotify then reads
-/// the rows the load brought in.
-///
-/// Every step was confirmed on device: the two entry points are plain C
-/// exports of FBSharedFramework, the loader is reached by its declared ivar
-/// name rather than an offset, and -refreshWithReason:loadSize:shouldClearCache:
-/// is declared on FBNotificationsDataFetchPageAPIDataSource.
+/// the load carrying the text never happens. This walks the route Facebook's
+/// own in-app beeper walks, service to sync manager to loader, and asks the
+/// loader to refresh; FBPLocalNotify's listener then reads the rows it brought
+/// in. The loader is reached by its declared ivar name, never an offset.
 static void fbpRequestNotificationListRefresh(void) {
-	// Only where it is the only way to see the text. In the foreground the
-	// list loads when the user opens the page, and nothing would be posted
-	// anyway, so forcing the notifications stack up and on to the network
-	// there costs a launch its feed and buys nothing. That was a real
-	// regression, reported as the app opening slowly.
-	// Background only, and Inactive counts as in front. A cold launch is
-	// Inactive, not Active, so testing only for Active let a push arriving
-	// during startup put the notifications stack on the network against the
-	// feed — the regression this guard exists to prevent, through the one
-	// state it did not cover.
+	// Background only, and Inactive counts as in front: a cold launch is
+	// Inactive, not Active. In the foreground the page loads the list itself
+	// and nothing would be posted, so putting the notifications stack on the
+	// network there only costs the launch its feed.
 	UIApplicationState state = UIApplication.sharedApplication.applicationState;
 	if (state != UIApplicationStateBackground) {
 		FBPDiagLog(@"list refresh: app is not in the background (state=%ld), "

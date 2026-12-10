@@ -139,11 +139,9 @@ static BOOL FBPIsStoriesUnit(id model) {
 
 #pragma mark - Feed-unit token diagnostic
 
-// Every entry in FBPCategoryMap() is a token Facebook can rename, and when it
-// does the toggle silently stops biting. Several mapped tokens are no longer
-// strings anywhere in the bundle, and part of the enum has gone numeric, so
-// replacements cannot be found statically. This logs what the device serves,
-// which is the ground truth to map in FBPCategoryMap().
+// Every entry in FBPCategoryMap() is a token Facebook can rename, and a rename
+// stops the toggle biting silently. Part of the enum has gone numeric, so
+// replacements cannot be found statically: this logs what the device serves.
 
 static os_log_t FBPFeedUnitLog(void) {
     static os_log_t log;
@@ -159,13 +157,9 @@ static os_log_t FBPFeedUnitLog(void) {
 /// NSUserDefaults lookup per model would be scroll jank.
 static atomic_bool gFBPLogFeedUnits = false;
 
-/// The filter's switches, mirrored.
-///
-/// FBPShouldFilterModel runs for every object the Pando tree materialises, and
-/// it asked NSUserDefaults up to eight times for each one. The rule against
-/// that is written three lines above and was being kept only for the
-/// diagnostic. They are read once here instead, on the same notification that
-/// already refreshes the diagnostic, and tested as a relaxed load.
+/// The filter's switches, mirrored. FBPShouldFilterModel runs for every object
+/// the Pando tree materialises, so they are read once on the refresh
+/// notification and tested as a relaxed load, never asked per model.
 typedef NS_OPTIONS(uint32_t, FBPFeedFilterFlag) {
     FBPFeedFilterThreads          = 1u << 0,
     FBPFeedFilterGroupSuggestions = 1u << 1,
@@ -197,20 +191,12 @@ static void FBPRefreshFeedFilterFlags(void) {
 }
 
 static void FBPRefreshFeedUnitLogging(void) {
-    // Diagnostic builds only, and off even there unless it is asked for.
-    //
-    // Leaving it on for the whole of a diagnostic build cost the app its
-    // launch: the probe reads fourteen keys off every object the Pando tree
-    // materialises, most of them absent, so most of those reads raise and
-    // catch an exception — and it forces fields Facebook would never have
-    // resolved. FBMemModelObject is the base of every Pando object, so a first
-    // feed page is thousands of them, on the thread the model graph is built
-    // on. The symptom was the chrome drawing while the feed stayed on skeleton
-    // rows.
-    //
-    // The preference is read here and mirrored into the atomic, never read per
-    // model: an NSUserDefaults lookup on that path is the jank this comment
-    // block has warned about since the file was written.
+    // Diagnostic builds only, and off even there unless it is asked for: the
+    // probe reads fourteen keys off every object the Pando tree materialises,
+    // most of them absent, so most reads raise and catch, and it forces fields
+    // Facebook would never have resolved. A first feed page is thousands of
+    // them, on the thread the model graph is built on. Read once here and
+    // mirrored into the atomic, never per model.
 #if FBP_DIAG
     atomic_store_explicit(&gFBPLogFeedUnits, FBPEnabled(FBPKeyLogFeedUnits),
                           memory_order_relaxed);
@@ -378,9 +364,8 @@ static BOOL FBPShouldFilterModel(id model) {
         if ([className containsString:@"PeopleYouMayKnowFeedUnit"]) return YES;
     }
 
-    // Survey cards that arrive as a unit of their own. These two infixes, not a
-    // bare "Survey", which would also catch the action-link and payload objects
-    // a host post may dereference. The inline card is in FBPFeedSurveyHooks.xm.
+    // Survey units. These two infixes, not a bare "Survey", which also catches
+    // a host post's action-link and payload objects. Inline: FBPFeedSurveyHooks.
     if (FBPFeedFilterOn(FBPFeedFilterSurveys)) {
         NSString *className = NSStringFromClass([model class]);
         if ([className containsString:@"PositionalFeedSurvey"] ||

@@ -36,26 +36,15 @@ static BOOL FBPPiPAsk(id obj, SEL sel) {
 
 #pragma mark - Opening Facebook's own gates
 
-// Facebook's picture-in-picture is complete and working; it is held shut by a
-// row of gatekeepers — rollout flags on FBUddConfig, an eligibility class, a
-// per-session check, and the Reels tab's own entry gate. Each is a method that
-// answers a constant, so each can answer ours instead. Opening them is the
-// whole fix: Facebook then marks the playing reel as its own PIP candidate and
-// starts it, with no player of ours involved anywhere.
-//
-// Every hook falls through to the original while the toggle is off, so the app
-// behaves exactly as shipped for anyone who has not asked for this.
+// Facebook's picture-in-picture works; it is held shut by a row of gatekeepers
+// that each answer a constant, so each can answer ours instead. Nothing is
+// installed while the toggle is off, so the app behaves as shipped.
 /// Is this implementation one of the runtime's forwarding trampolines?
 ///
-/// A flag that Facebook resolves dynamically has no real implementation: its
-/// Method carries _objc_msgForward, which only works when the runtime enters
-/// it as part of a message send. Captured and called directly, as a swizzle's
-/// "original" is, it faults inside objc_lookUpImpOrForward — which is what the
-/// device reported, from the instruction after our call.
-///
-/// So a method like that is left alone entirely. Forcing its value would mean
-/// never being able to answer the real one, and a flag we cannot read is not a
-/// flag we should be writing.
+/// A dynamically resolved flag carries _objc_msgForward, which only works when
+/// the runtime enters it as part of a message send; captured and called
+/// directly it faults. Such a method is left alone: a flag we cannot read is
+/// not a flag we should be writing.
 static BOOL FBPPiPIsForwarding(IMP imp) {
     if (!imp) return YES;
     return imp == _objc_msgForward
@@ -72,14 +61,10 @@ static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classM
     Method method = class_getInstanceMethod(target, sel);
     if (!method) return;
 
-    // Only where the method really answers a BOOL.
-    //
-    // These are read off a config object by name, and a name that looks like a
-    // flag is not a promise. Where one of them answers an object instead,
-    // replacing it with a BOOL hands the caller a small integer where a
-    // pointer belongs — and the next retain of it trapped the app on a
-    // background job queue, inside swift_unknownObjectRetain. A char is BOOL's
-    // encoding; B is C99 _Bool; both are safe to answer.
+    // Only where the method really answers a BOOL. These are reached by name,
+    // and a name that looks like a flag is not a promise: where one answers an
+    // object, a BOOL hands the caller an integer where a pointer belongs, and
+    // the next retain of it traps. c is BOOL's encoding, B is C99 _Bool.
     char *returnType = method_copyReturnType(method);
     BOOL answersBool = returnType && (returnType[0] == 'c' || returnType[0] == 'B');
     free(returnType);
@@ -94,49 +79,29 @@ static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classM
         return;
     }
 
-    // No varargs. A block reached through imp_implementationWithBlock is
-    // called with the method's own argument list, and on arm64 a variadic
-    // block does not take its arguments the same way a non-variadic one does:
-    // self lands in the wrong place and the value handed back is whatever was
-    // left there. The device said so twice, in swift_unknownObjectRetain on a
-    // job queue and in objc_lookUpImpOrForward during a ComponentKit mount.
+    // Never variadic: on arm64 a variadic block does not take its arguments
+    // where a method's caller leaves them, and self lands in the wrong place.
+    // These selectors take none anyway.
     //
-    // These selectors take no arguments, so self is the whole list.
-    // Answers the forced value and never calls through.
-    //
-    // FBUddConfig is a Swift class — its name is mangled, _TtC11FBUddConfig…
-    // — and these flags are Swift properties. Capturing such a method's
-    // implementation and calling it as a plain C function is not something
-    // Swift's calling convention promises will work, and on the device it did
-    // not: the fault was inside the original, at the instruction after our
-    // call, once in swift_unknownObjectRetain and once in
-    // objc_lookUpImpOrForward.
-    //
-    // It went unseen for as long as PIP was on, because then the forced value
-    // is answered and the original is never reached. A settings reset put the
-    // preference back to its default, the call-through began to run, and the
-    // app died on launch.
-    //
-    // So the gates are installed only while PIP is wanted — see
-    // FBPPiPOpenGates — and once installed they simply answer. Turning PIP off
-    // leaves them answering until the next launch, which is the honest cost of
-    // not calling into Swift.
+    // It answers and never calls through. FBUddConfig is Swift, as its mangled
+    // name says, and calling a captured Swift implementation as a plain C
+    // function faults inside the original. So the gates go in only while PIP is
+    // wanted (see FBPPiPOpenGates); turning PIP off leaves them answering until
+    // the next launch, which is the cost of not calling into Swift.
     IMP replacement = imp_implementationWithBlock(^BOOL(__unused id blockSelf) {
         return value;
     });
     method_setImplementation(method, replacement);
 }
 
-// pipSetupDwellMs answers an object, and Facebook waits that long before it
-// sets PIP up. Nil means no wait.
+// pipSetupDwellMs is how long Facebook waits before setting PIP up; nil is no wait.
 static void FBPPiPForceNil(Class cls, const char *name) {
     if (!cls) return;
     SEL sel = sel_getUid(name);
     Method method = class_getInstanceMethod(cls, sel);
     if (!method) return;
 
-    // The same check the other way round: answering nil is only safe where an
-    // object was expected.
+    // The same check the other way round: nil is only safe where an object was.
     char *returnType = method_copyReturnType(method);
     BOOL answersObject = returnType && (returnType[0] == '@');
     free(returnType);
@@ -151,8 +116,7 @@ static void FBPPiPForceNil(Class cls, const char *name) {
         return;
     }
 
-    // No varargs, for the reason spelled out in FBPPiPForceBool above.
-    // Answers nil and never calls through, for the reason in FBPPiPForceBool.
+    // Answers nil, never variadic, never calls through: see FBPPiPForceBool.
     IMP replacement = imp_implementationWithBlock(^id(__unused id blockSelf) {
         return nil;
     });
@@ -173,19 +137,11 @@ static void FBPPiPHoldEnableOpen(Class cls) {
         return;
     }
 
-    // This one has to call through: it is the method that actually turns PIP
-    // on, so answering in its place would leave the feature dead.
-    //
-    // The manager is Swift too — FBVideoPictureInPicture is a Swift module,
-    // which the mangled class name above says — so the original is not called
-    // as a captured C function, the way FBUddConfig's flags were. It is parked
-    // under a selector of its own on the same class and sent as an ordinary
-    // message instead: objc_msgSend then enters it exactly as the runtime
-    // would, which is the one entry an @objc thunk, or a forwarding
-    // trampoline, is entitled to assume.
-    //
-    // Parking also makes a second install harmless: the selector is already
-    // there, class_addMethod refuses, and the wrapper is not wrapped again.
+    // This one must call through: it is what turns PIP on. The manager is
+    // Swift as well, so the original is parked under a selector of its own and
+    // sent, rather than captured and called: objc_msgSend is the one entry an
+    // @objc thunk or a forwarding trampoline can assume. Parking also makes a
+    // second install harmless, since class_addMethod refuses a repeat.
     SEL origSel = sel_getUid("fbp_orig_enablePictureInPicture:isUserInitiated:");
     if (!class_addMethod(cls, origSel, original, method_getTypeEncoding(method))) {
         FBPLogOnce(@"pip: enablePictureInPicture: original cannot be parked — left alone");
@@ -199,16 +155,14 @@ static void FBPPiPHoldEnableOpen(Class cls) {
     method_setImplementation(method, replacement);
 }
 
-// Retried until the classes are there — the video framework loads lazily — and
-// latched once a pass has found them.
+// Retried until the lazily loaded video framework is there, then latched.
 static void FBPPiPOpenGates(void) {
     static BOOL installed = NO;
     if (installed) return;
 
-    // Only while PIP is wanted. The forced flags answer and never call
-    // through, so installing them when the feature is off would hold Facebook
-    // to values nobody asked for. Nothing is installed here until then, and
-    // this is retried, so turning PIP on reaches it.
+    // Only while PIP is wanted: the forced flags never call through, so
+    // installing them with the feature off would hold Facebook to values
+    // nobody asked for. This is retried, so turning PIP on still reaches it.
     if (!FBPPiPWanted()) return;
 
     Class udd = NSClassFromString(kFBPPiPUddConfig);

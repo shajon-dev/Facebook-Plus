@@ -1,5 +1,4 @@
-// Sideload compatibility layer: restores the keychain and App-Group storage a
-// re-signed app loses. Derived from a third-party source; see THIRD_PARTY_NOTICES.md.
+// Sideload compatibility: restores the keychain and App-Group storage a re-signed app loses. Third-party derived, see THIRD_PARTY_NOTICES.md.
 
 #import <Foundation/Foundation.h>
 

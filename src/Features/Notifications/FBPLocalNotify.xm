@@ -349,13 +349,10 @@ static void fbpNotifyConsider(id object, NSString *source, NSString *detail) {
 
 #pragma mark - Wider net: where else does the text appear?
 
-// Log-only, deliberately: all three hooks below install and none has been seen
-// to fire, so either FBNotificationsSQLiteManager is not what holds the
-// notification list on current builds or it is only written in situations not
-// yet reached. These two taps ask the device instead. They never post, because
-// FBNotificationText is built by the list UI too and a background fetch could
-// make dozens; once a line appears in a background wake, that is the chokepoint
-// to post from. Once per distinct text, so a redraw does not fill the record.
+// Log-only, deliberately: the three hooks below install and none has been seen
+// to fire, so these two taps ask the device instead. They never post, because
+// FBNotificationText is built by the list UI too and one fetch could make
+// dozens. Once per distinct text, so a redraw does not fill the record.
 static void fbpNotifyObserveText(NSString *text, NSString *where) {
 	if (text.length == 0) {
 		return;
@@ -458,18 +455,14 @@ static void fbpNotifyObserveText(NSString *text, NSString *where) {
 // stands down rather than showing a second banner.
 #pragma mark - The notifications list, where the text actually lives
 
-// Reversing 590 settled where a notification's sentence is on this build, and
-// it is not the store hooked above: FBNotificationsSQLiteManager opens
-// FBPushNotifDebugInfo.sqlite, whose one table is apns_events, and nothing in
-// the app sends it -saveObject:toTable: at all. That hook cannot fire. See the
-// group's own install guard, which now says so rather than reporting the
-// feature as live.
+// The sentence is not in the store hooked above: FBNotificationsSQLiteManager
+// opens FBPushNotifDebugInfo.sqlite, whose one table is apns_events, and
+// nothing sends it -saveObject:toTable:, so that hook cannot fire.
 //
-// What does carry the text is the notifications list. Facebook's own in-app
-// beeper reads it in four steps — service, sync manager, rows, fragments — and
-// this listens at the same place, where the sync manager hands itself to its
-// delegate after a load. The receiver IS the sync manager, so no session has to
-// be found to get started.
+// The notifications list carries it. Facebook's own in-app beeper reads it in
+// four steps, and this listens at the same place: where the sync manager hands
+// itself to its delegate after a load. The receiver IS the sync manager, so no
+// session has to be found to get started.
 
 /// Sends a no-argument selector that the compiler has no declaration for.
 static id fbpNotifySend(id target, SEL selector) {
@@ -483,11 +476,9 @@ static id fbpNotifySend(id target, SEL selector) {
 
 /// The notification on a row, or nil when the row is not one.
 ///
-/// Read off the device rather than guessed: a row is an
-/// FBNotificationsPageAPIRowNodeModel, its -rowContent is either an
-/// FBMemNotifPageNotificationRow or a native-template row, and only the first
-/// answers -notif. That yields an FBMemNotification, which carries the
-/// sentence, the id, the time and the seen state.
+/// A row's -rowContent is either an FBMemNotifPageNotificationRow or a
+/// native-template row, and only the first answers -notif. That yields an
+/// FBMemNotification, carrying the sentence, the id, the time and seen state.
 static id fbpNotifyNotificationForRow(id row) {
 	id content = fbpNotifySend(row, @selector(rowContent));
 	return content ? fbpNotifySend(content, @selector(notif)) : nil;
@@ -699,12 +690,10 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		                       @"duplicate guard off");
 	}
 
-	// How much of this feature is live, so a silent run can be told apart from
-	// one that never installed. Emitted twice because FBPLogClearIfDue() runs
-	// from FBPEntry's constructor and wipes the record, and constructors do not
-	// all run before it; repeating it on a delay puts it after the clear. The
-	// entitlement mode belongs here because it decides what the notification
-	// path even is, and FBPDiag survives a release build.
+	// How much of this feature is live, so a silent run can be told from one
+	// that never installed. Emitted twice because FBPEntry's FBPLogClearIfDue()
+	// can wipe the first; the delayed copy lands after the clear. The
+	// entitlement mode decides what the notification path even is.
 	NSString *summary =
 		[NSString stringWithFormat:
 		             @"installed: store=%d list=%d sync=%d claim=%d, enabled=%d, entitlements=%s, process=%@",
