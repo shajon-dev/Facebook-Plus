@@ -188,7 +188,12 @@ static UIImage *FBPSettingsIcon(NSString *name) {
 
         _labelStack = [[UIStackView alloc] initWithArrangedSubviews:@[_titleLabel, _descLabel]];
         _labelStack.axis = UILayoutConstraintAxisVertical;
-        _labelStack.alignment = UIStackViewAlignmentLeading;
+        // Fill, not Leading: a vertical stack aligned to its leading edge gives
+        // each label its intrinsic width, which for a one-line-wide string is
+        // the whole string and no wrap at all. Filling hands both labels the
+        // stack's width, which is the width they must wrap inside. They still
+        // read left-aligned, since that is a label's natural alignment.
+        _labelStack.alignment = UIStackViewAlignmentFill;
         _labelStack.spacing = 1.5;
         _labelStack.translatesAutoresizingMaskIntoConstraints = NO;
         [self.contentView addSubview:_labelStack];
@@ -258,8 +263,14 @@ static UIImage *FBPSettingsIcon(NSString *name) {
             [_labelStack.topAnchor constraintGreaterThanOrEqualToAnchor:self.contentView.topAnchor
                                                                constant:9],
             _labelBottomRegularConstraint,
-            [_labelStack.trailingAnchor constraintLessThanOrEqualToAnchor:_accessoryContainer.leadingAnchor
-                                                                 constant:-10],
+            // Equal, not at-most. This is the constraint that decides where a
+            // description wraps, and so how tall the row is. At-most left the
+            // width undetermined, and the wrap had to be fed in by hand as
+            // preferredMaxLayoutWidth from -layoutSubviews, after the table had
+            // already asked how tall the cell wanted to be. Determined here,
+            // the engine knows it while it measures.
+            [_labelStack.trailingAnchor constraintEqualToAnchor:_accessoryContainer.leadingAnchor
+                                                      constant:-10],
 
             accessoryTrailingToMargin,
             [_accessoryContainer.trailingAnchor constraintLessThanOrEqualToAnchor:self.trailingAnchor
@@ -301,18 +312,23 @@ static UIImage *FBPSettingsIcon(NSString *name) {
 }
 
 - (void)layoutSubviews {
-    CGFloat accessoryW = self.accessoryContainer.frame.size.width;
-    if (accessoryW <= 0) accessoryW = 51.0;
-    CGFloat textWidth = self.contentView.layoutMarginsGuide.layoutFrame.size.width
-                        - 29 - 12 - 10 - accessoryW;
-    if (textWidth > 0) {
-        if (self.titleLabel.preferredMaxLayoutWidth != textWidth) {
-            self.titleLabel.preferredMaxLayoutWidth = textWidth;
-        }
-        if (self.descLabel.preferredMaxLayoutWidth != textWidth) {
-            self.descLabel.preferredMaxLayoutWidth = textWidth;
-        }
-    }
+    // No preferredMaxLayoutWidth here any more. It used to be worked out from
+    // accessoryContainer.frame, and that frame was wrong exactly when it
+    // mattered: zero on a cell being laid out for the first time, and on a
+    // reused one the width of the *previous* row's accessory, which
+    // prepareForReuse empties but cannot resize. A switch stood in at 51, the
+    // width it had before iOS 26 widened it.
+    //
+    // So a long description was measured against one width and laid out
+    // against another. It re-wrapped, the row came out a line short, and the
+    // text under the title shifted. It showed on the first row of General,
+    // "Keep Other Apps' Audio", which carries the longest description on the
+    // page, and it moved again on every reloadData, a settings reset included,
+    // because which recycled cell a row was handed decided which width it had
+    // been measured by.
+    //
+    // The stack's trailing constraint says the width now, before the table
+    // asks for a height, and the labels fill it.
     [super layoutSubviews];
 
 #if FBP_DIAG
