@@ -556,27 +556,62 @@ class PrefCheck(Check):
 
 
 class StringCheck(Check):
+    """Every lookup resolves, and every translation agrees with Base.
+
+    A key missing from a translation is not a fault: FBPLocalizedString falls
+    back to Base, which is what lets a language ship before it is finished. The
+    two faults are a key no catalog should carry at all, and a translated line
+    whose format specifiers do not match the one the code formats against.
+
+    That second one is why this check exists past Base. -stringWithFormat: does
+    not know what a string was translated into: it reads its arguments in the
+    order the string asks for them. A line that lost a %@, or that swapped a %@
+    and a %lu, reads an integer as a pointer in that language and nowhere else.
+    """
+
     name = "strings"
-    summary = "every FBPL(@\"…\") resolves to a key in Base.lproj"
+    summary = "every FBPL(@\"…\") resolves, and every catalog agrees with Base"
+
+    # %@, %lu, %1$@ and the rest, but never a literal %%.
+    FORMAT = re.compile(r"%(\d+\$)?[-+ #0]*[\d*]*(?:\.[\d*]+)?"
+                        r"(hh|h|ll|l|q|L|z|t|j)?([@a-zA-Z])")
+
+    @classmethod
+    def specifiers(cls, value: str) -> list[str]:
+        """The conversions a line asks for, in the order it asks for them."""
+        return [f"%{length or ''}{conversion}"
+                for _, length, conversion in cls.FORMAT.findall(value.replace("%%", ""))]
+
+    @staticmethod
+    def entries(text: str) -> dict[str, str]:
+        return dict(re.findall(r'^\s*"([^"]+)"\s*=\s*"(.*)"\s*;\s*$', text, re.M))
+
+    def lint(self, path: Path, ctx: "Doctor") -> str | None:
+        """What plutil says is wrong with a catalog, or None.
+
+        `.strings` is the old NeXTSTEP format, not an XML plist — plistlib
+        refuses it outright, so validity comes from plutil (which does read it)
+        and the keys from a line scan. Getting this wrong makes the check report
+        the catalog as broken and every lookup as missing.
+        """
+        result = subprocess.run(["plutil", "-lint", str(path)],
+                                capture_output=True, text=True, errors="replace", check=False)
+        return None if result.returncode == 0 else (result.stdout or result.stderr).strip()
 
     def run(self, ctx: "Doctor") -> list[Finding]:
-        base = ctx.repo.root / "Localizations" / "Base.lproj" / "Localizable.strings"
+        localizations = ctx.repo.root / "Localizations"
+        base = localizations / "Base.lproj" / "Localizable.strings"
         if not base.exists():
             return [Finding(self.name, "Base.lproj/Localizable.strings is missing",
                             path=ctx.repo.rel(base))]
-        # `.strings` is the old NeXTSTEP format, not an XML plist — plistlib
-        # refuses it outright, so validity comes from plutil (which does read
-        # it) and the keys from a line scan. Getting this wrong makes the check
-        # report the catalog as broken and every lookup as missing.
-        lint = subprocess.run(["plutil", "-lint", str(base)],
-                              capture_output=True, text=True, errors="replace", check=False)
-        if lint.returncode != 0:
+        broken = self.lint(base, ctx)
+        if broken:
             return [Finding(self.name,
-                            f"Base.lproj/Localizable.strings is not a valid catalog: "
-                            f"{(lint.stdout or lint.stderr).strip()}",
+                            f"Base.lproj/Localizable.strings is not a valid catalog: {broken}",
                             path=ctx.repo.rel(base))]
-        catalog = set(re.findall(r'^\s*"([^"]+)"\s*=',
-                                 base.read_text(encoding="utf-8"), re.M))
+
+        strings = self.entries(base.read_text(encoding="utf-8"))
+        catalog = set(strings)
 
         findings = []
         for key, path, line in ctx.index.localization_uses():
@@ -584,6 +619,56 @@ class StringCheck(Check):
                 findings.append(Finding(
                     self.name, f'FBPL(@"{key}") has no entry in Base.lproj',
                     path=ctx.repo.rel(path), line=line))
+
+        untranslated = []
+        for catalogue in sorted(localizations.glob("*.lproj/Localizable.strings")):
+            if catalogue == base:
+                continue
+            language = catalogue.parent.name
+            broken = self.lint(catalogue, ctx)
+            if broken:
+                findings.append(Finding(
+                    self.name, f"{language} is not a valid catalog: {broken}",
+                    path=ctx.repo.rel(catalogue)))
+                continue
+
+            text = catalogue.read_text(encoding="utf-8")
+            translated = self.entries(text)
+            lines = {key: number for number, key in
+                     ((n, m.group(1)) for n, m in
+                      ((n, re.match(r'^\s*"([^"]+)"\s*=', raw))
+                       for n, raw in enumerate(text.splitlines(), 1)) if m)}
+
+            for key in sorted(set(translated) - catalog):
+                findings.append(Finding(
+                    self.name,
+                    f'"{key}" is in {language} and not in Base, so nothing can ask for it',
+                    path=ctx.repo.rel(catalogue), line=lines.get(key)))
+
+            for key in sorted(set(translated) & catalog):
+                wanted = self.specifiers(strings[key])
+                got = self.specifiers(translated[key])
+                if wanted == got:
+                    continue
+                # A translator may reorder, but only with positional
+                # specifiers, which is the one case where order stops mattering.
+                positional = any("$" in piece for piece in (wanted + got))
+                if positional and sorted(wanted) == sorted(got):
+                    continue
+                findings.append(Finding(
+                    self.name,
+                    f'"{key}" in {language} formats {" ".join(got) or "nothing"} '
+                    f'where Base formats {" ".join(wanted) or "nothing"}',
+                    path=ctx.repo.rel(catalogue), line=lines.get(key)))
+
+            missing = len(catalog - set(translated))
+            if missing:
+                untranslated.append(f"{language.removesuffix('.lproj')} {missing}")
+
+        if untranslated:
+            # Not a fault: a missing line falls back to Base. Said once so the
+            # backlog is visible without being a finding on every run.
+            ctx.detail("keys still on Base: " + ", ".join(untranslated))
         return findings
 
 
