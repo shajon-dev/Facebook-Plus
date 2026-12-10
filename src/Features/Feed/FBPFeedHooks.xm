@@ -160,9 +160,23 @@ static os_log_t FBPFeedUnitLog(void) {
 static atomic_bool gFBPLogFeedUnits = false;
 
 static void FBPRefreshFeedUnitLogging(void) {
-    // Diagnostic builds only: the cost would jank scrolling in a shipped one.
+    // Diagnostic builds only, and off even there unless it is asked for.
+    //
+    // Leaving it on for the whole of a diagnostic build cost the app its
+    // launch: the probe reads fourteen keys off every object the Pando tree
+    // materialises, most of them absent, so most of those reads raise and
+    // catch an exception — and it forces fields Facebook would never have
+    // resolved. FBMemModelObject is the base of every Pando object, so a first
+    // feed page is thousands of them, on the thread the model graph is built
+    // on. The symptom was the chrome drawing while the feed stayed on skeleton
+    // rows.
+    //
+    // The preference is read here and mirrored into the atomic, never read per
+    // model: an NSUserDefaults lookup on that path is the jank this comment
+    // block has warned about since the file was written.
 #if FBP_DIAG
-    atomic_store_explicit(&gFBPLogFeedUnits, true, memory_order_relaxed);
+    atomic_store_explicit(&gFBPLogFeedUnits, FBPEnabled(FBPKeyLogFeedUnits),
+                          memory_order_relaxed);
 #else
     atomic_store_explicit(&gFBPLogFeedUnits, false, memory_order_relaxed);
 #endif

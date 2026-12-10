@@ -294,6 +294,8 @@
 "row.logclear.title" = "Clear Logs";
 "row.logexport.desc" = "Share the diagnostic log as a text file.";
 "row.logexport.title" = "Export Logs";
+"row.logfeedunits.desc" = "Name every feed unit as it is built. Slows the app down a lot";
+"row.logfeedunits.title" = "Log Feed Units";
 "row.logskeep.desc" = "Keep the diagnostic log when the app restarts.";
 "row.logskeep.title" = "Keep Logs Across Launches";
 "row.metaplus.desc" = "Preview every paid feature without subscribing.";

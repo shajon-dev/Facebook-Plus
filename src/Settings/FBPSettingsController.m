@@ -1166,6 +1166,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
 #if FBP_DIAG
                 FBPSwitchRow(FBPKeyOLEDGreyDiag, FBPL(@"row.oledgreydiag.title"),
                              FBPL(@"row.oledgreydiag.desc"), @"ladybug.fill"),
+                FBPSwitchRow(FBPKeyLogFeedUnits, FBPL(@"row.logfeedunits.title"),
+                             FBPL(@"row.logfeedunits.desc"), @"ladybug.fill"),
 #endif
             ]),
             FBPSection(nil, @[

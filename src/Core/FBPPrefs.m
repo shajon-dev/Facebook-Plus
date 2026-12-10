@@ -94,6 +94,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNotifClientSync  : @YES,
         FBPKeyNotifFlatList    : @YES,
         FBPKeyNotifNewestFirst : @YES,
+        FBPKeyLogFeedUnits     : @NO,
         FBPKeyNotifyUpdates    : @YES,
         // Off: sweeping on every launch makes a cold start of every start, and
         // the schedule below covers the same ground without that cost.

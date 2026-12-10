@@ -124,6 +124,10 @@ extern NSString *const FBPKeyNotifFlatList;
 /// Put the notifications page newest-first within each of its groups.
 extern NSString *const FBPKeyNotifNewestFirst;
 
+/// Diagnostic builds only: probe every materialised feed model for the keys
+/// that say what it is. Costs a launch when left on, so it defaults off.
+extern NSString *const FBPKeyLogFeedUnits;
+
 extern NSString *const FBPKeyNotifyUpdates;
 extern NSString *const FBPKeyAutoClearCache;    // Sweep the caches on every launch
 extern NSString *const FBPKeyCacheSchedule;     // Sweep on a UTC schedule instead: "off", "12" or "24" hours
