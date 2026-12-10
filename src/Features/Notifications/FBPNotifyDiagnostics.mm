@@ -639,4 +639,70 @@ static NSString *FBPNotifyPushEnvironment(void) {
     return [NSURL fileURLWithPath:path];
 }
 
+
+#if FBP_DIAG
+
+#pragma mark - Test notification
+
+/// A notification posted the way Facebook posts its own: same process, same
+/// signature, same notification centre, through the same
+/// -addNotificationRequest:withCompletionHandler: our own hooks sit on.
+///
+/// It is worth being plain about what this can and cannot show. Arriving
+/// proves this signed build is allowed to show a notification and that nothing
+/// in the tweak is swallowing one. It says nothing about the push path: no
+/// server is involved and APNs is never asked, so a certificate with no
+/// aps-environment would post this one just as happily. The two facts that do
+/// speak for the certificate ride in the body instead: what the signature was
+/// given, and whether iOS has actually registered this install for push.
++ (void)sendTestNotification:(void (^)(NSString *, BOOL))report {
+    // Both of these are main-thread reads, and the settings callback below
+    // arrives on a queue of its own, so they are taken here.
+    NSString *environment = FBPNotifyPushEnvironment() ?: @"none";
+    BOOL registered = UIApplication.sharedApplication.isRegisteredForRemoteNotifications;
+
+    UNUserNotificationCenter *centre = UNUserNotificationCenter.currentNotificationCenter;
+    [centre getNotificationSettingsWithCompletionHandler:^(UNNotificationSettings *settings) {
+        void (^answer)(NSString *, BOOL) = ^(NSString *message, BOOL ok) {
+            dispatch_async(dispatch_get_main_queue(), ^{ if (report) report(message, ok); });
+        };
+
+        UNAuthorizationStatus status = settings.authorizationStatus;
+        if (status != UNAuthorizationStatusAuthorized &&
+            status != UNAuthorizationStatusProvisional) {
+            answer(@"iOS does not allow Facebook to show notifications, so nothing was sent.", NO);
+            return;
+        }
+
+        UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc] init];
+        content.title = @"Facebook Plus";
+        content.body = [NSString stringWithFormat:
+            @"Test notification. Signed aps-environment: %@. Registered for push: %@.",
+            environment, registered ? @"yes" : @"no"];
+        content.sound = UNNotificationSound.defaultSound;
+
+        // Five seconds, so the app can be put in the background first: a
+        // banner delivered while Facebook is in front is the delegate's to
+        // show or to swallow, and that is not what is being tested here.
+        UNNotificationRequest *request = [UNNotificationRequest
+            requestWithIdentifier:[@"fbp-test-" stringByAppendingString:NSUUID.UUID.UUIDString]
+                          content:content
+                          trigger:[UNTimeIntervalNotificationTrigger
+                                      triggerWithTimeInterval:5.0 repeats:NO]];
+
+        [centre addNotificationRequest:request withCompletionHandler:^(NSError *error) {
+            if (error) {
+                FBPDiagFail(@"notify", @"test notification refused: %@", error.localizedDescription);
+                answer([NSString stringWithFormat:@"iOS refused it: %@", error.localizedDescription], NO);
+                return;
+            }
+            FBPDiag(@"notify", @"test notification scheduled · aps-environment=%@ registered=%d",
+                    environment, registered);
+            answer(@"Sent. Put Facebook in the background to see it arrive in five seconds.", YES);
+        }];
+    }];
+}
+
+#endif
+
 @end

@@ -19,6 +19,7 @@ static void FBPSetBottomConstraint(UIView *view, NSLayoutConstraint *constraint)
 
 static const CGFloat kBottomInset  = 24.0;
 static const CGFloat kToastSpacing = 8.0;
+static const CGFloat kToastSideInset = 22.0;
 static const CGFloat kTabBarHeight = 49.0;
 
 @interface FBPToastManager ()
@@ -104,8 +105,14 @@ static const CGFloat kTabBarHeight = 49.0;
     if (![self.toasts containsObject:toast]) [self.toasts addObject:toast];
     [host addSubview:toast];
 
+    // Centred, and never wider than the screen with a margin either side.
+    // Without the cap the pill grew to whatever one line of text wanted and ran
+    // off both edges; with it the label wraps inside the width instead.
     [NSLayoutConstraint activateConstraints:@[
         [toast.centerXAnchor constraintEqualToAnchor:host.centerXAnchor],
+        [toast.widthAnchor constraintLessThanOrEqualToAnchor:host.widthAnchor
+                                                  multiplier:1.0
+                                                    constant:-2 * kToastSideInset],
     ]];
 
     // Settle layout synchronously without animation so the toast snaps firmly into

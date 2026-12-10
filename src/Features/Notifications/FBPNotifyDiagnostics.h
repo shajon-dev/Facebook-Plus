@@ -39,6 +39,12 @@ typedef NS_ENUM(NSInteger, FBPNotifyState) {
 /// The whole report as JSON in a temporary file, for a bug report.
 + (nullable NSURL *)writeReportFile;
 
+#if FBP_DIAG
+/// Posts one through the app's own centre and reports what happened, in one
+/// unlocalized sentence. What it can and cannot show is in the .mm.
++ (void)sendTestNotification:(void (^)(NSString *message, BOOL ok))report;
+#endif
+
 @end
 
 NS_ASSUME_NONNULL_END

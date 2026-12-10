@@ -86,6 +86,9 @@ static NSString *const kActionCheckUpdate = @"checkUpdate";
 static NSString *const kActionDownloads   = @"downloads";
 static NSString *const kActionLogExport  = @"logExport";
 static NSString *const kActionNotifyExport = @"notifyExport";
+#if FBP_DIAG
+static NSString *const kActionNotifyTest   = @"notifyTest";
+#endif
 static NSString *const kActionLogClear   = @"logClear";
 static NSString *const kActionPlusMode   = @"plusMode";
 
@@ -948,12 +951,19 @@ static NSArray *FBPNotifyDiagnosticSections(void) {
     NSString *footer = [NSString stringWithFormat:@"%@\n\n%@",
                                  [FBPNotifyDiagnostics summaryOf:checks],
                                  FBPL(@"footer.notifyexport")];
+    NSMutableArray *actions = [NSMutableArray arrayWithObject:
+        FBPActionRow(kActionNotifyExport, FBPL(@"row.notifyexport.title"),
+                     FBPL(@"row.notifyexport.desc"), @"square.and.arrow.up", NO)];
+#if FBP_DIAG
+    // Deliberately not localized: a diagnostic build is ours, and a string
+    // nobody outside this room reads does not belong in seventeen catalogs.
+    [actions addObject:FBPActionRow(kActionNotifyTest, @"Send Test Notification",
+                                    @"Posts one through the app's own notification centre.",
+                                    @"bell.badge.fill", NO)];
+#endif
     return @[
         FBPSection(nil, rows),
-        FBPSection(footer, @[
-            FBPActionRow(kActionNotifyExport, FBPL(@"row.notifyexport.title"),
-                         FBPL(@"row.notifyexport.desc"), @"square.and.arrow.up", NO),
-        ]),
+        FBPSection(footer, actions),
     ];
 }
 
@@ -1320,6 +1330,12 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
         [self exportLogs];
     } else if ([action isEqualToString:kActionNotifyExport]) {
         [self exportNotificationReport];
+#if FBP_DIAG
+    } else if ([action isEqualToString:kActionNotifyTest]) {
+        [FBPNotifyDiagnostics sendTestNotification:^(NSString *message, BOOL ok) {
+            [FBPToastManager.shared showMessage:message success:ok];
+        }];
+#endif
     } else if ([action isEqualToString:kActionLogClear]) {
         FBPLogClear();
         // Rebuild the page so the "Recorded Lines" row drops to 0 at once, instead
