@@ -424,16 +424,27 @@ rewrite stays because it is harmless and correct, but it changes nothing here.
 
 ### The text is in the notifications list, and the list is reachable
 
-Confirmed by calling the chain by hand on the device:
+Confirmed by calling the chain by hand on the device. **Corrected 2026-12-11:**
+the node model that used to wrap each row is gone, so the chain is one hop
+shorter than it was when this was first written.
 
 ```
-FBNotificationsSyncManager -notificationRows
-  -> FBNotificationsPageAPIRowNodeModel
-  -> -rowContent  -> FBMemNotifPageNotificationRow
-  -> -notif       -> FBMemNotification
-  -> -title       -> FBMemTextWithEntities
-  -> -text        -> "James Ballard likes a photo you shared."
+FBNotificationsRenderData -notificationsRows
+  -> FBMemNotifPageNotificationRow      (was wrapped in FBNotificationsPageAPIRowNodeModel,
+                                         reached through -rowContent; that wrapper is gone)
+  -> -notif   -> FBMemNotification
+  -> -title   -> FBMemTextWithEntities
+  -> -text    -> "James Ballard likes a photo you shared."
 ```
+
+The page's own furniture rides in the same flat array as
+`FBMemNotifPageNativeTemplateRow`, told apart by `-ntSubtype`: `BUCKET_HEADER`
+for the "New" / "Today" / "Earlier" captions, `SEE_MORE_BUTTON` for the fold.
+Neither answers `-notif`.
+
+Nothing in the tweak writes that chain down any more. The row is asked what it
+has, and the answer is kept per class, so the next time Facebook moves it the
+page keeps working rather than going quiet. See `FBPNotifListSort.xm`.
 
 `FBMemNotification` also carries `-notifId`, `-notifSentTime` (an **NSDate**, not
 a number) and `-seenState`. The states seen are `UNSEEN_AND_UNREAD`,
@@ -461,6 +472,27 @@ loader reached by its declared ivar name rather than an offset.
 In the foreground this works end to end: a load reports fourteen rows and two
 worth showing, which is what had just arrived, and declines to post because the
 app is in front.
+
+### The list half is finished
+
+The page is unfolded and ordered, and both halves survive a shape change:
+
+- `FBPNotifListOrder.xm` answers NO to
+  `-[FBNotificationPaginationManager shouldDisableTailLoadOnScroll]`, which
+  clears the render spec's cut-off index to its -1 sentinel, gives every loaded
+  row a component, and puts scroll-driven tail loading back. The
+  "See previous notifications" row is gone and the whole list is reachable.
+- `FBPNotifListSort.xm` reorders each run between two captions, newest first,
+  by mutating the `_underlying` array of the `PNPandoPaginableList` in place so
+  pagination keeps its identity.
+
+The sort went quiet on 2026-12-11 when the row wrapper disappeared, silently,
+because with no date on any row every comparison is equal and a stable sort
+keeps what it was given. It now finds the date rather than knowing it: today's
+pair first, then every plain getter on the row and on whatever those answer,
+until one gives a value that reads like a sent time. An NSDate or a Unix
+timestamp both count. A diagnostic build checks this against a shape Facebook
+has not shipped and logs the result at launch.
 
 ### The one thing still in the way
 
