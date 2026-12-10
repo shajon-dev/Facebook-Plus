@@ -45,6 +45,26 @@ static BOOL FBPPiPAsk(id obj, SEL sel) {
 //
 // Every hook falls through to the original while the toggle is off, so the app
 // behaves exactly as shipped for anyone who has not asked for this.
+/// Is this implementation one of the runtime's forwarding trampolines?
+///
+/// A flag that Facebook resolves dynamically has no real implementation: its
+/// Method carries _objc_msgForward, which only works when the runtime enters
+/// it as part of a message send. Captured and called directly, as a swizzle's
+/// "original" is, it faults inside objc_lookUpImpOrForward — which is what the
+/// device reported, from the instruction after our call.
+///
+/// So a method like that is left alone entirely. Forcing its value would mean
+/// never being able to answer the real one, and a flag we cannot read is not a
+/// flag we should be writing.
+static BOOL FBPPiPIsForwarding(IMP imp) {
+    if (!imp) return YES;
+    return imp == _objc_msgForward
+#if !defined(__arm64__)
+        || imp == (IMP)_objc_msgForward_stret
+#endif
+        ;
+}
+
 static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classMethod) {
     if (!cls) return;
     Class target = classMethod ? object_getClass(cls) : cls;
@@ -69,6 +89,11 @@ static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classM
     }
 
     IMP original = method_getImplementation(method);
+    if (FBPPiPIsForwarding(original)) {
+        FBPLogOnce(@"pip: %s is resolved dynamically — left alone", name);
+        return;
+    }
+
     // No varargs. A block reached through imp_implementationWithBlock is
     // called with the method's own argument list, and on arm64 a variadic
     // block does not take its arguments the same way a non-variadic one does:
@@ -77,9 +102,27 @@ static void FBPPiPForceBool(Class cls, const char *name, BOOL value, BOOL classM
     // job queue and in objc_lookUpImpOrForward during a ComponentKit mount.
     //
     // These selectors take no arguments, so self is the whole list.
-    IMP replacement = imp_implementationWithBlock(^BOOL(id blockSelf) {
-        if (FBPPiPWanted()) return value;
-        return ((BOOL (*)(id, SEL))original)(blockSelf, sel);
+    // Answers the forced value and never calls through.
+    //
+    // FBUddConfig is a Swift class — its name is mangled, _TtC11FBUddConfig…
+    // — and these flags are Swift properties. Capturing such a method's
+    // implementation and calling it as a plain C function is not something
+    // Swift's calling convention promises will work, and on the device it did
+    // not: the fault was inside the original, at the instruction after our
+    // call, once in swift_unknownObjectRetain and once in
+    // objc_lookUpImpOrForward.
+    //
+    // It went unseen for as long as PIP was on, because then the forced value
+    // is answered and the original is never reached. A settings reset put the
+    // preference back to its default, the call-through began to run, and the
+    // app died on launch.
+    //
+    // So the gates are installed only while PIP is wanted — see
+    // FBPPiPOpenGates — and once installed they simply answer. Turning PIP off
+    // leaves them answering until the next launch, which is the honest cost of
+    // not calling into Swift.
+    IMP replacement = imp_implementationWithBlock(^BOOL(__unused id blockSelf) {
+        return value;
     });
     method_setImplementation(method, replacement);
 }
@@ -103,10 +146,15 @@ static void FBPPiPForceNil(Class cls, const char *name) {
     }
 
     IMP original = method_getImplementation(method);
+    if (FBPPiPIsForwarding(original)) {
+        FBPLogOnce(@"pip: %s is resolved dynamically — left alone", name);
+        return;
+    }
+
     // No varargs, for the reason spelled out in FBPPiPForceBool above.
-    IMP replacement = imp_implementationWithBlock(^id(id blockSelf) {
-        if (FBPPiPWanted()) return nil;
-        return ((id (*)(id, SEL))original)(blockSelf, sel);
+    // Answers nil and never calls through, for the reason in FBPPiPForceBool.
+    IMP replacement = imp_implementationWithBlock(^id(__unused id blockSelf) {
+        return nil;
     });
     method_setImplementation(method, replacement);
 }
@@ -119,7 +167,14 @@ static void FBPPiPHoldEnableOpen(Class cls) {
     Method method = class_getInstanceMethod(cls, sel);
     if (!method) return;
 
+    // This one does call through, and safely: the manager is an ordinary
+    // Objective-C class, not Swift.
     IMP original = method_getImplementation(method);
+    if (FBPPiPIsForwarding(original)) {
+        FBPLogOnce(@"pip: enablePictureInPicture: is resolved dynamically — left alone");
+        return;
+    }
+
     IMP replacement = imp_implementationWithBlock(^(id self, BOOL enable, BOOL userInitiated) {
         if (!enable && !userInitiated && FBPPiPWanted()) enable = YES;
         ((void (*)(id, SEL, BOOL, BOOL))original)(self, sel, enable, userInitiated);
@@ -132,6 +187,12 @@ static void FBPPiPHoldEnableOpen(Class cls) {
 static void FBPPiPOpenGates(void) {
     static BOOL installed = NO;
     if (installed) return;
+
+    // Only while PIP is wanted. The forced flags answer and never call
+    // through, so installing them when the feature is off would hold Facebook
+    // to values nobody asked for. Nothing is installed here until then, and
+    // this is retried, so turning PIP on reaches it.
+    if (!FBPPiPWanted()) return;
 
     Class udd = NSClassFromString(kFBPPiPUddConfig);
     Class manager = NSClassFromString(kFBPPiPManagerClass);
