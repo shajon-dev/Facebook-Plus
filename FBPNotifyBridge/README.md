@@ -22,28 +22,26 @@ now believed to be out of any client's reach.** Last device capture 2026-12-11.
 This is the question the whole file exists to answer, so it is answered first.
 Everything below it is the evidence.
 
-### Facebook sends two different shapes of push
+### Facebook sends more than one shape of push
 
 ```
-A Messenger message or call               A like, comment, tag or poke
-----------------------------             ----------------------------
-"aps": {                                  "aps": {
-  "alert": { … real text … },               "content-available": 1,
-  "mutable-content": 1,                     "sound": "default",
-  "sound": "default"                        "category": "default",
-}                                           "badge": 1,
-                                            "thread-id": "…"
-                                          }
-                                          "pim": { "nt": "badge_update" }
+A Messenger message or call     A silent badge update     A generic alert
+---------------------------     ---------------------     ---------------
+"aps": {                        "aps": {                  "aps": {
+  "alert": { … real text … },     "content-available": 1,    "alert": {
+  "mutable-content": 1,           "sound": "default",          "body": "You have
+  "sound": "default"              "badge": 1                    a new
+}                               }                               notification."
+                                "pim": { "nt":                },
+                                  "badge_update" }            "mutable-content": 1,
+                                                              "content-available": 1,
+                                                              "badge": 1
+                                                            }
 ```
 
-The left one carries `mutable-content: 1`. That single key is what iOS requires
-before it will launch a notification service extension. The right one does not
-carry it, and has no `alert` either.
-
-### iOS refuses the second shape before any of our code exists
-
-Read off the device log:
+`mutable-content: 1` is what iOS requires before it will start a notification
+service extension. The middle shape does not carry it, and `apsd` drops it
+before any of our code exists:
 
 ```
 Saving notification … NO [ hasAlertContent: NO, shouldPresentAlert: YES ]
@@ -52,10 +50,61 @@ Error saving notification … "Repository could not save notification.
 NOT delivering user visible push notification
 ```
 
-That decision is made in `apsd`, a separate system process, from the payload as
-it arrives from Apple. **No extension is started. No tweak code runs. There is
-nothing to hook and nothing to force.** The badge is set, the app is woken in the
-background, and that is all.
+### The third shape is the one that matters, and it does start the extension
+
+This file previously said the second shape was all a like or a comment ever
+got, and therefore that no extension is ever started. **That is wrong**, and a
+device log from a second installation settled it. Our own diagnostic, which
+reads the payload as it arrives:
+
+```
+PUSH SHAPE: alert=dict(title=0 body=1 loc-key=0) mutable-content=1
+            content-available=1 badge=1 sound=default category=default
+            → NSE WILL RUN
+```
+
+and it did run, with this dylib inside it:
+
+```
+[NSE] notify bridge loaded into com.facebook.Facebook.NotificationServiceExtension
+      (container=1, suite=1)
+[NSE] NSE RAN for request 832A7D1D… — incoming title '' body 'You have a new notification.'
+[NSE] NSE RESULT for 832A7D1D… after 0.04s: UNCHANGED (expansion failed)
+```
+
+So the wall is not where this file said it was. The extension starts, our code
+is inside it, and **Facebook's own `FBNotificationService` runs and returns the
+body unchanged**. The `expansion failed` wording is this file's own: we call
+Facebook's implementation through and compare the body before and after.
+
+Nought point nought four seconds is the other half of the finding. Nothing was
+fetched in that time. Facebook's extension decided locally that there was
+nothing to expand, which fits what the payload carries: `pim` holds routing
+metadata and no ciphertext.
+
+### What is not the problem
+
+Every part this project controls was measured on that same run and is healthy:
+
+```
+app : access group at launch 7PDQ3UCV44.*
+NSE : access group at launch 7PDQ3UCV44.*          ← the same
+both resolved the same App Group container
+[NSE] SecItem rebinds installed (result 0), rebind enabled
+[NSE] group mirror: 0 of 817 mirrored key(s) recovered
+```
+
+That last line reads like a failure and is the opposite. The recovery loop is
+additive and skips every key the extension can already see for itself:
+
+```objc
+// Additive: whatever the extension can already see wins.
+if ([defaults objectForKey:key] != nil) continue;
+```
+
+Nought recovered out of 817 means the extension could already read all 817 of
+them. The redirect layer, the keychain rebinds and the shared container all
+work. Session sharing is not what is missing.
 
 ### So the only remaining hope was to fetch the text once awake. That is closed too
 
@@ -153,11 +202,13 @@ path.
 
 ### The conclusion, stated plainly
 
-**Whether a push carries `mutable-content` is decided by Facebook's servers, and
-nothing this build sends can influence it.** Every road from the client has been
-walked to its end: the extension cannot be started, the extension-side route is
-not implemented, the list cannot be made to fetch, and the registration carries
-no capability to misreport.
+**What a push carries is decided by Facebook's servers, and nothing this build
+sends can influence it.** That still holds, but the sentence this file used to
+end on, that the extension cannot be started, does not: it starts, it carries
+our dylib, and it still hands back the generic body. What the client controls
+has been walked to its end: session sharing works, the extension-side fetch is
+not implemented in the app, the list cannot be made to fetch, and the
+registration carries no capability to misreport.
 
 A second, independent reverse of a different re-signed build of the same app —
 one that handles notifications well — reached the same wall: it improves only the
@@ -172,19 +223,50 @@ this file carried since issue #12.
 
 ---
 
+## Who you can test this on, and who you cannot
+
+One account in this project's own hands receives **no notification content at
+all**, on every device it is signed in to, the App Store build included. Only
+the badge moves. A jailbroken iPhone SE running Facebook with its own
+entitlements, this redirect layer standing down, logged it plainly:
+
+```
+[diag] entitlements: ORIGINAL — redirect layer standing down
+PUSH SHAPE: alert=none mutable-content=0 content-available=1 badge=0 … (contentless push)
+```
+
+Sixteen of the nineteen pushes in that log arrived that way, every one of them
+`nt=badge_update`. That is a property of the account, not of sideloading, and it
+makes that account **useless as a test subject**: it would show "no banner" on a
+stock install too, and reading that as proof about re-signing would be wrong.
+
+Everyone else sees the shape this file is actually about: a sideloaded build
+gives *"You have a new notification"*, and the App Store build on the same
+account gives the real text. **That difference is real, it is local, and it is
+what there is left to explain.**
+
+Note also that the jailbroken log carries no `[NSE]` lines at all, only
+`process=com.facebook.Facebook`: on a jailbroken install this dylib is not
+inside the extension, so that log says nothing about what the extension did
+there. Absence of those lines is not absence of the extension.
+
 ## The one test left, and it is not a code change
 
-Everything above assumes this is a consequence of sideloading. **That has never
-been checked.** The jailbroken device runs the same app with Facebook's own
-entitlements intact and this redirect layer standing down.
+The comparison to run is **App Store build against sideloaded build, on an
+account that receives notifications normally**. Hook
+`-[FBFBRegisterPushTokenInput setBundleId:]`, `setExtraDataJson:`,
+`setTypedOsSettings:`, `setTransmitterTypeId:` and `setUrlString:` on each and
+diff the mutation input. What the sideloaded build tells Facebook about itself
+at registration is the only thing on the client that differs and that the server
+could be keying on.
 
-- If likes and comments arrive **generic there too**, then this was never about
-  re-signing. Facebook sends this class of notification contentless to everyone,
-  the premise behind this file is wrong, and the right move is to stop.
-- If they arrive **detailed there**, the difference is real and local, and there
-  are two installs to compare: hook `-[FBFBRegisterPushTokenInput setBundleId:]`,
-  `setExtraDataJson:`, `setTypedOsSettings:`, `setTransmitterTypeId:` and
-  `setUrlString:` on each, and diff the mutation input.
+The log that corrected this file narrows what that test has to explain. It is
+no longer "why does the extension never run" but "why does Facebook's own
+extension return in 0.04s with nothing to say", on an install where everything
+this project provides is demonstrably in place. A jailbroken device that
+expands the same notification would make that difference local and findable; one
+that does not would show it is the server's decision for this account, and the
+right move is still to stop.
 
 Until that is answered, nothing else here is worth building.
 
