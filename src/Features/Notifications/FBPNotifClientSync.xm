@@ -101,6 +101,20 @@ static id fbpIvarValue(id object, const char *name) {
 static NSInteger gRefreshReason = 0;
 static NSUInteger gRefreshLoadSize = 0;
 static BOOL gRefreshRecorded = NO;
+static BOOL gRefreshAskable = NO;
+
+// Both of Facebook's own refresh entry points land here. The public one is a
+// dispatch_async wrapper around the worker, and the 02:56 capture showed that
+// nothing Facebook does reaches the wrapper, so the worker is what has to be
+// watched.
+static void fbpRecordRefreshArguments(NSInteger reason, NSUInteger loadSize, NSString *where) {
+	gRefreshReason = reason;
+	gRefreshLoadSize = loadSize;
+	if (gRefreshRecorded) return;
+	gRefreshRecorded = YES;
+	FBPDiag(@"notify", @"list refresh seen at %@: reason=%ld loadSize=%lu", where, (long)reason,
+	        (unsigned long)loadSize);
+}
 
 /// Asks the notifications list for the refresh Facebook itself last asked for.
 ///
@@ -110,6 +124,8 @@ static BOOL gRefreshRecorded = NO;
 /// emptied twice, by a minute's throttle, since pushes arrive in bursts, and by
 /// never clearing the cache. FBPNotifyBridge's README has the measurements.
 static void fbpAskNotificationListToRefresh(id loader) {
+	if (!gRefreshAskable) return;
+
 	if (!gRefreshRecorded) {
 		if (fbpNotifySeenOnceHere(@"refresh-unrecorded")) {
 			FBPDiag(@"notify", @"list refresh: Facebook has not refreshed yet this launch, so "
@@ -595,20 +611,28 @@ static NSString *fbpDescribeResult(id value) {
 - (void)refreshWithReason:(NSInteger)reason
                  loadSize:(NSUInteger)loadSize
          shouldClearCache:(BOOL)shouldClearCache {
-	// Recorded, never invented: see fbpAskNotificationListToRefresh.
-	gRefreshReason = reason;
-	gRefreshLoadSize = loadSize;
-	if (!gRefreshRecorded) {
-		gRefreshRecorded = YES;
-		FBPDiag(@"notify", @"list refresh seen: reason=%ld loadSize=%lu clearCache=%d",
-		        (long)reason, (unsigned long)loadSize, shouldClearCache);
-	}
+	fbpRecordRefreshArguments(reason, loadSize, @"wrapper");
 	%orig;
 }
 
 %end
 
 %end  // group FBPNotifListRefresh
+
+%group FBPNotifListRefreshWorker
+
+%hook FBNotificationsDataObservable
+
+- (void)_refreshWithReason:(NSInteger)reason loadSize:(NSUInteger)loadSize isRetry:(BOOL)isRetry {
+	// A retry carries the arguments of the attempt that failed, so it is read
+	// but not recorded as the shape to repeat.
+	if (!isRetry) fbpRecordRefreshArguments(reason, loadSize, @"worker");
+	%orig;
+}
+
+%end
+
+%end  // group FBPNotifListRefreshWorker
 
 %ctor {
 	Class delegate = objc_getClass("FBBaseAppDelegate");
@@ -672,13 +696,34 @@ static NSString *fbpDescribeResult(id value) {
 	}
 #endif
 
+	// Both selectors take (NSInteger, NSUInteger, BOOL). Calling one that does
+	// not would corrupt its arguments, so the encoding is compared rather than
+	// trusted, and a build that changes it says so instead of misbehaving.
+	static const char *const kRefreshTypes = "v36@0:8q16Q24B32";
 	Class observable = objc_getClass("FBNotificationsDataObservable");
-	if (observable && class_getInstanceMethod(
-	                      observable, @selector(refreshWithReason:loadSize:shouldClearCache:))) {
-		%init(FBPNotifListRefresh);
-	} else {
-		FBPDiagFail(@"notify", @"no FBNotificationsDataObservable refresh — a push that wakes an "
-		                       @"already-running process stays silent until the app is opened");
+	struct { SEL selector; const char *name; BOOL ask; } refreshes[] = {
+		{@selector(refreshWithReason:loadSize:shouldClearCache:), "wrapper", YES},
+		{@selector(_refreshWithReason:loadSize:isRetry:), "worker", NO},
+	};
+	for (size_t i = 0; i < sizeof(refreshes) / sizeof(refreshes[0]); i++) {
+		Method method = observable ? class_getInstanceMethod(observable, refreshes[i].selector)
+		                           : NULL;
+		const char *types = method ? method_getTypeEncoding(method) : NULL;
+		if (types && strcmp(types, kRefreshTypes) == 0) {
+			if (refreshes[i].ask) {
+				%init(FBPNotifListRefresh);
+				gRefreshAskable = YES;
+			} else {
+				%init(FBPNotifListRefreshWorker);
+			}
+			continue;
+		}
+		FBPDiagFail(@"notify", @"list refresh %s unusable: encoding %s, expected %s",
+		            refreshes[i].name, types ?: "(absent)", kRefreshTypes);
+	}
+	if (!gRefreshAskable) {
+		FBPDiagFail(@"notify", @"a push that wakes an already-running process will stay silent "
+		                       @"until the app is opened");
 	}
 
 	Class userSession = objc_getClass("FBUserSession");
