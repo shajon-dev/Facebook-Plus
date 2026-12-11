@@ -103,6 +103,14 @@ static NSUInteger gRefreshLoadSize = 0;
 static BOOL gRefreshRecorded = NO;
 static BOOL gRefreshAskable = NO;
 
+// What Facebook asked for on 2026-12-12 at 03:14, used until it asks again in
+// this process: the zero load size is its own, and the load that followed it
+// answered with eleven rows. Facebook only refreshes when the app is handled,
+// so a session spent in the background records nothing and waiting for a
+// recording there is waiting forever.
+static const NSInteger kRefreshReasonSeen = 1;
+static const NSUInteger kRefreshLoadSizeSeen = 0;
+
 // Both of Facebook's own refresh entry points land here. The public one is a
 // dispatch_async wrapper around the worker, and the 02:56 capture showed that
 // nothing Facebook does reaches the wrapper, so the worker is what has to be
@@ -126,14 +134,6 @@ static void fbpRecordRefreshArguments(NSInteger reason, NSUInteger loadSize, NSS
 static void fbpAskNotificationListToRefresh(id loader) {
 	if (!gRefreshAskable) return;
 
-	if (!gRefreshRecorded) {
-		if (fbpNotifySeenOnceHere(@"refresh-unrecorded")) {
-			FBPDiag(@"notify", @"list refresh: Facebook has not refreshed yet this launch, so "
-			                   @"there are no arguments of its own to repeat");
-		}
-		return;
-	}
-
 	static NSTimeInterval lastAsk = 0;
 	NSTimeInterval now = NSDate.timeIntervalSinceReferenceDate;
 	if (lastAsk > 0 && now - lastAsk < 60) {
@@ -150,11 +150,12 @@ static void fbpAskNotificationListToRefresh(id loader) {
 	}
 
 	lastAsk = now;
-	FBPDiag(@"notify", @"list refresh: asking with Facebook's own reason=%ld loadSize=%lu",
-	        (long)gRefreshReason, (unsigned long)gRefreshLoadSize);
-	((void (*)(id, SEL, NSInteger, NSUInteger, BOOL))objc_msgSend)(observable, refresh,
-	                                                               gRefreshReason,
-	                                                               gRefreshLoadSize, NO);
+	NSInteger reason = gRefreshRecorded ? gRefreshReason : kRefreshReasonSeen;
+	NSUInteger loadSize = gRefreshRecorded ? gRefreshLoadSize : kRefreshLoadSizeSeen;
+	FBPDiag(@"notify", @"list refresh: asking with reason=%ld loadSize=%lu (%@)", (long)reason,
+	        (unsigned long)loadSize, gRefreshRecorded ? @"recorded this launch" : @"last seen");
+	((void (*)(id, SEL, NSInteger, NSUInteger, BOOL))objc_msgSend)(observable, refresh, reason,
+	                                                               loadSize, NO);
 }
 
 /// Reads what the notifications list holds when a push wakes the app, and asks
