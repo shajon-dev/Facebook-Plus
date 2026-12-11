@@ -27,7 +27,7 @@
   </thead>
   <tbody>
     <tr><td nowrap rowspan="5">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
-    <tr><td>Disable HDR: force SDR rendering across all EDR paths, tone-mapping video layers to SDR and disabling HDR image views</td></tr>
+    <tr><td>Disable HDR: force SDR rendering across all EDR paths, tone-mapping video layers to SDR and disabling HDR image views. On by default, because Facebook drives the display's EDR headroom for an HDR reel, so leaving and re-entering the app swings the brightness back and forth</td></tr>
     <tr><td>Alternate app icons</td></tr>
     <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, with adjustable size</td></tr>
     <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
@@ -37,8 +37,8 @@
     <tr><td nowrap>📞 <b>Calls</b></td><td>Silently block incoming VoIP and Messenger calls</td></tr>
     <tr><td nowrap rowspan="2">✅ <b>Confirmations</b></td><td>Opt-in prompts that catch accidental taps, with Cancel to stop the action</td></tr>
     <tr><td>Covers Like, Comment, Share, Post, Friend request and Follow / Join</td></tr>
-    <tr><td nowrap rowspan="2">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports, written as each line happens: kept across launches, cleared every 12 hours</td></tr>
-    <tr><td>About card with Facebook Plus, Facebook, iOS and device details</td></tr>
+    <tr><td nowrap rowspan="2">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports, written as each line happens: kept across launches, cleared every 12 hours and again at a ceiling of 10,000 lines</td></tr>
+    <tr><td>About card with Facebook Plus and Facebook versions, the host app's bundle identifier, and the system and device — the identifier read from the running bundle, so a re-signed or rebranded build says so</td></tr>
     <tr><td nowrap rowspan="5">⬇️ <b>Downloads</b></td><td>Choose a quality before saving: every rung the video actually offers, not just HD/SD</td></tr>
     <tr><td>Lossless merge of Facebook's separate video and audio streams</td></tr>
     <tr><td>AV1 and VP9 qualities re-encoded on-device so Photos accepts them (no shipped FFmpeg)</td></tr>
@@ -55,11 +55,11 @@
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>
-    <tr><td nowrap rowspan="4">📬 <b>Notifications</b></td><td>Likes, comments, tags and mentions arrive with their own sentence instead of "You have a new notification", posted from the text Facebook has already fetched — with the app in use, in the background, or closed</td></tr>
+    <tr><td nowrap rowspan="4">📬 <b>Notifications</b></td><td>⭐ <b>Real notification text on a sideloaded build.</b> Likes, comments, tags and mentions arrive with their own sentence — <i>"James Ballard mentioned you in a comment."</i> — instead of <i>"You have a new notification"</i>, with the app in use, in the background, or closed. Facebook's servers send a sideloaded build no text to show, so the sentence is read from what the app has already fetched and the banner is posted by the tweak itself. <b>New in v1.1.3</b></td></tr>
     <tr><td>Newest first: order each group by when it arrived, reading the date off the row rather than assuming where Facebook keeps it</td></tr>
     <tr><td>Full list: show every notification, with no "See previous" row to unfold</td></tr>
     <tr><td>A page that checks why notifications arrive generic on a sideloaded build, with an exportable JSON report</td></tr>
-    <tr><td nowrap rowspan="7">🎬 <b>Reels</b></td><td>Full Screen Reels: one tap hides the overlay and the tab bar</td></tr>
+    <tr><td nowrap rowspan="7">🎬 <b>Reels</b></td><td>Full Screen Reels: one tap hides the overlay and the tab bar. The band the bar leaves behind stays dark for now — three ways to let the reel run to the bottom edge were measured on device and each put part of the next reel on screen</td></tr>
     <tr><td>Hide the full-screen "Recommended" card shown between Reels</td></tr>
     <tr><td>Remove the full-page cards wedged between Reels: friend requests, people you may know, Marketplace, games and trending searches</td></tr>
     <tr><td>Hide the search suggestion bar under a Reel's description, closing the gap it leaves behind</td></tr>
@@ -162,6 +162,11 @@ This project requires [Theos](https://theos.dev) to build. Ensure you have it in
      latest release names and is fetched when that copy is missing, so a debug
      build may reach the network; `FLEX_DEB=<path>` pins a different one. No
      release build carries it.
+   - A debug build also carries two probes a release build does not have at all,
+     both on from the first launch: one naming every feed unit the model layer
+     materialises, the other every keychain call the app makes. Each costs real
+     time on a hot path, so turn the one you are not reading off in
+     **Settings → Logs**.
    - To also produce an injected `.ipa`, place a decrypted Facebook `.ipa` at
      `test/com.facebook.Facebook.ipa` before running (optional: set `BUNDLE_ID=com.example.id`
      to install alongside the stock app; the tweak is bundle-id-agnostic).
