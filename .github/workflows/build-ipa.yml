@@ -31,8 +31,10 @@ concurrency:
 jobs:
   build:
     name: Inject tweak into IPA
-    # macOS so Theos uses Xcode's toolchain and iOS SDK directly.
-    runs-on: macos-latest
+    # Ubuntu, not macOS: nothing on this path needs Xcode. Theos cross-compiles
+    # with its own Linux toolchain, and cyan ships a Linux insert_dylib, so the
+    # notification-service bridge is injected here too.
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
@@ -62,11 +64,8 @@ jobs:
             exit 1
           fi
 
-      - name: Install build dependencies
-        run: brew install ldid dpkg xz
-
       - name: Set up Theos
-        run: git clone --quiet --recursive https://github.com/theos/theos.git "$THEOS"
+        uses: ./.github/actions/setup-theos
 
       - name: Install cyan
         run: pipx install --force https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip

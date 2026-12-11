@@ -33,9 +33,11 @@ concurrency:
 jobs:
   build:
     name: Build tweak (.deb)
-    # macOS so Theos uses Xcode's toolchain and iOS SDK directly — far more
-    # reliable than a Linux cross-compiler + downloaded SDK.
-    runs-on: macos-latest
+    # Ubuntu, not macOS. A macOS runner is scarce enough that a run can sit in
+    # the queue longer than it takes to build, and nothing here needs Xcode:
+    # Theos cross-compiles with its own Linux toolchain and a downloaded
+    # iPhoneOS SDK. Verified by building every variant this way.
+    runs-on: ubuntu-latest
     env:
       THEOS: ${{ github.workspace }}/theos
     steps:
@@ -44,11 +46,8 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Theos build dependencies
-        run: brew install ldid dpkg xz
-
       - name: Set up Theos
-        run: git clone --quiet --recursive https://github.com/theos/theos.git "$THEOS"
+        uses: ./.github/actions/setup-theos
 
       - name: Build
         run: python3 build.py --no-ipa

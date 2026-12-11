@@ -27,9 +27,9 @@ permissions:
 jobs:
   draft-release:
     name: Build and open the draft release
-    # macOS so Theos uses Xcode's toolchain and iOS SDK directly, exactly like
-    # the Build Tweak (.deb) workflow.
-    runs-on: macos-latest
+    # Ubuntu, exactly like the Build Tweak (.deb) workflow, and for the same
+    # reason: no macOS runner to wait for and nothing here needs Xcode.
+    runs-on: ubuntu-latest
     env:
       THEOS: ${{ github.workspace }}/theos
     steps:
@@ -63,11 +63,8 @@ jobs:
           fi
           echo "No existing $tag release — proceeding to build."
 
-      - name: Install Theos build dependencies
-        run: brew install ldid dpkg xz
-
       - name: Set up Theos
-        run: git clone --quiet --recursive https://github.com/theos/theos.git "$THEOS"
+        uses: ./.github/actions/setup-theos
 
       - name: Build the tweak package (.deb)
         run: python3 build.py --no-ipa

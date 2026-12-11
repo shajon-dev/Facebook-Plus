@@ -1,0 +1,53 @@
+name: Set up Theos (Linux)
+description: >-
+  Install Theos, an iOS toolchain, an iPhoneOS SDK and ldid on a Linux runner,
+  so a tweak can be built without a macOS runner and its queue.
+
+# Every version here was verified by building this project end to end on
+# Ubuntu: all four packaging variants, the notification-bridge dylib and the
+# Safari extension appex. Bump them deliberately, not casually.
+runs:
+  using: composite
+  steps:
+    - name: Install Theos build dependencies
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends fakeroot rsync xz-utils libtinfo6
+        # Theos builds its package under fakeroot; sysv is the backend that
+        # works where the tcp one is blocked, which is what Theos itself picks.
+        sudo update-alternatives --set fakeroot /usr/bin/fakeroot-sysv
+
+    - name: Install Theos, the toolchain, the SDK and ldid
+      shell: bash
+      run: |
+        set -euo pipefail
+        git clone --quiet --recursive https://github.com/theos/theos.git "$THEOS"
+
+        # The Swift toolchain, not the smaller non-Swift one. Only this ships
+        # libclang_rt.ios.a, and without it the link fails on
+        # ___isOSVersionAtLeast, which every __builtin_available() emits — the
+        # non-Swift toolchain carries no libclang_rt at all. Measured, not read:
+        # the link failed with it and succeeds with this.
+        curl -sSL https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu20.04.tar.xz \
+          | tar -xJf - -C "$THEOS/toolchain/"
+
+        # Pinned rather than fetched with $THEOS/bin/install-sdk, which asks
+        # api.github.com and fails on its unauthenticated rate limit. 16.5 is
+        # the newest iPhoneOS SDK theos/sdks ships; bump it when that changes.
+        curl -sSL https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz \
+          | tar -xJf - -C "$THEOS/sdks/"
+
+        # Theos signs the dylib with ldid, and build.py looks for it on PATH
+        # before it will inject the notification bridge.
+        curl -sSL -o "$THEOS/bin/ldid" \
+          https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64
+        chmod +x "$THEOS/bin/ldid"
+        echo "$THEOS/bin" >> "$GITHUB_PATH"
+
+    - name: Report what was installed
+      shell: bash
+      run: |
+        "$THEOS/toolchain/linux/iphone/bin/clang" --version | head -1
+        echo "SDKs: $(ls "$THEOS/sdks" | tr '\n' ' ')"
+        "$THEOS/bin/ldid" -v
