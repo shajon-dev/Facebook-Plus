@@ -31,7 +31,8 @@
     <tr><td>Alternate app icons</td></tr>
     <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, with adjustable size</td></tr>
     <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
-    <tr><td nowrap>🔊 <b>Audio</b></td><td>Keep Other Apps' Audio: passive feed videos stay muted so music or a podcast keeps playing, while a deliberate tap on a video, Reel or Story takes the sound</td></tr>
+    <tr><td nowrap rowspan="2">🔊 <b>Audio</b></td><td>Keep Other Apps' Audio: passive feed videos stay muted so music or a podcast keeps playing, while a deliberate tap on a video, Reel or Story takes the sound</td></tr>
+    <tr><td>A Reel carries on playing when you pull down Control Center or the notification panel, instead of stopping the moment the app is no longer in front</td></tr>
     <tr><td nowrap>🧹 <b>Cache</b></td><td>Scheduled automatic cache cleanup (every 12h, 24h, or off) running safely at startup without breaking feed pagination or deleting user sessions</td></tr>
     <tr><td nowrap>📞 <b>Calls</b></td><td>Silently block incoming VoIP and Messenger calls</td></tr>
     <tr><td nowrap rowspan="2">✅ <b>Confirmations</b></td><td>Opt-in prompts that catch accidental taps, with Cancel to stop the action</td></tr>
