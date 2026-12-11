@@ -16,33 +16,18 @@ static NSString *const kFBPBGUddConfig = @"_TtC11FBUddConfig11FBUddConfig";
 
 /// Letting Facebook decide not to tear the player down.
 ///
-/// -[FNFSynchronousPlayer _handleApplicationWillResignActive] is what ends
-/// playback, and it already has a branch that skips the teardown entirely:
-///
-///     if (!(config.enableBackgroundAudio && _enableClientBackgroundPlayback)
-///      && !(config.enablePiPRenderingFix && _isPlayerFlushedForBackgrounded))
-///             tear down
-///
-/// Both halves of the first pair ship off, and nothing in the app ever turns
-/// the second one on: the only writer is -setEnableClientBackgroundPlayback:,
-/// reached through -_updatePlayInBackground, which in turn is only sent from
-/// -setAllowPlayInBackground: and -setPictureInPicturePlaybackActive:, and
-/// neither of those has a caller anywhere in the app. So the branch is dead
-/// code in the shipped build and the teardown always runs.
-///
-/// Setting both bytes and then calling through is the whole fix. Removing the
-/// method instead, which is what this did at first, stopped the pause but
-/// skipped the bookkeeping the rest of the player expects: video came back
-/// stuttering and silent. Here the method still runs and Facebook takes its
-/// own early return.
+/// -_handleApplicationWillResignActive ends playback unless
+/// config.enableBackgroundAudio and _enableClientBackgroundPlayback are both
+/// set. Nothing in the shipped app sets either: the only writer is reached
+/// through -setAllowPlayInBackground:, which has no caller. Setting the two
+/// bytes and calling through takes Facebook's own early return, and keeps the
+/// bookkeeping that removing the method instead had cost.
 static ptrdiff_t gBGPlayerFlag = -1;     // _enableClientBackgroundPlayback
 static ptrdiff_t gBGConfigAudio = -1;    // _playerConfig.enableBackgroundAudio
 
-// shortcut: the field's offset inside the config struct is a constant, not read
-// from the struct's type encoding, which would mean walking 346 nested fields at
-// runtime. Upgrade to that walk if a Facebook release ever moves it; the guard
-// below refuses to write where the byte is not already a BOOL, so a move shows
-// up as the feature quietly not working rather than as a corrupted field.
+// shortcut: the in-struct offset is a constant rather than walked out of the
+// struct's 346-field type encoding. Upgrade to that walk if a release moves it;
+// the BOOL guard below turns a move into the feature not working.
 static const ptrdiff_t kBGAudioInConfig = 0x62;
 
 %group FBPBackgroundPlayPlayer
@@ -70,8 +55,7 @@ static void FBPBackgroundPlayHoldPlayerAwake(void) {
     Class sync = objc_getClass("FNFSynchronousPlayer");
     if (!sync) return;
 
-    // Offsets from the runtime rather than from the build we read: an absolute
-    // offset written into the wrong field would be far worse than not working.
+    // Offsets from the runtime: a stale absolute one would corrupt a field.
     Ivar flag = class_getInstanceVariable(sync, "_enableClientBackgroundPlayback");
     Ivar config = class_getInstanceVariable(sync, "_playerConfig");
     if (!flag || !config) {
@@ -88,17 +72,10 @@ static void FBPBackgroundPlayHoldPlayerAwake(void) {
            (long)gBGPlayerFlag, (long)gBGConfigAudio);
 }
 
-/// Reels pauses on visibility, not on the app's lifecycle.
-///
-/// The device log settled this: every pause while leaving the app carries the
-/// callsite fb_shorts_pause_video_on_exit_visible_range. ComponentKit tells the
-/// viewer its component left the visible range, and the viewer stops the reel.
-/// That is why holding off the resign-active handlers changed nothing: the
-/// pause was never coming from them.
-///
-/// The same callback runs when a reel is simply scrolled past, and stopping
-/// that would break the feed, so it is only skipped while the app itself is
-/// going away. Scrolling happens with the app active; leaving does not.
+/// Reels pauses on visibility, not on the app's lifecycle: every pause while
+/// leaving carries the callsite fb_shorts_pause_video_on_exit_visible_range.
+/// The same callback runs when a reel is scrolled past, which must still stop
+/// it, so this only skips while the app itself is going away.
 %group FBPBackgroundPlayViewer
 
 %hook FBShortsViewerVideoPlayerComponentController
@@ -130,11 +107,8 @@ static void FBPBackgroundPlayKeepVisible(void) {
     FBPLog(@"[bgplay] the reel will not be stopped for leaving the screen");
 }
 
-// Also what decides whether the lock screen gets its playback controls:
-// -[FBVideoPlaybackController _applicationWillResignActive] connects to the
-// remote command centre only when the player answers yes here, and disconnects
-// otherwise. Forcing the answer rather than the ivar behind it also covers
-// muted and audio-restricted videos, which the real getter refuses.
+// FBVideoPlaybackController connects to the remote command centre only when
+// the player answers yes here, so this is also the lock screen's controls.
 static void FBPBackgroundPlayClaimLockScreen(void) {
     static BOOL installed = NO;
     if (installed) return;
@@ -144,8 +118,7 @@ static void FBPBackgroundPlayClaimLockScreen(void) {
 }
 
 void FBPInitBackgroundPlay(void) {
-    // Keeps its own latches: these arrive with different images than the flags
-    // below, and this is the half that actually decides whether playback ends.
+    // Own latches: these arrive with different images than the flags below.
     FBPBackgroundPlayHoldPlayerAwake();
     FBPBackgroundPlayClaimLockScreen();
     FBPBackgroundPlayKeepVisible();
@@ -159,8 +132,7 @@ void FBPInitBackgroundPlay(void) {
     Class udd = NSClassFromString(kFBPBGUddConfig);
     if (!playback || !player || !audioClient || !udd) return;
 
-    // The two players. FBVideoPlaybackController is what the surfaces talk to;
-    // FNFVideoPlaybackController is the one actually holding the audio.
+    // Both players: the surfaces talk to one, the other holds the audio.
     FBPForceBool("bgplay", playback, "enablePlayInBackground", YES, NO);
     FBPForceBool("bgplay", playback, "allowPlayInBackground", YES, NO);
     FBPForceBool("bgplay", player, "allowPlayInBackground", YES, NO);
@@ -169,12 +141,10 @@ void FBPInitBackgroundPlay(void) {
     // The audio session client's own switch, read when the session is set up.
     FBPForceBool("bgplay", audioClient, "enableBackgroundAudio", YES, NO);
 
-    // The guard that ends background audio when picture-in-picture has no
-    // window. Both rollouts are off here, which is what the manager asks
-    // before it enforces anything, so the enforcement never runs.
+    // The manager asks these before enforcing its no-window audio guard.
     FBPForceBool("bgplay", udd, "enablePipNoWindowBackgroundAudioGuard", NO, NO);
     FBPForceBool("bgplay", udd, "enablePipNoWindowBackgroundAudioGuardV2", NO, NO);
 
     installed = YES;
-    FBPLog(@"[bgplay] gates opened (players + audio session + no-window guard)");
+    FBPLogOnce(@"[bgplay] gates opened (players + audio session + no-window guard)");
 }
