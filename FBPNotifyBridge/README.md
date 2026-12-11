@@ -1,12 +1,13 @@
 # FBPNotifyBridge — the notification-service session bridge
 
-**Status: shipped and working. The remaining gap is not in this dylib, and is
-now believed to be out of any client's reach.** Last device capture 2026-12-11.
+**Status: shipped and working. Facebook's own pipeline still delivers a generic
+banner for a like or a comment, and the sentence the user now reads is posted by
+the tweak instead.** Last device capture 2026-12-12.
 
 | | On a re-signed (sideloaded) build |
 |---|---|
 | Messenger messages and calls | **Detailed.** The extension launches, this bridge gives it the session, and the text appears: `NSE RAN … body 'You missed a call from Zhai.'` |
-| Likes, comments, replies, tags, mentions, friend requests | **Generic, and the cause is upstream of every line of code here.** iOS never starts an extension for them. See [Why these are still generic](#why-these-are-still-generic). |
+| Likes, comments, replies, tags, mentions, friend requests | **Detailed, but posted by the tweak, not by Facebook.** Facebook's own delivery is a bare badge or a generic banner, and nothing here changes that; the sentence the user reads comes from `FBPLocalNotify.xm`, out of text Facebook has already fetched. See [Why these are still generic](#why-these-are-still-generic) and [What does work](#what-does-work-and-is-worth-keeping). |
 | An original-entitlements install (TrollStore, or the `.deb` on a jailbroken App Store Facebook) | **Untouched.** The redirects stand down where Facebook's own entitlements are intact. |
 
 > [!IMPORTANT]
@@ -111,6 +112,17 @@ work. Session sharing is not what is missing.
 Three things were measured on 2026-12-11, each of which had been a live theory.
 
 **1. The background list is empty, and asking it to load returns nothing.**
+
+> [!NOTE]
+> **Half of this was overturned on 2026-12-12.** A background load is *not*
+> empty by nature: on a process the push had just launched, Facebook's own
+> refresh answered with eleven rows while the app was in `state=BACKGROUND`,
+> one of them postable, and the tweak posted it. What stands is the narrower
+> claim — a load the *tweak* asked for, with arguments of its own, came back
+> with no nodes. That is why `fbpAskNotificationListToRefresh` now repeats the
+> arguments Facebook's own call used rather than inventing any. The rest of
+> this section is the original measurement, kept because the cost it records is
+> real.
 
 ```
 push to app delegate: keys=aps,p,pim,pnid nt=badge_update badge-update=1
@@ -268,7 +280,11 @@ expands the same notification would make that difference local and findable; one
 that does not would show it is the server's decision for this account, and the
 right move is still to stop.
 
-Until that is answered, nothing else here is worth building.
+That sentence read "until that is answered, nothing else here is worth
+building", and it was wrong. Two things were built afterwards and both work:
+the tweak posts the banner itself, and it is presented rather than swallowed.
+The registration diff is still the test that would explain Facebook's own
+behaviour — it is no longer what the user's experience waits on.
 
 ---
 
@@ -298,7 +314,18 @@ front. The one unreadable row is the "Today" caption, which carries no
 notification.
 
 So nothing downstream is missing. `src/Features/Notifications/FBPLocalNotify.xm`
-can read and post; it has nothing to read in the background.
+can read and post, and on 2026-12-12 it did both in the background: a push
+launched the process, Facebook's own refresh filled the list, and the banner
+went out at `state=2` with the app closed and the sentence intact.
+
+What is left is narrower. A push that wakes a process which was already alive
+brings no refresh of Facebook's own with it, so the rows in hand are the old
+ones and nothing is posted until the app is next opened — which is exactly what
+the device showed: one notification on the first push, silence for a long
+stretch in the background, then the rest arriving together the moment the app
+came to the front. `fbpAskNotificationListToRefresh` in
+[`FBPNotifClientSync.xm`](../src/Features/Notifications/FBPNotifClientSync.xm)
+is the answer to that, and it is **unverified on device**.
 
 ### Posting a notification ourselves
 

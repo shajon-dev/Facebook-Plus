@@ -94,18 +94,61 @@ static id fbpIvarValue(id object, const char *name) {
 }
 
 
-/// Reads what the notifications list holds when a push wakes the app.
+// What Facebook itself last asked its own list for, so a refresh of ours can
+// repeat it rather than invent one. Type encoding v36@0:8q16Q24B32, read off
+// -[FBNotificationsDataObservable refreshWithReason:loadSize:shouldClearCache:]
+// in FBSharedFramework: the reason is an enum, not a string.
+static NSInteger gRefreshReason = 0;
+static NSUInteger gRefreshLoadSize = 0;
+static BOOL gRefreshRecorded = NO;
+
+/// Asks the notifications list for the refresh Facebook itself last asked for.
 ///
-/// It used to ask the list to reload, and that was a mistake with a cost. A
-/// background load answered with no nodes every single time it was measured,
-/// and Facebook's own handler replaces the whole response with what came back,
-/// nil nodes becoming an empty array. So the ask did not add the new
-/// notification: it threw away the ones the user already had. On the phone
-/// that read as "Notifications aren't available at this moment" on opening the
-/// tab, until the page's own load refilled it.
+/// A refresh of our own invention was tried before and emptied the user's list,
+/// so none is invented here: with no arguments recorded, nothing is asked. It
+/// is guarded by rows already being in hand, so a list this empties cannot be
+/// emptied twice, by a minute's throttle, since pushes arrive in bursts, and by
+/// never clearing the cache. FBPNotifyBridge's README has the measurements.
+static void fbpAskNotificationListToRefresh(id loader) {
+	if (!gRefreshRecorded) {
+		if (fbpNotifySeenOnceHere(@"refresh-unrecorded")) {
+			FBPDiag(@"notify", @"list refresh: Facebook has not refreshed yet this launch, so "
+			                   @"there are no arguments of its own to repeat");
+		}
+		return;
+	}
+
+	static NSTimeInterval lastAsk = 0;
+	NSTimeInterval now = NSDate.timeIntervalSinceReferenceDate;
+	if (lastAsk > 0 && now - lastAsk < 60) {
+		FBPDiag(@"notify", @"list refresh: asked %.0fs ago, holding off", now - lastAsk);
+		return;
+	}
+
+	SEL refresh = @selector(refreshWithReason:loadSize:shouldClearCache:);
+	id observable = ((id (*)(id, SEL))objc_msgSend)(loader,
+	                                                @selector(notificationsDataObservable));
+	if (![observable respondsToSelector:refresh]) {
+		FBPDiagFail(@"notify", @"list refresh: the loader has no observable to ask");
+		return;
+	}
+
+	lastAsk = now;
+	FBPDiag(@"notify", @"list refresh: asking with Facebook's own reason=%ld loadSize=%lu",
+	        (long)gRefreshReason, (unsigned long)gRefreshLoadSize);
+	((void (*)(id, SEL, NSInteger, NSUInteger, BOOL))objc_msgSend)(observable, refresh,
+	                                                               gRefreshReason,
+	                                                               gRefreshLoadSize, NO);
+}
+
+/// Reads what the notifications list holds when a push wakes the app, and asks
+/// for a refresh when there is something to lose if the answer comes back
+/// empty.
 ///
-/// Nothing is asked for now; the count stays, since it is what the remaining
-/// question turns on: does a woken process still hold the rows it had?
+/// The count is what the ask turns on: a process woken while it was already
+/// alive holds the rows it had and no new ones, and no refresh of Facebook's
+/// own follows the push, so nothing is posted until the app is next opened.
+/// That is the gap this read closes, through fbpAskNotificationListToRefresh.
 static void fbpReadNotificationListOnPush(void) {
 	// Background only, and Inactive counts as in front: a cold launch is
 	// Inactive, not Active.
@@ -141,8 +184,10 @@ static void fbpReadNotificationListOnPush(void) {
 		id manager = service ? managerForService(service) : nil;
 		id loader = manager ? [manager valueForKey:@"_notificationsDataLoader"] : nil;
 		NSArray *rows = ((id (*)(id, SEL))objc_msgSend)(loader, @selector(notificationRows));
+		NSUInteger held = [rows isKindOfClass:NSArray.class] ? rows.count : 0;
 		FBPDiag(@"notify", @"list read: %lu row(s) in hand when the push arrived",
-		        (unsigned long)([rows isKindOfClass:NSArray.class] ? rows.count : 0));
+		        (unsigned long)held);
+		if (held > 0) fbpAskNotificationListToRefresh(loader);
 	} @catch (NSException *exception) {
 		FBPDiagFail(@"notify", @"list read: threw %@", exception.name);
 	}
@@ -543,6 +588,28 @@ static NSString *fbpDescribeResult(id value) {
 
 %end  // group FBPSessionCapture
 
+%group FBPNotifListRefresh
+
+%hook FBNotificationsDataObservable
+
+- (void)refreshWithReason:(NSInteger)reason
+                 loadSize:(NSUInteger)loadSize
+         shouldClearCache:(BOOL)shouldClearCache {
+	// Recorded, never invented: see fbpAskNotificationListToRefresh.
+	gRefreshReason = reason;
+	gRefreshLoadSize = loadSize;
+	if (!gRefreshRecorded) {
+		gRefreshRecorded = YES;
+		FBPDiag(@"notify", @"list refresh seen: reason=%ld loadSize=%lu clearCache=%d",
+		        (long)reason, (unsigned long)loadSize, shouldClearCache);
+	}
+	%orig;
+}
+
+%end
+
+%end  // group FBPNotifListRefresh
+
 %ctor {
 	Class delegate = objc_getClass("FBBaseAppDelegate");
 	if (!delegate ||
@@ -604,6 +671,15 @@ static NSString *fbpDescribeResult(id value) {
 		});
 	}
 #endif
+
+	Class observable = objc_getClass("FBNotificationsDataObservable");
+	if (observable && class_getInstanceMethod(
+	                      observable, @selector(refreshWithReason:loadSize:shouldClearCache:))) {
+		%init(FBPNotifListRefresh);
+	} else {
+		FBPDiagFail(@"notify", @"no FBNotificationsDataObservable refresh — a push that wakes an "
+		                       @"already-running process stays silent until the app is opened");
+	}
 
 	Class userSession = objc_getClass("FBUserSession");
 	if (userSession && class_getInstanceMethod(userSession, @selector(init))) {
