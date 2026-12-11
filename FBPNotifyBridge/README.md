@@ -1,13 +1,20 @@
 # FBPNotifyBridge — the notification-service session bridge
 
-**Status: shipped and working. Facebook's own pipeline still delivers a generic
-banner for a like or a comment, and the sentence the user now reads is posted by
-the tweak instead.** Last device capture 2026-12-12.
+**Status: notifications arrive with their text, in every application state,
+including with the app closed.** Facebook's own pipeline still sends a bare
+badge or a generic banner for a like or a comment, and nothing a client does
+changes that; the sentence the user reads is posted by the tweak instead, out of
+text Facebook has already fetched. Confirmed on device in the 04:24 capture of
+2026-12-12.
+
+What is left is a handful of rough edges rather than a wall, listed under
+[What is still rough](#what-is-still-rough). They are being taken one at a
+time.
 
 | | On a re-signed (sideloaded) build |
 |---|---|
 | Messenger messages and calls | **Detailed.** The extension launches, this bridge gives it the session, and the text appears: `NSE RAN … body 'You missed a call from Zhai.'` |
-| Likes, comments, replies, tags, mentions, friend requests | **Detailed, in every application state, and posted by the tweak rather than by Facebook.** Facebook's own delivery is a bare badge or a generic banner, and nothing here changes that; the sentence the user reads comes from `FBPLocalNotify.xm`, out of text Facebook has already fetched. See [Why these are still generic](#why-these-are-still-generic) and [What does work](#what-does-work-and-is-worth-keeping). |
+| Likes, comments, replies, tags, mentions, friend requests | **Detailed, in every application state, and posted by the tweak rather than by Facebook.** Facebook's own delivery is a bare badge or a generic banner, and nothing here changes that; the sentence the user reads comes from `FBPLocalNotify.xm`, out of text Facebook has already fetched. See [Why Facebook's own delivery is still generic](#why-facebooks-own-delivery-is-still-generic) and [What does work](#what-does-work-and-is-worth-keeping). |
 | An original-entitlements install (TrollStore, or the `.deb` on a jailbroken App Store Facebook) | **Untouched.** The redirects stand down where Facebook's own entitlements are intact. |
 
 > [!IMPORTANT]
@@ -18,10 +25,12 @@ the tweak instead.** Last device capture 2026-12-12.
 
 ---
 
-## Why these are still generic
+## Why Facebook's own delivery is still generic
 
-This is the question the whole file exists to answer, so it is answered first.
-Everything below it is the evidence.
+This was the question the whole file existed to answer, and the answer is why
+the tweak posts the banner itself. Everything below it is the evidence; none of
+it has stopped being true, and all of it is worth reading before proposing that
+Facebook's own pipeline be made to carry the text.
 
 ### Facebook sends more than one shape of push
 
@@ -670,6 +679,21 @@ is the easier route: **Settings → Logs → Export**.
 
 ---
 
+## What is still rough
+
+Each of these is known, none of them stops a notification arriving, and they are
+being fixed one at a time rather than in one sweep.
+
+| | What happens | Where it is |
+|---|---|---|
+| **Mark all as read is slow** | On the notifications page the rows do not turn read at once; they do a while later. Whether the page hooks cause it is **untested** — the one capture that could have said was taken with both toggles on. The index-based row update was suspected and cleared: `_handleConsistencyUpdateForNotification:sourceStatus:` searches for the index and compares it against `NSNotFound`, so reordering the backing array does not corrupt it. | `FBPNotifListSort.xm`, `FBPNotifListOrder.xm` |
+| **Nothing is posted while the app is in use** | Deliberate, but it means a notification that arrives while the user is in the app is held until some later load rather than shown when they put the phone down. | `fbpNotifyPost` |
+| **A burst loses its tail for a minute** | The refresh is asked for at most once a minute, so the second and third push of a burst wait. Without the throttle every push would be a network round trip. | `fbpAskNotificationListToRefresh` |
+| **A wake with no rows in hand asks for nothing** | The first guard. It leans on Facebook refreshing by itself on a cold launch, which it does, but a wake that is neither cold nor holding rows posts nothing. | same |
+| **The banner has no title** | The whole sentence is the body, so iOS draws the app name as the header. It reads like Facebook's own, but a title would read better. | same |
+| **None of it is tested on a jailbroken install** | The redirect layer stands down there and the device has been off the network for every build since this work started, so the whole chain is unmeasured on original entitlements. | — |
+| **The registration diff was never run** | Still the only test that would explain Facebook's own behaviour rather than work around it. Not what the user's experience waits on any more. | [The one test left](#the-one-test-left-and-it-is-not-a-code-change) |
+
 ## Still unverified
 
 - Whether the `SecItem*` rebind is comfortable inside an extension's memory and
@@ -687,7 +711,7 @@ is the easier route: **Settings → Logs → Export**.
   helpers, so it is read but not proven to be logging-only.
 - Server-side allowlisting is invisible from any binary and always will be.
 
-## Cosmetic, once the above ever unblocks
+## Cosmetic
 
 The notification carries no image, and its tap opens the app rather than the
 post.
