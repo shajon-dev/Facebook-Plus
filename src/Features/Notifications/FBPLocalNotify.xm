@@ -25,6 +25,9 @@
 // whatever answers (NSString, or NSAttributedString / FBNotificationText
 // through -string), so a release that renames some of them still works.
 //
+// A post is not a banner: in the foreground the app's own delegate decides, so
+// FBPLocalNotifyPresent answers for ours rather than letting Facebook's silence it.
+//
 // It never posts while the app is foreground-active, never posts the same
 // notification twice (identifiers are claimed in a bounded persisted set, and
 // -addNotificationRequest:withCompletionHandler: is hooked so an identifier
@@ -687,6 +690,35 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 
 %end  // group FBPLocalNotifyClaim
 
+%group FBPLocalNotifyPresent
+
+// In the foreground — inactive included — iOS asks this delegate what to
+// present, and Facebook's answers badge-only for anything it does not
+// recognise, which silenced every banner we posted. See FBPNotifyBridge's
+// README for the decompiled proof.
+%hook FBUNUserNotificationCenterDelegate
+
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center
+       willPresentNotification:(UNNotification *)notification
+         withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
+	// The prefix is ours to set, in fbpNotifyPost, so recognition is certain.
+	if ([notification.request.identifier hasPrefix:@"fbplus."]) {
+		FBPDiag(@"notify", @"presenting our own id=%@, the app being in the foreground",
+		        notification.request.identifier);
+		if (completionHandler) {
+			completionHandler(UNNotificationPresentationOptionBanner |
+			                  UNNotificationPresentationOptionList |
+			                  UNNotificationPresentationOptionSound);
+		}
+		return;
+	}
+	%orig;
+}
+
+%end
+
+%end  // group FBPLocalNotifyPresent
+
 %ctor {
 	// Verify class and selector before installing, and keep each group
 	// independent: the store hook must not be held back by a class that moved.
@@ -733,6 +765,19 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		FBPDiagFail(@"notify", @"no FBNotificationsSyncManager load callback — list route off");
 	}
 
+	BOOL presentHooked = NO;
+	Class presenter = objc_getClass("FBUNUserNotificationCenterDelegate");
+	if (presenter && class_getInstanceMethod(
+	                     presenter,
+	                     @selector(userNotificationCenter:
+	                                   willPresentNotification:withCompletionHandler:))) {
+		%init(FBPLocalNotifyPresent);
+		presentHooked = YES;
+	} else {
+		FBPDiagFail(@"notify", @"no FBUNUserNotificationCenterDelegate willPresent — a banner "
+		                       @"posted while the app is in the foreground stays hidden");
+	}
+
 	Class center = objc_getClass("UNUserNotificationCenter");
 	if (center &&
 	    class_getInstanceMethod(center,
@@ -750,8 +795,9 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 	// entitlement mode decides what the notification path even is.
 	NSString *summary =
 		[NSString stringWithFormat:
-		             @"installed: store=%d list=%d sync=%d claim=%d, enabled=%d, entitlements=%s, process=%@",
-		             storeHooked, listHooked, syncHooked, claimHooked,
+		             @"installed: store=%d list=%d sync=%d claim=%d present=%d, enabled=%d, "
+		             @"entitlements=%s, process=%@",
+		             storeHooked, listHooked, syncHooked, claimHooked, presentHooked,
 		             FBPEnabled(FBPKeyNotifClientSync),
 		             fbpProcessHasOriginalEntitlements() ? "ORIGINAL (redirects off)"
 		                                                 : "re-signed (redirects on)",

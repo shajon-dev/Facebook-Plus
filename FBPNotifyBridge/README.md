@@ -308,6 +308,52 @@ through the app's own centre and reports the signed `aps-environment` and whethe
 iOS has registered this install for push. On the test device both read
 `production` and `yes`.
 
+### Why a posted banner still did not appear, and what fixed it
+
+A notification posted while the app is in the foreground is not drawn by iOS.
+The app's own `UNUserNotificationCenterDelegate` is asked what to present, and
+**inactive counts as the foreground** — the app used a moment ago, or Control
+Center pulled down over it.
+
+Facebook's delegate is `FBUNUserNotificationCenterDelegate`, and its answer was
+read out of the 588 main binary at `0x100369f7c`:
+
+```c
+puVar11 = XPluginsGetDataForSocket(0x1ec31898);
+if (*puVar11 == NULL) {
+    (**(arg3 + 0x10))(arg3, 1);        // completionHandler(1)
+} else {
+    (*pcVar10)(arg2, uVar3, arg3);     // a Facebook plugin decides
+}
+```
+
+`arg3` is the completion-handler block and `+0x10` is a block's `invoke`
+pointer, so the fallback branch is literally `completionHandler(1)`.
+`UNNotificationPresentationOptions` `1` is `Badge` on its own: no banner, no
+sound, and not even a row in Notification Center. The other branch hands the
+notification to a Facebook plugin that reads the payload keys `pim` and `pnid`,
+which a notification of ours does not carry.
+
+That is why the device log of 2026-12-12 reads
+
+```
+list/network: posting id=1797011531054935 state=1 title=0 body=41
+addNotificationRequest id=fbplus.1797011531054935 … body=James Ballard mentioned you in a comment.
+addNotificationRequest fbplus.1797011531054935 -> accepted
+list/network: delivered id=1797011531054935
+```
+
+and nothing appeared on the phone. `state=1` is `UIApplicationStateInactive`,
+so the decision went to Facebook's delegate, which silenced it. `accepted` only
+means the request was taken; it is not a promise to present. **Every banner this
+route ever posted was lost this way.**
+
+The fix is `%group FBPLocalNotifyPresent` in
+[`src/Features/Notifications/FBPLocalNotify.xm`](../src/Features/Notifications/FBPLocalNotify.xm):
+the delegate's `willPresent` is hooked, a request whose identifier carries our
+own `fbplus.` prefix is answered with `Banner | List | Sound`, and everything
+else goes to `%orig` untouched.
+
 ---
 
 ## What was ruled out, and why
