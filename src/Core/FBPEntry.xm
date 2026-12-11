@@ -3,6 +3,7 @@
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
+#import "../Features/Audio/FBPBackgroundPlay.h"
 
 #import <mach-o/dyld.h>
 
@@ -62,6 +63,7 @@ static void FBPInstallHooks(void) {
     FBPInitCallBlocker();
     FBPInitSidebarHooks();
     FBPInitAudioFocus();
+    FBPInitBackgroundPlay();
 }
 
 /// Facebook links only FBSharedFramework at launch and dlopens the rest, so a
