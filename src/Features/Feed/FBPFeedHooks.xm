@@ -28,8 +28,8 @@ static NSDictionary<NSString *, NSString *> *FBPCategoryMap(void) {
             // component instead; mapped for builds that still serve it.
             @"MULTI_FB_STORIES_TRAY" : FBPKeyNoMainStories,
             @"PYMK_STORY"    : FBPKeyNoStoryPYMK,
-            // Renamed from the bare "PYMK", which is gone from v585 and is why
-            // the filter silently stopped matching; both stay mapped.
+            // Neither is a category the unit actually carries; kept in case a
+            // build serves one.
             @"PYMK_FEED"     : FBPKeyNoPYMK,
             @"PYMK"          : FBPKeyNoPYMK,
         };
@@ -177,16 +177,31 @@ static inline BOOL FBPFeedFilterOn(FBPFeedFilterFlag flag) {
     return (atomic_load_explicit(&gFBPFeedFilterFlags, memory_order_relaxed) & flag) != 0;
 }
 
+/// The unit itself, never the connection and edges under it.
+static BOOL FBPClassIsPYMKUnit(NSString *className) {
+    return [className hasSuffix:@"PeopleYouMayKnowFeedUnit"];
+}
+
+/// A stories unit inside the feed, by shape so the Unknown fallback counts.
+static BOOL FBPClassIsStoriesUnit(NSString *className) {
+    if (![className hasSuffix:@"FeedUnit"]) return NO;       // never a connection or an edge
+    return [className hasPrefix:@"FBMemStories"] ||
+           [className hasPrefix:@"FBMemUnknownStories"] ||
+           [className containsString:@"SingleBucketInlineViewer"];
+}
+
 static void FBPRefreshFeedFilterFlags(void) {
+    // Read the settings: this asked FBPFeedFilterOn, which reads the word it
+    // then overwrites, so the whole set stayed off.
     uint32_t flags = 0;
-    if (FBPFeedFilterOn(FBPFeedFilterThreads))          flags |= FBPFeedFilterThreads;
-    if (FBPFeedFilterOn(FBPFeedFilterGroupSuggestions)) flags |= FBPFeedFilterGroupSuggestions;
-    if (FBPFeedFilterOn(FBPFeedFilterReelsCards))       flags |= FBPFeedFilterReelsCards;
-    if (FBPFeedFilterOn(FBPFeedFilterSuggestedPages))   flags |= FBPFeedFilterSuggestedPages;
-    if (FBPFeedFilterOn(FBPFeedFilterPYMK))             flags |= FBPFeedFilterPYMK;
-    if (FBPFeedFilterOn(FBPFeedFilterSurveys))          flags |= FBPFeedFilterSurveys;
-    if (FBPFeedFilterOn(FBPFeedFilterStories))          flags |= FBPFeedFilterStories;
-    if (FBPFeedFilterOn(FBPFeedFilterStoryPYMK))        flags |= FBPFeedFilterStoryPYMK;
+    if (FBPEnabled(FBPKeyNoThreads))         flags |= FBPFeedFilterThreads;
+    if (FBPEnabled(FBPKeyNoGroupSuggestions)) flags |= FBPFeedFilterGroupSuggestions;
+    if (FBPEnabled(FBPKeyNoReelsCards))      flags |= FBPFeedFilterReelsCards;
+    if (FBPEnabled(FBPKeyNoSuggestedPages))  flags |= FBPFeedFilterSuggestedPages;
+    if (FBPEnabled(FBPKeyNoPYMK))            flags |= FBPFeedFilterPYMK;
+    if (FBPEnabled(FBPKeyNoSurveys))         flags |= FBPFeedFilterSurveys;
+    if (FBPEnabled(FBPKeyNoStories))         flags |= FBPFeedFilterStories;
+    if (FBPEnabled(FBPKeyNoStoryPYMK))       flags |= FBPFeedFilterStoryPYMK;
     atomic_store_explicit(&gFBPFeedFilterFlags, flags, memory_order_relaxed);
 }
 
@@ -354,14 +369,9 @@ static BOOL FBPShouldFilterModel(id model) {
         if ([className containsString:@"PagesYouMayLike"]) return YES;
     }
 
-    // "People you may know" also arrives with no category token at all, so the
-    // bucket map above never sees it and the card came back. Matched on
-    // "PeopleYouMayKnowFeedUnit" rather than a bare "PeopleYouMayKnow", which
-    // would also take the dedicated People You May Know screen away from
-    // someone who went looking for it.
+    // It carries no category token at all, so the bucket map never sees it.
     if (FBPFeedFilterOn(FBPFeedFilterPYMK)) {
-        NSString *className = NSStringFromClass([model class]);
-        if ([className containsString:@"PeopleYouMayKnowFeedUnit"]) return YES;
+        if (FBPClassIsPYMKUnit(NSStringFromClass([model class]))) return YES;
     }
 
     // Survey units. These two infixes, not a bare "Survey", which also catches
@@ -443,12 +453,9 @@ static BOOL FBPShouldFilterModel(id model) {
 
 %end // FBPFeedLegacy
 
-// Many feed units are now GraphQL-generated models built by the model factory's
-// -newFrom*PandoTree: rather than the model's own -initWithFBPandoTree:, so the
-// chokepoint above never saw them — People You May Know and the inline story unit
-// among them. The factory hands back a finished model, so the same filter runs
-// here. Both the init hooks above and the alloc hook below are kept as well: a
-// later build may route a unit back onto either path, and each covers one.
+// Units built by the factory's -newFrom*PandoTree: never pass the model's own
+// initialiser, so the chokepoint above never sees them. All three paths are kept:
+// a later build may route a unit back onto any of them.
 static id FBPFactoryFilter(id model) {
     return FBPShouldFilterModel(model) ? nil : model;
 }
@@ -459,10 +466,8 @@ static id FBPFactoryFilter(id model) {
 static id FBPFactoryFilterAllocated(id model) {
     if (!model) return model;
     NSString *cn = NSStringFromClass([model class]);
-    if ((FBPFeedFilterOn(FBPFeedFilterPYMK) && [cn containsString:@"PeopleYouMayKnow"]) ||
-        (FBPFeedFilterOn(FBPFeedFilterStories) &&
-         ([cn containsString:@"SingleBucketInlineViewer"] ||
-          [cn containsString:@"StoriesSingleBucketFeedUnit"]))) {
+    if ((FBPFeedFilterOn(FBPFeedFilterPYMK) && FBPClassIsPYMKUnit(cn)) ||
+        (FBPFeedFilterOn(FBPFeedFilterStories) && FBPClassIsStoriesUnit(cn))) {
         return nil;
     }
     return model;
