@@ -7,7 +7,7 @@ the tweak instead.** Last device capture 2026-12-12.
 | | On a re-signed (sideloaded) build |
 |---|---|
 | Messenger messages and calls | **Detailed.** The extension launches, this bridge gives it the session, and the text appears: `NSE RAN … body 'You missed a call from Zhai.'` |
-| Likes, comments, replies, tags, mentions, friend requests | **Detailed, but posted by the tweak, not by Facebook.** Facebook's own delivery is a bare badge or a generic banner, and nothing here changes that; the sentence the user reads comes from `FBPLocalNotify.xm`, out of text Facebook has already fetched. See [Why these are still generic](#why-these-are-still-generic) and [What does work](#what-does-work-and-is-worth-keeping). |
+| Likes, comments, replies, tags, mentions, friend requests | **Detailed, in every application state, and posted by the tweak rather than by Facebook.** Facebook's own delivery is a bare badge or a generic banner, and nothing here changes that; the sentence the user reads comes from `FBPLocalNotify.xm`, out of text Facebook has already fetched. See [Why these are still generic](#why-these-are-still-generic) and [What does work](#what-does-work-and-is-worth-keeping). |
 | An original-entitlements install (TrollStore, or the `.deb` on a jailbroken App Store Facebook) | **Untouched.** The redirects stand down where Facebook's own entitlements are intact. |
 
 > [!IMPORTANT]
@@ -318,14 +318,31 @@ can read and post, and on 2026-12-12 it did both in the background: a push
 launched the process, Facebook's own refresh filled the list, and the banner
 went out at `state=2` with the app closed and the sentence intact.
 
-What is left is narrower. A push that wakes a process which was already alive
-brings no refresh of Facebook's own with it, so the rows in hand are the old
-ones and nothing is posted until the app is next opened — which is exactly what
-the device showed: one notification on the first push, silence for a long
-stretch in the background, then the rest arriving together the moment the app
-came to the front. `fbpAskNotificationListToRefresh` in
+A push that wakes a process which was already alive brings no refresh of
+Facebook's own with it, so the rows in hand are the old ones and nothing could
+be posted until the app was next opened — which is what the device showed on 11
+December: one notification on the first push, silence for a long stretch in the
+background, then the rest arriving together the moment the app came to the
+front. `fbpAskNotificationListToRefresh` in
 [`FBPNotifClientSync.xm`](../src/Features/Notifications/FBPNotifClientSync.xm)
-is the answer to that, and it is **unverified on device**.
+closes that, and the 04:24 capture of 12 December confirms it on device:
+
+```
+list read: 15 row(s) in hand when the push arrived
+list refresh: asking with reason=13 loadSize=16 (recorded this launch)
+list load: count=16 result=0 isLoading=0 state=BACKGROUND
+list/network: posting id=1797024702951754 state=2 title=0 body=43
+list/network: delivered id=1797024702951754
+```
+
+Fifteen rows became sixteen, and the banner went out at `state=2` with the app
+closed. Three asks were made in that capture: two brought a row that was not
+there before and posted it, and the third found nothing new, correctly. A
+second shape of arguments, `reason=1 loadSize=0`, worked the same way, so the
+call does not depend on one recorded value.
+
+The cost the earlier attempt had did not return. No load in that capture came
+back empty, and the list was never left shorter than it was found.
 
 ### Posting a notification ourselves
 
