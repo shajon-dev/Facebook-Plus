@@ -50,4 +50,6 @@ runs:
       run: |
         "$THEOS/toolchain/linux/iphone/bin/clang" --version | head -1
         echo "SDKs: $(ls "$THEOS/sdks" | tr '\n' ' ')"
-        "$THEOS/bin/ldid" -v
+        # ldid prints its version and then its usage, and exits 1 either way,
+        # so its output is captured rather than run as a command of its own.
+        echo "ldid: $("$THEOS/bin/ldid" -v 2>&1 | head -1)"
