@@ -55,7 +55,8 @@
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>
-    <tr><td nowrap rowspan="3">📬 <b>Notifications</b></td><td>Newest first: order each group by when it arrived, reading the date off the row rather than assuming where Facebook keeps it</td></tr>
+    <tr><td nowrap rowspan="4">📬 <b>Notifications</b></td><td>Likes, comments, tags and mentions arrive with their own sentence instead of "You have a new notification", posted from the text Facebook has already fetched — with the app in use, in the background, or closed</td></tr>
+    <tr><td>Newest first: order each group by when it arrived, reading the date off the row rather than assuming where Facebook keeps it</td></tr>
     <tr><td>Full list: show every notification, with no "See previous" row to unfold</td></tr>
     <tr><td>A page that checks why notifications arrive generic on a sideloaded build, with an exportable JSON report</td></tr>
     <tr><td nowrap rowspan="7">🎬 <b>Reels</b></td><td>Full Screen Reels: one tap hides the overlay and the tab bar</td></tr>
@@ -206,10 +207,16 @@ This writes a per-machine `.clangd` (with your theos path and SDK baked in) and 
 
 ## 🔔 Notifications on sideloaded builds
 
-Whether a sideloaded build delivers real notifications or just
-*"You have a new notification"* depends on your signing certificate. The full
-explanation of how it works, what is confirmed today, and what to check on your
-certificate lives in **[`FBPNotifyBridge/README.md`](FBPNotifyBridge/README.md)**.
+Facebook sends a sideloaded build a bare badge or a generic
+*"You have a new notification"* for a like or a comment, and no client can change
+what it sends. The tweak reads the text Facebook has already fetched and posts
+the banner itself, so the real sentence arrives anyway — with the app in use, in
+the background, or closed.
+
+Messenger messages and calls are a different path: those carry their text in the
+push, and whether the extension can read them depends on your signing
+certificate. How both work, what is confirmed on device, and what is still rough
+is in **[`FBPNotifyBridge/README.md`](FBPNotifyBridge/README.md)**.
 
 The **Notifications** page in the tweak's own settings runs the same checks on the
 build you are holding: it names each entitlement the extension depends on, says which
