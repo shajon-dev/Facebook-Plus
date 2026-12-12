@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "扩展并不从 Facebook 自己的 App 群组读取会话，它的二进制里根本没有出现那个群组的名字。它从钥匙串读取会话，而钥匙串群组是重新签名后唯一能留下来的东西：团队前缀会被改写，名称保持不变。因此一个重新签名的版本需要的是扩展内部的一个小库，把它指向这份签名真正拿到的那个群组。那个库在构建时放进扩展，这里检查的就是它。";
 "notifydiag.bridge.installed" = "已装入扩展";
 "notifydiag.bridge.native" = "Facebook 自己的 entitlement";
+"notifydiag.bundleid.detail" = "推送是发往应用的 Bundle Identifier，而不是发往为其签名的证书。Facebook 发往 com.facebook.Facebook，所以为了与真正的应用并存而用自有标识符安装的版本，注册的是 Meta 从不发送的地址。那时无论本页其余部分看起来多正常，都不会收到任何推送。";
 "notifydiag.checking" = "正在检查…";
 "notifydiag.ent.communication" = "通信类通知";
 "notifydiag.ent.granted" = "已授予";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "此版本经过重新签名，而扩展里没有桥，于是它到一个这份签名从未拿到的群组下去找会话，什么也找不到。重新安装本项目构建的版本就能把桥放回去。";
 "notifydiag.out.bridgeNative" = "此次安装保留了 Facebook 自己的 entitlement，扩展本来就持有真正的群组，可以直接读取会话。无需任何桥接。";
 "notifydiag.out.bridgeOk" = "桥就在扩展里面，因此它从这份签名持有的钥匙串群组读取会话。";
+"notifydiag.out.bundleIdOk" = "此版本响应的正是 Facebook 发往的标识符，推送可以送达。";
+"notifydiag.out.bundleIdWrong" = "此版本以不同的标识符安装，因此 Facebook 的推送会送往真正的应用，永远不会送到这里。不改 Bundle Identifier 重新构建即可收到。";
 "notifydiag.out.checking" = "iOS 还没有回应。先离开这一页，过一会儿再回来。";
 "notifydiag.out.denied" = "眼下此版本什么都显示不了。打开 iOS 的“设置”，进入“通知”，找到 Facebook 并允许。这里无法替你完成。";
 "notifydiag.out.entMissing" = "仍然欠缺：%@。";

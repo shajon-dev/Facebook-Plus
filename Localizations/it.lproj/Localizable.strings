@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "L'estensione non legge la sessione dal gruppo di app di Facebook; il suo binario non nomina nemmeno quel gruppo. La legge dal portachiavi, e un gruppo di portachiavi è l'unica cosa che sopravvive a una nuova firma: il prefisso del team viene riscritto, il nome resta. A una build rifirmata serve quindi una piccola libreria dentro l'estensione che la indirizzi al gruppo che questa firma ha davvero ottenuto. Quella libreria viene messa nell'estensione dalla build, ed è ciò che si controlla qui.";
 "notifydiag.bridge.installed" = "Installato nell'estensione";
 "notifydiag.bridge.native" = "Entitlement propri di Facebook";
+"notifydiag.bundleid.detail" = "Una notifica push è indirizzata al bundle identifier dell'app, non al certificato con cui è stata firmata. Facebook invia a com.facebook.Facebook, quindi una build installata con un identificatore proprio, per stare accanto all'app vera, si registra a un indirizzo a cui Meta non invia mai. Allora non arriva nulla, per quanto bene si legga il resto di questa pagina.";
 "notifydiag.checking" = "Controllo in corso…";
 "notifydiag.ent.communication" = "Notifiche di comunicazione";
 "notifydiag.ent.granted" = "Concesso";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Questa build è stata rifirmata e l'estensione non ha un ponte, quindi cerca la sessione sotto un gruppo che questa firma non ha mai ricevuto e non trova nulla. Reinstallare una build fatta da questo progetto lo rimette a posto.";
 "notifydiag.out.bridgeNative" = "Questa installazione ha mantenuto gli entitlement propri di Facebook, quindi l'estensione ha già i gruppi veri e legge la sessione direttamente. Non c'è nulla da collegare.";
 "notifydiag.out.bridgeOk" = "Il ponte è dentro l'estensione, quindi legge la sessione dal gruppo di portachiavi che questa firma possiede.";
+"notifydiag.out.bundleIdOk" = "Questa build risponde all'identificatore a cui Facebook invia, quindi una push può raggiungerla.";
+"notifydiag.out.bundleIdWrong" = "Questa build è stata installata con un identificatore diverso, perciò le push di Facebook vanno all'app vera e mai a questa. Ricompilala senza cambiare il bundle id per riceverle.";
 "notifydiag.out.checking" = "iOS non ha ancora risposto. Esci da questa pagina e torna fra un momento.";
 "notifydiag.out.denied" = "In questo momento questa build non può mostrare nulla. Apri Impostazioni di iOS, vai su Notifiche, trova Facebook e consentile. Da qui non si può fare.";
 "notifydiag.out.entMissing" = "Ancora in sospeso: %@.";

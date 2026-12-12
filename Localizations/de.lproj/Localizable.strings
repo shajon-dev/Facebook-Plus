@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "Die Erweiterung liest die Sitzung nicht aus Facebooks eigener App-Gruppe; ihr Binary nennt diese Gruppe überhaupt nicht. Sie liest die Sitzung aus dem Schlüsselbund, und eine Schlüsselbundgruppe ist das Einzige, was ein erneutes Signieren übersteht: das Team-Präfix wird umgeschrieben, der Name bleibt. Ein neu signierter Build braucht deshalb eine kleine Bibliothek in der Erweiterung, die sie auf die Gruppe zeigt, die diese Signatur tatsächlich bekommen hat. Diese Bibliothek wird beim Bauen in die Erweiterung gelegt, und genau darauf wird hier geprüft.";
 "notifydiag.bridge.installed" = "In der Erweiterung installiert";
 "notifydiag.bridge.native" = "Facebooks eigene Entitlements";
+"notifydiag.bundleid.detail" = "Ein Push wird an die Bundle-ID der App zugestellt, nicht an das Zertifikat, mit dem sie signiert wurde. Facebook sendet an com.facebook.Facebook; ein Build, der mit einer eigenen ID installiert wurde, um neben der echten App zu stehen, meldet sich für eine Adresse an, an die Meta nie sendet. Dann kommt nichts an, so gut der Rest dieser Seite auch aussieht.";
 "notifydiag.checking" = "Wird geprüft…";
 "notifydiag.ent.communication" = "Kommunikationsmitteilungen";
 "notifydiag.ent.granted" = "Erteilt";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Dieser Build wurde neu signiert und die Erweiterung hat keine Brücke, sucht die Sitzung also unter einer Gruppe, die diese Signatur nie erhalten hat, und findet nichts. Ein erneut installierter Build dieses Projekts bringt sie zurück.";
 "notifydiag.out.bridgeNative" = "Diese Installation hat Facebooks eigene Entitlements behalten, die Erweiterung besitzt die echten Gruppen also bereits und liest die Sitzung direkt. Es muss nichts überbrückt werden.";
 "notifydiag.out.bridgeOk" = "Die Brücke liegt in der Erweiterung, sie liest die Sitzung also aus der Schlüsselbundgruppe, die diese Signatur hält.";
+"notifydiag.out.bundleIdOk" = "Dieser Build hört auf die ID, an die Facebook sendet, ein Push kann ihn also erreichen.";
+"notifydiag.out.bundleIdWrong" = "Dieser Build wurde unter einer anderen ID installiert, deshalb gehen Facebooks Pushes an die echte App und nie an diesen hier. Ohne geänderte Bundle-ID neu bauen, um sie zu erhalten.";
 "notifydiag.out.checking" = "iOS hat noch nicht geantwortet. Verlasse diese Seite und komm gleich zurück.";
 "notifydiag.out.denied" = "Im Moment kann dieser Build gar nichts anzeigen. Öffne die iOS-Einstellungen, geh zu Mitteilungen, such Facebook und erlaube sie. Von hier aus geht das nicht.";
 "notifydiag.out.entMissing" = "Noch offen: %@.";

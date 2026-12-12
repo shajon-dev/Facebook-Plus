@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "Uzantı oturumu Facebook'un kendi uygulama grubundan okumaz; ikili dosyası o grubun adını hiç anmaz bile. Oturumu anahtar zincirinden okur ve yeniden imzalamanın koruduğu tek şey anahtar zinciri grubudur: takım öneki yeniden yazılır, ad olduğu gibi kalır. Yeniden imzalanmış bir yapının ihtiyacı, uzantının içinde onu bu imzanın gerçekten aldığı gruba yönlendiren küçük bir kitaplıktır. O kitaplık derleme sırasında uzantının içine konur ve burada aranan şey odur.";
 "notifydiag.bridge.installed" = "Uzantıya kurulu";
 "notifydiag.bridge.native" = "Facebook'un kendi entitlement'ları";
+"notifydiag.bundleid.detail" = "Bir push bildirimi, uygulamanın paket tanımlayıcısına gönderilir; imzalandığı sertifikaya değil. Facebook com.facebook.Facebook adresine gönderir, bu yüzden gerçek uygulamanın yanında durmak için kendi tanımlayıcısıyla kurulan bir sürüm, Meta'nın hiç göndermediği bir adrese kaydolur. O zaman bu sayfanın geri kalanı ne kadar iyi görünürse görünsün hiçbir şey ulaşmaz.";
 "notifydiag.checking" = "Bakılıyor…";
 "notifydiag.ent.communication" = "İletişim Bildirimleri";
 "notifydiag.ent.granted" = "Verildi";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Bu yapı yeniden imzalanmış ve uzantıda köprü yok, bu yüzden oturumu bu imzanın hiç almadığı bir grubun altında arıyor ve hiçbir şey bulamıyor. Bu projenin ürettiği bir yapıyı yeniden kurmak köprüyü geri getirir.";
 "notifydiag.out.bridgeNative" = "Bu kurulum Facebook'un kendi entitlement'larını korumuş, dolayısıyla uzantı gerçek grupları zaten elinde tutuyor ve oturumu doğrudan okuyor. Köprülenecek bir şey yok.";
 "notifydiag.out.bridgeOk" = "Köprü uzantının içinde, dolayısıyla oturumu bu imzanın elinde tuttuğu anahtar zinciri grubundan okuyor.";
+"notifydiag.out.bundleIdOk" = "Bu sürüm Facebook'un gönderdiği tanımlayıcıya yanıt veriyor, dolayısıyla bir push ona ulaşabilir.";
+"notifydiag.out.bundleIdWrong" = "Bu sürüm farklı bir tanımlayıcıyla kuruldu, bu yüzden Facebook'un bildirimleri gerçek uygulamaya gider, buraya asla gelmez. Almak için paket kimliğini değiştirmeden yeniden derleyin.";
 "notifydiag.out.checking" = "iOS henüz yanıt vermedi. Bu sayfadan çıkıp biraz sonra dönün.";
 "notifydiag.out.denied" = "Şu anda bu yapı hiçbir şey gösteremiyor. iOS Ayarlar uygulamasını açın, Bildirimler'e gidin, Facebook'u bulun ve izin verin. Buradan yapılamaz.";
 "notifydiag.out.entMissing" = "Hâlâ eksik: %@.";

@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "擴充功能並不從 Facebook 自己的 App 群組讀取工作階段，它的二進位檔裡根本沒有出現那個群組的名稱。它從鑰匙圈讀取工作階段，而鑰匙圈群組是重新簽署後唯一留得下來的東西：團隊前綴會被改寫，名稱保持不變。因此一個重新簽署的版本需要的，是擴充功能內部的一個小型程式庫，把它指向這份簽署真正拿到的那個群組。那個程式庫在建置時放進擴充功能，這裡檢查的就是它。";
 "notifydiag.bridge.installed" = "已裝入擴充功能";
 "notifydiag.bridge.native" = "Facebook 自己的 entitlement";
+"notifydiag.bundleid.detail" = "推播是發往應用程式的 Bundle Identifier，而不是發往為其簽署的憑證。Facebook 發往 com.facebook.Facebook，因此為了與真正的應用程式並存而以自有識別碼安裝的版本，註冊的是 Meta 從不發送的位址。此時無論本頁其餘部分看起來多正常，都不會收到任何推播。";
 "notifydiag.checking" = "正在檢查…";
 "notifydiag.ent.communication" = "通訊類通知";
 "notifydiag.ent.granted" = "已授予";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "此版本經過重新簽署，而擴充功能裡沒有橋接，於是它到一個這份簽署從未拿到的群組底下找工作階段，什麼也找不到。重新安裝本專案建置的版本就能把橋接放回去。";
 "notifydiag.out.bridgeNative" = "這次安裝保留了 Facebook 自己的 entitlement，擴充功能本來就持有真正的群組，可以直接讀取工作階段。不需要任何橋接。";
 "notifydiag.out.bridgeOk" = "橋接就在擴充功能裡面，因此它從這份簽署持有的鑰匙圈群組讀取工作階段。";
+"notifydiag.out.bundleIdOk" = "此版本回應的正是 Facebook 發往的識別碼，推播可以送達。";
+"notifydiag.out.bundleIdWrong" = "此版本以不同的識別碼安裝，因此 Facebook 的推播會送往真正的應用程式，永遠不會送到這裡。不更改 Bundle Identifier 重新建置即可收到。";
 "notifydiag.out.checking" = "iOS 還沒有回應。先離開這一頁，過一會兒再回來。";
 "notifydiag.out.denied" = "目前此版本什麼都顯示不了。打開 iOS 的「設定」，進入「通知」，找到 Facebook 並允許。這裡無法替你完成。";
 "notifydiag.out.entMissing" = "仍然欠缺：%@。";

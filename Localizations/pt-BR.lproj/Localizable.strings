@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "A extensão não lê a sessão no grupo de apps do Facebook; o binário dela nem sequer nomeia esse grupo. Ela lê a sessão nas chaves, e um grupo de chaves é a única coisa que sobrevive a uma reassinatura: o prefixo da equipe é reescrito e o nome permanece. O que uma versão reassinada precisa, então, é de uma pequena biblioteca dentro da extensão que a aponte para o grupo que esta assinatura de fato recebeu. Essa biblioteca é colocada na extensão pela compilação, e é o que se verifica aqui.";
 "notifydiag.bridge.installed" = "Instalada na extensão";
 "notifydiag.bridge.native" = "Entitlements do próprio Facebook";
+"notifydiag.bundleid.detail" = "Um push é endereçado ao identificador de pacote do app, não ao certificado que o assinou. O Facebook envia para com.facebook.Facebook, então uma compilação instalada com identificador próprio, para ficar ao lado do app real, registra-se em um endereço ao qual a Meta nunca envia. Aí nada chega, por melhor que o resto desta página pareça.";
 "notifydiag.checking" = "Verificando…";
 "notifydiag.ent.communication" = "Notificações de comunicação";
 "notifydiag.ent.granted" = "Concedido";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Esta versão foi reassinada e a extensão não tem ponte, então procura a sessão sob um grupo que esta assinatura nunca recebeu e não acha nada. Reinstalar uma versão feita por este projeto a traz de volta.";
 "notifydiag.out.bridgeNative" = "Esta instalação manteve os entitlements do próprio Facebook, então a extensão já tem os grupos reais e lê a sessão diretamente. Não há nada a fazer ponte.";
 "notifydiag.out.bridgeOk" = "A ponte está dentro da extensão, então ela lê a sessão no grupo de chaves que esta assinatura possui.";
+"notifydiag.out.bundleIdOk" = "Esta compilação responde ao identificador para o qual o Facebook envia, então um push consegue alcançá-la.";
+"notifydiag.out.bundleIdWrong" = "Esta compilação foi instalada com outro identificador, então os push do Facebook vão para o app real e nunca para este. Recompile sem alterar o bundle id para recebê-los.";
 "notifydiag.out.checking" = "O iOS ainda não respondeu. Saia desta página e volte daqui a pouco.";
 "notifydiag.out.denied" = "Agora esta versão não pode mostrar nada. Abra os Ajustes do iOS, vá em Notificações, procure o Facebook e permita. Daqui não dá para fazer isso.";
 "notifydiag.out.entMissing" = "Ainda pendente: %@.";

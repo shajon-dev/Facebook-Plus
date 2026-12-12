@@ -151,6 +151,9 @@
 "nav.settings" = "Tweak Preference";
 
 
+"notifydiag.bundleid.detail" = "A push is addressed to the app's bundle identifier, not to the certificate it was signed with. Facebook pushes to com.facebook.Facebook, so a build installed under an identifier of its own, to sit beside the real app, registers for an address Meta never sends to. Nothing arrives then, however well the rest of this page reads.";
+"notifydiag.out.bundleIdOk" = "This build answers to the identifier Facebook pushes to, so a push can reach it.";
+"notifydiag.out.bundleIdWrong" = "This build was installed under a different identifier, so Facebook's pushes go to the real app and never to this one. Rebuild it without a bundle-id override to receive them.";
 "reels.hideOverlay.a11y" = "Hide Reel overlay";
 "notifydiag.bridge" = "Session Bridge";
 "notifydiag.bridge.absent" = "Not in the extension";

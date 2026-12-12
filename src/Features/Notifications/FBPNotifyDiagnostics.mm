@@ -201,6 +201,30 @@ static NSString *FBPNotifyPushEnvironment(void) {
                     FBPDetail(base, FBPL(@"notifydiag.out.checking")));
 }
 
+#pragma mark - Bundle identifier
+
+/// Whether a push addressed to Facebook can reach this build at all.
+///
+/// APNs routes by topic, and the topic is the app's bundle identifier — not the
+/// application-identifier entitlement, which re-signing does change. A build
+/// installed under an identifier of its own, to sit beside the real app,
+/// registers for a topic Meta never pushes to, so nothing arrives however well
+/// the rest of this page reads.
++ (FBPNotifyCheck *)bundleIdentifierCheck {
+    NSString *title = FBPL(@"info.bundleID");
+    NSString *base = FBPL(@"notifydiag.bundleid.detail");
+    NSString *expected = @"com.facebook.Facebook";
+    NSString *actual = NSBundle.mainBundle.bundleIdentifier;
+
+    if ([actual isEqualToString:expected]) {
+        return FBPCheck(title, actual, FBPNotifyStatePass,
+                        FBPDetail(base, FBPL(@"notifydiag.out.bundleIdOk")));
+    }
+    return FBPCheck(title, actual.length ? actual : FBPL(@"common.unknown"),
+                    FBPNotifyStateFail,
+                    FBPDetail(base, FBPL(@"notifydiag.out.bundleIdWrong")));
+}
+
 /// Which kind of certificate signed this build. It matters more than it looks:
 /// a development signature registers the device with Apple's sandbox push
 /// gateway, and Facebook's servers push to the production one, so the two never
@@ -444,6 +468,7 @@ static NSString *FBPNotifyPushEnvironment(void) {
     [self refreshPermission];
     return @[
         [self permissionCheck],
+        [self bundleIdentifierCheck],
         [self signingCheck],
         [self extensionCheck],
         [self pushEntitlementCheck],

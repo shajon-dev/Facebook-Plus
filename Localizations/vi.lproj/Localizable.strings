@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "Tiện ích không đọc phiên từ nhóm ứng dụng của Facebook; tệp nhị phân của nó thậm chí không hề nhắc tên nhóm đó. Nó đọc phiên từ keychain, và nhóm keychain là thứ duy nhất sống sót qua việc ký lại: tiền tố nhóm phát triển bị viết lại, còn tên thì giữ nguyên. Vì vậy thứ một bản dựng đã ký lại cần là một thư viện nhỏ nằm trong tiện ích, chỉ cho nó nhóm mà chữ ký này thực sự nhận được. Thư viện đó được đặt vào tiện ích khi dựng, và đây chính là thứ được kiểm tra.";
 "notifydiag.bridge.installed" = "Đã cài trong tiện ích";
 "notifydiag.bridge.native" = "Entitlement của chính Facebook";
+"notifydiag.bundleid.detail" = "Một push được gửi tới bundle identifier của ứng dụng, không phải tới chứng chỉ đã ký nó. Facebook gửi tới com.facebook.Facebook, nên bản dựng cài bằng identifier riêng, để đứng cạnh ứng dụng thật, lại đăng ký một địa chỉ mà Meta không bao giờ gửi tới. Khi đó không gì đến cả, dù phần còn lại của trang này có tốt đến đâu.";
 "notifydiag.checking" = "Đang kiểm tra…";
 "notifydiag.ent.communication" = "Thông báo liên lạc";
 "notifydiag.ent.granted" = "Đã cấp";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Bản dựng này đã được ký lại và tiện ích không có cầu nối, nên nó tìm phiên dưới một nhóm mà chữ ký này chưa từng nhận được và không thấy gì. Cài lại một bản dựng do dự án này tạo sẽ đưa cầu nối trở lại.";
 "notifydiag.out.bridgeNative" = "Bản cài này giữ nguyên entitlement của chính Facebook, nên tiện ích đã có sẵn các nhóm thật và đọc phiên trực tiếp. Không cần bắc cầu gì cả.";
 "notifydiag.out.bridgeOk" = "Cầu nối nằm trong tiện ích, nên nó đọc phiên từ nhóm keychain mà chữ ký này đang giữ.";
+"notifydiag.out.bundleIdOk" = "Bản dựng này đáp lại chính identifier mà Facebook gửi tới, nên push có thể đến được.";
+"notifydiag.out.bundleIdWrong" = "Bản dựng này được cài bằng identifier khác, nên push của Facebook đi tới ứng dụng thật chứ không bao giờ tới đây. Hãy dựng lại mà không đổi bundle id để nhận được chúng.";
 "notifydiag.out.checking" = "iOS chưa trả lời. Hãy rời trang này rồi quay lại sau giây lát.";
 "notifydiag.out.denied" = "Ngay lúc này bản dựng này không thể hiện gì cả. Mở ứng dụng Cài đặt của iOS, vào Thông báo, tìm Facebook và cho phép. Từ đây không làm được.";
 "notifydiag.out.entMissing" = "Vẫn còn thiếu: %@.";

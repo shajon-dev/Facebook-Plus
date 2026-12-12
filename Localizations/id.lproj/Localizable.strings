@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "Ekstensi tidak membaca sesi dari grup aplikasi milik Facebook; binernya bahkan tidak menyebut grup itu sama sekali. Ia membaca sesi dari keychain, dan grup keychain adalah satu-satunya hal yang bertahan saat ditandatangani ulang: awalan tim ditulis ulang, namanya tetap. Jadi yang dibutuhkan build yang ditandatangani ulang adalah pustaka kecil di dalam ekstensi yang mengarahkannya ke grup yang memang diterima tanda tangan ini. Pustaka itu diletakkan di dalam ekstensi saat build, dan itulah yang diperiksa di sini.";
 "notifydiag.bridge.installed" = "Terpasang di ekstensi";
 "notifydiag.bridge.native" = "Entitlement milik Facebook sendiri";
+"notifydiag.bundleid.detail" = "Push dialamatkan ke bundle identifier aplikasi, bukan ke sertifikat penandatangannya. Facebook mengirim ke com.facebook.Facebook, jadi build yang dipasang dengan identifier sendiri, agar berdampingan dengan aplikasi asli, terdaftar pada alamat yang tidak pernah dikirimi Meta. Tidak ada yang tiba, sebaik apa pun sisa halaman ini terbaca.";
 "notifydiag.checking" = "Memeriksa…";
 "notifydiag.ent.communication" = "Notifikasi Komunikasi";
 "notifydiag.ent.granted" = "Diberikan";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Build ini ditandatangani ulang dan ekstensinya tidak punya jembatan, jadi ia mencari sesi di grup yang tidak pernah diterima tanda tangan ini dan tidak menemukan apa pun. Memasang ulang build buatan proyek ini mengembalikannya.";
 "notifydiag.out.bridgeNative" = "Pemasangan ini mempertahankan entitlement milik Facebook sendiri, jadi ekstensi sudah memegang grup yang sebenarnya dan membaca sesi secara langsung. Tidak ada yang perlu dijembatani.";
 "notifydiag.out.bridgeOk" = "Jembatan ada di dalam ekstensi, jadi ia membaca sesi dari grup keychain yang dipegang tanda tangan ini.";
+"notifydiag.out.bundleIdOk" = "Build ini menjawab identifier yang dituju Facebook, jadi push bisa sampai kepadanya.";
+"notifydiag.out.bundleIdWrong" = "Build ini dipasang dengan identifier berbeda, sehingga push Facebook menuju aplikasi asli dan tidak pernah ke sini. Bangun ulang tanpa mengubah bundle id agar menerimanya.";
 "notifydiag.out.checking" = "iOS belum menjawab. Tinggalkan halaman ini dan kembali sebentar lagi.";
 "notifydiag.out.denied" = "Saat ini build ini tidak bisa menampilkan apa pun. Buka aplikasi Pengaturan iOS, masuk ke Notifikasi, cari Facebook, lalu izinkan. Dari sini tidak bisa dilakukan.";
 "notifydiag.out.entMissing" = "Masih tertunda: %@.";

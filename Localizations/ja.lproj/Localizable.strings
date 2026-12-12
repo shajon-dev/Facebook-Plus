@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "拡張機能は Facebook 自身の App グループからセッションを読みません。バイナリにそのグループ名すら現れません。読むのはキーチェーンからで、再署名を生き延びる唯一のものがキーチェーングループです。チーム接頭辞は書き換えられますが、名前はそのまま残ります。つまり再署名されたビルドに必要なのは、この署名が実際に受け取ったグループを指し示す小さなライブラリを拡張機能の中に置くことです。そのライブラリはビルド時に拡張機能へ組み込まれ、ここで確認しているのはそれです。";
 "notifydiag.bridge.installed" = "拡張機能に組み込み済み";
 "notifydiag.bridge.native" = "Facebook 自身の entitlement";
+"notifydiag.bundleid.detail" = "プッシュはアプリのバンドル識別子宛てに届きます。署名した証明書宛てではありません。Facebook は com.facebook.Facebook に送るため、本物のアプリと並べて置くために独自の識別子でインストールしたビルドは、Meta が決して送らない宛先に登録されます。そうなるとこのページの他がどれほど正常でも、何も届きません。";
 "notifydiag.checking" = "確認中…";
 "notifydiag.ent.communication" = "コミュニケーション通知";
 "notifydiag.ent.granted" = "付与済み";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "このビルドは再署名されており拡張機能にブリッジがないため、この署名が一度も受け取っていないグループの下でセッションを探し、何も見つけられません。このプロジェクトが作ったビルドを入れ直せば元に戻ります。";
 "notifydiag.out.bridgeNative" = "このインストールは Facebook 自身の entitlement を保っているため、拡張機能はすでに本物のグループを持っており、セッションを直接読みます。橋渡しの必要はありません。";
 "notifydiag.out.bridgeOk" = "ブリッジは拡張機能の中にあり、この署名が持つキーチェーングループからセッションを読んでいます。";
+"notifydiag.out.bundleIdOk" = "このビルドは Facebook が送る識別子に応答するので、プッシュが届きます。";
+"notifydiag.out.bundleIdWrong" = "このビルドは別の識別子でインストールされているため、Facebook のプッシュは本物のアプリに届き、こちらには決して届きません。バンドル ID を変更せずにビルドし直すと受け取れます。";
 "notifydiag.out.checking" = "iOS はまだ応答していません。このページを離れて少ししてから戻ってください。";
 "notifydiag.out.denied" = "今のところこのビルドは何も表示できません。iOS の「設定」アプリを開き、「通知」から Facebook を探して許可してください。ここからは行えません。";
 "notifydiag.out.entMissing" = "未解決: %@。";

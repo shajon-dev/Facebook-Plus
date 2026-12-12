@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "확장은 Facebook 자체 앱 그룹에서 세션을 읽지 않습니다. 바이너리에 그 그룹 이름조차 나오지 않습니다. 세션은 키체인에서 읽으며, 재서명을 견디는 유일한 것이 키체인 그룹입니다. 팀 접두사는 바뀌지만 이름은 그대로 남습니다. 그래서 재서명된 빌드에 필요한 것은, 이 서명이 실제로 받은 그룹을 가리켜 주는 작은 라이브러리를 확장 안에 두는 일입니다. 그 라이브러리는 빌드 과정에서 확장 안에 들어가며, 여기서 확인하는 것이 바로 그것입니다.";
 "notifydiag.bridge.installed" = "확장에 설치됨";
 "notifydiag.bridge.native" = "Facebook 자체 entitlement";
+"notifydiag.bundleid.detail" = "푸시는 서명에 쓰인 인증서가 아니라 앱의 번들 식별자로 전달됩니다. 페이스북은 com.facebook.Facebook으로 보내므로, 진짜 앱 옆에 두려고 별도 식별자로 설치한 빌드는 메타가 결코 보내지 않는 주소로 등록됩니다. 그러면 이 페이지의 나머지가 아무리 정상이어도 아무것도 도착하지 않습니다.";
 "notifydiag.checking" = "확인 중…";
 "notifydiag.ent.communication" = "커뮤니케이션 알림";
 "notifydiag.ent.granted" = "부여됨";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "이 빌드는 재서명되었고 확장에 브리지가 없어, 이 서명이 한 번도 받은 적 없는 그룹에서 세션을 찾다가 아무것도 찾지 못합니다. 이 프로젝트가 만든 빌드를 다시 설치하면 되돌아옵니다.";
 "notifydiag.out.bridgeNative" = "이 설치본은 Facebook 자체 entitlement를 유지하고 있어 확장이 이미 진짜 그룹을 가지고 있고 세션을 직접 읽습니다. 다리를 놓을 필요가 없습니다.";
 "notifydiag.out.bridgeOk" = "브리지가 확장 안에 있어, 이 서명이 가진 키체인 그룹에서 세션을 읽습니다.";
+"notifydiag.out.bundleIdOk" = "이 빌드는 페이스북이 보내는 식별자에 응답하므로 푸시가 도달할 수 있습니다.";
+"notifydiag.out.bundleIdWrong" = "이 빌드는 다른 식별자로 설치되어 페이스북의 푸시가 진짜 앱으로 가고 이쪽으로는 오지 않습니다. 번들 ID를 바꾸지 않고 다시 빌드하면 받을 수 있습니다.";
 "notifydiag.out.checking" = "iOS가 아직 답하지 않았습니다. 이 페이지를 나갔다가 잠시 후 다시 오세요.";
 "notifydiag.out.denied" = "지금 이 빌드는 아무것도 표시할 수 없습니다. iOS 설정 앱을 열어 알림으로 가서 Facebook을 찾아 허용하세요. 여기서는 할 수 없습니다.";
 "notifydiag.out.entMissing" = "아직 남은 항목: %@.";

@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "Rozszerzenie nie czyta sesji z grupy aplikacji Facebooka; jego plik binarny w ogóle nie wymienia tej grupy. Czyta sesję z pęku kluczy, a grupa pęku kluczy to jedyna rzecz, którą przetrwa ponowne podpisanie: przedrostek zespołu zostaje przepisany, nazwa zostaje. Kompilacji podpisanej na nowo potrzebna jest zatem mała biblioteka wewnątrz rozszerzenia, która wskaże mu grupę, jaką ten podpis faktycznie dostał. Tę bibliotekę umieszcza w rozszerzeniu proces budowania i właśnie jej się tu szuka.";
 "notifydiag.bridge.installed" = "Zainstalowany w rozszerzeniu";
 "notifydiag.bridge.native" = "Własne entitlement Facebooka";
+"notifydiag.bundleid.detail" = "Powiadomienie push trafia pod identyfikator pakietu aplikacji, a nie pod certyfikat, którym ją podpisano. Facebook wysyła na com.facebook.Facebook, więc kompilacja zainstalowana pod własnym identyfikatorem, by stać obok prawdziwej aplikacji, rejestruje się pod adresem, na który Meta nigdy nie wysyła. Wtedy nic nie dociera, choćby reszta tej strony wyglądała dobrze.";
 "notifydiag.checking" = "Sprawdzanie…";
 "notifydiag.ent.communication" = "Powiadomienia o komunikacji";
 "notifydiag.ent.granted" = "Przyznane";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Ta kompilacja została podpisana na nowo, a rozszerzenie nie ma mostka, więc szuka sesji w grupie, której ten podpis nigdy nie dostał, i nic nie znajduje. Ponowna instalacja kompilacji z tego projektu przywraca mostek.";
 "notifydiag.out.bridgeNative" = "Ta instalacja zachowała własne entitlement Facebooka, więc rozszerzenie ma już prawdziwe grupy i czyta sesję wprost. Nie ma czego mostkować.";
 "notifydiag.out.bridgeOk" = "Mostek jest wewnątrz rozszerzenia, więc czyta ono sesję z tej grupy pęku kluczy, którą ten podpis posiada.";
+"notifydiag.out.bundleIdOk" = "Ta kompilacja odpowiada na identyfikator, na który wysyła Facebook, więc push może do niej dotrzeć.";
+"notifydiag.out.bundleIdWrong" = "Tę kompilację zainstalowano pod innym identyfikatorem, więc powiadomienia Facebooka trafiają do prawdziwej aplikacji, a nigdy tutaj. Zbuduj ją ponownie bez zmiany identyfikatora pakietu, aby je otrzymywać.";
 "notifydiag.out.checking" = "iOS jeszcze nie odpowiedział. Opuść tę stronę i wróć za chwilę.";
 "notifydiag.out.denied" = "W tej chwili ta kompilacja nie może pokazać zupełnie nic. Otwórz Ustawienia iOS, wejdź w Powiadomienia, znajdź Facebooka i zezwól na nie. Stąd się tego nie da zrobić.";
 "notifydiag.out.entMissing" = "Wciąż brakuje: %@.";

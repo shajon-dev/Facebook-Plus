@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "L'extension ne lit pas la session dans le groupe d'apps de Facebook ; son binaire ne nomme même jamais ce groupe. Elle la lit dans le trousseau, et un groupe de trousseau est la seule chose qu'une resignature conserve : le préfixe d'équipe est réécrit, le nom reste. Ce qu'il faut donc à une version resignée, c'est une petite bibliothèque dans l'extension qui la dirige vers le groupe que cette signature a réellement obtenu. Cette bibliothèque est placée dans l'extension à la compilation, et c'est elle qui est vérifiée ici.";
 "notifydiag.bridge.installed" = "Installé dans l'extension";
 "notifydiag.bridge.native" = "Entitlements propres à Facebook";
+"notifydiag.bundleid.detail" = "Une notification push est adressée à l'identifiant de bundle de l'app, pas au certificat qui l'a signée. Facebook envoie à com.facebook.Facebook : une version installée sous son propre identifiant, pour cohabiter avec l'app réelle, s'enregistre à une adresse à laquelle Meta n'envoie jamais. Rien n'arrive alors, même si le reste de cette page semble parfait.";
 "notifydiag.checking" = "Vérification…";
 "notifydiag.ent.communication" = "Notifications de communication";
 "notifydiag.ent.granted" = "Accordé";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Cette version a été resignée et l'extension n'a pas de pont : elle cherche la session sous un groupe que cette signature n'a jamais reçu et ne trouve rien. Réinstaller une version produite par ce projet le remet en place.";
 "notifydiag.out.bridgeNative" = "Cette installation a gardé les entitlements propres à Facebook : l'extension détient déjà les vrais groupes et lit la session directement. Il n'y a rien à ponter.";
 "notifydiag.out.bridgeOk" = "Le pont est dans l'extension : elle lit donc la session dans le groupe de trousseau que cette signature détient.";
+"notifydiag.out.bundleIdOk" = "Cette version répond à l'identifiant auquel Facebook envoie, un push peut donc l'atteindre.";
+"notifydiag.out.bundleIdWrong" = "Cette version a été installée sous un autre identifiant : les push de Facebook vont à l'app réelle et jamais à celle-ci. Reconstruisez-la sans modifier l'identifiant de bundle pour les recevoir.";
 "notifydiag.out.checking" = "iOS n'a pas encore répondu. Quittez cette page et revenez dans un instant.";
 "notifydiag.out.denied" = "Pour l'instant cette version ne peut rien afficher du tout. Ouvrez les Réglages iOS, allez dans Notifications, trouvez Facebook et autorisez-les. Rien ici ne peut le faire à votre place.";
 "notifydiag.out.entMissing" = "Encore en attente : %@.";

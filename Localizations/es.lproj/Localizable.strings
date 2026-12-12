@@ -134,6 +134,7 @@
 "notifydiag.bridge.detail" = "La extensión no lee la sesión del grupo de apps de Facebook; su binario ni siquiera nombra ese grupo. La lee del llavero, y un grupo de llavero es lo único que sobrevive a volver a firmar: el prefijo del equipo se reescribe y el nombre se conserva. Lo que necesita entonces una compilación refirmada es una pequeña biblioteca dentro de la extensión que la apunte al grupo que esta firma sí recibió. Esa biblioteca la coloca la compilación dentro de la extensión, y es lo que se comprueba aquí.";
 "notifydiag.bridge.installed" = "Instalado en la extensión";
 "notifydiag.bridge.native" = "Entitlements propios de Facebook";
+"notifydiag.bundleid.detail" = "Una notificación push se dirige al identificador de paquete de la app, no al certificado con el que se firmó. Facebook envía a com.facebook.Facebook, así que una compilación instalada con un identificador propio, para convivir con la app real, se registra en una dirección a la que Meta nunca envía. Entonces no llega nada, por bien que se vea el resto de esta página.";
 "notifydiag.checking" = "Comprobando…";
 "notifydiag.ent.communication" = "Notificaciones de comunicación";
 "notifydiag.ent.granted" = "Concedido";
@@ -157,6 +158,8 @@
 "notifydiag.out.bridgeMissing" = "Esta compilación se refirmó y la extensión no tiene puente, así que busca la sesión bajo un grupo que esta firma nunca recibió y no encuentra nada. Reinstalar una compilación hecha por este proyecto lo devuelve.";
 "notifydiag.out.bridgeNative" = "Esta instalación conservó los entitlements propios de Facebook, así que la extensión ya tiene los grupos reales y lee la sesión directamente. No hay nada que puentear.";
 "notifydiag.out.bridgeOk" = "El puente está dentro de la extensión, así que lee la sesión del grupo de llavero que esta firma sí tiene.";
+"notifydiag.out.bundleIdOk" = "Esta compilación responde al identificador al que envía Facebook, así que un push puede llegarle.";
+"notifydiag.out.bundleIdWrong" = "Esta compilación se instaló con otro identificador, por lo que los push de Facebook van a la app real y nunca a esta. Vuelve a compilarla sin cambiar el identificador de paquete para recibirlos.";
 "notifydiag.out.checking" = "iOS aún no ha respondido. Sal de esta página y vuelve en un momento.";
 "notifydiag.out.denied" = "Ahora mismo esta compilación no puede mostrar nada. Abre Ajustes de iOS, ve a Notificaciones, busca Facebook y permítelas. Desde aquí no se puede hacer.";
 "notifydiag.out.entMissing" = "Pendiente aún: %@.";

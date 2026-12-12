@@ -1617,10 +1617,6 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
         ?: [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"]
         ?: FBPL(@"common.unknown");
     NSString *plusVersion = FBP_VERSION;
-    // Read from the running app rather than assumed: a re-signed or rebranded
-    // build carries a different identifier, and that is exactly what a bug
-    // report about one needs to say.
-    NSString *bundleID = NSBundle.mainBundle.bundleIdentifier ?: FBPL(@"common.unknown");
 
     // The system names itself: iOS, iPadOS, visionOS, tvOS. Taking the name
     // from the device rather than writing one in means the row is right on
@@ -1641,7 +1637,6 @@ static NSArray<NSDictionary *> *FBPCategories(void) {
             FBPInfoRow(FBPL(@"info.telegram"), @"@ReFacebookPlus", @"telegram", kTelegramURL),
             FBPInfoRow(FBPL(@"info.fbPlusVersion"), plusVersion, @"logo", nil),
             FBPInfoRow(FBPL(@"info.fbVersion"), fbVersion, @"facebook", nil),
-            FBPInfoRow(FBPL(@"info.bundleID"), bundleID, @"app", nil),
             FBPInfoRow(osTitle, osVersion, @"gear", nil),
             FBPInfoRow(FBPL(@"info.deviceName"), FBPDeviceDisplayName(), @"iphone", nil),
         ],
