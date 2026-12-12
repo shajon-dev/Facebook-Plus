@@ -74,7 +74,7 @@ static void fbpRememberSession(id session) {
 	if (!fbpSessionIsUsable(session)) return;
 	if (gSession == session) return;
 	gSession = session;
-	FBPDiagLog(@"client sync: captured session %@", NSStringFromClass([session class]));
+	FBPDiag(@"notify", @"client sync: captured session %@", NSStringFromClass([session class]));
 }
 
 static BOOL fbpNotifySeenOnceHere(NSString *key) {
@@ -171,7 +171,7 @@ static void fbpReadNotificationListOnPush(void) {
 	// Inactive, not Active.
 	UIApplicationState state = UIApplication.sharedApplication.applicationState;
 	if (state != UIApplicationStateBackground) {
-		FBPDiagLog(@"list read: app is not in the background (state=%ld)", (long)state);
+		FBPDiag(@"notify", @"list read: app is not in the background (state=%ld)", (long)state);
 		return;
 	}
 
@@ -226,10 +226,10 @@ static void fbpBeginBackgroundTask(void) {
 	gBackgroundTask = [UIApplication.sharedApplication
 	    beginBackgroundTaskWithName:@"FBPlusNotificationSync"
 	              expirationHandler:^{
-		FBPDiagLog(@"client sync: background time expired");
+		FBPDiag(@"notify", @"client sync: background time expired");
 		fbpEndBackgroundTask();
 	}];
-	FBPDiagLog(@"client sync: holding background task %lu (remaining %.1fs)",
+	FBPDiag(@"notify", @"client sync: holding background task %lu (remaining %.1fs)",
 	           (unsigned long)gBackgroundTask,
 	           UIApplication.sharedApplication.backgroundTimeRemaining);
 }
@@ -259,12 +259,12 @@ static void fbpBeginBackgroundTask(void) {
 static FBPClientSyncListener *gListener;
 
 static void fbpRunClientSync(id observer, NSString *pnid) {
-	FBPDiagLog(@"client sync: driven by us (pnid %@)", pnid ?: @"(none)");
+	FBPDiag(@"notify", @"client sync: driven by us (pnid %@)", pnid ?: @"(none)");
 	// Read only. Asking the list to reload here emptied it; see above.
 	fbpReadNotificationListOnPush();
 
 	if (!FBPEnabled(FBPKeyNotifClientSync)) {
-		FBPDiagLog(@"client sync: disabled in settings");
+		FBPDiag(@"notify", @"client sync: disabled in settings");
 		return;
 	}
 
@@ -272,7 +272,7 @@ static void fbpRunClientSync(id observer, NSString *pnid) {
 	Class managerClass = objc_getClass("FBPushNotifClientSyncManager");
 	Class triggerClass = objc_getClass("FBPushNotifClientSyncSimpleTrigger");
 	if (!networkerClass || !managerClass || !triggerClass) {
-		FBPDiagLog(@"client sync: missing class (networker=%d manager=%d trigger=%d)",
+		FBPDiag(@"notify", @"client sync: missing class (networker=%d manager=%d trigger=%d)",
 		           networkerClass != nil, managerClass != nil, triggerClass != nil);
 		return;
 	}
@@ -281,10 +281,10 @@ static void fbpRunClientSync(id observer, NSString *pnid) {
 	if (session) fbpRememberSession(session);
 	if (!session) session = gSession;
 	if (!session) {
-		FBPDiagLog(@"client sync: no session yet — nothing to run with");
+		FBPDiag(@"notify", @"client sync: no session yet — nothing to run with");
 		return;
 	}
-	FBPDiagLog(@"client sync: session %@", NSStringFromClass([session class]));
+	FBPDiag(@"notify", @"client sync: session %@", NSStringFromClass([session class]));
 
 	@try {
 		FBPClientSyncNetworker *networker = [[networkerClass alloc] initWithSession:session];
@@ -297,7 +297,7 @@ static void fbpRunClientSync(id observer, NSString *pnid) {
 		// sync asks for nothing in particular and returns succeeded-but-empty.
 		FBPClientSyncTrigger *trigger =
 			[[triggerClass alloc] initWithName:@"FBPlusBadgeUpdate" withDelay:0 andExtra:pnid];
-		FBPDiagLog(@"client sync: trigger extra %@", pnid ?: @"(none)");
+		FBPDiag(@"notify", @"client sync: trigger extra %@", pnid ?: @"(none)");
 		if (!trigger) return;
 
 		if (!gListener) gListener = [[FBPClientSyncListener alloc] init];
@@ -310,9 +310,9 @@ static void fbpRunClientSync(id observer, NSString *pnid) {
 		// own queue, so the flag must already be true when it gets there.
 		gOurSyncInFlight = YES;
 		fbpBeginBackgroundTask();
-		FBPDiagLog(@"client sync: running");
+		FBPDiag(@"notify", @"client sync: running");
 		[manager runWithTrigger:trigger];
-		FBPDiagLog(@"client sync: runWithTrigger returned");
+		FBPDiag(@"notify", @"client sync: runWithTrigger returned");
 	} @catch (NSException *exception) {
 		gOurSyncInFlight = NO;
 		FBPDiagFail(@"notify", @"client-sync: threw %@ — %@", exception.name, exception.reason);
@@ -394,7 +394,7 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 		pnid = [p isKindOfClass:NSDictionary.class] ? p[@"PushNotifID"] : nil;
 	}
 
-	FBPDiagLog(@"client sync: badge-update push delivered to the app delegate");
+	FBPDiag(@"notify", @"client sync: badge-update push delivered to the app delegate");
 	fbpRunClientSync(nil, [pnid isKindOfClass:NSString.class] ? pnid : nil);
 }
 
@@ -442,7 +442,7 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 
 - (void)evaluatePush:(id)push {
 	FBPTraceFire("notif.FBPushNotifClientSyncManager.evaluatePush");
-	FBPDiagLog(@"client sync: evaluating a fetched push");
+	FBPDiag(@"notify", @"client sync: evaluating a fetched push");
 	%orig;
 }
 
@@ -452,7 +452,7 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 
 - (id)dropWithReason:(id)reason {
 	FBPTraceFire("notif.FBPushNotifClientSyncLocalFilterResult.dropWithReason");
-	FBPDiagLog(@"client sync: dropped — %@", reason);
+	FBPDiag(@"notify", @"client sync: dropped — %@", reason);
 	return %orig;
 }
 
@@ -641,14 +641,14 @@ static NSString *fbpDescribeResult(id value) {
 	    !class_getInstanceMethod(
 	        delegate,
 	        @selector(application:didReceiveRemoteNotification:fetchCompletionHandler:))) {
-		FBPDiagLog(@"client sync: app delegate class or selector missing — hook not installed");
+		FBPDiag(@"notify", @"client sync: app delegate class or selector missing — hook not installed");
 		return;
 	}
 	if (!objc_getClass("FBPushNotifClientSyncManager")) {
-		FBPDiagLog(@"client sync: no client-sync manager in this build — hook not installed");
+		FBPDiag(@"notify", @"client sync: no client-sync manager in this build — hook not installed");
 		return;
 	}
-	FBPDiagLog(@"client sync: hook installed");
+	FBPDiag(@"notify", @"client sync: hook installed");
 	%init(FBPClientSync);
 
 #if FBP_DIAG
@@ -731,6 +731,6 @@ static NSString *fbpDescribeResult(id value) {
 	if (userSession && class_getInstanceMethod(userSession, @selector(init))) {
 		%init(FBPSessionCapture);
 	} else {
-		FBPDiagLog(@"client sync: no FBUserSession class — session capture off");
+		FBPDiag(@"notify", @"client sync: no FBUserSession class — session capture off");
 	}
 }

@@ -1,21 +1,28 @@
-// FBP_DIAG-only: report what iOS thinks this app is allowed to show. "Alerts
-// off" and "extension broken" look identical from outside, so this prints the
-// answer rather than asking someone to read a Settings screen.
+// What iOS thinks this app is allowed to show, and what each push actually
+// carried. "Alerts off" and "extension broken" look identical from outside, so
+// this prints the answer rather than asking someone to read a Settings screen.
+//
+// Shipped in every build. The notification path's failures are all of the form
+// "nothing happened", which an absent log cannot tell apart from "the hook
+// never ran", and a release-build report with none of these lines in it cannot
+// be acted on. The lines carry structure — the push's shape, its keys, the
+// application state, the decision — and never its words: the payload itself and
+// a notification's own text stay behind FBP_DIAG, because an exported log is
+// attached to public bug reports and that payload names the account.
 //
 // Main tweak only: an appex has its own settings, and this links
 // UserNotifications, which FBPNotifyBridge.dylib deliberately does not.
 //
 // NO LOGOS DIRECTIVES HERE: Logos emits its registration code at the end of
-// the file, outside any #if, so a %hook or %ctor wrapped in #if FBP_DIAG is
-// still referenced in a non-diagnostic build and fails to compile. A plain
-// constructor keeps the whole file inert.
-
-#if FBP_DIAG
+// the file, outside any #if, so a %hook or %ctor wrapped in a conditional is
+// still referenced in a build that excludes it and fails to compile. A plain
+// constructor keeps the file's own gating simple.
 
 #import <UIKit/UIKit.h>
 #import <UserNotifications/UserNotifications.h>
 #import <objc/runtime.h>
 
+#import "../Core/FBPTrace.h"
 #import "Header.h"
 
 static NSString *describeAuthorization(UNAuthorizationStatus status) {
@@ -41,7 +48,7 @@ static NSString *describeSetting(UNNotificationSetting setting) {
 static void dumpNotificationSettings(NSString *when) {
 	[[UNUserNotificationCenter currentNotificationCenter]
 	    getNotificationSettingsWithCompletionHandler:^(UNNotificationSettings *s) {
-		FBPDiagLog(@"notification settings (%@): authorization=%@ alert=%@ lockScreen=%@ "
+		FBPDiag(@"push", @"notification settings (%@): authorization=%@ alert=%@ lockScreen=%@ "
 		           @"notificationCenter=%@ badge=%@ sound=%@ alertStyle=%ld "
 		           @"timeSensitive=%@ announcement=%@ criticalAlert=%@",
 		           when,
@@ -68,17 +75,23 @@ static void (*origAddNotificationRequest)(id, SEL, UNNotificationRequest *, void
 
 static void fbpAddNotificationRequest(id self, SEL _cmd, UNNotificationRequest *request,
                                       void (^completion)(NSError *)) {
-	FBPDiagLog(@"addNotificationRequest id=%@ title=%@ subtitle=%@ body=%@ badge=%@ trigger=%@",
-	           request.identifier ?: @"(nil)",
-	           request.content.title ?: @"(empty)",
-	           request.content.subtitle ?: @"(empty)",
-	           request.content.body ?: @"(empty)",
-	           request.content.badge ?: @"(nil)",
-	           request.trigger ?: @"(immediate)");
+#if FBP_DIAG
+	FBPDiag(@"push", @"addNotificationRequest id=%@ title=%@ subtitle=%@ body=%@ badge=%@ trigger=%@",
+	        request.identifier ?: @"(nil)", request.content.title ?: @"(empty)",
+	        request.content.subtitle ?: @"(empty)", request.content.body ?: @"(empty)",
+	        request.content.badge ?: @"(nil)", request.trigger ?: @"(immediate)");
+#else
+	// Lengths rather than words: enough to tell a posted banner from a stub,
+	// and enough to pair one of ours with whatever Facebook posted beside it.
+	FBPDiag(@"push", @"addNotificationRequest id=%@ title=%lu body=%lu badge=%@ trigger=%@",
+	        request.identifier ?: @"(nil)", (unsigned long)request.content.title.length,
+	        (unsigned long)request.content.body.length, request.content.badge ?: @"(nil)",
+	        request.trigger ? NSStringFromClass([request.trigger class]) : @"(immediate)");
+#endif
 
 	NSString *identifier = [request.identifier copy];
 	origAddNotificationRequest(self, _cmd, request, ^(NSError *error) {
-		FBPDiagLog(@"addNotificationRequest %@ -> %@", identifier ?: @"(nil)",
+		FBPDiag(@"push", @"addNotificationRequest %@ -> %@", identifier ?: @"(nil)",
 		           error ? error.localizedDescription : @"accepted");
 		if (completion) completion(error);
 	});
@@ -114,7 +127,7 @@ static NSString *describeAlert(id alert) {
 static void logPushShape(NSDictionary *userInfo) {
     NSDictionary *aps = [userInfo[@"aps"] isKindOfClass:NSDictionary.class] ? userInfo[@"aps"] : nil;
     if (!aps) {
-        FBPDiagLog(@"PUSH SHAPE: no aps dictionary — not an APNs payload");
+        FBPDiag(@"push", @"PUSH SHAPE: no aps dictionary — not an APNs payload");
         return;
     }
 
@@ -138,7 +151,7 @@ static void logPushShape(NSDictionary *userInfo) {
         verdict = @"NO BANNER and no background wake";
     }
 
-    FBPDiagLog(@"PUSH SHAPE: alert=%@ mutable-content=%d content-available=%d "
+    FBPDiag(@"push", @"PUSH SHAPE: alert=%@ mutable-content=%d content-available=%d "
                @"badge=%@ sound=%@ category=%@ → %@",
                alertDesc, mutableContent, contentAvailable,
                aps[@"badge"] ?: @"(none)",
@@ -150,14 +163,14 @@ static void logPushShape(NSDictionary *userInfo) {
     // alone say which expansion path the server meant this push to take.
     NSArray *keys = [[userInfo.allKeys valueForKey:@"description"]
         sortedArrayUsingSelector:@selector(compare:)];
-    FBPDiagLog(@"PUSH KEYS: %@", [keys componentsJoinedByString:@","] ?: @"(none)");
+    FBPDiag(@"push", @"PUSH KEYS: %@", [keys componentsJoinedByString:@","] ?: @"(none)");
 }
 
 // os_log drops a long message and an NSDictionary description spans lines a
 // line-based filter loses, so: one line, JSON where possible, in chunks.
 static void logPayload(NSDictionary *userInfo) {
 	if (!userInfo) {
-		FBPDiagLog(@"didReceiveRemoteNotification payload: (nil)");
+		FBPDiag(@"push", @"didReceiveRemoteNotification payload: (nil)");
 		return;
 	}
 
@@ -173,13 +186,20 @@ static void logPayload(NSDictionary *userInfo) {
 		            NSCharacterSet.newlineCharacterSet] componentsJoinedByString:@" "];
 	}
 
+#if FBP_DIAG
 	const NSUInteger chunk = 700;
 	NSUInteger total = (text.length + chunk - 1) / chunk;
 	for (NSUInteger i = 0; i < total; i++) {
 		NSRange range = NSMakeRange(i * chunk, MIN(chunk, text.length - i * chunk));
-		FBPDiagLog(@"payload [%lu/%lu] %@", (unsigned long)(i + 1), (unsigned long)total,
-		           [text substringWithRange:range]);
+		FBPDiag(@"push", @"payload [%lu/%lu] %@", (unsigned long)(i + 1), (unsigned long)total,
+		        [text substringWithRange:range]);
 	}
+#else
+	// The payload carries the account id, the thread and the push id, so a
+	// shipped build says how big it was and PUSH KEYS says what was in it.
+	FBPDiag(@"push", @"payload: %lu key(s), %lu bytes", (unsigned long)userInfo.count,
+	        (unsigned long)text.length);
+#endif
 }
 
 // The payload of a push that arrives with no alert: if it carries the text
@@ -197,7 +217,7 @@ static void hookRemoteNotificationDelivery(void) {
 	SEL selector = @selector(application:didReceiveRemoteNotification:fetchCompletionHandler:);
 	Method method = class_getInstanceMethod([delegate class], selector);
 	if (!method) {
-		FBPDiagLog(@"%@ does not implement %@", NSStringFromClass([delegate class]),
+		FBPDiag(@"push", @"%@ does not implement %@", NSStringFromClass([delegate class]),
 		           NSStringFromSelector(selector));
 		return;
 	}
@@ -212,7 +232,7 @@ static void hookRemoteNotificationDelivery(void) {
 		NSString *stateName = state == UIApplicationStateActive     ? @"active"
 		                    : state == UIApplicationStateInactive   ? @"inactive"
 		                                                            : @"BACKGROUND";
-		FBPDiagLog(@"didReceiveRemoteNotification — app state %@", stateName);
+		FBPDiag(@"push", @"didReceiveRemoteNotification — app state %@", stateName);
 
 		logPushShape(userInfo);
 		logPayload(userInfo);
@@ -223,7 +243,7 @@ static void hookRemoteNotificationDelivery(void) {
 		id tracedHandler = handler;
 		if (handler) {
 			tracedHandler = [^(NSUInteger result) {
-				FBPDiagLog(@"fetchCompletionHandler called after %.2fs with result %lu",
+				FBPDiag(@"push", @"fetchCompletionHandler called after %.2fs with result %lu",
 				           -start.timeIntervalSinceNow, (unsigned long)result);
 				((void (^)(NSUInteger))handler)(result);
 			} copy];
@@ -236,7 +256,7 @@ static void hookRemoteNotificationDelivery(void) {
 	});
 
 	original = method_setImplementation(method, replacement);
-	FBPDiagLog(@"tracing remote notifications on %@", NSStringFromClass([delegate class]));
+	FBPDiag(@"push", @"tracing remote notifications on %@", NSStringFromClass([delegate class]));
 }
 
 // -[UIApplication setDelegate:] is where the delegate first becomes
@@ -259,7 +279,7 @@ static void installDeliveryHooks(void) {
 	if (add) {
 		origAddNotificationRequest = (void (*)(id, SEL, UNNotificationRequest *, void (^)(NSError *)))
 			method_setImplementation(add, (IMP)fbpAddNotificationRequest);
-		FBPDiagLog(@"tracing addNotificationRequest:");
+		FBPDiag(@"push", @"tracing addNotificationRequest:");
 	}
 
 	Method setDelegate = class_getInstanceMethod([UIApplication class], @selector(setDelegate:));
@@ -286,5 +306,3 @@ __attribute__((constructor)) static void FBPNotifDiagInit() {
 		dumpNotificationSettings(@"30s after launch");
 	});
 }
-
-#endif

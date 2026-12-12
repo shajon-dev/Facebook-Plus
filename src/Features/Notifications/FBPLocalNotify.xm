@@ -233,6 +233,27 @@ static NSString *fbpNotifyIdentifier(id object, NSString *title, NSString *body,
 
 #pragma mark - Posting
 
+// What else is on screen beside the banner we just posted. Facebook delivers
+// its own placeholder for the same event straight from APNs, and taking it
+// down needs something to recognise it by, which nothing here knows yet.
+// Structure only, so this ships in every build with the rest of the trace.
+static void fbpNotifyReportCompany(NSString *ours) {
+	[UNUserNotificationCenter.currentNotificationCenter
+	    getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *delivered) {
+		for (UNNotification *shown in delivered) {
+			NSString *identifier = shown.request.identifier ?: @"(nil)";
+			if ([identifier hasPrefix:@"fbplus."]) continue;
+			UNNotificationContent *content = shown.request.content;
+			NSArray *keys = [content.userInfo.allKeys
+			    sortedArrayUsingSelector:@selector(compare:)];
+			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu thread=%@ keys=%@",
+			        ours, identifier, (unsigned long)content.title.length,
+			        (unsigned long)content.body.length, content.threadIdentifier ?: @"(none)",
+			        [keys componentsJoinedByString:@","] ?: @"(none)");
+		}
+	}];
+}
+
 // Main queue: -applicationState is a main-thread read, and the hooks that lead
 // here run on Facebook's own queues.
 static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body, NSString *source) {
@@ -280,6 +301,7 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 				            error.localizedDescription ?: error);
 			} else {
 				FBPDiag(@"notify", @"%@: delivered id=%@", source, identifier);
+				fbpNotifyReportCompany(identifier);
 			}
 		}];
 	});
