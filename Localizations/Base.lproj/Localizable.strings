@@ -164,13 +164,11 @@
 "notifydiag.checking" = "Checking…";
 "notifydiag.extension.detail" = "Facebook sends most notifications with no text in them and has a small extension inside the app rewrite each one into the sentence you read. A build repackaged without that extension, or carrying a copy that is still encrypted, has nothing to do the rewriting, and every notification keeps the placeholder the server sent.";
 "notifydiag.ent.communication" = "Communication Notifications";
-"notifydiag.ent.filtering" = "Service Extension Filtering";
 "notifydiag.ent.granted" = "Granted";
 "notifydiag.ent.missing" = "Missing";
 "notifydiag.ent.notResigned" = "Not on a re-signed build";
 "notifydiag.ent.push" = "Push Notifications";
 "notifydiag.ent.timeSensitive" = "Time Sensitive Notifications";
-"notifydiag.ent.unknown" = "Cannot be read";
 "notifydiag.entitlements" = "Notification Entitlements";
 "notifydiag.entitlements.count" = "%lu of %lu granted";
 "notifydiag.entitlements.detail" = "Facebook's notification path asks for four permissions, and the certificate a build is signed with decides how many it gets. The first three are read from this app's own signature. The fourth is read from the extension's, and it is the one no re-signed build can hold: Apple grants it per bundle identifier, so a third-party certificate never carries it. That one governs whether the extension may suppress a notification, not whether it may rewrite one, so its absence does not by itself leave notifications generic.";

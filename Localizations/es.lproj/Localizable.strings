@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Entitlements propios de Facebook";
 "notifydiag.checking" = "Comprobando…";
 "notifydiag.ent.communication" = "Notificaciones de comunicación";
-"notifydiag.ent.filtering" = "Filtrado de la extensión";
 "notifydiag.ent.granted" = "Concedido";
 "notifydiag.ent.missing" = "Ausente";
 "notifydiag.ent.notResigned" = "No en una compilación refirmada";
 "notifydiag.ent.push" = "Notificaciones push";
 "notifydiag.ent.timeSensitive" = "Notificaciones urgentes";
-"notifydiag.ent.unknown" = "No se puede leer";
 "notifydiag.entitlements" = "Entitlements de notificación";
 "notifydiag.entitlements.count" = "%lu de %lu concedidos";
 "notifydiag.entitlements.detail" = "La ruta de notificaciones de Facebook pide cuatro permisos, y el certificado con el que se firma una compilación decide cuántos consigue. Los tres primeros se leen de la firma de esta app. El cuarto se lee de la de la extensión, y es el único que ninguna compilación refirmada puede tener: Apple lo concede por identificador de paquete, así que un certificado de terceros nunca lo lleva. Ese regula si la extensión puede suprimir una notificación, no si puede reescribirla, de modo que su ausencia por sí sola no deja las notificaciones genéricas.";

@@ -109,36 +109,7 @@
 
 @end
 
-#pragma mark - Suppression without the filtering entitlement
-
-// SecTask is public but is not in iOS's Security umbrella header.
-typedef struct __SecTask *SecTaskRef;
-extern "C" {
-SecTaskRef SecTaskCreateFromSelf(CFAllocatorRef allocator);
-CFTypeRef SecTaskCopyValueForEntitlement(SecTaskRef task, CFStringRef entitlement,
-                                         CFErrorRef *error);
-}
-
-/// Whether this extension may tell iOS to drop a notification. Apple grants
-/// this one per bundle identifier, so an App Store copy has it and no
-/// re-signed build ever does. Where it is held, iOS honours an emptied
-/// content on its own and nothing below should interfere.
-static BOOL fbpHoldsFilteringEntitlement(void) {
-	static BOOL held = NO;
-	static dispatch_once_t once;
-	dispatch_once(&once, ^{
-		SecTaskRef task = SecTaskCreateFromSelf(NULL);
-		if (!task) return;
-		CFTypeRef value = SecTaskCopyValueForEntitlement(
-			task, CFSTR("com.apple.developer.usernotifications.filtering"), NULL);
-		CFRelease(task);
-		if (!value) return;
-		held = (CFGetTypeID(value) == CFBooleanGetTypeID()) &&
-		       CFBooleanGetValue((CFBooleanRef)value);
-		CFRelease(value);
-	});
-	return held;
-}
+#pragma mark - Suppression, which this build has to do for itself
 
 // Set when Facebook posts a notification of its own while handling a push.
 // Emptied content then means "I have replaced this one", and the push's own
@@ -173,12 +144,6 @@ static BOOL gFBPPostedOwnNotification = NO;
 // After the exchange this selector is Facebook's own implementation.
 - (void)fbp_bridgeDidReceiveNotificationRequest:(UNNotificationRequest *)request
                              withContentHandler:(void (^)(UNNotificationContent *))handler {
-	// Where iOS will honour the suppression itself, stand aside entirely.
-	if (fbpHoldsFilteringEntitlement()) {
-		[self fbp_bridgeDidReceiveNotificationRequest:request withContentHandler:handler];
-		return;
-	}
-
 	gFBPPostedOwnNotification = NO;
 	UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
 	NSString *identifier = request.identifier;

@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebooks eigene Entitlements";
 "notifydiag.checking" = "Wird geprüft…";
 "notifydiag.ent.communication" = "Kommunikationsmitteilungen";
-"notifydiag.ent.filtering" = "Filtern durch die Erweiterung";
 "notifydiag.ent.granted" = "Erteilt";
 "notifydiag.ent.missing" = "Fehlt";
 "notifydiag.ent.notResigned" = "Nicht auf einem neu signierten Build";
 "notifydiag.ent.push" = "Push-Mitteilungen";
 "notifydiag.ent.timeSensitive" = "Zeitkritische Mitteilungen";
-"notifydiag.ent.unknown" = "Nicht lesbar";
 "notifydiag.entitlements" = "Mitteilungs-Entitlements";
 "notifydiag.entitlements.count" = "%lu von %lu erteilt";
 "notifydiag.entitlements.detail" = "Facebooks Mitteilungsweg verlangt vier Berechtigungen, und das Zertifikat, mit dem ein Build signiert ist, entscheidet, wie viele davon er bekommt. Die ersten drei werden aus der Signatur dieser App gelesen. Die vierte stammt aus der Signatur der Erweiterung, und sie ist die eine, die kein neu signierter Build halten kann: Apple vergibt sie pro Bundle-Kennung, ein fremdes Zertifikat trägt sie also nie. Sie regelt, ob die Erweiterung eine Mitteilung unterdrücken darf, nicht ob sie eine umschreiben darf — ihr Fehlen allein lässt Mitteilungen also nicht allgemein bleiben.";

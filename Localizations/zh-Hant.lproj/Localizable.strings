@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook 自己的 entitlement";
 "notifydiag.checking" = "正在檢查…";
 "notifydiag.ent.communication" = "通訊類通知";
-"notifydiag.ent.filtering" = "服務擴充功能過濾";
 "notifydiag.ent.granted" = "已授予";
 "notifydiag.ent.missing" = "缺少";
 "notifydiag.ent.notResigned" = "並非重新簽署的版本";
 "notifydiag.ent.push" = "推播通知";
 "notifydiag.ent.timeSensitive" = "時效性通知";
-"notifydiag.ent.unknown" = "無法讀取";
 "notifydiag.entitlements" = "通知 entitlement";
 "notifydiag.entitlements.count" = "%lu 項中已授予 %lu 項";
 "notifydiag.entitlements.detail" = "Facebook 的通知路徑要四項權限，而替版本簽署的憑證決定它能拿到幾項。前三項從本應用程式自己的簽署讀取。第四項從擴充功能的簽署讀取，也是任何重新簽署的版本都拿不到的一項：Apple 按 Bundle 識別碼發放，第三方憑證絕不會帶著它。那一項決定擴充功能能否壓下一則通知，而不是能否改寫它——所以單是缺了它，並不會讓通知停留在籠統內容上。";

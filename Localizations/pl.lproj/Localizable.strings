@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Własne entitlement Facebooka";
 "notifydiag.checking" = "Sprawdzanie…";
 "notifydiag.ent.communication" = "Powiadomienia o komunikacji";
-"notifydiag.ent.filtering" = "Filtrowanie przez rozszerzenie";
 "notifydiag.ent.granted" = "Przyznane";
 "notifydiag.ent.missing" = "Brak";
 "notifydiag.ent.notResigned" = "Nie na kompilacji podpisanej na nowo";
 "notifydiag.ent.push" = "Powiadomienia push";
 "notifydiag.ent.timeSensitive" = "Powiadomienia pilne";
-"notifydiag.ent.unknown" = "Nie da się odczytać";
 "notifydiag.entitlements" = "Entitlement powiadomień";
 "notifydiag.entitlements.count" = "Przyznano %lu z %lu";
 "notifydiag.entitlements.detail" = "Ścieżka powiadomień Facebooka prosi o cztery uprawnienia, a certyfikat, którym podpisano kompilację, decyduje, ile ich dostanie. Pierwsze trzy czyta się z podpisu samej aplikacji. Czwarte czyta się z podpisu rozszerzenia i jest to jedyne, którego nie może mieć żadna kompilacja podpisana na nowo: Apple przyznaje je per identyfikator pakietu, więc certyfikat innej firmy nigdy go nie niesie. Decyduje ono o tym, czy rozszerzenie może stłumić powiadomienie, a nie czy może je przepisać — samo jego brakowanie nie zostawia więc powiadomień ogólnikowymi.";

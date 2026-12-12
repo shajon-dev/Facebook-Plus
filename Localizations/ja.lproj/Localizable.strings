@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook 自身の entitlement";
 "notifydiag.checking" = "確認中…";
 "notifydiag.ent.communication" = "コミュニケーション通知";
-"notifydiag.ent.filtering" = "サービス拡張によるフィルタリング";
 "notifydiag.ent.granted" = "付与済み";
 "notifydiag.ent.missing" = "なし";
 "notifydiag.ent.notResigned" = "再署名ビルドではありません";
 "notifydiag.ent.push" = "プッシュ通知";
 "notifydiag.ent.timeSensitive" = "時間指定通知";
-"notifydiag.ent.unknown" = "読み取れません";
 "notifydiag.entitlements" = "通知の entitlement";
 "notifydiag.entitlements.count" = "%lu 件中 %lu 件が付与";
 "notifydiag.entitlements.detail" = "Facebook の通知経路は 4 つの権限を求め、ビルドの署名に使った証明書がいくつ得られるかを決めます。最初の 3 つはこのアプリ自身の署名から読み取ります。4 つ目は拡張機能の署名から読み取り、これだけは再署名されたビルドが決して持てません。Apple はバンドル識別子ごとに付与するため、第三者の証明書がこれを帯びることはないからです。この権限が決めるのは拡張機能が通知を抑制できるかどうかであって、書き換えられるかどうかではありません。したがってこれが無いこと自体が通知を内容なしのままにするわけではありません。";

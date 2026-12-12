@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Entitlement propri di Facebook";
 "notifydiag.checking" = "Controllo in corso…";
 "notifydiag.ent.communication" = "Notifiche di comunicazione";
-"notifydiag.ent.filtering" = "Filtraggio dell'estensione";
 "notifydiag.ent.granted" = "Concesso";
 "notifydiag.ent.missing" = "Assente";
 "notifydiag.ent.notResigned" = "Non su una build rifirmata";
 "notifydiag.ent.push" = "Notifiche push";
 "notifydiag.ent.timeSensitive" = "Notifiche urgenti";
-"notifydiag.ent.unknown" = "Non leggibile";
 "notifydiag.entitlements" = "Entitlement delle notifiche";
 "notifydiag.entitlements.count" = "%lu di %lu concessi";
 "notifydiag.entitlements.detail" = "Il percorso delle notifiche di Facebook chiede quattro permessi, e il certificato con cui una build è firmata decide quanti ne ottiene. I primi tre si leggono dalla firma di questa app. Il quarto si legge da quella dell'estensione, ed è l'unico che nessuna build rifirmata può avere: Apple lo concede per identificativo del bundle, quindi un certificato di terzi non lo porta mai. Quello stabilisce se l'estensione può sopprimere una notifica, non se può riscriverla: la sua assenza da sola non lascia quindi le notifiche generiche.";

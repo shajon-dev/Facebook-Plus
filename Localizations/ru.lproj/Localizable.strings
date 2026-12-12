@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Собственные entitlement Facebook";
 "notifydiag.checking" = "Проверяем…";
 "notifydiag.ent.communication" = "Уведомления об общении";
-"notifydiag.ent.filtering" = "Фильтрация расширением";
 "notifydiag.ent.granted" = "Выдано";
 "notifydiag.ent.missing" = "Отсутствует";
 "notifydiag.ent.notResigned" = "Не на пересобранной сборке";
 "notifydiag.ent.push" = "Push-уведомления";
 "notifydiag.ent.timeSensitive" = "Срочные уведомления";
-"notifydiag.ent.unknown" = "Не удалось прочитать";
 "notifydiag.entitlements" = "Entitlement уведомлений";
 "notifydiag.entitlements.count" = "Выдано %lu из %lu";
 "notifydiag.entitlements.detail" = "Путь уведомлений Facebook требует четырёх разрешений, и сертификат, которым подписана сборка, решает, сколько из них она получит. Первые три читаются из подписи самого приложения. Четвёртое читается из подписи расширения, и это единственное, которого не может быть ни у одной заново подписанной сборки: Apple выдаёт его на идентификатор пакета, поэтому сторонний сертификат его никогда не несёт. Оно определяет, может ли расширение подавить уведомление, а не может ли переписать его, — так что само по себе его отсутствие не оставляет уведомления без текста.";

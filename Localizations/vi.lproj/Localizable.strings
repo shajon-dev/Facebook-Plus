@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Entitlement của chính Facebook";
 "notifydiag.checking" = "Đang kiểm tra…";
 "notifydiag.ent.communication" = "Thông báo liên lạc";
-"notifydiag.ent.filtering" = "Lọc bởi tiện ích dịch vụ";
 "notifydiag.ent.granted" = "Đã cấp";
 "notifydiag.ent.missing" = "Không có";
 "notifydiag.ent.notResigned" = "Không phải bản dựng đã ký lại";
 "notifydiag.ent.push" = "Thông báo đẩy";
 "notifydiag.ent.timeSensitive" = "Thông báo khẩn";
-"notifydiag.ent.unknown" = "Không đọc được";
 "notifydiag.entitlements" = "Entitlement thông báo";
 "notifydiag.entitlements.count" = "Đã cấp %lu trên %lu";
 "notifydiag.entitlements.detail" = "Đường đi thông báo của Facebook đòi bốn quyền, và chứng chỉ dùng để ký bản dựng quyết định nó nhận được bao nhiêu. Ba quyền đầu đọc từ chữ ký của chính ứng dụng này. Quyền thứ tư đọc từ chữ ký của tiện ích, và đó là quyền duy nhất không một bản dựng ký lại nào giữ được: Apple cấp theo từng mã định danh gói, nên chứng chỉ của bên thứ ba không bao giờ mang nó. Quyền đó quyết định tiện ích có được chặn một thông báo hay không, chứ không phải có được viết lại nó hay không — nên việc thiếu nó tự nó không làm thông báo trống nội dung.";

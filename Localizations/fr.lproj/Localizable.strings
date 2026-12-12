@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Entitlements propres à Facebook";
 "notifydiag.checking" = "Vérification…";
 "notifydiag.ent.communication" = "Notifications de communication";
-"notifydiag.ent.filtering" = "Filtrage par l'extension";
 "notifydiag.ent.granted" = "Accordé";
 "notifydiag.ent.missing" = "Absent";
 "notifydiag.ent.notResigned" = "Pas sur une version resignée";
 "notifydiag.ent.push" = "Notifications push";
 "notifydiag.ent.timeSensitive" = "Notifications urgentes";
-"notifydiag.ent.unknown" = "Illisible";
 "notifydiag.entitlements" = "Entitlements de notification";
 "notifydiag.entitlements.count" = "%lu sur %lu accordés";
 "notifydiag.entitlements.detail" = "Le chemin des notifications de Facebook demande quatre autorisations, et le certificat avec lequel une version est signée décide combien elle en obtient. Les trois premières sont lues dans la signature de cette app. La quatrième est lue dans celle de l'extension, et c'est la seule qu'aucune version resignée ne peut détenir : Apple l'accorde par identifiant d'app, un certificat tiers ne la porte donc jamais. Celle-là décide si l'extension peut supprimer une notification, pas si elle peut la réécrire : son absence ne laisse donc pas, à elle seule, les notifications génériques.";

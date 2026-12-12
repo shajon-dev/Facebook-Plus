@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Entitlements do próprio Facebook";
 "notifydiag.checking" = "Verificando…";
 "notifydiag.ent.communication" = "Notificações de comunicação";
-"notifydiag.ent.filtering" = "Filtragem pela extensão";
 "notifydiag.ent.granted" = "Concedido";
 "notifydiag.ent.missing" = "Ausente";
 "notifydiag.ent.notResigned" = "Não em uma versão reassinada";
 "notifydiag.ent.push" = "Notificações push";
 "notifydiag.ent.timeSensitive" = "Notificações urgentes";
-"notifydiag.ent.unknown" = "Não foi possível ler";
 "notifydiag.entitlements" = "Entitlements de notificação";
 "notifydiag.entitlements.count" = "%lu de %lu concedidos";
 "notifydiag.entitlements.detail" = "O caminho de notificações do Facebook pede quatro permissões, e o certificado com que uma versão é assinada decide quantas ela recebe. As três primeiras são lidas na assinatura deste app. A quarta é lida na da extensão, e é a única que nenhuma versão reassinada pode ter: a Apple a concede por identificador de pacote, então um certificado de terceiros nunca a carrega. Ela decide se a extensão pode suprimir uma notificação, não se pode reescrevê-la — portanto sua ausência, por si só, não deixa as notificações genéricas.";

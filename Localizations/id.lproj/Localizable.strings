@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Entitlement milik Facebook sendiri";
 "notifydiag.checking" = "Memeriksa…";
 "notifydiag.ent.communication" = "Notifikasi Komunikasi";
-"notifydiag.ent.filtering" = "Penyaringan Ekstensi Layanan";
 "notifydiag.ent.granted" = "Diberikan";
 "notifydiag.ent.missing" = "Tidak ada";
 "notifydiag.ent.notResigned" = "Bukan pada build yang ditandatangani ulang";
 "notifydiag.ent.push" = "Notifikasi Push";
 "notifydiag.ent.timeSensitive" = "Notifikasi Peka Waktu";
-"notifydiag.ent.unknown" = "Tidak terbaca";
 "notifydiag.entitlements" = "Entitlement Notifikasi";
 "notifydiag.entitlements.count" = "%lu dari %lu diberikan";
 "notifydiag.entitlements.detail" = "Jalur notifikasi Facebook meminta empat izin, dan sertifikat penanda tangan build menentukan berapa yang didapat. Tiga yang pertama dibaca dari tanda tangan aplikasi ini sendiri. Yang keempat dibaca dari tanda tangan ekstensi, dan itulah satu-satunya yang tidak bisa dimiliki build yang ditandatangani ulang: Apple memberikannya per pengenal bundel, jadi sertifikat pihak ketiga tidak pernah membawanya. Yang itu menentukan apakah ekstensi boleh menekan sebuah notifikasi, bukan apakah boleh menulis ulangnya — jadi ketiadaannya sendiri tidak membuat notifikasi tetap tanpa isi.";

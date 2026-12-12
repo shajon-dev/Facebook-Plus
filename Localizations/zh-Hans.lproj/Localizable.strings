@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook 自己的 entitlement";
 "notifydiag.checking" = "正在检查…";
 "notifydiag.ent.communication" = "通信类通知";
-"notifydiag.ent.filtering" = "服务扩展过滤";
 "notifydiag.ent.granted" = "已授予";
 "notifydiag.ent.missing" = "缺少";
 "notifydiag.ent.notResigned" = "并非重新签名的版本";
 "notifydiag.ent.push" = "推送通知";
 "notifydiag.ent.timeSensitive" = "时效性通知";
-"notifydiag.ent.unknown" = "无法读取";
 "notifydiag.entitlements" = "通知 entitlement";
 "notifydiag.entitlements.count" = "%lu 项中已授予 %lu 项";
 "notifydiag.entitlements.detail" = "Facebook 的通知路径要四项权限，而给版本签名的证书决定它能拿到几项。前三项从本应用自己的签名读取。第四项从扩展的签名读取，也是任何重新签名的版本都拿不到的一项：Apple 按 Bundle 标识符发放，第三方证书绝不会带着它。那一项决定扩展能否压下一条通知，而不是能否改写它——所以单是缺了它，并不会让通知停留在笼统内容上。";

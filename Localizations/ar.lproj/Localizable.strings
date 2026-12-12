@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "entitlement الخاصة بـ Facebook";
 "notifydiag.checking" = "جارٍ التحقق…";
 "notifydiag.ent.communication" = "إشعارات التواصل";
-"notifydiag.ent.filtering" = "تصفية امتداد الخدمة";
 "notifydiag.ent.granted" = "ممنوح";
 "notifydiag.ent.missing" = "غير موجود";
 "notifydiag.ent.notResigned" = "ليست نسخة أُعيد توقيعها";
 "notifydiag.ent.push" = "الإشعارات الفورية";
 "notifydiag.ent.timeSensitive" = "الإشعارات الحسّاسة للوقت";
-"notifydiag.ent.unknown" = "تعذّرت قراءته";
 "notifydiag.entitlements" = "entitlement الإشعارات";
 "notifydiag.entitlements.count" = "مُنح %lu من %lu";
 "notifydiag.entitlements.detail" = "يطلب مسار الإشعارات في Facebook أربعة أذونات، والشهادة التي وُقّعت بها النسخة هي التي تقرر كم منها ستنال. تُقرأ الثلاثة الأولى من توقيع هذا التطبيق نفسه. ويُقرأ الرابع من توقيع الامتداد، وهو الوحيد الذي لا تستطيع أي نسخة أُعيد توقيعها امتلاكه: فآبل تمنحه لكل معرّف حزمة على حدة، ومن ثَم لا تحمله شهادة طرف ثالث أبداً. ذلك الإذن يقرر ما إذا كان للامتداد أن يكبت إشعاراً، لا ما إذا كان له أن يعيد كتابته — فغيابه وحده لا يترك الإشعارات بلا تفاصيل.";

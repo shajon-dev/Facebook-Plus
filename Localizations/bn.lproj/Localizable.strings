@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook-এর নিজস্ব entitlement";
 "notifydiag.checking" = "দেখা হচ্ছে…";
 "notifydiag.ent.communication" = "কমিউনিকেশন নোটিফিকেশন";
-"notifydiag.ent.filtering" = "সার্ভিস এক্সটেনশন ফিল্টারিং";
 "notifydiag.ent.granted" = "অনুমোদিত";
 "notifydiag.ent.missing" = "নেই";
 "notifydiag.ent.notResigned" = "re-signed বিল্ডে নয়";
 "notifydiag.ent.push" = "পুশ নোটিফিকেশন";
 "notifydiag.ent.timeSensitive" = "টাইম সেনসিটিভ নোটিফিকেশন";
-"notifydiag.ent.unknown" = "পড়া যাচ্ছে না";
 "notifydiag.entitlements" = "নোটিফিকেশন entitlement";
 "notifydiag.entitlements.count" = "%lu-এর মধ্যে %lu অনুমোদিত";
 "notifydiag.entitlements.detail" = "Facebook-এর নোটিফিকেশন পথ চারটি অনুমতি চায়, আর বিল্ড যে সার্টিফিকেট দিয়ে সই করা তা ঠিক করে কয়টি মেলে। প্রথম তিনটি পড়া হয় এই অ্যাপের নিজের স্বাক্ষর থেকে। চতুর্থটি পড়া হয় এক্সটেনশনের স্বাক্ষর থেকে, আর সেটিই কোনো re-signed বিল্ড ধরে রাখতে পারে না: Apple এটি বান্ডল আইডেন্টিফায়ার ধরে দেয়, তাই তৃতীয় পক্ষের সার্টিফিকেটে কখনো থাকে না। ওটি ঠিক করে এক্সটেনশন কোনো নোটিফিকেশন চেপে দিতে পারবে কি না, লেখা বদলাতে পারবে কি না তা নয় — তাই ওটির অনুপস্থিতি নিজে থেকে নোটিফিকেশনকে সাধারণ করে রাখে না।";

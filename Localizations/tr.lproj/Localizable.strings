@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook'un kendi entitlement'ları";
 "notifydiag.checking" = "Bakılıyor…";
 "notifydiag.ent.communication" = "İletişim Bildirimleri";
-"notifydiag.ent.filtering" = "Servis Uzantısı Filtrelemesi";
 "notifydiag.ent.granted" = "Verildi";
 "notifydiag.ent.missing" = "Yok";
 "notifydiag.ent.notResigned" = "Yeniden imzalanmış yapıda değil";
 "notifydiag.ent.push" = "Anlık Bildirimler";
 "notifydiag.ent.timeSensitive" = "Zamana Duyarlı Bildirimler";
-"notifydiag.ent.unknown" = "Okunamıyor";
 "notifydiag.entitlements" = "Bildirim Entitlement'ları";
 "notifydiag.entitlements.count" = "%lu izinden %lu tanesi verildi";
 "notifydiag.entitlements.detail" = "Facebook'un bildirim yolu dört izin ister ve yapının imzalandığı sertifika bunlardan kaçını alacağını belirler. İlk üçü bu uygulamanın kendi imzasından okunur. Dördüncüsü uzantının imzasından okunur ve yeniden imzalanmış hiçbir yapının taşıyamadığı tek izin odur: Apple onu paket tanımlayıcısı başına verir, dolayısıyla üçüncü taraf bir sertifika onu asla taşımaz. O izin, uzantının bir bildirimi bastırıp bastıramayacağını belirler, yeniden yazıp yazamayacağını değil — yani yokluğu tek başına bildirimleri genel bırakmaz.";

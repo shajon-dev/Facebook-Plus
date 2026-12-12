@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook के अपने entitlement";
 "notifydiag.checking" = "जाँच रहे हैं…";
 "notifydiag.ent.communication" = "कम्युनिकेशन नोटिफ़िकेशन";
-"notifydiag.ent.filtering" = "सर्विस एक्सटेंशन फ़िल्टरिंग";
 "notifydiag.ent.granted" = "मिला है";
 "notifydiag.ent.missing" = "नहीं है";
 "notifydiag.ent.notResigned" = "re-signed बिल्ड पर नहीं";
 "notifydiag.ent.push" = "पुश नोटिफ़िकेशन";
 "notifydiag.ent.timeSensitive" = "टाइम सेंसिटिव नोटिफ़िकेशन";
-"notifydiag.ent.unknown" = "पढ़ा नहीं जा सका";
 "notifydiag.entitlements" = "नोटिफ़िकेशन entitlement";
 "notifydiag.entitlements.count" = "%lu में से %lu मिले";
 "notifydiag.entitlements.detail" = "Facebook का नोटिफ़िकेशन रास्ता चार अनुमतियाँ माँगता है, और बिल्ड जिस सर्टिफ़िकेट से हस्ताक्षरित है वही तय करता है कि कितनी मिलेंगी। पहली तीन इस ऐप के अपने हस्ताक्षर से पढ़ी जाती हैं। चौथी एक्सटेंशन के हस्ताक्षर से पढ़ी जाती है, और वही कोई re-signed बिल्ड रख नहीं सकता: Apple इसे बंडल आइडेंटिफ़ायर के हिसाब से देता है, इसलिए किसी तीसरे पक्ष के सर्टिफ़िकेट में यह कभी नहीं होती। वह तय करती है कि एक्सटेंशन किसी नोटिफ़िकेशन को दबा सकता है या नहीं, यह नहीं कि उसे दोबारा लिख सकता है या नहीं — इसलिए उसका न होना अपने आप नोटिफ़िकेशन को सामान्य नहीं छोड़ता।";

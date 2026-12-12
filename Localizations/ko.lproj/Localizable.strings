@@ -136,13 +136,11 @@
 "notifydiag.bridge.native" = "Facebook 자체 entitlement";
 "notifydiag.checking" = "확인 중…";
 "notifydiag.ent.communication" = "커뮤니케이션 알림";
-"notifydiag.ent.filtering" = "서비스 확장 필터링";
 "notifydiag.ent.granted" = "부여됨";
 "notifydiag.ent.missing" = "없음";
 "notifydiag.ent.notResigned" = "재서명된 빌드가 아님";
 "notifydiag.ent.push" = "푸시 알림";
 "notifydiag.ent.timeSensitive" = "시간 민감 알림";
-"notifydiag.ent.unknown" = "읽을 수 없음";
 "notifydiag.entitlements" = "알림 entitlement";
 "notifydiag.entitlements.count" = "%lu개 중 %lu개 부여됨";
 "notifydiag.entitlements.detail" = "Facebook의 알림 경로는 네 가지 권한을 요구하며, 빌드에 서명한 인증서가 그중 몇 개를 받을지 정합니다. 앞의 세 개는 이 앱 자체 서명에서 읽습니다. 네 번째는 확장의 서명에서 읽으며, 재서명된 빌드가 결코 가질 수 없는 유일한 권한입니다. Apple이 번들 식별자 단위로 부여하므로 제삼자 인증서는 절대 이를 지니지 못합니다. 이 권한은 확장이 알림을 억제할 수 있는지를 정하는 것이지 다시 쓸 수 있는지를 정하는 것이 아니므로, 없다는 사실만으로 알림이 내용 없이 남는 것은 아닙니다.";
