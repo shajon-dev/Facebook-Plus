@@ -233,6 +233,38 @@ static NSString *fbpNotifyIdentifier(id object, NSString *title, NSString *body,
 
 #pragma mark - Posting
 
+// Asking is not getting: the removal reports nothing back, and the first build
+// that used it left the placeholder standing on the device. So it is asked for
+// on the main queue, the way every other out-of-process call in this file is,
+// then read back a second later and asked once more if it is still there.
+static void fbpNotifyTakeDown(NSArray<NSString *> *stale, NSString *ours, BOOL again) {
+	UNUserNotificationCenter *centre = UNUserNotificationCenter.currentNotificationCenter;
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[centre removeDeliveredNotificationsWithIdentifiers:stale];
+		FBPDiag(@"notify", @"placeholder takedown asked beside %@: %lu%@", ours,
+		        (unsigned long)stale.count, again ? @" (second time)" : @"");
+	});
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)NSEC_PER_SEC),
+	               dispatch_get_main_queue(), ^{
+		[centre getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *left) {
+			NSMutableArray<NSString *> *standing = [NSMutableArray array];
+			for (UNNotification *shown in left) {
+				NSString *identifier = shown.request.identifier;
+				if (identifier && [stale containsObject:identifier]) {
+					[standing addObject:identifier];
+				}
+			}
+			FBPDiag(@"notify", @"a second on: %lu of %lu placeholder(s) still standing, "
+			                   @"%lu notification(s) in the centre",
+			        (unsigned long)standing.count, (unsigned long)stale.count,
+			        (unsigned long)left.count);
+			if (standing.count > 0 && !again) {
+				fbpNotifyTakeDown(standing, ours, YES);
+			}
+		}];
+	});
+}
+
 // Facebook delivers its own placeholder for the same event straight from APNs:
 // pim.nt calls it a badge_update and the alert is the untranslated "You have a
 // new notification". Ours says the same thing with the text, so once ours is
@@ -258,30 +290,9 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 				[stale addObject:identifier];
 			}
 		}
-		if (stale.count == 0) {
-			return;
+		if (stale.count > 0) {
+			fbpNotifyTakeDown(stale, ours, NO);
 		}
-		UNUserNotificationCenter *centre = UNUserNotificationCenter.currentNotificationCenter;
-		[centre removeDeliveredNotificationsWithIdentifiers:stale];
-		FBPDiag(@"notify", @"placeholder taken down beside %@: %lu", ours,
-		        (unsigned long)stale.count);
-		// The removal reports nothing back, so one capture could not say whether
-		// the system honoured it. A second later, it can.
-		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(NSEC_PER_SEC)),
-		               dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
-			[centre getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *left) {
-				NSUInteger standing = 0;
-				for (UNNotification *shown in left) {
-					if ([stale containsObject:shown.request.identifier]) {
-						standing++;
-					}
-				}
-				FBPDiag(@"notify", @"a second on: %lu of %lu placeholder(s) still standing, "
-				                   @"%lu notification(s) in the centre",
-				        (unsigned long)standing, (unsigned long)stale.count,
-				        (unsigned long)left.count);
-			}];
-		});
 	}];
 }
 
