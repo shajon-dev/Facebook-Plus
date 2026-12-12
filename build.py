@@ -118,8 +118,9 @@ class Paths:
         env = dict(os.environ)
         env["THEOS"] = self.theos()
         if debug:
-            # The Makefile's own diagnostic switch; there is no FBP_EXTRA_CFLAGS
-            # or version-suffix knob, so a debug build keeps the release names.
+            # The Makefile's own diagnostic switch. Theos has no version-suffix
+            # knob, so the artifacts are renamed on this side instead: see
+            # build_suffix().
             env["FBP_DIAG"] = "1"
         return env
 
@@ -214,6 +215,18 @@ class IconPlist:
         return out_path
 
 
+def build_suffix(debug):
+    """What marks a debug artifact apart from a release one.
+
+    A diagnostic build logs push shapes and payloads and carries the on-device
+    inspector, so handing one out as a release is a real mistake, and the file
+    name is the last place it can be caught before install. FBPNotifyBridge.dylib
+    keeps its plain name whatever the build: the appex loads it by that name,
+    written into its load command.
+    """
+    return "-Debug" if debug else ""
+
+
 class TweakBuilder:
     # Per-scheme `make package` + the versioned rename to
     # packages/Facebook-Plus-v<version>-<label>.deb. Each entry is
@@ -247,7 +260,8 @@ class TweakBuilder:
         self.version = control.version
 
     def output_deb(self, label):
-        return self.paths.packages / ("Facebook-Plus-v" + self.version + "-" + label + ".deb")
+        return self.paths.packages / ("Facebook-Plus-v" + self.version + "-" + label +
+                                      build_suffix(self.debug) + ".deb")
 
     def clean_packages(self):
         # Every run starts from an empty packages/: a stale artifact next to a
@@ -307,7 +321,8 @@ class TweakBuilder:
         if not dylib.is_file() or not bundle.is_dir():
             raise SystemExit("error: .theos/obj/FacebookPlus.{dylib,bundle} missing — "
                              "build a scheme before the TrollFools zip.")
-        out = self.paths.packages / ("Facebook-Plus-v" + self.version + "-TrollFools.zip")
+        out = self.paths.packages / ("Facebook-Plus-v" + self.version + "-TrollFools" +
+                                     build_suffix(self.debug) + ".zip")
         if out.exists():
             out.unlink()
         Log.section()
@@ -661,7 +676,8 @@ class IpaInjector:
             raise SystemExit("error: cyan not found — install it with 'pip install --user cyan' (pyzule-rw).")
 
         fb_version = IpaVersion.read(self.paths.ipa_in)
-        ipa_out = self.paths.packages / ("Facebook-Plus-v" + fb_version + "-rootless.ipa")
+        ipa_out = self.paths.packages / ("Facebook-Plus-v" + fb_version + "-rootless" +
+                                         build_suffix(self.debug) + ".ipa")
         if ipa_out.exists():
             ipa_out.unlink()
 

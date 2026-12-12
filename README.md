@@ -181,6 +181,11 @@ This project requires [Theos](https://theos.dev) to build. Ensure you have it in
      | `roothide` | `Facebook-Plus-v<version>-roothide.deb` (jbroot-relative paths, arm64e) |
      | `trollfools` | `Facebook-Plus-v<version>-TrollFools.zip` (dylib + bundle) |
 
+     A `--debug` build appends `-Debug` to every one of those names, and to the
+     injected `.ipa`, so a diagnostic build cannot be handed out as a release by
+     mistake. `FBPNotifyBridge.dylib` keeps its plain name in both: the
+     extension loads it by that name.
+
    - If a decrypted `.ipa` is present, injects the **rootless** build into it with
      `cyan` and writes `packages/Facebook-Plus-v<facebook-version>-rootless.ipa`.
      The same `cyan` run also:
