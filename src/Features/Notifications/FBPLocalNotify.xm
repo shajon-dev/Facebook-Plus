@@ -258,12 +258,30 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 				[stale addObject:identifier];
 			}
 		}
-		if (stale.count > 0) {
-			[UNUserNotificationCenter.currentNotificationCenter
-			    removeDeliveredNotificationsWithIdentifiers:stale];
-			FBPDiag(@"notify", @"placeholder taken down beside %@: %lu", ours,
-			        (unsigned long)stale.count);
+		if (stale.count == 0) {
+			return;
 		}
+		UNUserNotificationCenter *centre = UNUserNotificationCenter.currentNotificationCenter;
+		[centre removeDeliveredNotificationsWithIdentifiers:stale];
+		FBPDiag(@"notify", @"placeholder taken down beside %@: %lu", ours,
+		        (unsigned long)stale.count);
+		// The removal reports nothing back, so one capture could not say whether
+		// the system honoured it. A second later, it can.
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(NSEC_PER_SEC)),
+		               dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+			[centre getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *left) {
+				NSUInteger standing = 0;
+				for (UNNotification *shown in left) {
+					if ([stale containsObject:shown.request.identifier]) {
+						standing++;
+					}
+				}
+				FBPDiag(@"notify", @"a second on: %lu of %lu placeholder(s) still standing, "
+				                   @"%lu notification(s) in the centre",
+				        (unsigned long)standing, (unsigned long)stale.count,
+				        (unsigned long)left.count);
+			}];
+		});
 	}];
 }
 
