@@ -233,23 +233,36 @@ static NSString *fbpNotifyIdentifier(id object, NSString *title, NSString *body,
 
 #pragma mark - Posting
 
-// What else is on screen beside the banner we just posted. Facebook delivers
-// its own placeholder for the same event straight from APNs, and taking it
-// down needs something to recognise it by, which nothing here knows yet.
-// Structure only, so this ships in every build with the rest of the trace.
-static void fbpNotifyReportCompany(NSString *ours) {
+// Facebook delivers its own placeholder for the same event straight from APNs:
+// pim.nt calls it a badge_update and the alert is the untranslated "You have a
+// new notification". Ours says the same thing with the text, so once ours is
+// delivered the placeholder is a duplicate and comes down. Title-less and
+// self-declared contentless, both, so a real push is never taken for one.
+static void fbpNotifyClearPlaceholder(NSString *ours) {
 	[UNUserNotificationCenter.currentNotificationCenter
 	    getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *delivered) {
+		NSMutableArray<NSString *> *stale = [NSMutableArray array];
 		for (UNNotification *shown in delivered) {
 			NSString *identifier = shown.request.identifier ?: @"(nil)";
 			if ([identifier hasPrefix:@"fbplus."]) continue;
 			UNNotificationContent *content = shown.request.content;
-			NSArray *keys = [content.userInfo.allKeys
-			    sortedArrayUsingSelector:@selector(compare:)];
-			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu thread=%@ keys=%@",
+			id meta = content.userInfo[@"pim"];
+			id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
+			BOOL placeholder = content.title.length == 0 &&
+			                   [kind isKindOfClass:NSString.class] &&
+			                   [kind isEqualToString:@"badge_update"];
+			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu nt=%@ placeholder=%d",
 			        ours, identifier, (unsigned long)content.title.length,
-			        (unsigned long)content.body.length, content.threadIdentifier ?: @"(none)",
-			        [keys componentsJoinedByString:@","] ?: @"(none)");
+			        (unsigned long)content.body.length, kind ?: @"(none)", placeholder);
+			if (placeholder) {
+				[stale addObject:identifier];
+			}
+		}
+		if (stale.count > 0) {
+			[UNUserNotificationCenter.currentNotificationCenter
+			    removeDeliveredNotificationsWithIdentifiers:stale];
+			FBPDiag(@"notify", @"placeholder taken down beside %@: %lu", ours,
+			        (unsigned long)stale.count);
 		}
 	}];
 }
@@ -301,7 +314,7 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 				            error.localizedDescription ?: error);
 			} else {
 				FBPDiag(@"notify", @"%@: delivered id=%@", source, identifier);
-				fbpNotifyReportCompany(identifier);
+				fbpNotifyClearPlaceholder(identifier);
 			}
 		}];
 	});

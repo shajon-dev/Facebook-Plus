@@ -92,6 +92,34 @@ fetched in that time. Facebook's extension decided locally that there was
 nothing to expand, which fits what the payload carries: `pim` holds routing
 metadata and no ciphertext.
 
+### The generic banner is a duplicate, and it comes down
+
+The third shape carries a visible alert *and* calls itself a badge update:
+
+```
+"pim": { "nt": "badge_update", … },
+"aps": { "alert": { "body": "You have a new notification." }, … },
+"is" : true
+```
+
+So Facebook shows a banner for an event whose own payload says it has no
+content — and a moment later the tweak shows the same event with its text. Two
+banners for one notification, which is what users were reporting.
+
+`fbpNotifyClearPlaceholder` takes the first one down, from the completion of
+our own delivery, so the placeholder only ever goes when something readable has
+replaced it. It removes a delivered notification only when it has **no title**
+and its `pim.nt` is **`badge_update`** — a push that declares itself
+contentless. No text is matched, so no translation of the placeholder is
+needed, and a Messenger push, which carries a title and a different `nt`, can
+never be mistaken for one.
+
+There is no earlier place to do this. Suppressing a push before it is shown
+needs `com.apple.developer.usernotifications.filtering`, which no certificate
+available to this project grants, and
+`-userNotificationCenter:willPresentNotification:` is only consulted while the
+app is in the foreground. These arrive in the background.
+
 ### What is not the problem
 
 Every part this project controls was measured on that same run and is healthy:
