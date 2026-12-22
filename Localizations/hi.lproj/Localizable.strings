@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Facebook Plus चालू करें";
 "row.noads.desc" = "फ़ीड, वीडियो और स्टोरी से विज्ञापन हटाता है।";
 "row.noads.title" = "विज्ञापन हटाएँ";
-"row.noailabels.desc" = "पोस्ट और रील से “AI से बना” बैज हटाता है।";
-"row.noailabels.title" = "AI लेबल छिपाएँ";
+"row.noailabels.desc" = "AI से बनी पोस्ट और रील हटाता है, और जिन्हें बनाने वाले ने खुद AI बताया है वे भी। पूरी पोस्ट जाती है, सिर्फ़ बैज नहीं।";
+"row.noailabels.title" = "AI पोस्ट छिपाएँ";
 "row.noautonext.title" = "ऑटो-आगे बढ़ना बंद करें";
 "row.noautorefresh.desc" = "नई फ़ीड लाने के बजाय वही दिखाता है जो आपने छोड़ी थी। नई पोस्ट के लिए खींचकर रिफ़्रेश करें।";
 "row.noautorefresh.title" = "लौटने पर रिफ़्रेश न करें";

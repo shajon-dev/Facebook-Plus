@@ -271,8 +271,8 @@
 "row.metaplus.title" = "启用 Facebook Plus";
 "row.noads.desc" = "移除信息流、视频和快拍中的广告。";
 "row.noads.title" = "移除广告";
-"row.noailabels.desc" = "去掉帖子和 Reels 上的“由 AI 制作”标记。";
-"row.noailabels.title" = "隐藏 AI 标记";
+"row.noailabels.desc" = "移除被判定为 AI 制作的帖子和 Reels，以及作者自行标注的。整条帖子都会消失，不只是标记。";
+"row.noailabels.title" = "隐藏 AI 帖子";
 "row.noautonext.title" = "关闭自动播放下一个";
 "row.noautorefresh.desc" = "回到你离开时的动态，而不是重新拉取。想看新内容就下拉刷新。";
 "row.noautorefresh.title" = "返回时不刷新";

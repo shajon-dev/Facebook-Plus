@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Facebook Plus চালু করুন";
 "row.noads.desc" = "ফিড, ভিডিও ও স্টোরি থেকে বিজ্ঞাপন সরায়।";
 "row.noads.title" = "বিজ্ঞাপন সরান";
-"row.noailabels.desc" = "পোস্ট ও রিল থেকে “AI দিয়ে তৈরি” ব্যাজ সরায়।";
-"row.noailabels.title" = "AI লেবেল লুকান";
+"row.noailabels.desc" = "AI দিয়ে বানানো পোস্ট ও রিল সরিয়ে দেয়, আর যেগুলোয় নির্মাতা নিজে AI লেবেল দিয়েছেন সেগুলোও। পুরো পোস্টটাই যায়, শুধু ব্যাজ নয়।";
+"row.noailabels.title" = "AI পোস্ট সরান";
 "row.noautonext.title" = "অটো-এগিয়ে যাওয়া বন্ধ করুন";
 "row.noautorefresh.desc" = "নতুন ফিড না এনে আগেরটাই দেখায়। নতুন পোস্ট চাইলে টেনে রিফ্রেশ করুন।";
 "row.noautorefresh.title" = "ফিরে এলে রিফ্রেশ নয়";

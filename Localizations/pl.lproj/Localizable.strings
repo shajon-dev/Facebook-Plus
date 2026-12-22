@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Włącz Facebook Plus";
 "row.noads.desc" = "Usuwa reklamy z aktualności, filmów i relacji.";
 "row.noads.title" = "Usuń reklamy";
-"row.noailabels.desc" = "Usuwa plakietkę „utworzono z AI” z postów i rolek.";
-"row.noailabels.title" = "Ukryj etykiety AI";
+"row.noailabels.desc" = "Usuwa posty i rolki wykryte jako stworzone z AI oraz te oznaczone tak przez autora. Znika cały post, nie tylko plakietka.";
+"row.noailabels.title" = "Ukryj posty z AI";
 "row.noautonext.title" = "Wyłącz automatyczne przechodzenie dalej";
 "row.noautorefresh.desc" = "Pokazuje aktualności, które zostawiłeś, zamiast pobierać nowe. Pociągnij w dół po nowe posty.";
 "row.noautorefresh.title" = "Nie odświeżaj po powrocie";

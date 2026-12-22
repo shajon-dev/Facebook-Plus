@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Включить Facebook Plus";
 "row.noads.desc" = "Убирает рекламу из ленты, видео и историй.";
 "row.noads.title" = "Убрать рекламу";
-"row.noailabels.desc" = "Убирает значок «создано ИИ» с публикаций и Reels.";
-"row.noailabels.title" = "Скрыть пометки ИИ";
+"row.noailabels.desc" = "Убирает записи и Reels, распознанные как созданные ИИ, и те, что автор пометил сам. Уходит вся запись, а не только значок.";
+"row.noailabels.title" = "Скрывать записи с ИИ";
 "row.noautonext.title" = "Отключить автопереход";
 "row.noautorefresh.desc" = "Показывает ленту, которую вы оставили, вместо новой. Потяните вниз, когда захотите свежее.";
 "row.noautorefresh.title" = "Не обновлять при возврате";

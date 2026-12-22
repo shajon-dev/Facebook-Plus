@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Aktifkan Facebook Plus";
 "row.noads.desc" = "Menghapus iklan dari beranda, video, dan stories.";
 "row.noads.title" = "Hapus Iklan";
-"row.noailabels.desc" = "Menghapus lencana “dibuat dengan AI” dari kiriman dan Reels.";
-"row.noailabels.title" = "Sembunyikan Label AI";
+"row.noailabels.desc" = "Menghapus kiriman dan Reels yang terdeteksi dibuat dengan AI, serta yang ditandai sendiri oleh pembuatnya. Seluruh kiriman hilang, bukan hanya lencananya.";
+"row.noailabels.title" = "Sembunyikan Kiriman AI";
 "row.noautonext.title" = "Matikan Lanjut Otomatis";
 "row.noautorefresh.desc" = "Menampilkan beranda yang kamu tinggalkan, bukan mengambil yang baru. Tarik ke bawah untuk kiriman baru.";
 "row.noautorefresh.title" = "Jangan Muat Ulang Saat Kembali";

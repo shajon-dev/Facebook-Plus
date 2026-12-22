@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Bật Facebook Plus";
 "row.noads.desc" = "Xóa quảng cáo khỏi bảng tin, video và tin.";
 "row.noads.title" = "Xóa quảng cáo";
-"row.noailabels.desc" = "Gỡ huy hiệu “tạo bằng AI” khỏi bài viết và thước phim.";
-"row.noailabels.title" = "Ẩn nhãn AI";
+"row.noailabels.desc" = "Gỡ các bài viết và thước phim bị phát hiện tạo bằng AI, và những bài người tạo tự gắn nhãn AI. Cả bài biến mất, không chỉ huy hiệu.";
+"row.noailabels.title" = "Ẩn bài AI";
 "row.noautonext.title" = "Tắt tự động chuyển tiếp";
 "row.noautorefresh.desc" = "Hiện bảng tin bạn đã rời đi thay vì tải mới. Kéo xuống khi muốn bài mới.";
 "row.noautorefresh.title" = "Không làm mới khi quay lại";

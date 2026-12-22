@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Ativar Facebook Plus";
 "row.noads.desc" = "Remove os anúncios do feed, dos vídeos e dos stories.";
 "row.noads.title" = "Remover anúncios";
-"row.noailabels.desc" = "Remove o selo “feito com IA” de publicações e reels.";
-"row.noailabels.title" = "Ocultar rótulos de IA";
+"row.noailabels.desc" = "Remove publicações e reels detectados como feitos com IA, e os que o autor marcou assim. Vai a publicação inteira, não só o selo.";
+"row.noailabels.title" = "Ocultar publicações com IA";
 "row.noautonext.title" = "Desativar avanço automático";
 "row.noautorefresh.desc" = "Volta ao feed que você deixou em vez de buscar um novo. Puxe para baixo quando quiser novidades.";
 "row.noautorefresh.title" = "Não atualizar ao voltar";

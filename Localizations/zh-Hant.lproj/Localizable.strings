@@ -271,8 +271,8 @@
 "row.metaplus.title" = "啟用 Facebook Plus";
 "row.noads.desc" = "移除動態消息、影片與限時動態中的廣告。";
 "row.noads.title" = "移除廣告";
-"row.noailabels.desc" = "移除貼文和 Reels 上的「由 AI 製作」標示。";
-"row.noailabels.title" = "隱藏 AI 標示";
+"row.noailabels.desc" = "移除被判定為 AI 製作的貼文和 Reels，以及作者自行標註的。整則貼文都會消失，不只是標示。";
+"row.noailabels.title" = "隱藏 AI 貼文";
 "row.noautonext.title" = "停用自動播放下一則";
 "row.noautorefresh.desc" = "回到你離開時的動態，而不是重新抓取。想看新內容就下拉重新整理。";
 "row.noautorefresh.title" = "返回時不重新整理";

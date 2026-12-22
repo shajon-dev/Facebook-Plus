@@ -29,8 +29,8 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
     // turns off whatever they do not want. Only onboarding state starts off.
     return @{
         FBPKeyNoAds            : @YES,
-        // Off: which suggested posts are worth seeing is a matter of taste, so
-        // the choice stays the user's rather than one the tweak makes for them.
+        // On: it used to match bucket tokens, and now drops on the flag
+        // Facebook's own hide-suggested-posts setting uses.
         FBPKeyNoRecs           : @YES,
         FBPKeyNoPYMK           : @YES,
         FBPKeyNoReels          : @YES,
@@ -45,7 +45,9 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoSurveys        : @YES,
         FBPKeyNoAILabels       : @YES,
         FBPKeyKeepFeedPosition : @YES,
-        FBPKeyNoSeenPosts      : @NO,
+        // On at the owner's choice. Facebook's seen store is capped, so older
+        // posts come back; a run cap keeps an all-seen page from rendering empty.
+        FBPKeyNoSeenPosts      : @YES,
         FBPKeyNoAutoRefresh    : @YES,
         FBPKeyNoTelemetry      : @YES,
         FBPKeyNoWatchHistory   : @YES,
@@ -72,11 +74,11 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyFeedLike         : @YES,
         FBPKeyOLED             : @NO,
         FBPKeyOLEDDividers     : @YES,
-        // Off by default: both hide a whole left-menu section, and a section
-        // whose run cannot be bounded took the rest of the menu with it.
-        FBPKeyHideSidebarUpgrades     : @NO,
-        FBPKeyHideSidebarAlsoFromMeta : @NO,
-        FBPKeyGlassTabBar      : @NO,
+        // On at the owner's choice. Each hides a whole left-menu section, and
+        // a section whose run could not be bounded once took the menu with it.
+        FBPKeyHideSidebarUpgrades     : @YES,
+        FBPKeyHideSidebarAlsoFromMeta : @YES,
+        FBPKeyGlassTabBar      : @YES,
         // On: Facebook drives the display's EDR headroom for an HDR reel, so
         // the video is brighter in the app than in the picture-in-picture
         // window, and leaving and re-entering the app swings the brightness
@@ -103,9 +105,10 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyLogFeedUnits     : @YES,
         FBPKeyLogKeychain      : @YES,
         FBPKeyNotifyUpdates    : @YES,
-        // Off: sweeping on every launch makes a cold start of every start, and
-        // the schedule below covers the same ground without that cost.
-        FBPKeyAutoClearCache   : @NO,
+        // On at the owner's choice, cost accepted: sweeping on every launch
+        // makes a cold start of every start. The schedule below is the cheaper
+        // way back.
+        FBPKeyAutoClearCache   : @YES,
         // "off", "12" or "24": the UTC clock times an automatic sweep runs at.
         // A day is enough to keep the caches from growing without throwing
         // away what the app just prefetched.

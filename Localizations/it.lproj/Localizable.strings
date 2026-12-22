@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Attiva Facebook Plus";
 "row.noads.desc" = "Rimuove le inserzioni da feed, video e storie.";
 "row.noads.title" = "Rimuovi le inserzioni";
-"row.noailabels.desc" = "Rimuove il badge «creato con IA» da post e reel.";
-"row.noailabels.title" = "Nascondi etichette IA";
+"row.noailabels.desc" = "Rimuove post e reel rilevati come creati con IA, e quelli che l’autore ha etichettato così. Sparisce tutto il post, non solo il badge.";
+"row.noailabels.title" = "Nascondi i post con IA";
 "row.noautonext.title" = "Disattiva avanzamento automatico";
 "row.noautorefresh.desc" = "Ritrova il feed che avevi lasciato invece di caricarne uno nuovo. Tira verso il basso per i nuovi post.";
 "row.noautorefresh.title" = "Non aggiornare al rientro";

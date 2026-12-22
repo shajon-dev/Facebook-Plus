@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Facebook Plus 사용";
 "row.noads.desc" = "피드, 동영상, 스토리에서 광고를 제거합니다.";
 "row.noads.title" = "광고 제거";
-"row.noailabels.desc" = "게시물과 릴에서 “AI로 제작” 배지를 없앱니다.";
-"row.noailabels.title" = "AI 라벨 숨기기";
+"row.noailabels.desc" = "AI로 만들었다고 감지된 게시물과 릴, 제작자가 직접 AI라고 표시한 것도 없앱니다. 배지만이 아니라 게시물 전체가 사라집니다.";
+"row.noailabels.title" = "AI 게시물 숨기기";
 "row.noautonext.title" = "자동 넘김 끄기";
 "row.noautorefresh.desc" = "새로 불러오지 않고 떠날 때의 피드를 보여줍니다. 새 게시물은 아래로 당겨 새로고침하세요.";
 "row.noautorefresh.title" = "돌아올 때 새로고침 안 함";

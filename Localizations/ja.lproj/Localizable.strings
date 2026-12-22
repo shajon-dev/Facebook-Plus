@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Facebook Plus を有効化";
 "row.noads.desc" = "フィード・動画・ストーリーズから広告を削除します。";
 "row.noads.title" = "広告を削除";
-"row.noailabels.desc" = "投稿やリールから「AIで作成」バッジを取り除きます。";
-"row.noailabels.title" = "AIラベルを隠す";
+"row.noailabels.desc" = "AIで作成されたと判定された投稿やリール、作成者自身がAIと表示したものを取り除きます。バッジだけでなく投稿ごと消えます。";
+"row.noailabels.title" = "AI投稿を隠す";
 "row.noautonext.title" = "自動送りを無効化";
 "row.noautorefresh.desc" = "新しく読み込まず、離れたときのフィードを表示します。新着は下に引いて更新してください。";
 "row.noautorefresh.title" = "戻ったときに更新しない";

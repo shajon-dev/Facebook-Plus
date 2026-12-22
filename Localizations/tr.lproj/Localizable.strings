@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Facebook Plus’ı Etkinleştir";
 "row.noads.desc" = "Akıştan, videolardan ve hikâyelerden reklamları kaldırır.";
 "row.noads.title" = "Reklamları Kaldır";
-"row.noailabels.desc" = "Gönderilerden ve reels’lerden “YZ ile yapıldı” rozetini kaldırır.";
-"row.noailabels.title" = "YZ etiketlerini gizle";
+"row.noailabels.desc" = "YZ ile yapıldığı saptanan gönderi ve reels’leri, ve üreticisinin kendi işaretlediklerini kaldırır. Rozet değil, gönderinin tamamı gider.";
+"row.noailabels.title" = "YZ gönderilerini gizle";
 "row.noautonext.title" = "Otomatik İlerlemeyi Kapat";
 "row.noautorefresh.desc" = "Yeni akış çekmek yerine bıraktığın akışı gösterir. Yeni gönderiler için aşağı çek.";
 "row.noautorefresh.title" = "Dönünce yenileme";

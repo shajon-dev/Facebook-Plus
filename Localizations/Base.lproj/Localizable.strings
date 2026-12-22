@@ -227,8 +227,8 @@
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
 "row.keepfeedposition.desc" = "Returns you to where you were in the feed instead of the top.";
 "row.keepfeedposition.title" = "Keep Your Place";
-"row.noailabels.desc" = "Removes the “made with AI” badge from posts and Reels.";
-"row.noailabels.title" = "Hide AI Labels";
+"row.noailabels.desc" = "Removes posts and Reels Facebook detected as made with AI, and ones the creator labelled as AI. The whole post goes, not just the badge.";
+"row.noailabels.title" = "Hide AI Posts";
 "row.noautorefresh.desc" = "Comes back to the feed you left instead of fetching a new one. Pull down when you want new posts.";
 "row.noautorefresh.title" = "Do Not Refresh On Return";
 "row.noseenposts.desc" = "Keeps posts you scrolled past out of the feed next time. Facebook's own list is capped, so older ones come back.";

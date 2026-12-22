@@ -11,6 +11,7 @@ extern void FBPInitFeedHooks(void);
 extern void FBPInitFeedRestoreHooks(void);
 extern void FBPInitAILabelHooks(void);
 extern void FBPInitFeedSeenHooks(void);
+extern void FBPInitAIPostHooks(void);
 extern void FBPInitReelsResumeHooks(void);
 extern void FBPInitTelemetryHooks(void);
 extern void FBPInitHistoryHooks(void);
@@ -52,6 +53,7 @@ static void FBPInstallHooks(void) {
     FBPInitFeedRestoreHooks();
     FBPInitAILabelHooks();
     FBPInitFeedSeenHooks();
+    FBPInitAIPostHooks();
     FBPInitReelsResumeHooks();
     FBPInitTelemetryHooks();
     FBPInitHistoryHooks();

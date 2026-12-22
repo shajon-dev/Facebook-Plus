@@ -17,6 +17,9 @@
 /// the filter below: it pays a KVC lookup, so the cheap class tests go first.
 extern BOOL FBPModelWasSeenBefore(id model);
 
+/// Defined in FBPAIPostHooks.xm: the whole unit goes, not the badge on it.
+extern BOOL FBPModelIsAIGenerated(id model);
+
 /// Feed category token -> the preference that suppresses it. Built once:
 /// -initWithFBPandoTree: is on the hot path for every item in the feed.
 static NSDictionary<NSString *, NSString *> *FBPCategoryMap(void) {
@@ -485,6 +488,7 @@ static BOOL FBPShouldFilterModel(id model) {
         }
     }
 
+    if (FBPModelIsAIGenerated(model)) return YES;
     if (FBPModelWasSeenBefore(model)) return YES;
 
     return NO;

@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Facebook Plus aktivieren";
 "row.noads.desc" = "Entfernt Werbung aus Feed, Videos und Storys.";
 "row.noads.title" = "Werbung entfernen";
-"row.noailabels.desc" = "Entfernt das Abzeichen „mit KI erstellt“ von Beiträgen und Reels.";
-"row.noailabels.title" = "KI-Kennzeichnung ausblenden";
+"row.noailabels.desc" = "Entfernt Beiträge und Reels, die als mit KI erstellt erkannt oder vom Urheber so gekennzeichnet wurden. Der ganze Beitrag geht, nicht nur das Abzeichen.";
+"row.noailabels.title" = "KI-Beiträge ausblenden";
 "row.noautonext.title" = "Automatisches Weiterblättern deaktivieren";
 "row.noautorefresh.desc" = "Zeigt den Feed, den du verlassen hast, statt einen neuen zu holen. Zum Aktualisieren nach unten ziehen.";
 "row.noautorefresh.title" = "Bei Rückkehr nicht neu laden";

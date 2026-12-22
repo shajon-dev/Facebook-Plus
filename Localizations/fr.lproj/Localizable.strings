@@ -271,8 +271,8 @@
 "row.metaplus.title" = "Activer Facebook Plus";
 "row.noads.desc" = "Supprime les publicités du fil, des vidéos et des stories.";
 "row.noads.title" = "Supprimer les publicités";
-"row.noailabels.desc" = "Retire le badge « créé avec l’IA » des publications et des reels.";
-"row.noailabels.title" = "Masquer les mentions IA";
+"row.noailabels.desc" = "Retire les publications et reels détectés comme créés avec l’IA, et ceux que leur auteur a signalés ainsi. Toute la publication part, pas seulement le badge.";
+"row.noailabels.title" = "Masquer les publications IA";
 "row.noautonext.title" = "Désactiver l’avance automatique";
 "row.noautorefresh.desc" = "Retrouve le fil que vous aviez quitté au lieu d’en charger un nouveau. Tirez vers le bas pour du neuf.";
 "row.noautorefresh.title" = "Ne pas actualiser au retour";
