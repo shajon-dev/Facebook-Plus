@@ -47,6 +47,7 @@ FacebookPlus_FILES = \
 	src/Features/Reels/FBPReelsSurveyHooks.xm \
 	src/Features/Reels/FBPReelsMidCardHooks.xm \
 	src/Features/Reels/FBPReelsOverlayHooks.xm \
+	src/Features/Reels/FBPReelsCinemaFill.xm \
 	src/Features/Stories/FBPStoryHooks.xm \
 	src/Features/Sidebar/FBPSidebarHooks.xm \
 	src/Features/Confirmation/FBPConfirmHooks.xm \
