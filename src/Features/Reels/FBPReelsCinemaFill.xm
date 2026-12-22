@@ -2,28 +2,18 @@
 // (https://github.com/shajon-dev/Facebook-Plus/issues/34).
 //
 // Three sizes decide a reel, and raising fewer than all three is what every
-// earlier attempt got wrong. Each one was read off the Objective-C metadata of
-// the shipped app, and all three answer with a CGSize or a CGFloat, so none of
-// them needs anything but an ordinary hook.
+// earlier attempt got wrong, so they move together or not at all:
+// 1. the page, -_warionFeedHeight, the window less the tab bar strip;
+// 2. the cell, which FBVideoHomeDeepDiveAdvancedLayoutDelegate is asked for
+//    once per item, handed the container as its root layout size;
+// 3. the video inside the cell, sized by the Swift class FBShortsDeviceSize.
+// Leave the third alone and the cell grows while the video does not, which
+// turns a thin strip into a tall black band. All three answer with a CGSize or
+// a CGFloat, so none needs anything but an ordinary hook.
 //
-// 1. The page. -_warionFeedHeight is the height the pager gives one reel, and
-//    it comes back as the window less the tab bar strip.
-// 2. The cell. FBVideoHomeDeepDiveAdvancedLayoutDelegate is the data source's
-//    advanced layout delegate, and -sizeForCKCollectionComponentDataSourceItem:
-//    rootLayoutSize: is what the collection asks for every item's size. The
-//    root layout size it is handed is the container, so the cell can be told to
-//    fill it without naming a number.
-// 3. The video. FBShortsDeviceSize, a Swift class, sizes the video container
-//    inside the cell. Leave this one alone and the cell grows while the video
-//    does not, which turns a thin strip into a tall black band.
-//
-// Raising only the first two is what produced that band, so the three move
-// together or not at all: the installer refuses unless it finds all of them.
-//
-// The video sizer is a class method that ComponentKit calls on its own
-// generation queue, where there is no view to measure and UIKit must not be
-// touched, so the page hook records the height it already has on the main
-// thread and the video hook reads that.
+// The video sizer is a class method ComponentKit calls on its own generation
+// queue, where there is no view to measure and UIKit must not be touched, so
+// the page hook records the height it already has on the main thread.
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
@@ -34,14 +24,12 @@
 #import <stdatomic.h>
 
 /// Seeded from the screen at install, then kept exact by the page hook. Left at
-/// zero it would let the first measure through at the short height and every
-/// surface would be re-measured a moment later, which is seconds of black on a
-/// reel that has to be laid out twice.
+/// zero the first measure goes through short and everything is re-measured a
+/// moment later, which shows as seconds of black.
 static _Atomic double gFBPCinemaFullHeight = 0;
 
-/// ComponentKit asks for these sizes once per item per measure, on its own
-/// queue, so the toggle is cached rather than read from the defaults on every
-/// call.
+/// Asked once per item per measure, so the toggle is cached, not read from the
+/// defaults each time.
 static atomic_bool gFBPCinemaOn = false;
 
 static inline BOOL FBPCinemaOn(void) {
