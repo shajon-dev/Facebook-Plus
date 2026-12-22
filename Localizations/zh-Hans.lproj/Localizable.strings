@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass 标签栏";
 "row.hidesidebaralsometa.title" = "隐藏“来自 Meta 的更多内容”";
 "row.hidesidebarupgrades.title" = "隐藏升级提示";
+"row.keepfeedposition.desc" = "回到你在动态中停下的位置，而不是回到顶部。";
+"row.keepfeedposition.title" = "保留浏览位置";
 "row.language.title" = "语言";
 "row.linksinsafari.desc" = "在默认浏览器而非应用内浏览器中打开外部链接。";
 "row.linksinsafari.title" = "在 Safari 中打开链接";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "启用 Facebook Plus";
 "row.noads.desc" = "移除信息流、视频和快拍中的广告。";
 "row.noads.title" = "移除广告";
+"row.noailabels.desc" = "去掉帖子和 Reels 上的“由 AI 制作”标记。";
+"row.noailabels.title" = "隐藏 AI 标记";
 "row.noautonext.title" = "关闭自动播放下一个";
 "row.nocommentbanner.desc" = "隐藏固定在评论面板中的联盟 / 商品链接横幅。";
 "row.nocommentbanner.title" = "移除评论商品横幅";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "移除推荐主页";
 "row.nosurveys.desc" = "隐藏“你对这篇帖子感兴趣吗？”等调查卡片。";
 "row.nosurveys.title" = "移除调查问卷";
+"row.notelemetry.desc" = "停止后台发送的广告、截屏和使用情况报告。";
+"row.notelemetry.title" = "阻止遥测";
 "row.nothreads.desc" = "隐藏 Threads 推广卡片。";
 "row.nothreads.title" = "移除 Threads 推广";
 "row.notifnewest.desc" = "按到达时间排列每一组";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "完整通知列表";
 "row.notifyexport.desc" = "把这些结果存成 JSON 文件";
 "row.notifyexport.title" = "导出报告";
+"row.nowatchhistory.desc" = "不再上报你看过哪些 Reels。看过的 Reels 可能会再次出现。";
+"row.nowatchhistory.title" = "不发送观看记录";
 "row.oled.desc" = "将整个应用变为纯黑。";
 "row.oled.title" = "OLED 深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留帖子之间的浅色分隔线。关闭则整个信息流全黑。";

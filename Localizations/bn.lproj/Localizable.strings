@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass ট্যাব বার";
 "row.hidesidebaralsometa.title" = "Also from Meta লুকান";
 "row.hidesidebarupgrades.title" = "আপগ্রেড লুকান";
+"row.keepfeedposition.desc" = "ফিডে উপরে না নিয়ে আগের জায়গায় ফিরিয়ে আনে।";
+"row.keepfeedposition.title" = "জায়গা ধরে রাখুন";
 "row.language.title" = "ভাষা";
 "row.linksinsafari.desc" = "বাইরের লিংক অ্যাপের ভেতরের ব্রাউজারের বদলে আপনার ডিফল্ট ব্রাউজারে খোলে।";
 "row.linksinsafari.title" = "লিংক Safari-তে খুলুন";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Facebook Plus চালু করুন";
 "row.noads.desc" = "ফিড, ভিডিও ও স্টোরি থেকে বিজ্ঞাপন সরায়।";
 "row.noads.title" = "বিজ্ঞাপন সরান";
+"row.noailabels.desc" = "পোস্ট ও রিল থেকে “AI দিয়ে তৈরি” ব্যাজ সরায়।";
+"row.noailabels.title" = "AI লেবেল লুকান";
 "row.noautonext.title" = "অটো-এগিয়ে যাওয়া বন্ধ করুন";
 "row.nocommentbanner.desc" = "কমেন্ট শিটে আটকে থাকা অ্যাফিলিয়েট / প্রোডাক্ট লিংক ব্যানার লুকায়।";
 "row.nocommentbanner.title" = "কমেন্ট প্রোডাক্ট ব্যানার সরান";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "প্রস্তাবিত পেজ সরান";
 "row.nosurveys.desc" = "“আপনি কি এই পোস্টে আগ্রহী?” কার্ড লুকায়।";
 "row.nosurveys.title" = "সার্ভে কার্ড সরান";
+"row.notelemetry.desc" = "ব্যাকগ্রাউন্ডে পাঠানো বিজ্ঞাপন, স্ক্রিনশট ও ব্যবহারের রিপোর্ট থামায়।";
+"row.notelemetry.title" = "টেলিমেট্রি বন্ধ";
 "row.nothreads.desc" = "“নতুন Threads খুঁজুন” কার্ড লুকায়।";
 "row.nothreads.title" = "Threads প্রোমো সরান";
 "row.notifnewest.desc" = "প্রতিটি গুচ্ছ কখন এসেছে সেই অনুযায়ী সাজান";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "পূর্ণ নোটিফিকেশন তালিকা";
 "row.notifyexport.desc" = "এই ফলাফল JSON ফাইল হিসেবে সংরক্ষণ করুন";
 "row.notifyexport.title" = "রিপোর্ট এক্সপোর্ট";
+"row.nowatchhistory.desc" = "কোন রিল দেখেছেন তা জানানো বন্ধ করে। দেখা রিল আবার আসতে পারে।";
+"row.nowatchhistory.title" = "দেখার ইতিহাস পাঠাবেন না";
 "row.oled.desc" = "পুরো অ্যাপকে খাঁটি কালো করে।";
 "row.oled.title" = "OLED ডার্ক মোড";
 "row.oleddividers.desc" = "OLED মোডে পোস্টের মাঝের হালকা লাইনগুলো রাখে। বন্ধ করলে পুরো ফিড কালো হয়।";

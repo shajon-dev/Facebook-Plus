@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass 탭 바";
 "row.hidesidebaralsometa.title" = "“Meta의 기타 제품” 숨기기";
 "row.hidesidebarupgrades.title" = "업그레이드 숨기기";
+"row.keepfeedposition.desc" = "피드 맨 위가 아니라 보던 위치로 되돌립니다.";
+"row.keepfeedposition.title" = "위치 유지";
 "row.language.title" = "언어";
 "row.linksinsafari.desc" = "외부 링크를 인앱 브라우저 대신 기본 브라우저에서 엽니다.";
 "row.linksinsafari.title" = "링크를 Safari에서 열기";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Facebook Plus 사용";
 "row.noads.desc" = "피드, 동영상, 스토리에서 광고를 제거합니다.";
 "row.noads.title" = "광고 제거";
+"row.noailabels.desc" = "게시물과 릴에서 “AI로 제작” 배지를 없앱니다.";
+"row.noailabels.title" = "AI 라벨 숨기기";
 "row.noautonext.title" = "자동 넘김 끄기";
 "row.nocommentbanner.desc" = "댓글 시트에 고정된 제휴 / 상품 링크 배너를 숨깁니다.";
 "row.nocommentbanner.title" = "댓글 상품 배너 제거";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "추천 페이지 제거";
 "row.nosurveys.desc" = "“이 게시물에 관심이 있으신가요?” 설문 카드를 숨깁니다.";
 "row.nosurveys.title" = "설문 카드 제거";
+"row.notelemetry.desc" = "백그라운드로 보내는 광고, 스크린샷, 사용 기록 보고를 멈춥니다.";
+"row.notelemetry.title" = "텔레메트리 차단";
 "row.nothreads.desc" = "Threads 프로모션 카드를 숨깁니다.";
 "row.nothreads.title" = "스레드 홍보 제거";
 "row.notifnewest.desc" = "각 묶음을 도착한 시각 순으로 정렬합니다";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "전체 알림 목록";
 "row.notifyexport.desc" = "이 결과를 JSON 파일로 저장합니다";
 "row.notifyexport.title" = "보고서 내보내기";
+"row.nowatchhistory.desc" = "어떤 릴을 봤는지 보고하지 않습니다. 본 릴이 다시 나올 수 있습니다.";
+"row.nowatchhistory.title" = "시청 기록 보내지 않기";
 "row.oled.desc" = "앱 전체를 완전한 검은색으로 만듭니다.";
 "row.oled.title" = "OLED 다크 모드";
 "row.oleddividers.desc" = "OLED 모드에서 게시물 사이의 옅은 선을 유지합니다. 끄면 피드가 완전히 검게 됩니다.";

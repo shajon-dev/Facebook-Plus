@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Barra de pestañas Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ocultar “También de Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar mejoras";
+"row.keepfeedposition.desc" = "Te devuelve a donde estabas en el feed en lugar de al principio.";
+"row.keepfeedposition.title" = "Mantener tu posición";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre los enlaces externos en tu navegador predeterminado en vez del navegador integrado.";
 "row.linksinsafari.title" = "Abrir enlaces en Safari";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Activar Facebook Plus";
 "row.noads.desc" = "Elimina los anuncios del feed, los vídeos y las historias.";
 "row.noads.title" = "Eliminar anuncios";
+"row.noailabels.desc" = "Quita la insignia «hecho con IA» de publicaciones y reels.";
+"row.noailabels.title" = "Ocultar etiquetas de IA";
 "row.noautonext.title" = "Desactivar avance automático";
 "row.nocommentbanner.desc" = "Oculta el banner de enlace de afiliado / producto fijado en la hoja de comentarios.";
 "row.nocommentbanner.title" = "Quitar el banner de producto en comentarios";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Quitar páginas sugeridas";
 "row.nosurveys.desc" = "Oculta las tarjetas de encuestas “¿Te interesa esta publicación?”.";
 "row.nosurveys.title" = "Quitar las encuestas";
+"row.notelemetry.desc" = "Detiene los informes de anuncios, capturas y uso enviados en segundo plano.";
+"row.notelemetry.title" = "Bloquear telemetría";
 "row.nothreads.desc" = "Oculta la tarjeta de “Descubre nuevos hilos” de Threads.";
 "row.nothreads.title" = "Eliminar la promo de Threads";
 "row.notifnewest.desc" = "Ordenar cada grupo por cuándo llegó";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Lista completa de notificaciones";
 "row.notifyexport.desc" = "Guardar estos resultados como archivo JSON";
 "row.notifyexport.title" = "Exportar informe";
+"row.nowatchhistory.desc" = "Deja de informar qué reels viste. Los reels vistos pueden volver a aparecer.";
+"row.nowatchhistory.title" = "No enviar historial de reproducción";
 "row.oled.desc" = "Pone toda la app en negro puro.";
 "row.oled.title" = "Modo oscuro OLED";
 "row.oleddividers.desc" = "Mantiene las líneas tenues entre publicaciones en modo OLED. Desactívalo para un feed totalmente negro.";

@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Thanh tab Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ẩn “Sản phẩm khác từ Meta”";
 "row.hidesidebarupgrades.title" = "Ẩn nâng cấp";
+"row.keepfeedposition.desc" = "Đưa bạn về chỗ đang xem trong bảng tin thay vì lên đầu.";
+"row.keepfeedposition.title" = "Giữ nguyên vị trí";
 "row.language.title" = "Ngôn ngữ";
 "row.linksinsafari.desc" = "Mở liên kết ngoài trong trình duyệt mặc định thay vì trình duyệt trong ứng dụng.";
 "row.linksinsafari.title" = "Mở liên kết trong Safari";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Bật Facebook Plus";
 "row.noads.desc" = "Xóa quảng cáo khỏi bảng tin, video và tin.";
 "row.noads.title" = "Xóa quảng cáo";
+"row.noailabels.desc" = "Gỡ huy hiệu “tạo bằng AI” khỏi bài viết và thước phim.";
+"row.noailabels.title" = "Ẩn nhãn AI";
 "row.noautonext.title" = "Tắt tự động chuyển tiếp";
 "row.nocommentbanner.desc" = "Ẩn biểu ngữ liên kết tiếp thị / sản phẩm được ghim trong trang bình luận.";
 "row.nocommentbanner.title" = "Xóa biểu ngữ sản phẩm trong bình luận";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Xóa Trang được đề xuất";
 "row.nosurveys.desc" = "Ẩn các thẻ khảo sát “Bạn có quan tâm đến bài viết này không?”.";
 "row.nosurveys.title" = "Xóa thẻ khảo sát";
+"row.notelemetry.desc" = "Dừng các báo cáo quảng cáo, ảnh chụp màn hình và sử dụng gửi ở nền.";
+"row.notelemetry.title" = "Chặn đo từ xa";
 "row.nothreads.desc" = "Ẩn thẻ quảng bá Threads.";
 "row.nothreads.title" = "Xóa quảng bá Threads";
 "row.notifnewest.desc" = "Sắp xếp từng nhóm theo lúc đến";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Danh sách thông báo đầy đủ";
 "row.notifyexport.desc" = "Lưu các kết quả này thành tệp JSON";
 "row.notifyexport.title" = "Xuất báo cáo";
+"row.nowatchhistory.desc" = "Ngừng báo bạn đã xem thước phim nào. Thước phim đã xem có thể quay lại.";
+"row.nowatchhistory.title" = "Không gửi lịch sử xem";
 "row.oled.desc" = "Chuyển toàn bộ ứng dụng sang màu đen thực sự.";
 "row.oled.title" = "Chế độ tối OLED";
 "row.oleddividers.desc" = "Giữ các đường mảnh giữa các bài viết ở chế độ OLED. Tắt để có bảng tin đen hoàn toàn.";

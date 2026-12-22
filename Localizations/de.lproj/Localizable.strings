@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
 "row.hidesidebaralsometa.title" = "„Auch von Meta“ ausblenden";
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
+"row.keepfeedposition.desc" = "Bringt dich zurück an deine Stelle im Feed statt nach oben.";
+"row.keepfeedposition.title" = "Position behalten";
 "row.language.title" = "Sprache";
 "row.linksinsafari.desc" = "Öffnet externe Links im Standardbrowser statt im In-App-Browser.";
 "row.linksinsafari.title" = "Links in Safari öffnen";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Facebook Plus aktivieren";
 "row.noads.desc" = "Entfernt Werbung aus Feed, Videos und Storys.";
 "row.noads.title" = "Werbung entfernen";
+"row.noailabels.desc" = "Entfernt das Abzeichen „mit KI erstellt“ von Beiträgen und Reels.";
+"row.noailabels.title" = "KI-Kennzeichnung ausblenden";
 "row.noautonext.title" = "Automatisches Weiterblättern deaktivieren";
 "row.nocommentbanner.desc" = "Blendet das im Kommentarbereich angeheftete Affiliate-/Produktlink-Banner aus.";
 "row.nocommentbanner.title" = "Kommentar-Produktbanner entfernen";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Vorgeschlagene Seiten entfernen";
 "row.nosurveys.desc" = "Blendet Umfragen wie „Interessiert dich dieser Beitrag?“ aus.";
 "row.nosurveys.title" = "Umfragekarten entfernen";
+"row.notelemetry.desc" = "Stoppt die Werbe-, Screenshot- und Nutzungsberichte im Hintergrund.";
+"row.notelemetry.title" = "Telemetrie blockieren";
 "row.nothreads.desc" = "Blendet die Threads-Werbekarte aus.";
 "row.nothreads.title" = "Threads-Werbung entfernen";
 "row.notifnewest.desc" = "Jede Gruppe nach Eingangszeit ordnen";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Vollständige Mitteilungsliste";
 "row.notifyexport.desc" = "Diese Ergebnisse als JSON-Datei sichern";
 "row.notifyexport.title" = "Bericht exportieren";
+"row.nowatchhistory.desc" = "Meldet nicht mehr, welche Reels du gesehen hast. Gesehene Reels können wiederkommen.";
+"row.nowatchhistory.title" = "Wiedergabeverlauf nicht senden";
 "row.oled.desc" = "Macht die gesamte App komplett schwarz.";
 "row.oled.title" = "OLED-Dunkelmodus";
 "row.oleddividers.desc" = "Behält die feinen Linien zwischen Beiträgen im OLED-Modus. Aus für einen komplett schwarzen Feed.";

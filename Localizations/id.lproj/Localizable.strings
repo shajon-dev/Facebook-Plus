@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Bilah Tab Liquid Glass";
 "row.hidesidebaralsometa.title" = "Sembunyikan “Juga dari Meta”";
 "row.hidesidebarupgrades.title" = "Sembunyikan Peningkatan";
+"row.keepfeedposition.desc" = "Mengembalikan kamu ke posisi semula di beranda, bukan ke atas.";
+"row.keepfeedposition.title" = "Pertahankan Posisi";
 "row.language.title" = "Bahasa";
 "row.linksinsafari.desc" = "Membuka tautan eksternal di browser default alih-alih browser dalam aplikasi.";
 "row.linksinsafari.title" = "Buka Tautan di Safari";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Aktifkan Facebook Plus";
 "row.noads.desc" = "Menghapus iklan dari beranda, video, dan stories.";
 "row.noads.title" = "Hapus Iklan";
+"row.noailabels.desc" = "Menghapus lencana “dibuat dengan AI” dari kiriman dan Reels.";
+"row.noailabels.title" = "Sembunyikan Label AI";
 "row.noautonext.title" = "Matikan Lanjut Otomatis";
 "row.nocommentbanner.desc" = "Menyembunyikan banner tautan afiliasi / produk yang disematkan di lembar komentar.";
 "row.nocommentbanner.title" = "Hapus Banner Produk Komentar";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Hapus Halaman yang Disarankan";
 "row.nosurveys.desc" = "Sembunyikan kartu survei “Apakah Anda tertarik dengan postingan ini?”.";
 "row.nosurveys.title" = "Hapus Survei";
+"row.notelemetry.desc" = "Menghentikan laporan iklan, tangkapan layar, dan penggunaan di latar belakang.";
+"row.notelemetry.title" = "Blokir Telemetri";
 "row.nothreads.desc" = "Sembunyikan kartu promo Threads.";
 "row.nothreads.title" = "Hapus Promo Threads";
 "row.notifnewest.desc" = "Urutkan tiap kelompok berdasarkan waktu datangnya";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Daftar Notifikasi Lengkap";
 "row.notifyexport.desc" = "Simpan hasil ini sebagai berkas JSON";
 "row.notifyexport.title" = "Ekspor Laporan";
+"row.nowatchhistory.desc" = "Berhenti melaporkan Reels yang kamu tonton. Reels yang sudah dilihat bisa muncul lagi.";
+"row.nowatchhistory.title" = "Jangan Kirim Riwayat Tontonan";
 "row.oled.desc" = "Membuat seluruh aplikasi benar-benar hitam.";
 "row.oled.title" = "Mode Gelap OLED";
 "row.oleddividers.desc" = "Mempertahankan garis tipis antar postingan di mode OLED. Matikan untuk feed sepenuhnya hitam.";

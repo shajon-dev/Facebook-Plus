@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Pasek zakładek Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ukryj „Również od Meta”";
 "row.hidesidebarupgrades.title" = "Ukryj uaktualnienia";
+"row.keepfeedposition.desc" = "Wraca do miejsca w aktualnościach zamiast na górę.";
+"row.keepfeedposition.title" = "Zachowaj miejsce";
 "row.language.title" = "Język";
 "row.linksinsafari.desc" = "Otwiera zewnętrzne łącza w domyślnej przeglądarce zamiast w przeglądarce w aplikacji.";
 "row.linksinsafari.title" = "Otwieraj łącza w Safari";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Włącz Facebook Plus";
 "row.noads.desc" = "Usuwa reklamy z aktualności, filmów i relacji.";
 "row.noads.title" = "Usuń reklamy";
+"row.noailabels.desc" = "Usuwa plakietkę „utworzono z AI” z postów i rolek.";
+"row.noailabels.title" = "Ukryj etykiety AI";
 "row.noautonext.title" = "Wyłącz automatyczne przechodzenie dalej";
 "row.nocommentbanner.desc" = "Ukrywa baner z linkiem afiliacyjnym / produktem przypięty w arkuszu komentarzy.";
 "row.nocommentbanner.title" = "Usuń baner produktu w komentarzach";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Usuń sugerowane strony";
 "row.nosurveys.desc" = "Ukrywa ankiety typu „Czy interesuje Cię ten post?”.";
 "row.nosurveys.title" = "Usuń ankiety";
+"row.notelemetry.desc" = "Zatrzymuje raporty o reklamach, zrzutach ekranu i użyciu wysyłane w tle.";
+"row.notelemetry.title" = "Blokuj telemetrię";
 "row.nothreads.desc" = "Ukrywa kartę promocyjną Threads.";
 "row.nothreads.title" = "Usuń promocję Threads";
 "row.notifnewest.desc" = "Uporządkuj każdą grupę według czasu nadejścia";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Pełna lista powiadomień";
 "row.notifyexport.desc" = "Zapisz te wyniki jako plik JSON";
 "row.notifyexport.title" = "Eksportuj raport";
+"row.nowatchhistory.desc" = "Przestaje zgłaszać obejrzane rolki. Obejrzane rolki mogą wrócić.";
+"row.nowatchhistory.title" = "Nie wysyłaj historii oglądania";
 "row.oled.desc" = "Ustawia prawdziwą czerń w całej aplikacji.";
 "row.oled.title" = "Tryb ciemny OLED";
 "row.oleddividers.desc" = "Zachowuje cienkie linie między postami w trybie OLED. Wyłącz, aby uzyskać całkowicie czarny kanał.";

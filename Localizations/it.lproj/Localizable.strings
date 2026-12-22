@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Barra schede Liquid Glass";
 "row.hidesidebaralsometa.title" = "Nascondi “Altro da Meta”";
 "row.hidesidebarupgrades.title" = "Nascondi aggiornamenti";
+"row.keepfeedposition.desc" = "Ti riporta dov’eri nel feed invece che in cima.";
+"row.keepfeedposition.title" = "Mantieni il punto";
 "row.language.title" = "Lingua";
 "row.linksinsafari.desc" = "Apre i link esterni nel browser predefinito invece che nel browser interno.";
 "row.linksinsafari.title" = "Apri i link in Safari";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Attiva Facebook Plus";
 "row.noads.desc" = "Rimuove le inserzioni da feed, video e storie.";
 "row.noads.title" = "Rimuovi le inserzioni";
+"row.noailabels.desc" = "Rimuove il badge «creato con IA» da post e reel.";
+"row.noailabels.title" = "Nascondi etichette IA";
 "row.noautonext.title" = "Disattiva avanzamento automatico";
 "row.nocommentbanner.desc" = "Nasconde il banner con link di affiliazione / prodotto fissato nel foglio dei commenti.";
 "row.nocommentbanner.title" = "Rimuovi il banner prodotto nei commenti";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Rimuovi pagine suggerite";
 "row.nosurveys.desc" = "Nasconde le schede di sondaggio “Ti interessa questo post?”.";
 "row.nosurveys.title" = "Rimuovi i sondaggi";
+"row.notelemetry.desc" = "Ferma i rapporti su annunci, screenshot e utilizzo inviati in background.";
+"row.notelemetry.title" = "Blocca la telemetria";
 "row.nothreads.desc" = "Nasconde la scheda promozionale di Threads.";
 "row.nothreads.title" = "Rimuovi la promo di Threads";
 "row.notifnewest.desc" = "Ordina ogni gruppo per orario di arrivo";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Elenco completo delle notifiche";
 "row.notifyexport.desc" = "Salva questi risultati come file JSON";
 "row.notifyexport.title" = "Esporta il rapporto";
+"row.nowatchhistory.desc" = "Smette di segnalare quali reel hai guardato. I reel già visti possono tornare.";
+"row.nowatchhistory.title" = "Non inviare la cronologia";
 "row.oled.desc" = "Rende tutta l’app completamente nera.";
 "row.oled.title" = "Modalità scura OLED";
 "row.oleddividers.desc" = "Mantiene le linee sottili tra i post in modalità OLED. Disattiva per un feed completamente nero.";

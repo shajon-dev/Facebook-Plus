@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Barre d'onglets Liquid Glass";
 "row.hidesidebaralsometa.title" = "Masquer “Autres produits Meta”";
 "row.hidesidebarupgrades.title" = "Masquer les mises à niveau";
+"row.keepfeedposition.desc" = "Vous ramène où vous étiez dans le fil plutôt qu’en haut.";
+"row.keepfeedposition.title" = "Garder votre position";
 "row.language.title" = "Langue";
 "row.linksinsafari.desc" = "Ouvre les liens externes dans votre navigateur par défaut plutôt que dans le navigateur intégré.";
 "row.linksinsafari.title" = "Ouvrir les liens dans Safari";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Activer Facebook Plus";
 "row.noads.desc" = "Supprime les publicités du fil, des vidéos et des stories.";
 "row.noads.title" = "Supprimer les publicités";
+"row.noailabels.desc" = "Retire le badge « créé avec l’IA » des publications et des reels.";
+"row.noailabels.title" = "Masquer les mentions IA";
 "row.noautonext.title" = "Désactiver l’avance automatique";
 "row.nocommentbanner.desc" = "Masque la bannière de lien affilié / produit épinglée dans la feuille de commentaires.";
 "row.nocommentbanner.title" = "Supprimer la bannière produit des commentaires";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "Supprimer les pages suggérées";
 "row.nosurveys.desc" = "Masque les invitations aux sondages du fil d'actualité.";
 "row.nosurveys.title" = "Supprimer les sondages";
+"row.notelemetry.desc" = "Arrête les rapports de publicité, de capture d’écran et d’usage envoyés en arrière-plan.";
+"row.notelemetry.title" = "Bloquer la télémétrie";
 "row.nothreads.desc" = "Masque la carte promotionnelle Threads.";
 "row.nothreads.title" = "Supprimer la promo Threads";
 "row.notifnewest.desc" = "Classer chaque groupe par heure d'arrivée";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "Liste complète des notifications";
 "row.notifyexport.desc" = "Enregistrer ces résultats dans un fichier JSON";
 "row.notifyexport.title" = "Exporter le rapport";
+"row.nowatchhistory.desc" = "Cesse de signaler les reels regardés. Les reels déjà vus peuvent revenir.";
+"row.nowatchhistory.title" = "Ne pas envoyer l’historique";
 "row.oled.desc" = "Rend toute l’app vraiment noire.";
 "row.oled.title" = "Mode sombre OLED";
 "row.oleddividers.desc" = "Garde les fines lignes entre les publications en mode OLED. Désactivez pour un fil entièrement noir.";

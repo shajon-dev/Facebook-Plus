@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass タブバー";
 "row.hidesidebaralsometa.title" = "「Metaのその他の製品」を非表示";
 "row.hidesidebarupgrades.title" = "アップグレードを非表示";
+"row.keepfeedposition.desc" = "フィードの先頭ではなく、見ていた位置に戻します。";
+"row.keepfeedposition.title" = "位置を保つ";
 "row.language.title" = "言語";
 "row.linksinsafari.desc" = "外部リンクをアプリ内ブラウザではなく既定のブラウザで開きます。";
 "row.linksinsafari.title" = "リンクを Safari で開く";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "Facebook Plus を有効化";
 "row.noads.desc" = "フィード・動画・ストーリーズから広告を削除します。";
 "row.noads.title" = "広告を削除";
+"row.noailabels.desc" = "投稿やリールから「AIで作成」バッジを取り除きます。";
+"row.noailabels.title" = "AIラベルを隠す";
 "row.noautonext.title" = "自動送りを無効化";
 "row.nocommentbanner.desc" = "コメントシートに固定されたアフィリエイト / 商品リンクのバナーを非表示にします。";
 "row.nocommentbanner.title" = "コメントの商品バナーを削除";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "おすすめページを非表示";
 "row.nosurveys.desc" = "「この投稿に興味がありますか？」などのアンケートを非表示にします。";
 "row.nosurveys.title" = "アンケートを削除";
+"row.notelemetry.desc" = "バックグラウンドで送られる広告・スクリーンショット・利用状況の報告を止めます。";
+"row.notelemetry.title" = "テレメトリを遮断";
 "row.nothreads.desc" = "Threadsのプロモーションカードを非表示にします。";
 "row.nothreads.title" = "Threads の宣伝を削除";
 "row.notifnewest.desc" = "各グループを届いた順に並べます";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "通知を全件表示";
 "row.notifyexport.desc" = "この結果を JSON ファイルとして保存します";
 "row.notifyexport.title" = "レポートを書き出す";
+"row.nowatchhistory.desc" = "見たリールの報告を止めます。見たリールが再び表示されることがあります。";
+"row.nowatchhistory.title" = "視聴履歴を送らない";
 "row.oled.desc" = "アプリ全体を真っ黒にします。";
 "row.oled.title" = "OLED ダークモード";
 "row.oleddividers.desc" = "OLEDモードで投稿間の薄い線を残します。オフにするとフィード全体が黒になります。";

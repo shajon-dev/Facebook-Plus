@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass 標籤列";
 "row.hidesidebaralsometa.title" = "隱藏「Meta 的其他產品」";
 "row.hidesidebarupgrades.title" = "隱藏升級提示";
+"row.keepfeedposition.desc" = "回到你在動態中停下的位置，而不是回到頂端。";
+"row.keepfeedposition.title" = "保留瀏覽位置";
 "row.language.title" = "語言";
 "row.linksinsafari.desc" = "使用系統預設瀏覽器開啟外部連結，而非 App 內建瀏覽器。";
 "row.linksinsafari.title" = "在 Safari 中開啟連結";
@@ -269,6 +271,8 @@
 "row.metaplus.title" = "啟用 Facebook Plus";
 "row.noads.desc" = "移除動態消息、影片與限時動態中的廣告。";
 "row.noads.title" = "移除廣告";
+"row.noailabels.desc" = "移除貼文和 Reels 上的「由 AI 製作」標示。";
+"row.noailabels.title" = "隱藏 AI 標示";
 "row.noautonext.title" = "停用自動播放下一則";
 "row.nocommentbanner.desc" = "隱藏固定在留言面板中的聯盟 / 商品連結橫幅。";
 "row.nocommentbanner.title" = "移除留言商品橫幅";
@@ -296,6 +300,8 @@
 "row.nosuggestedpages.title" = "移除推薦粉絲專頁";
 "row.nosurveys.desc" = "隱藏「你對此貼文感興趣嗎？」等問卷調查卡片。";
 "row.nosurveys.title" = "移除問卷調查";
+"row.notelemetry.desc" = "停止背景傳送的廣告、螢幕擷圖和使用狀況報告。";
+"row.notelemetry.title" = "阻擋遙測";
 "row.nothreads.desc" = "隱藏 Threads 推廣卡片。";
 "row.nothreads.title" = "移除 Threads 推廣";
 "row.notifnewest.desc" = "依抵達時間排列每一組";
@@ -304,6 +310,8 @@
 "row.notifunfold.title" = "完整通知清單";
 "row.notifyexport.desc" = "把這些結果存成 JSON 檔";
 "row.notifyexport.title" = "匯出報告";
+"row.nowatchhistory.desc" = "不再回報你看過哪些 Reels。看過的 Reels 可能會再次出現。";
+"row.nowatchhistory.title" = "不要傳送觀看紀錄";
 "row.oled.desc" = "將整個 App 背景轉為純黑色。";
 "row.oled.title" = "OLED 純黑深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留貼文之間的淺色分隔線。關閉則整個動態消息全黑。";
