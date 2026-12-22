@@ -9,6 +9,7 @@
 
 extern void FBPInitFeedHooks(void);
 extern void FBPInitFeedRestoreHooks(void);
+extern void FBPInitAILabelHooks(void);
 extern void FBPInitTelemetryHooks(void);
 extern void FBPInitHistoryHooks(void);
 extern void FBPInitLanguagePackHooks(void);
@@ -47,6 +48,7 @@ extern "C" void FBPVP9BridgePrewarm(void);
 static void FBPInstallHooks(void) {
     FBPInitFeedHooks();
     FBPInitFeedRestoreHooks();
+    FBPInitAILabelHooks();
     FBPInitTelemetryHooks();
     FBPInitHistoryHooks();
     FBPInitLanguagePackHooks();
