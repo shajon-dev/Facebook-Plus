@@ -4,6 +4,9 @@
 //  * Watch / video feed ads come from FBVideoFeedAdsPool, which hands the player
 //    an array of ad items to interleave. Returning an empty array leaves the
 //    organic videos untouched and inserts nothing.
+//  * In-video ads — the pre-roll, mid-roll and pod breaks inside a Watch video —
+//    never reach a feed model either: FBInstreamAdController decides whether to
+//    fetch them at all, and it already ships a kill switch of its own.
 //  * Story ("Snacks") ads are loaded by FBSnacksAdsPaginatingFetcher ahead of
 //    time; no-oping its fetch entry points means an ad is never requested, so no
 //    gap is left between stories.
@@ -67,6 +70,27 @@ BOOL FBPModelIsBlockedAd(id model) {
 %end
 
 %end // FBPVideoAds
+
+#pragma mark - In-video (in-stream) ads
+
+%group FBPInstreamAds
+
+%hook FBInstreamAdController
+
+- (BOOL)disableInstreamAd {
+    FBPTraceFire("ads.FBInstreamAdController.disableInstreamAd");
+    if (FBPEnabled(FBPKeyNoAds)) return YES;
+    return %orig;
+}
+
+- (BOOL)shouldShowAdPod {
+    if (FBPEnabled(FBPKeyNoAds)) return NO;
+    return %orig;
+}
+
+%end
+
+%end // FBPInstreamAds
 
 #pragma mark - Story ("Snacks") ads
 
@@ -458,6 +482,16 @@ void FBPInitAdsHooks(void) {
         FBP_ONCE(gVideoAds) { %init(FBPVideoAds); }
     } else {
         FBPLogOnce(@"FBVideoFeedAdsPool not found — video ad blocking disabled");
+    }
+
+    // Facebook's own switch, so saying yes is a state the app already handles.
+    Class instream = objc_getClass("FBInstreamAdController");
+    if (instream &&
+        [instream instancesRespondToSelector:@selector(disableInstreamAd)] &&
+        [instream instancesRespondToSelector:@selector(shouldShowAdPod)]) {
+        FBP_ONCE(gInstreamAds) { %init(FBPInstreamAds); }
+    } else {
+        FBPLogOnce(@"FBInstreamAdController not found — in-video ad blocking disabled");
     }
 
     Class storyFetcher = objc_getClass("FBSnacksAdsPaginatingFetcher");
