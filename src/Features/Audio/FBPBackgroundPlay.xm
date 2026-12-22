@@ -13,16 +13,17 @@
 
 static NSString *const kFBPBGUddConfig = @"_TtC11FBUddConfig11FBUddConfig";
 
+@protocol FBPBGClientPlayback <NSObject>
+- (void)setEnableClientBackgroundPlayback:(BOOL)enable;
+@end
 
-/// Letting Facebook decide not to tear the player down.
-///
+
 /// -_handleApplicationWillResignActive ends playback unless
 /// config.enableBackgroundAudio and _enableClientBackgroundPlayback are both
-/// set. Nothing in the shipped app sets either: the only writer is reached
+/// set, and nothing in the shipped app sets either: the only writer is reached
 /// through -setAllowPlayInBackground:, which has no caller. Setting the two
 /// bytes and calling through takes Facebook's own early return, and keeps the
 /// bookkeeping that removing the method instead had cost.
-static ptrdiff_t gBGPlayerFlag = -1;     // _enableClientBackgroundPlayback
 static ptrdiff_t gBGConfigAudio = -1;    // _playerConfig.enableBackgroundAudio
 
 // shortcut: the in-struct offset is a constant rather than walked out of the
@@ -35,13 +36,12 @@ static const ptrdiff_t kBGAudioInConfig = 0x62;
 %hook FNFSynchronousPlayer
 
 - (void)_handleApplicationWillResignActive {
-    if (gBGPlayerFlag >= 0 && gBGConfigAudio >= 0) {
+    if (gBGConfigAudio >= 0) {
         uint8_t *bytes = (uint8_t *)(__bridge void *)self;
-        if (bytes[gBGPlayerFlag] <= 1 && bytes[gBGConfigAudio] <= 1) {
-            bytes[gBGPlayerFlag] = 1;
-            bytes[gBGConfigAudio] = 1;
-        }
+        if (bytes[gBGConfigAudio] <= 1) bytes[gBGConfigAudio] = 1;
     }
+    // The flag has a setter, so only the field inside the config is hand-written.
+    [(id<FBPBGClientPlayback>)self setEnableClientBackgroundPlayback:YES];
     %orig;
 }
 
@@ -55,21 +55,18 @@ static void FBPBackgroundPlayHoldPlayerAwake(void) {
     Class sync = objc_getClass("FNFSynchronousPlayer");
     if (!sync) return;
 
-    // Offsets from the runtime: a stale absolute one would corrupt a field.
-    Ivar flag = class_getInstanceVariable(sync, "_enableClientBackgroundPlayback");
+    // Offset from the runtime: a stale absolute one would corrupt a field.
     Ivar config = class_getInstanceVariable(sync, "_playerConfig");
-    if (!flag || !config) {
+    if (!config || ![sync instancesRespondToSelector:@selector(setEnableClientBackgroundPlayback:)]) {
         FBPLogOnce(@"bgplay: the player's background fields are not on this build");
         installed = YES;
         return;
     }
-    gBGPlayerFlag = ivar_getOffset(flag);
     gBGConfigAudio = ivar_getOffset(config) + kBGAudioInConfig;
 
     installed = YES;
     %init(FBPBackgroundPlayPlayer);
-    FBPLog(@"[bgplay] the player will keep itself alive (flag +0x%lx, config +0x%lx)",
-           (long)gBGPlayerFlag, (long)gBGConfigAudio);
+    FBPLog(@"[bgplay] the player will keep itself alive (config +0x%lx)", (long)gBGConfigAudio);
 }
 
 /// Reels pauses on visibility, not on the app's lifecycle: every pause while
@@ -129,6 +126,7 @@ void FBPInitBackgroundPlay(void) {
     Class playback = objc_getClass("FBVideoPlaybackController");
     Class player = objc_getClass("FNFVideoPlaybackController");
     Class audioClient = objc_getClass("FBVideoPlayerAudioSessionClient");
+    Class nowPlaying = objc_getClass("FBNowPlayingController");
     Class udd = NSClassFromString(kFBPBGUddConfig);
     if (!playback || !player || !audioClient || !udd) return;
 
@@ -140,6 +138,13 @@ void FBPInitBackgroundPlay(void) {
 
     // The audio session client's own switch, read when the session is set up.
     FBPForceBool("bgplay", audioClient, "enableBackgroundAudio", YES, NO);
+
+    // Opening the gates above also registers Facebook as the system's
+    // now-playing app, which is where the Dynamic Island banner over a reel
+    // comes from. The sound needs neither the transport controls nor the media
+    // item the banner draws, so both are cut.
+    FBPForceNoOp("bgplay", playback, "_connectToRemoteCommandCenter");
+    FBPForceNil("bgplay", nowPlaying, "nowPlayingMediaItem");
 
     // The manager asks these before enforcing its no-window audio guard.
     FBPForceBool("bgplay", udd, "enablePipNoWindowBackgroundAudioGuard", NO, NO);
