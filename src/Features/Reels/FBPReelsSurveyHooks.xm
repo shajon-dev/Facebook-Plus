@@ -1,10 +1,13 @@
-// Survey-prompt suppression for Reels, across three renderings. Returning early
+// Survey-prompt suppression for Reels, across four renderings. Returning early
 // from FBShortsInlineSurveyInjectionManager's -maybeAddInlineSurveyComponents:
 // leaves no empty cell, and the Swift FBShortsInlineSurveyHelper's class-method
 // gates stop the survey loading at all. Each group installs only when its class
 // and selector exist, so a rename degrades one surface rather than the tweak.
 // Standalone survey feed units never reach this manager; they are dropped at
 // the feed-model chokepoint in FBPFeedHooks.xm.
+// The card the switch is named after is the fourth, and none of the three above
+// touch it: Facebook files "Are you interested in this reel?" not under surveys
+// but under SMSL, show more / show less, a subsystem with its own gates.
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
@@ -71,6 +74,35 @@
 
 %end // FBPReelsSurveyModernized
 
+#pragma mark - Show more / show less bumper
+
+// Two renderings, each gated by a class method answering a plain BOOL. The
+// arguments are ComponentKit's own C++ structs, not objects: an id there would
+// hand ARC a struct to retain.
+%group FBPReelsSMSL
+
+%hook FBShortsViewerOverlayConfigHelpers
+
++ (BOOL)shouldShowSMSLWithProps:(const void *)props state:(const void *)state {
+    FBPTraceFire("reels.SMSL.shouldShow");
+    if (FBPEnabled(FBPKeyNoSurveys)) return NO;
+    return %orig;
+}
+
+%end
+
+%hook FBShortsViewerOverlayUIStateHelpers
+
++ (BOOL)shouldShowModernizedSMSLWithProps:(const void *)props {
+    FBPTraceFire("reels.SMSL.shouldShowModernized");
+    if (FBPEnabled(FBPKeyNoSurveys)) return NO;
+    return %orig;
+}
+
+%end
+
+%end // FBPReelsSMSL
+
 #pragma mark - Init
 
 void FBPInitReelsSurveyHooks(void) {
@@ -94,5 +126,23 @@ void FBPInitReelsSurveyHooks(void) {
     if (viewerModel &&
         [viewerModel respondsToSelector:@selector(inlineSurveyWithFragment:)]) {
         FBP_ONCE(gReelsSurveyModernized) { %init(FBPReelsSurveyModernized); }
+    }
+
+    // Both shapes are checked whole. The arguments are struct pointers, and a
+    // build that turned one into an object would have ARC retain a struct.
+    Class legacy = objc_getClass("FBShortsViewerOverlayConfigHelpers");
+    Class modern = objc_getClass("FBShortsViewerOverlayUIStateHelpers");
+    Method legacyGate = legacy ? class_getClassMethod(legacy, @selector(shouldShowSMSLWithProps:state:)) : NULL;
+    Method modernGate = modern ? class_getClassMethod(modern, @selector(shouldShowModernizedSMSLWithProps:)) : NULL;
+    const char *legacyShape = legacyGate ? method_getTypeEncoding(legacyGate) : NULL;
+    const char *modernShape = modernGate ? method_getTypeEncoding(modernGate) : NULL;
+    if (legacyShape && strcmp(legacyShape, "B32@0:8r^v16r^v24") == 0 &&
+        modernShape && strcmp(modernShape, "B24@0:8r^v16") == 0) {
+        FBP_ONCE(gReelsSMSL) {
+            %init(FBPReelsSMSL);
+            FBPLogOnce(@"reels: show more / show less bumper gated");
+        }
+    } else {
+        FBPLogOnce(@"reels: SMSL gates changed shape — the interest prompt stays");
     }
 }
