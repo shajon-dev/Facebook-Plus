@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Barra de abas Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ocultar “Também da Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar atualizações";
+"row.keepfeedposition.desc" = "Devolve você ao ponto onde estava no feed em vez do topo.";
+"row.keepfeedposition.title" = "Manter seu lugar";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre links externos no seu navegador padrão em vez do navegador interno.";
 "row.linksinsafari.title" = "Abrir links no Safari";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Ativar Facebook Plus";
 "row.noads.desc" = "Remove os anúncios do feed, dos vídeos e dos stories.";
 "row.noads.title" = "Remover anúncios";
+"row.noailabels.desc" = "Remove publicações e reels detectados como feitos com IA, e os que o autor marcou assim. Vai a publicação inteira, não só o selo.";
+"row.noailabels.title" = "Ocultar publicações com IA";
 "row.noautonext.title" = "Desativar avanço automático";
+"row.noautorefresh.desc" = "Volta ao feed que você deixou em vez de buscar um novo. Puxe para baixo quando quiser novidades.";
+"row.noautorefresh.title" = "Não atualizar ao voltar";
 "row.nocommentbanner.desc" = "Oculta o banner de link de afiliado / produto fixado na folha de comentários.";
 "row.nocommentbanner.title" = "Remover o banner de produto nos comentários";
 "row.nocommentemojibar.desc" = "Oculta a barra rápida de emojis acima do campo de comentário ao digitar.";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Remover cartão recomendado dos Reels";
 "row.noreelssearchbar.desc" = "Oculta a barra de sugestões de busca abaixo da descrição do reel.";
 "row.noreelssearchbar.title" = "Remover a barra de busca dos Reels";
+"row.noseenposts.desc" = "Mantém fora do feed as publicações que você passou. A lista do Facebook tem limite, então as antigas voltam.";
+"row.noseenposts.title" = "Ocultar publicações já vistas";
 "row.nostories.desc" = "Oculta os cards de story individuais e sugestões do feed.";
 "row.nostories.title" = "Remover stories do feed";
 "row.nostorypymk.desc" = "Remove “Pessoas que talvez você conheça” da barra de stories.";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "Remover páginas sugeridas";
 "row.nosurveys.desc" = "Oculta os cartões de pesquisa “Você tem interesse nesta publicação?”.";
 "row.nosurveys.title" = "Remover enquetes";
+"row.notelemetry.desc" = "Interrompe os relatórios de anúncios, capturas e uso enviados em segundo plano.";
+"row.notelemetry.title" = "Bloquear telemetria";
 "row.nothreads.desc" = "Oculta o cartão promocional do Threads.";
 "row.nothreads.title" = "Remover a promoção do Threads";
 "row.notifnewest.desc" = "Ordenar cada grupo pela hora de chegada";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "Lista completa de notificações";
 "row.notifyexport.desc" = "Salvar estes resultados como arquivo JSON";
 "row.notifyexport.title" = "Exportar relatório";
+"row.nowatchhistory.desc" = "Para de informar quais reels você viu. Reels já vistos podem voltar.";
+"row.nowatchhistory.title" = "Não enviar histórico";
 "row.oled.desc" = "Deixa o app todo preto de verdade.";
 "row.oled.title" = "Modo escuro OLED";
 "row.oleddividers.desc" = "Mantém as linhas tênues entre posts no modo OLED. Desative para um feed totalmente preto.";

@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
 "row.hidesidebaralsometa.title" = "“Meta'dan Diğer Ürünler”i Gizle";
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
+"row.keepfeedposition.desc" = "Akışta en üste değil, kaldığın yere döndürür.";
+"row.keepfeedposition.title" = "Yerini koru";
 "row.language.title" = "Dil";
 "row.linksinsafari.desc" = "Harici bağlantıları uygulama içi tarayıcı yerine varsayılan tarayıcında açar.";
 "row.linksinsafari.title" = "Bağlantıları Safari'de aç";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Facebook Plus’ı Etkinleştir";
 "row.noads.desc" = "Akıştan, videolardan ve hikâyelerden reklamları kaldırır.";
 "row.noads.title" = "Reklamları Kaldır";
+"row.noailabels.desc" = "YZ ile yapıldığı saptanan gönderi ve reels’leri, ve üreticisinin kendi işaretlediklerini kaldırır. Rozet değil, gönderinin tamamı gider.";
+"row.noailabels.title" = "YZ gönderilerini gizle";
 "row.noautonext.title" = "Otomatik İlerlemeyi Kapat";
+"row.noautorefresh.desc" = "Yeni akış çekmek yerine bıraktığın akışı gösterir. Yeni gönderiler için aşağı çek.";
+"row.noautorefresh.title" = "Dönünce yenileme";
 "row.nocommentbanner.desc" = "Yorum sayfasına sabitlenen ortaklık / ürün bağlantısı afişini gizler.";
 "row.nocommentbanner.title" = "Yorum ürün afişini kaldır";
 "row.nocommentemojibar.desc" = "Yorum yazarken metin kutusunun üzerindeki hızlı emoji çubuğunu gizler.";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels önerilen kartını kaldır";
 "row.noreelssearchbar.desc" = "Bir reel'in açıklamasının altındaki arama önerisi çubuğunu gizler.";
 "row.noreelssearchbar.title" = "Reels Arama Çubuğunu Kaldır";
+"row.noseenposts.desc" = "Kaydırıp geçtiğin gönderiler bir dahaki sefere akışta çıkmaz. Facebook’un listesi sınırlı, eskiler geri gelir.";
+"row.noseenposts.title" = "Görülen gönderileri gizle";
 "row.nostories.desc" = "Akıştaki tekil hikâye kartlarını ve önerileri gizler.";
 "row.nostories.title" = "Akıştan Hikâyeleri Kaldır";
 "row.nostorypymk.desc" = "Hikaye çubuğundan “Tanıyor olabileceğin kişiler” kısmını kaldırır.";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "Önerilen Sayfaları Kaldır";
 "row.nosurveys.desc" = "“Bu gönderiyle ilgileniyor musun?” anket kartlarını gizler.";
 "row.nosurveys.title" = "Anketleri Kaldır";
+"row.notelemetry.desc" = "Arka planda gönderilen reklam, ekran görüntüsü ve kullanım raporlarını durdurur.";
+"row.notelemetry.title" = "Telemetriyi engelle";
 "row.nothreads.desc" = "Threads tanıtım kartını gizler.";
 "row.nothreads.title" = "Threads Tanıtımını Kaldır";
 "row.notifnewest.desc" = "Her grubu geliş zamanına göre sırala";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "Tam Bildirim Listesi";
 "row.notifyexport.desc" = "Bu sonuçları JSON dosyası olarak kaydet";
 "row.notifyexport.title" = "Raporu Dışa Aktar";
+"row.nowatchhistory.desc" = "Hangi reels’leri izlediğini bildirmeyi durdurur. İzlenenler yeniden gelebilir.";
+"row.nowatchhistory.title" = "İzleme geçmişini gönderme";
 "row.oled.desc" = "Tüm uygulamayı gerçek siyaha çevirir.";
 "row.oled.title" = "OLED Karanlık Mod";
 "row.oleddividers.desc" = "OLED modunda gönderiler arasındaki ince çizgileri korur. Tamamen siyah bir akış için kapatın.";

@@ -54,6 +54,12 @@ extern NSString *const FBPKeyNoThreads;         // Remove the Threads promo unit
 extern NSString *const FBPKeyNoGroupSuggestions;// Remove "groups you should join"
 extern NSString *const FBPKeyNoSuggestedPages;  // Remove "suggested pages for you"
 extern NSString *const FBPKeyNoSurveys;         // Remove "are you interested in this post?" surveys
+extern NSString *const FBPKeyNoAILabels;        // Hide the "made with AI" badge
+extern NSString *const FBPKeyKeepFeedPosition;  // Come back to the feed where you left it
+extern NSString *const FBPKeyNoSeenPosts;       // Keep posts already scrolled past out of the feed
+extern NSString *const FBPKeyNoAutoRefresh;     // Serve the feed that was left, not a fresh one
+extern NSString *const FBPKeyNoTelemetry;       // Hold back the background ad and usage reports
+extern NSString *const FBPKeyNoWatchHistory;    // Stop reporting which Reels were watched
 extern NSString *const FBPKeyNoCommentProductBanner; // Remove the affiliate/product link banner in the comment sheet
 extern NSString *const FBPKeyNoCommentEmojiBar; // Remove the quick reaction emoji bar above the comment composer
 extern NSString *const FBPKeyAllComments;       // Open a post's comments on All comments rather than Most relevant

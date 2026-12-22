@@ -13,6 +13,13 @@
 #import <os/lock.h>
 #import <stdatomic.h>
 
+/// Defined in FBPFeedSeenHooks.xm, which owns the seen-post store. Last in
+/// the filter below: it pays a KVC lookup, so the cheap class tests go first.
+extern BOOL FBPModelWasSeenBefore(id model);
+
+/// Defined in FBPAIPostHooks.xm: the whole unit goes, not the badge on it.
+extern BOOL FBPModelIsAIGenerated(id model);
+
 /// Feed category token -> the preference that suppresses it. Built once:
 /// -initWithFBPandoTree: is on the hot path for every item in the feed.
 static NSDictionary<NSString *, NSString *> *FBPCategoryMap(void) {
@@ -169,6 +176,7 @@ typedef NS_OPTIONS(uint32_t, FBPFeedFilterFlag) {
     FBPFeedFilterSurveys          = 1u << 5,
     FBPFeedFilterStories          = 1u << 6,
     FBPFeedFilterStoryPYMK        = 1u << 7,
+    FBPFeedFilterRecommendations  = 1u << 8,
 };
 
 static atomic_uint gFBPFeedFilterFlags = 0;
@@ -190,6 +198,56 @@ static BOOL FBPClassIsStoriesUnit(NSString *className) {
            [className containsString:@"SingleBucketInlineViewer"];
 }
 
+/// The row's own wrapper: FBMemNewsFeedEdge and the Unknown fallback
+/// FBMemUnknownNewsFeedUnitEdge both end this way.
+static BOOL FBPClassIsFeedEdge(NSString *className) {
+    return [className hasSuffix:@"FeedEdge"] || [className hasSuffix:@"FeedUnitEdge"];
+}
+
+/// recommendation_context.is_in_feed_recommendation_story, the flag Facebook's
+/// own hide-suggested-posts filter drops edges on. Pando resolves both fields
+/// dynamically, so they go through KVC. The spelling is unconfirmed, so both
+/// are asked and the trace says which one carried.
+static BOOL FBPStoryIsRecommended(id story) {
+    if (!story) return NO;
+
+    id context = nil;
+    @try {
+        context = [story valueForKey:@"recommendationContext"];
+    } @catch (__unused NSException *exception) {
+        return NO;
+    }
+    if (!context) return NO;
+
+    @try {
+        id flag = [context valueForKey:@"isInFeedRecommendationStory"];
+        if ([flag respondsToSelector:@selector(boolValue)]) {
+            FBPTraceFire("feed.recommendation.bareKeyAnswered");
+            return [flag boolValue];
+        }
+    } @catch (__unused NSException *exception) {}
+
+    @try {
+        id flag = [context valueForKey:@"isInFeedRecommendationStoryValue"];
+        if ([flag respondsToSelector:@selector(boolValue)]) {
+            FBPTraceFire("feed.recommendation.valueKeyAnswered");
+            return [flag boolValue];
+        }
+    } @catch (__unused NSException *exception) {}
+
+    return NO;
+}
+
+/// The flag sits on the story, but the edge is what carries the row: dropping a
+/// child of it risks the parent dereference the story-tray leaf below dodges.
+static BOOL FBPEdgeIsRecommended(id edge) {
+    id node = nil;
+    @try {
+        node = [edge valueForKey:@"node"];
+    } @catch (__unused NSException *exception) {}
+    return FBPStoryIsRecommended(node) || FBPStoryIsRecommended(edge);
+}
+
 static void FBPRefreshFeedFilterFlags(void) {
     // Read the settings: this asked FBPFeedFilterOn, which reads the word it
     // then overwrites, so the whole set stayed off.
@@ -202,6 +260,7 @@ static void FBPRefreshFeedFilterFlags(void) {
     if (FBPEnabled(FBPKeyNoSurveys))         flags |= FBPFeedFilterSurveys;
     if (FBPEnabled(FBPKeyNoStories))         flags |= FBPFeedFilterStories;
     if (FBPEnabled(FBPKeyNoStoryPYMK))       flags |= FBPFeedFilterStoryPYMK;
+    if (FBPEnabled(FBPKeyNoRecs))            flags |= FBPFeedFilterRecommendations;
     atomic_store_explicit(&gFBPFeedFilterFlags, flags, memory_order_relaxed);
 }
 
@@ -400,6 +459,15 @@ static BOOL FBPShouldFilterModel(id model) {
         }
     }
 
+    // "Suggested for you". The class name is tested first because a KVC probe
+    // on every object the Pando tree materialises is scroll jank.
+    if (FBPFeedFilterOn(FBPFeedFilterRecommendations) &&
+        FBPClassIsFeedEdge(NSStringFromClass([model class])) &&
+        FBPEdgeIsRecommended(model)) {
+        FBPTraceFire("feed.recommendationContext.suggestedDropped");
+        return YES;
+    }
+
     // The story-tray PYMK bucket, distinct from the feed-level one. Its type is
     // a Pando field, not an ObjC getter, so it must be read by KVC:
     // respondsToSelector:@selector(storyBucketType) is always NO here.
@@ -419,6 +487,9 @@ static BOOL FBPShouldFilterModel(id model) {
             // No storyBucketType field, so not a tray bucket.
         }
     }
+
+    if (FBPModelIsAIGenerated(model)) return YES;
+    if (FBPModelWasSeenBefore(model)) return YES;
 
     return NO;
 }

@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Barra de pestañas Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ocultar “También de Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar mejoras";
+"row.keepfeedposition.desc" = "Te devuelve a donde estabas en el feed en lugar de al principio.";
+"row.keepfeedposition.title" = "Mantener tu posición";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre los enlaces externos en tu navegador predeterminado en vez del navegador integrado.";
 "row.linksinsafari.title" = "Abrir enlaces en Safari";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Activar Facebook Plus";
 "row.noads.desc" = "Elimina los anuncios del feed, los vídeos y las historias.";
 "row.noads.title" = "Eliminar anuncios";
+"row.noailabels.desc" = "Quita publicaciones y reels detectados como hechos con IA, y los que su autor etiquetó así. Se va toda la publicación, no solo la insignia.";
+"row.noailabels.title" = "Ocultar publicaciones con IA";
 "row.noautonext.title" = "Desactivar avance automático";
+"row.noautorefresh.desc" = "Vuelve al feed que dejaste en lugar de traer uno nuevo. Desliza hacia abajo cuando quieras novedades.";
+"row.noautorefresh.title" = "No actualizar al volver";
 "row.nocommentbanner.desc" = "Oculta el banner de enlace de afiliado / producto fijado en la hoja de comentarios.";
 "row.nocommentbanner.title" = "Quitar el banner de producto en comentarios";
 "row.nocommentemojibar.desc" = "Oculta la barra rápida de emojis sobre el cuadro de comentarios al escribir.";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Quitar tarjeta recomendada de Reels";
 "row.noreelssearchbar.desc" = "Oculta la barra de sugerencias de búsqueda bajo la descripción del reel.";
 "row.noreelssearchbar.title" = "Quitar la barra de búsqueda de Reels";
+"row.noseenposts.desc" = "Mantiene fuera del feed las publicaciones que ya pasaste. La lista de Facebook es limitada, así que las antiguas vuelven.";
+"row.noseenposts.title" = "Ocultar publicaciones vistas";
 "row.nostories.desc" = "Oculta las tarjetas de historias individuales y sugerencias del feed.";
 "row.nostories.title" = "Eliminar historias del feed";
 "row.nostorypymk.desc" = "Elimina “Personas que quizás conozcas” de la barra de historias.";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "Quitar páginas sugeridas";
 "row.nosurveys.desc" = "Oculta las tarjetas de encuestas “¿Te interesa esta publicación?”.";
 "row.nosurveys.title" = "Quitar las encuestas";
+"row.notelemetry.desc" = "Detiene los informes de anuncios, capturas y uso enviados en segundo plano.";
+"row.notelemetry.title" = "Bloquear telemetría";
 "row.nothreads.desc" = "Oculta la tarjeta de “Descubre nuevos hilos” de Threads.";
 "row.nothreads.title" = "Eliminar la promo de Threads";
 "row.notifnewest.desc" = "Ordenar cada grupo por cuándo llegó";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "Lista completa de notificaciones";
 "row.notifyexport.desc" = "Guardar estos resultados como archivo JSON";
 "row.notifyexport.title" = "Exportar informe";
+"row.nowatchhistory.desc" = "Deja de informar qué reels viste. Los reels vistos pueden volver a aparecer.";
+"row.nowatchhistory.title" = "No enviar historial de reproducción";
 "row.oled.desc" = "Pone toda la app en negro puro.";
 "row.oled.title" = "Modo oscuro OLED";
 "row.oleddividers.desc" = "Mantiene las líneas tenues entre publicaciones en modo OLED. Desactívalo para un feed totalmente negro.";

@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Pasek zakładek Liquid Glass";
 "row.hidesidebaralsometa.title" = "Ukryj „Również od Meta”";
 "row.hidesidebarupgrades.title" = "Ukryj uaktualnienia";
+"row.keepfeedposition.desc" = "Wraca do miejsca w aktualnościach zamiast na górę.";
+"row.keepfeedposition.title" = "Zachowaj miejsce";
 "row.language.title" = "Język";
 "row.linksinsafari.desc" = "Otwiera zewnętrzne łącza w domyślnej przeglądarce zamiast w przeglądarce w aplikacji.";
 "row.linksinsafari.title" = "Otwieraj łącza w Safari";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Włącz Facebook Plus";
 "row.noads.desc" = "Usuwa reklamy z aktualności, filmów i relacji.";
 "row.noads.title" = "Usuń reklamy";
+"row.noailabels.desc" = "Usuwa posty i rolki wykryte jako stworzone z AI oraz te oznaczone tak przez autora. Znika cały post, nie tylko plakietka.";
+"row.noailabels.title" = "Ukryj posty z AI";
 "row.noautonext.title" = "Wyłącz automatyczne przechodzenie dalej";
+"row.noautorefresh.desc" = "Pokazuje aktualności, które zostawiłeś, zamiast pobierać nowe. Pociągnij w dół po nowe posty.";
+"row.noautorefresh.title" = "Nie odświeżaj po powrocie";
 "row.nocommentbanner.desc" = "Ukrywa baner z linkiem afiliacyjnym / produktem przypięty w arkuszu komentarzy.";
 "row.nocommentbanner.title" = "Usuń baner produktu w komentarzach";
 "row.nocommentemojibar.desc" = "Ukrywa pasek szybkich reakcji emoji nad polem wpisywania komentarza.";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Usuń kartę polecanych w Reels";
 "row.noreelssearchbar.desc" = "Ukrywa pasek sugestii wyszukiwania pod opisem rolki.";
 "row.noreelssearchbar.title" = "Usuń pasek wyszukiwania w Reels";
+"row.noseenposts.desc" = "Posty, które minąłeś, nie wracają do aktualności. Lista Facebooka ma limit, więc starsze wrócą.";
+"row.noseenposts.title" = "Ukryj obejrzane posty";
 "row.nostories.desc" = "Ukrywa pojedyncze karty relacji i rekomendacje w aktualnościach.";
 "row.nostories.title" = "Usuń relacje z aktualności";
 "row.nostorypymk.desc" = "Usuwa „Osoby, które możesz znać” z paska relacji.";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "Usuń sugerowane strony";
 "row.nosurveys.desc" = "Ukrywa ankiety typu „Czy interesuje Cię ten post?”.";
 "row.nosurveys.title" = "Usuń ankiety";
+"row.notelemetry.desc" = "Zatrzymuje raporty o reklamach, zrzutach ekranu i użyciu wysyłane w tle.";
+"row.notelemetry.title" = "Blokuj telemetrię";
 "row.nothreads.desc" = "Ukrywa kartę promocyjną Threads.";
 "row.nothreads.title" = "Usuń promocję Threads";
 "row.notifnewest.desc" = "Uporządkuj każdą grupę według czasu nadejścia";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "Pełna lista powiadomień";
 "row.notifyexport.desc" = "Zapisz te wyniki jako plik JSON";
 "row.notifyexport.title" = "Eksportuj raport";
+"row.nowatchhistory.desc" = "Przestaje zgłaszać obejrzane rolki. Obejrzane rolki mogą wrócić.";
+"row.nowatchhistory.title" = "Nie wysyłaj historii oglądania";
 "row.oled.desc" = "Ustawia prawdziwą czerń w całej aplikacji.";
 "row.oled.title" = "Tryb ciemny OLED";
 "row.oleddividers.desc" = "Zachowuje cienkie linie między postami w trybie OLED. Wyłącz, aby uzyskać całkowicie czarny kanał.";

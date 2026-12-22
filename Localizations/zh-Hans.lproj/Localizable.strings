@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass 标签栏";
 "row.hidesidebaralsometa.title" = "隐藏“来自 Meta 的更多内容”";
 "row.hidesidebarupgrades.title" = "隐藏升级提示";
+"row.keepfeedposition.desc" = "回到你在动态中停下的位置，而不是回到顶部。";
+"row.keepfeedposition.title" = "保留浏览位置";
 "row.language.title" = "语言";
 "row.linksinsafari.desc" = "在默认浏览器而非应用内浏览器中打开外部链接。";
 "row.linksinsafari.title" = "在 Safari 中打开链接";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "启用 Facebook Plus";
 "row.noads.desc" = "移除信息流、视频和快拍中的广告。";
 "row.noads.title" = "移除广告";
+"row.noailabels.desc" = "移除被判定为 AI 制作的帖子和 Reels，以及作者自行标注的。整条帖子都会消失，不只是标记。";
+"row.noailabels.title" = "隐藏 AI 帖子";
 "row.noautonext.title" = "关闭自动播放下一个";
+"row.noautorefresh.desc" = "回到你离开时的动态，而不是重新拉取。想看新内容就下拉刷新。";
+"row.noautorefresh.title" = "返回时不刷新";
 "row.nocommentbanner.desc" = "隐藏固定在评论面板中的联盟 / 商品链接横幅。";
 "row.nocommentbanner.title" = "移除评论商品横幅";
 "row.nocommentemojibar.desc" = "在评论输入时隐藏输入框上方的快捷表情栏。";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "移除 Reels 推荐卡片";
 "row.noreelssearchbar.desc" = "隐藏 Reel 描述下方的搜索建议栏。";
 "row.noreelssearchbar.title" = "移除 Reels 搜索栏";
+"row.noseenposts.desc" = "已经划过的帖子下次不再出现在动态中。Facebook 自己的记录有上限，太旧的还会回来。";
+"row.noseenposts.title" = "隐藏看过的帖子";
 "row.nostories.desc" = "隐藏信息流中的单个快拍卡片和快拍推荐。";
 "row.nostories.title" = "从信息流中移除快拍";
 "row.nostorypymk.desc" = "从快拍栏中移除“你可能认识的人”。";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "移除推荐主页";
 "row.nosurveys.desc" = "隐藏“你对这篇帖子感兴趣吗？”等调查卡片。";
 "row.nosurveys.title" = "移除调查问卷";
+"row.notelemetry.desc" = "停止后台发送的广告、截屏和使用情况报告。";
+"row.notelemetry.title" = "阻止遥测";
 "row.nothreads.desc" = "隐藏 Threads 推广卡片。";
 "row.nothreads.title" = "移除 Threads 推广";
 "row.notifnewest.desc" = "按到达时间排列每一组";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "完整通知列表";
 "row.notifyexport.desc" = "把这些结果存成 JSON 文件";
 "row.notifyexport.title" = "导出报告";
+"row.nowatchhistory.desc" = "不再上报你看过哪些 Reels。看过的 Reels 可能会再次出现。";
+"row.nowatchhistory.title" = "不发送观看记录";
 "row.oled.desc" = "将整个应用变为纯黑。";
 "row.oled.title" = "OLED 深色模式";
 "row.oleddividers.desc" = "在 OLED 模式下保留帖子之间的浅色分隔线。关闭则整个信息流全黑。";

@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass タブバー";
 "row.hidesidebaralsometa.title" = "「Metaのその他の製品」を非表示";
 "row.hidesidebarupgrades.title" = "アップグレードを非表示";
+"row.keepfeedposition.desc" = "フィードの先頭ではなく、見ていた位置に戻します。";
+"row.keepfeedposition.title" = "位置を保つ";
 "row.language.title" = "言語";
 "row.linksinsafari.desc" = "外部リンクをアプリ内ブラウザではなく既定のブラウザで開きます。";
 "row.linksinsafari.title" = "リンクを Safari で開く";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Facebook Plus を有効化";
 "row.noads.desc" = "フィード・動画・ストーリーズから広告を削除します。";
 "row.noads.title" = "広告を削除";
+"row.noailabels.desc" = "AIで作成されたと判定された投稿やリール、作成者自身がAIと表示したものを取り除きます。バッジだけでなく投稿ごと消えます。";
+"row.noailabels.title" = "AI投稿を隠す";
 "row.noautonext.title" = "自動送りを無効化";
+"row.noautorefresh.desc" = "新しく読み込まず、離れたときのフィードを表示します。新着は下に引いて更新してください。";
+"row.noautorefresh.title" = "戻ったときに更新しない";
 "row.nocommentbanner.desc" = "コメントシートに固定されたアフィリエイト / 商品リンクのバナーを非表示にします。";
 "row.nocommentbanner.title" = "コメントの商品バナーを削除";
 "row.nocommentemojibar.desc" = "コメント入力欄の上に表示されるクイック絵文字バーを非表示にします。";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels のおすすめカードを非表示";
 "row.noreelssearchbar.desc" = "リールの説明の下に出る検索候補バーを隠します。";
 "row.noreelssearchbar.title" = "Reels の検索バーを削除";
+"row.noseenposts.desc" = "スクロールして通り過ぎた投稿を次回フィードに出しません。Facebook側の記録には上限があるため、古いものは戻ります。";
+"row.noseenposts.title" = "見た投稿を隠す";
 "row.nostories.desc" = "フィード内の単体ストーリーズカードやおすすめを非表示にします。";
 "row.nostories.title" = "フィードからストーリーズを削除";
 "row.nostorypymk.desc" = "ストーリートレイから「知り合いかも」を削除します。";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "おすすめページを非表示";
 "row.nosurveys.desc" = "「この投稿に興味がありますか？」などのアンケートを非表示にします。";
 "row.nosurveys.title" = "アンケートを削除";
+"row.notelemetry.desc" = "バックグラウンドで送られる広告・スクリーンショット・利用状況の報告を止めます。";
+"row.notelemetry.title" = "テレメトリを遮断";
 "row.nothreads.desc" = "Threadsのプロモーションカードを非表示にします。";
 "row.nothreads.title" = "Threads の宣伝を削除";
 "row.notifnewest.desc" = "各グループを届いた順に並べます";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "通知を全件表示";
 "row.notifyexport.desc" = "この結果を JSON ファイルとして保存します";
 "row.notifyexport.title" = "レポートを書き出す";
+"row.nowatchhistory.desc" = "見たリールの報告を止めます。見たリールが再び表示されることがあります。";
+"row.nowatchhistory.title" = "視聴履歴を送らない";
 "row.oled.desc" = "アプリ全体を真っ黒にします。";
 "row.oled.title" = "OLED ダークモード";
 "row.oleddividers.desc" = "OLEDモードで投稿間の薄い線を残します。オフにするとフィード全体が黒になります。";

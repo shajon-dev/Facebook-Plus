@@ -93,6 +93,14 @@ static NSHashTable<UIView *> *gSidebars = nil;
 // they untoggle, and resets to shown on relaunch.
 static BOOL gOverlayHidden = NO;
 
+/// Read by FBPReelsChromeHooks.xm, which hides the header and the seek bar
+/// the overlay does not cover. The preference is only whether the button
+/// exists; this is whether the reader has pressed it.
+BOOL FBPReelsOverlayHiddenNow(void) { return gOverlayHidden; }
+
+// Implemented by FBPReelsChromeHooks.xm, which owns the player's own chrome.
+extern void FBPReelsChromeSyncNow(UIViewController *player);
+
 // The overlay container views hidden by the tweak, held weakly so recycled
 // ComponentKit views are not kept alive. Used to restore them on untoggle.
 static NSHashTable<UIView *> *gHiddenOverlays = nil;
@@ -319,6 +327,9 @@ static inline id FBPSafeObjectGetter(
 // FBPDownloadVariantsForItem (FBPDownloadVariants.m) is now the one place that
 // knows how to read an FBVideoPlaybackItem.
 
+/// Whether the Reels player is still the screen, whatever the sidebars say.
+static UIViewController *FBPReelsPlayerForWindow(UIWindow *window);
+
 static UIViewController *FBPFindControllerOfClass(UIViewController *vc, Class targetClass) {
     if (!vc || !targetClass) return nil;
     if ([vc isKindOfClass:targetClass]) return vc;
@@ -335,6 +346,12 @@ static UIViewController *FBPFindControllerOfClass(UIViewController *vc, Class ta
 }
 
 #pragma mark - Top VC
+
+static UIViewController *FBPReelsPlayerForWindow(UIWindow *window) {
+    Class player = objc_getClass("FBVideoHomeUnifiedPlayerViewController");
+    if (!player || !window.rootViewController) return nil;
+    return FBPFindControllerOfClass(window.rootViewController, player);
+}
 
 static UIViewController *
 FBPTopViewController(void) {
@@ -1123,6 +1140,10 @@ static void FBPUpdateHideOverlayButtonIcon(UIButton *button);
     gOverlayHidden = !gOverlayHidden;
 
     UIWindow *window = sender.window;
+    // The player's own chrome follows in the same tap: left to its next layout
+    // pass, the header and the seek bar stay up until the reel is swiped.
+    FBPReelsChromeSyncNow(FBPReelsPlayerForWindow(window));
+
     if (gOverlayHidden) {
         // Strip the current reel immediately so the tap feels instant; the
         // display-link tracker keeps newly-swiped reels stripped from here on.
@@ -1892,8 +1913,11 @@ static BOOL FBPPlusSettingsIsPresented(UIWindow *window) {
     }
 
     if (!bestSidebar) {
-        // No Reel on screen (another tab, feed, etc.) — the tab bar belongs there.
-        FBPShowTabBars();
+        // A missing sidebar is not the same as having left Reels: ComponentKit
+        // re-mounts a reel's overlay between swipes, and for a frame or two
+        // nothing matches. Restoring the bar on that gap is the half-second
+        // flash, so the player's own presence is what decides instead.
+        if (!FBPCinemaWanted() || !FBPReelsPlayerForWindow(window)) FBPShowTabBars();
         [self hideButton:downloadButton andToggle:toggleButton];
         self.lastSidebar = nil;
         self.hasLastCandidateFrame = NO;

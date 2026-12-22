@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Liquid Glass टैब बार";
 "row.hidesidebaralsometa.title" = "Meta की अन्य सेवाएँ छुपाएँ";
 "row.hidesidebarupgrades.title" = "अपग्रेड छुपाएँ";
+"row.keepfeedposition.desc" = "फ़ीड में ऊपर ले जाने के बजाय पिछली जगह पर लौटाता है।";
+"row.keepfeedposition.title" = "जगह बनाए रखें";
 "row.language.title" = "भाषा";
 "row.linksinsafari.desc" = "बाहरी लिंक इन-ऐप ब्राउज़र के बजाय आपके डिफ़ॉल्ट ब्राउज़र में खोलता है।";
 "row.linksinsafari.title" = "लिंक Safari में खोलें";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Facebook Plus चालू करें";
 "row.noads.desc" = "फ़ीड, वीडियो और स्टोरी से विज्ञापन हटाता है।";
 "row.noads.title" = "विज्ञापन हटाएँ";
+"row.noailabels.desc" = "AI से बनी पोस्ट और रील हटाता है, और जिन्हें बनाने वाले ने खुद AI बताया है वे भी। पूरी पोस्ट जाती है, सिर्फ़ बैज नहीं।";
+"row.noailabels.title" = "AI पोस्ट छिपाएँ";
 "row.noautonext.title" = "ऑटो-आगे बढ़ना बंद करें";
+"row.noautorefresh.desc" = "नई फ़ीड लाने के बजाय वही दिखाता है जो आपने छोड़ी थी। नई पोस्ट के लिए खींचकर रिफ़्रेश करें।";
+"row.noautorefresh.title" = "लौटने पर रिफ़्रेश न करें";
 "row.nocommentbanner.desc" = "कमेंट शीट में पिन किया गया एफिलिएट / प्रोडक्ट लिंक बैनर छिपाता है।";
 "row.nocommentbanner.title" = "कमेंट प्रोडक्ट बैनर हटाएँ";
 "row.nocommentemojibar.desc" = "कमेंट लिखते समय इनपुट बॉक्स के ऊपर दिखने वाली क्विक इमोजी पट्टी को छुपाता है।";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels का अनुशंसित कार्ड हटाएँ";
 "row.noreelssearchbar.desc" = "रील के विवरण के नीचे दिखने वाला सर्च सुझाव बार छिपाता है।";
 "row.noreelssearchbar.title" = "Reels सर्च बार हटाएँ";
+"row.noseenposts.desc" = "स्क्रॉल करके छोड़ी गई पोस्ट अगली बार फ़ीड में नहीं आतीं। फ़ेसबुक की अपनी सूची सीमित है, इसलिए पुरानी लौट आती हैं।";
+"row.noseenposts.title" = "देखी हुई पोस्ट छिपाएँ";
 "row.nostories.desc" = "फ़ीड में दिखने वाले अलग स्टोरी कार्ड और सुझाव छिपाता है।";
 "row.nostories.title" = "फ़ीड से स्टोरी हटाएँ";
 "row.nostorypymk.desc" = "स्टोरी ट्रे से “शायद आप जानते हों” हटाएँ।";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "सुझाए गए पेज हटाएँ";
 "row.nosurveys.desc" = "“क्या आप इस पोस्ट में रुचि रखते हैं?” कार्ड छुपाता है।";
 "row.nosurveys.title" = "सर्वे कार्ड हटाएँ";
+"row.notelemetry.desc" = "बैकग्राउंड में भेजी जाने वाली विज्ञापन, स्क्रीनशॉट और उपयोग रिपोर्ट रोकता है।";
+"row.notelemetry.title" = "टेलीमेट्री रोकें";
 "row.nothreads.desc" = "“नए थ्रेड खोजें” कार्ड छुपाता है।";
 "row.nothreads.title" = "Threads प्रचार हटाएँ";
 "row.notifnewest.desc" = "हर समूह को आने के समय के हिसाब से क्रम दें";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "पूरी नोटिफ़िकेशन सूची";
 "row.notifyexport.desc" = "इन नतीजों को JSON फ़ाइल के रूप में सहेजें";
 "row.notifyexport.title" = "रिपोर्ट एक्सपोर्ट करें";
+"row.nowatchhistory.desc" = "आपने कौन सी रील देखीं, यह भेजना बंद करता है। देखी हुई रील फिर दिख सकती हैं।";
+"row.nowatchhistory.title" = "देखने का इतिहास न भेजें";
 "row.oled.desc" = "पूरे ऐप को असली काला बनाता है।";
 "row.oled.title" = "OLED डार्क मोड";
 "row.oleddividers.desc" = "OLED मोड में पोस्ट के बीच की हल्की लाइनें रखता है। बंद करने पर पूरी फ़ीड काली हो जाती है।";

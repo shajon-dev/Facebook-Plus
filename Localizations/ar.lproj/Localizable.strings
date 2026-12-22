@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "شريط التبويب بالزجاج السائل";
 "row.hidesidebaralsometa.title" = "إخفاء “أيضاً من Meta”";
 "row.hidesidebarupgrades.title" = "إخفاء الترقيات";
+"row.keepfeedposition.desc" = "يعيدك إلى موضعك في آخر الأخبار بدلاً من أعلاها.";
+"row.keepfeedposition.title" = "الاحتفاظ بموضعك";
 "row.language.title" = "اللغة";
 "row.linksinsafari.desc" = "يفتح الروابط الخارجية في متصفحك الافتراضي بدلاً من المتصفح المدمج.";
 "row.linksinsafari.title" = "فتح الروابط في Safari";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "تفعيل Facebook Plus";
 "row.noads.desc" = "يزيل الإعلانات من آخر الأخبار والفيديو والقصص.";
 "row.noads.title" = "إزالة الإعلانات";
+"row.noailabels.desc" = "يزيل المنشورات والمقاطع التي رصدها فيسبوك كمصنوعة بالذكاء الاصطناعي، وتلك التي وسمها صانعها كذلك. يذهب المنشور كله، لا الشارة وحدها.";
+"row.noailabels.title" = "إخفاء منشورات الذكاء الاصطناعي";
 "row.noautonext.title" = "إيقاف التقدّم التلقائي";
+"row.noautorefresh.desc" = "يعيدك إلى آخر الأخبار كما تركتها بدل جلب أخبار جديدة. اسحب للأسفل عندما تريد الجديد.";
+"row.noautorefresh.title" = "عدم التحديث عند العودة";
 "row.nocommentbanner.desc" = "يخفي بانر الرابط التابع / المنتج المثبّت في ورقة التعليقات.";
 "row.nocommentbanner.title" = "إزالة بانر منتج التعليقات";
 "row.nocommentemojibar.desc" = "يخفي شريط الرموز التعبيرية السريعة أعلى حقل كتابة التعليق.";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "إزالة بطاقة Reels المقترحة";
 "row.noreelssearchbar.desc" = "يخفي شريط اقتراحات البحث أسفل وصف الريل.";
 "row.noreelssearchbar.title" = "إزالة شريط البحث في Reels";
+"row.noseenposts.desc" = "يُبقي المنشورات التي مررت بها خارج آخر الأخبار لاحقًا. قائمة فيسبوك نفسها محدودة، لذا تعود القديمة.";
+"row.noseenposts.title" = "إخفاء المنشورات التي رأيتها";
 "row.nostories.desc" = "يُخفي بطاقات القصص الفردية وتوصيات القصص من آخر الأخبار.";
 "row.nostories.title" = "إزالة القصص من آخر الأخبار";
 "row.nostorypymk.desc" = "إزالة “أشخاص قد تعرفهم” من شريط القصص.";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "إزالة الصفحات المقترحة";
 "row.nosurveys.desc" = "إخفاء بطاقات “هل أنت مهتم بهذا المنشور؟”.";
 "row.nosurveys.title" = "إزالة بطاقات الاستبيان";
+"row.notelemetry.desc" = "يوقف تقارير الإعلانات ولقطات الشاشة والاستخدام المرسلة في الخلفية.";
+"row.notelemetry.title" = "حظر القياس عن بُعد";
 "row.nothreads.desc" = "إخفاء بطاقة “استكشف ثريدز جديدة”.";
 "row.nothreads.title" = "إزالة ترويج Threads";
 "row.notifnewest.desc" = "رتّب كل مجموعة حسب وقت وصولها";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "قائمة الإشعارات الكاملة";
 "row.notifyexport.desc" = "احفظ هذه النتائج كملف JSON";
 "row.notifyexport.title" = "تصدير التقرير";
+"row.nowatchhistory.desc" = "يوقف الإبلاغ عن المقاطع التي شاهدتها. قد تعود المقاطع التي رأيتها.";
+"row.nowatchhistory.title" = "عدم إرسال سجل المشاهدة";
 "row.oled.desc" = "يجعل التطبيق بأكمله أسود بالكامل.";
 "row.oled.title" = "الوضع الداكن OLED";
 "row.oleddividers.desc" = "يُبقي الخطوط الخفيفة بين المنشورات في وضع OLED. أوقِفها للحصول على خلاصة سوداء بالكامل.";

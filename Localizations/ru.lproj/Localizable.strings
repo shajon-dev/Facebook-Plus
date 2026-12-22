@@ -252,6 +252,8 @@
 "row.glasstabbar.title" = "Панель вкладок Liquid Glass";
 "row.hidesidebaralsometa.title" = "Скрыть “Другие продукты Meta”";
 "row.hidesidebarupgrades.title" = "Скрыть обновления";
+"row.keepfeedposition.desc" = "Возвращает вас туда, где вы остановились, а не наверх ленты.";
+"row.keepfeedposition.title" = "Сохранять место";
 "row.language.title" = "Язык";
 "row.linksinsafari.desc" = "Открывает внешние ссылки в браузере по умолчанию вместо встроенного.";
 "row.linksinsafari.title" = "Открывать ссылки в Safari";
@@ -269,7 +271,11 @@
 "row.metaplus.title" = "Включить Facebook Plus";
 "row.noads.desc" = "Убирает рекламу из ленты, видео и историй.";
 "row.noads.title" = "Убрать рекламу";
+"row.noailabels.desc" = "Убирает записи и Reels, распознанные как созданные ИИ, и те, что автор пометил сам. Уходит вся запись, а не только значок.";
+"row.noailabels.title" = "Скрывать записи с ИИ";
 "row.noautonext.title" = "Отключить автопереход";
+"row.noautorefresh.desc" = "Показывает ленту, которую вы оставили, вместо новой. Потяните вниз, когда захотите свежее.";
+"row.noautorefresh.title" = "Не обновлять при возврате";
 "row.nocommentbanner.desc" = "Скрывает партнёрский / товарный баннер, закреплённый в панели комментариев.";
 "row.nocommentbanner.title" = "Убрать баннер товара в комментариях";
 "row.nocommentemojibar.desc" = "Скрывает панель быстрых эмодзи над полем ввода комментария.";
@@ -289,6 +295,8 @@
 "row.noreelsrecommended.title" = "Убрать карточку рекомендаций в Reels";
 "row.noreelssearchbar.desc" = "Скрывает строку с поисковой подсказкой под описанием ролика.";
 "row.noreelssearchbar.title" = "Убрать строку поиска в Reels";
+"row.noseenposts.desc" = "Записи, которые вы пролистали, не возвращаются в ленту. Список Facebook ограничен, поэтому старые вернутся.";
+"row.noseenposts.title" = "Скрывать просмотренные записи";
 "row.nostories.desc" = "Скрывает отдельные карточки историй и рекомендации из ленты.";
 "row.nostories.title" = "Убрать истории из ленты";
 "row.nostorypymk.desc" = "Удаляет блок “Вы можете их знать” из ленты историй.";
@@ -296,6 +304,8 @@
 "row.nosuggestedpages.title" = "Убрать рекомендуемые страницы";
 "row.nosurveys.desc" = "Скрывает опросы “Интересна ли вам эта публикация?”.";
 "row.nosurveys.title" = "Убрать опросы";
+"row.notelemetry.desc" = "Останавливает фоновые отчёты о рекламе, снимках экрана и использовании.";
+"row.notelemetry.title" = "Блокировать телеметрию";
 "row.nothreads.desc" = "Скрывает промо-карточку Threads.";
 "row.nothreads.title" = "Убрать промо Threads";
 "row.notifnewest.desc" = "Упорядочить каждую группу по времени получения";
@@ -304,6 +314,8 @@
 "row.notifunfold.title" = "Полный список уведомлений";
 "row.notifyexport.desc" = "Сохранить эти результаты в файл JSON";
 "row.notifyexport.title" = "Экспорт отчёта";
+"row.nowatchhistory.desc" = "Перестаёт сообщать, какие Reels вы смотрели. Просмотренные могут вернуться.";
+"row.nowatchhistory.title" = "Не отправлять историю просмотров";
 "row.oled.desc" = "Делает всё приложение полностью чёрным.";
 "row.oled.title" = "Тёмный режим OLED";
 "row.oleddividers.desc" = "Сохраняет тонкие линии между постами в режиме OLED. Выключите для полностью чёрной ленты.";
