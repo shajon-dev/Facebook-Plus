@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Retire le badge « créé avec l’IA » des publications et des reels.";
 "row.noailabels.title" = "Masquer les mentions IA";
 "row.noautonext.title" = "Désactiver l’avance automatique";
+"row.noautorefresh.desc" = "Retrouve le fil que vous aviez quitté au lieu d’en charger un nouveau. Tirez vers le bas pour du neuf.";
+"row.noautorefresh.title" = "Ne pas actualiser au retour";
 "row.nocommentbanner.desc" = "Masque la bannière de lien affilié / produit épinglée dans la feuille de commentaires.";
 "row.nocommentbanner.title" = "Supprimer la bannière produit des commentaires";
 "row.nocommentemojibar.desc" = "Masque la barre d’émojis rapides au-dessus du champ de commentaire.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Masquer la carte recommandée des Reels";
 "row.noreelssearchbar.desc" = "Masque la barre de suggestions de recherche sous la description d'un Reel.";
 "row.noreelssearchbar.title" = "Supprimer la barre de recherche des Reels";
+"row.noseenposts.desc" = "Garde hors du fil les publications déjà dépassées. La liste de Facebook est limitée, les anciennes reviennent donc.";
+"row.noseenposts.title" = "Masquer les publications vues";
 "row.nostories.desc" = "Masque les cartes de story individuelles et les recommandations du fil.";
 "row.nostories.title" = "Supprimer les stories du fil";
 "row.nostorypymk.desc" = "Supprime “Vous connaissez peut-être” de la barre des stories.";

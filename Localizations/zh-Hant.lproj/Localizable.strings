@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "移除貼文和 Reels 上的「由 AI 製作」標示。";
 "row.noailabels.title" = "隱藏 AI 標示";
 "row.noautonext.title" = "停用自動播放下一則";
+"row.noautorefresh.desc" = "回到你離開時的動態，而不是重新抓取。想看新內容就下拉重新整理。";
+"row.noautorefresh.title" = "返回時不重新整理";
 "row.nocommentbanner.desc" = "隱藏固定在留言面板中的聯盟 / 商品連結橫幅。";
 "row.nocommentbanner.title" = "移除留言商品橫幅";
 "row.nocommentemojibar.desc" = "在留言輸入時隱藏輸入框上方的快捷表情列。";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "移除 Reels 推薦卡片";
 "row.noreelssearchbar.desc" = "隱藏 Reel 說明下方的搜尋建議列。";
 "row.noreelssearchbar.title" = "移除 Reels 搜尋列";
+"row.noseenposts.desc" = "已經滑過的貼文下次不再出現在動態中。Facebook 自己的紀錄有上限，太舊的還會回來。";
+"row.noseenposts.title" = "隱藏看過的貼文";
 "row.nostories.desc" = "隱藏動態消息中的單則限時動態卡片與推薦。";
 "row.nostories.title" = "從動態消息中移除限時動態";
 "row.nostorypymk.desc" = "從限時動態列中移除「你可能認識的人」。";

@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "投稿やリールから「AIで作成」バッジを取り除きます。";
 "row.noailabels.title" = "AIラベルを隠す";
 "row.noautonext.title" = "自動送りを無効化";
+"row.noautorefresh.desc" = "新しく読み込まず、離れたときのフィードを表示します。新着は下に引いて更新してください。";
+"row.noautorefresh.title" = "戻ったときに更新しない";
 "row.nocommentbanner.desc" = "コメントシートに固定されたアフィリエイト / 商品リンクのバナーを非表示にします。";
 "row.nocommentbanner.title" = "コメントの商品バナーを削除";
 "row.nocommentemojibar.desc" = "コメント入力欄の上に表示されるクイック絵文字バーを非表示にします。";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels のおすすめカードを非表示";
 "row.noreelssearchbar.desc" = "リールの説明の下に出る検索候補バーを隠します。";
 "row.noreelssearchbar.title" = "Reels の検索バーを削除";
+"row.noseenposts.desc" = "スクロールして通り過ぎた投稿を次回フィードに出しません。Facebook側の記録には上限があるため、古いものは戻ります。";
+"row.noseenposts.title" = "見た投稿を隠す";
 "row.nostories.desc" = "フィード内の単体ストーリーズカードやおすすめを非表示にします。";
 "row.nostories.title" = "フィードからストーリーズを削除";
 "row.nostorypymk.desc" = "ストーリートレイから「知り合いかも」を削除します。";

@@ -1033,6 +1033,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyNoSurveys, FBPL(@"row.nosurveys.title"), FBPL(@"row.nosurveys.desc"), @"magic"),
                 FBPSwitchRow(FBPKeyNoAILabels, FBPL(@"row.noailabels.title"), FBPL(@"row.noailabels.desc"), @"magic"),
                 FBPSwitchRow(FBPKeyKeepFeedPosition, FBPL(@"row.keepfeedposition.title"), FBPL(@"row.keepfeedposition.desc"), @"eye"),
+                FBPSwitchRow(FBPKeyNoAutoRefresh, FBPL(@"row.noautorefresh.title"), FBPL(@"row.noautorefresh.desc"), @"eye"),
+                FBPSwitchRow(FBPKeyNoSeenPosts, FBPL(@"row.noseenposts.title"), FBPL(@"row.noseenposts.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyNoTelemetry, FBPL(@"row.notelemetry.title"), FBPL(@"row.notelemetry.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyNoWatchHistory, FBPL(@"row.nowatchhistory.title"), FBPL(@"row.nowatchhistory.desc"), @"reels"),
                 FBPSwitchRow(FBPKeyNoCommentProductBanner, FBPL(@"row.nocommentbanner.title"), FBPL(@"row.nocommentbanner.desc"), @"ads"),

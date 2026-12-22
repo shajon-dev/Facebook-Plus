@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Entfernt das Abzeichen „mit KI erstellt“ von Beiträgen und Reels.";
 "row.noailabels.title" = "KI-Kennzeichnung ausblenden";
 "row.noautonext.title" = "Automatisches Weiterblättern deaktivieren";
+"row.noautorefresh.desc" = "Zeigt den Feed, den du verlassen hast, statt einen neuen zu holen. Zum Aktualisieren nach unten ziehen.";
+"row.noautorefresh.title" = "Bei Rückkehr nicht neu laden";
 "row.nocommentbanner.desc" = "Blendet das im Kommentarbereich angeheftete Affiliate-/Produktlink-Banner aus.";
 "row.nocommentbanner.title" = "Kommentar-Produktbanner entfernen";
 "row.nocommentemojibar.desc" = "Blendet die Schnell-Emoji-Leiste über dem Kommentarfeld beim Schreiben aus.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels-Empfehlungskarte entfernen";
 "row.noreelssearchbar.desc" = "Blendet die Suchvorschlagsleiste unter der Beschreibung eines Reels aus.";
 "row.noreelssearchbar.title" = "Reels-Suchleiste entfernen";
+"row.noseenposts.desc" = "Hält Beiträge, an denen du vorbeigescrollt bist, beim nächsten Mal aus dem Feed. Facebooks eigene Liste ist begrenzt, ältere kommen zurück.";
+"row.noseenposts.title" = "Gesehene Beiträge ausblenden";
 "row.nostories.desc" = "Blendet einzelne Story-Karten und Empfehlungen aus dem Feed aus.";
 "row.nostories.title" = "Storys aus dem Feed entfernen";
 "row.nostorypymk.desc" = "Entfernt „Personen, die du vielleicht kennst“ aus der Story-Leiste.";

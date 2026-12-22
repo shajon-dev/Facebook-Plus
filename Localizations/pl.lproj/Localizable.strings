@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Usuwa plakietkę „utworzono z AI” z postów i rolek.";
 "row.noailabels.title" = "Ukryj etykiety AI";
 "row.noautonext.title" = "Wyłącz automatyczne przechodzenie dalej";
+"row.noautorefresh.desc" = "Pokazuje aktualności, które zostawiłeś, zamiast pobierać nowe. Pociągnij w dół po nowe posty.";
+"row.noautorefresh.title" = "Nie odświeżaj po powrocie";
 "row.nocommentbanner.desc" = "Ukrywa baner z linkiem afiliacyjnym / produktem przypięty w arkuszu komentarzy.";
 "row.nocommentbanner.title" = "Usuń baner produktu w komentarzach";
 "row.nocommentemojibar.desc" = "Ukrywa pasek szybkich reakcji emoji nad polem wpisywania komentarza.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Usuń kartę polecanych w Reels";
 "row.noreelssearchbar.desc" = "Ukrywa pasek sugestii wyszukiwania pod opisem rolki.";
 "row.noreelssearchbar.title" = "Usuń pasek wyszukiwania w Reels";
+"row.noseenposts.desc" = "Posty, które minąłeś, nie wracają do aktualności. Lista Facebooka ma limit, więc starsze wrócą.";
+"row.noseenposts.title" = "Ukryj obejrzane posty";
 "row.nostories.desc" = "Ukrywa pojedyncze karty relacji i rekomendacje w aktualnościach.";
 "row.nostories.title" = "Usuń relacje z aktualności";
 "row.nostorypymk.desc" = "Usuwa „Osoby, które możesz znać” z paska relacji.";

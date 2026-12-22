@@ -229,6 +229,10 @@
 "row.keepfeedposition.title" = "Keep Your Place";
 "row.noailabels.desc" = "Removes the “made with AI” badge from posts and Reels.";
 "row.noailabels.title" = "Hide AI Labels";
+"row.noautorefresh.desc" = "Comes back to the feed you left instead of fetching a new one. Pull down when you want new posts.";
+"row.noautorefresh.title" = "Do Not Refresh On Return";
+"row.noseenposts.desc" = "Keeps posts you scrolled past out of the feed next time. Facebook's own list is capped, so older ones come back.";
+"row.noseenposts.title" = "Hide Posts You Have Seen";
 "row.notelemetry.desc" = "Stops the ad, screenshot and usage reports sent in the background.";
 "row.notelemetry.title" = "Block Telemetry";
 "row.notifnewest.desc" = "Order each group by when it arrived";

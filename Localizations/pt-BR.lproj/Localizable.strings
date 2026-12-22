@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Remove o selo “feito com IA” de publicações e reels.";
 "row.noailabels.title" = "Ocultar rótulos de IA";
 "row.noautonext.title" = "Desativar avanço automático";
+"row.noautorefresh.desc" = "Volta ao feed que você deixou em vez de buscar um novo. Puxe para baixo quando quiser novidades.";
+"row.noautorefresh.title" = "Não atualizar ao voltar";
 "row.nocommentbanner.desc" = "Oculta o banner de link de afiliado / produto fixado na folha de comentários.";
 "row.nocommentbanner.title" = "Remover o banner de produto nos comentários";
 "row.nocommentemojibar.desc" = "Oculta a barra rápida de emojis acima do campo de comentário ao digitar.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Remover cartão recomendado dos Reels";
 "row.noreelssearchbar.desc" = "Oculta a barra de sugestões de busca abaixo da descrição do reel.";
 "row.noreelssearchbar.title" = "Remover a barra de busca dos Reels";
+"row.noseenposts.desc" = "Mantém fora do feed as publicações que você passou. A lista do Facebook tem limite, então as antigas voltam.";
+"row.noseenposts.title" = "Ocultar publicações já vistas";
 "row.nostories.desc" = "Oculta os cards de story individuais e sugestões do feed.";
 "row.nostories.title" = "Remover stories do feed";
 "row.nostorypymk.desc" = "Remove “Pessoas que talvez você conheça” da barra de stories.";

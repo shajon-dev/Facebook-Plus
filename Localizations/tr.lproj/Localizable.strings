@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Gönderilerden ve reels’lerden “YZ ile yapıldı” rozetini kaldırır.";
 "row.noailabels.title" = "YZ etiketlerini gizle";
 "row.noautonext.title" = "Otomatik İlerlemeyi Kapat";
+"row.noautorefresh.desc" = "Yeni akış çekmek yerine bıraktığın akışı gösterir. Yeni gönderiler için aşağı çek.";
+"row.noautorefresh.title" = "Dönünce yenileme";
 "row.nocommentbanner.desc" = "Yorum sayfasına sabitlenen ortaklık / ürün bağlantısı afişini gizler.";
 "row.nocommentbanner.title" = "Yorum ürün afişini kaldır";
 "row.nocommentemojibar.desc" = "Yorum yazarken metin kutusunun üzerindeki hızlı emoji çubuğunu gizler.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels önerilen kartını kaldır";
 "row.noreelssearchbar.desc" = "Bir reel'in açıklamasının altındaki arama önerisi çubuğunu gizler.";
 "row.noreelssearchbar.title" = "Reels Arama Çubuğunu Kaldır";
+"row.noseenposts.desc" = "Kaydırıp geçtiğin gönderiler bir dahaki sefere akışta çıkmaz. Facebook’un listesi sınırlı, eskiler geri gelir.";
+"row.noseenposts.title" = "Görülen gönderileri gizle";
 "row.nostories.desc" = "Akıştaki tekil hikâye kartlarını ve önerileri gizler.";
 "row.nostories.title" = "Akıştan Hikâyeleri Kaldır";
 "row.nostorypymk.desc" = "Hikaye çubuğundan “Tanıyor olabileceğin kişiler” kısmını kaldırır.";

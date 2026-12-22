@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "去掉帖子和 Reels 上的“由 AI 制作”标记。";
 "row.noailabels.title" = "隐藏 AI 标记";
 "row.noautonext.title" = "关闭自动播放下一个";
+"row.noautorefresh.desc" = "回到你离开时的动态，而不是重新拉取。想看新内容就下拉刷新。";
+"row.noautorefresh.title" = "返回时不刷新";
 "row.nocommentbanner.desc" = "隐藏固定在评论面板中的联盟 / 商品链接横幅。";
 "row.nocommentbanner.title" = "移除评论商品横幅";
 "row.nocommentemojibar.desc" = "在评论输入时隐藏输入框上方的快捷表情栏。";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "移除 Reels 推荐卡片";
 "row.noreelssearchbar.desc" = "隐藏 Reel 描述下方的搜索建议栏。";
 "row.noreelssearchbar.title" = "移除 Reels 搜索栏";
+"row.noseenposts.desc" = "已经划过的帖子下次不再出现在动态中。Facebook 自己的记录有上限，太旧的还会回来。";
+"row.noseenposts.title" = "隐藏看过的帖子";
 "row.nostories.desc" = "隐藏信息流中的单个快拍卡片和快拍推荐。";
 "row.nostories.title" = "从信息流中移除快拍";
 "row.nostorypymk.desc" = "从快拍栏中移除“你可能认识的人”。";

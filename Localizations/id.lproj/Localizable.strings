@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Menghapus lencana “dibuat dengan AI” dari kiriman dan Reels.";
 "row.noailabels.title" = "Sembunyikan Label AI";
 "row.noautonext.title" = "Matikan Lanjut Otomatis";
+"row.noautorefresh.desc" = "Menampilkan beranda yang kamu tinggalkan, bukan mengambil yang baru. Tarik ke bawah untuk kiriman baru.";
+"row.noautorefresh.title" = "Jangan Muat Ulang Saat Kembali";
 "row.nocommentbanner.desc" = "Menyembunyikan banner tautan afiliasi / produk yang disematkan di lembar komentar.";
 "row.nocommentbanner.title" = "Hapus Banner Produk Komentar";
 "row.nocommentemojibar.desc" = "Menyembunyikan baris emoji cepat di atas kolom komentar saat mengetik.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Hapus kartu Rekomendasi Reels";
 "row.noreelssearchbar.desc" = "Menyembunyikan bilah saran pencarian di bawah deskripsi reel.";
 "row.noreelssearchbar.title" = "Hapus Bilah Pencarian Reels";
+"row.noseenposts.desc" = "Kiriman yang sudah kamu lewati tidak muncul lagi di beranda. Daftar Facebook terbatas, jadi yang lama bisa kembali.";
+"row.noseenposts.title" = "Sembunyikan Kiriman yang Dilihat";
 "row.nostories.desc" = "Menyembunyikan kartu story tunggal dan rekomendasi dari feed.";
 "row.nostories.title" = "Hapus Story dari Feed";
 "row.nostorypymk.desc" = "Hapus “orang yang mungkin Anda kenal” dari deretan cerita.";

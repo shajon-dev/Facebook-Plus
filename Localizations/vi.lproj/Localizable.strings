@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "Gỡ huy hiệu “tạo bằng AI” khỏi bài viết và thước phim.";
 "row.noailabels.title" = "Ẩn nhãn AI";
 "row.noautonext.title" = "Tắt tự động chuyển tiếp";
+"row.noautorefresh.desc" = "Hiện bảng tin bạn đã rời đi thay vì tải mới. Kéo xuống khi muốn bài mới.";
+"row.noautorefresh.title" = "Không làm mới khi quay lại";
 "row.nocommentbanner.desc" = "Ẩn biểu ngữ liên kết tiếp thị / sản phẩm được ghim trong trang bình luận.";
 "row.nocommentbanner.title" = "Xóa biểu ngữ sản phẩm trong bình luận";
 "row.nocommentemojibar.desc" = "Ẩn dải icon biểu cảm nhanh phía trên ô nhập chữ khi đang bình luận.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Ẩn thẻ Đề xuất trong Reels";
 "row.noreelssearchbar.desc" = "Ẩn thanh gợi ý tìm kiếm bên dưới phần mô tả của reel.";
 "row.noreelssearchbar.title" = "Bỏ thanh tìm kiếm trong Reels";
+"row.noseenposts.desc" = "Giữ các bài bạn đã lướt qua ra khỏi bảng tin lần sau. Danh sách của Facebook có giới hạn nên bài cũ sẽ quay lại.";
+"row.noseenposts.title" = "Ẩn bài đã xem";
 "row.nostories.desc" = "Ẩn các thẻ tin đơn lẻ và gợi ý tin khỏi bảng tin.";
 "row.nostories.title" = "Xóa tin khỏi bảng tin";
 "row.nostorypymk.desc" = "Xóa mục “Những người bạn có thể biết” khỏi khay tin story.";

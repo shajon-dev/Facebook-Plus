@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "게시물과 릴에서 “AI로 제작” 배지를 없앱니다.";
 "row.noailabels.title" = "AI 라벨 숨기기";
 "row.noautonext.title" = "자동 넘김 끄기";
+"row.noautorefresh.desc" = "새로 불러오지 않고 떠날 때의 피드를 보여줍니다. 새 게시물은 아래로 당겨 새로고침하세요.";
+"row.noautorefresh.title" = "돌아올 때 새로고침 안 함";
 "row.nocommentbanner.desc" = "댓글 시트에 고정된 제휴 / 상품 링크 배너를 숨깁니다.";
 "row.nocommentbanner.title" = "댓글 상품 배너 제거";
 "row.nocommentemojibar.desc" = "댓글 작성 시 입력창 위에 표시되는 빠른 이모티콘 바를 숨깁니다.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels 추천 카드 제거";
 "row.noreelssearchbar.desc" = "릴 설명 아래에 나오는 검색 추천 바를 숨깁니다.";
 "row.noreelssearchbar.title" = "Reels 검색 바 제거";
+"row.noseenposts.desc" = "스크롤해 지나친 게시물을 다음에 피드에서 뺍니다. 페이스북의 목록에는 한도가 있어 오래된 것은 다시 나옵니다.";
+"row.noseenposts.title" = "본 게시물 숨기기";
 "row.nostories.desc" = "피드의 개별 스토리 카드 및 추천 스토리를 숨깁니다.";
 "row.nostories.title" = "피드에서 스토리 제거";
 "row.nostorypymk.desc" = "스토리 트레이에서 “알 수도 있는 사람”을 제거합니다.";

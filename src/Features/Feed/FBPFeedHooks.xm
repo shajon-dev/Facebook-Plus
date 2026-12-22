@@ -13,6 +13,10 @@
 #import <os/lock.h>
 #import <stdatomic.h>
 
+/// Defined in FBPFeedSeenHooks.xm, which owns the seen-post store. Last in
+/// the filter below: it pays a KVC lookup, so the cheap class tests go first.
+extern BOOL FBPModelWasSeenBefore(id model);
+
 /// Feed category token -> the preference that suppresses it. Built once:
 /// -initWithFBPandoTree: is on the hot path for every item in the feed.
 static NSDictionary<NSString *, NSString *> *FBPCategoryMap(void) {
@@ -480,6 +484,8 @@ static BOOL FBPShouldFilterModel(id model) {
             // No storyBucketType field, so not a tray bucket.
         }
     }
+
+    if (FBPModelWasSeenBefore(model)) return YES;
 
     return NO;
 }

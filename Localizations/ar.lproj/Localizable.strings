@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "يزيل شارة «صُنع بالذكاء الاصطناعي» من المنشورات والمقاطع.";
 "row.noailabels.title" = "إخفاء ملصقات الذكاء الاصطناعي";
 "row.noautonext.title" = "إيقاف التقدّم التلقائي";
+"row.noautorefresh.desc" = "يعيدك إلى آخر الأخبار كما تركتها بدل جلب أخبار جديدة. اسحب للأسفل عندما تريد الجديد.";
+"row.noautorefresh.title" = "عدم التحديث عند العودة";
 "row.nocommentbanner.desc" = "يخفي بانر الرابط التابع / المنتج المثبّت في ورقة التعليقات.";
 "row.nocommentbanner.title" = "إزالة بانر منتج التعليقات";
 "row.nocommentemojibar.desc" = "يخفي شريط الرموز التعبيرية السريعة أعلى حقل كتابة التعليق.";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "إزالة بطاقة Reels المقترحة";
 "row.noreelssearchbar.desc" = "يخفي شريط اقتراحات البحث أسفل وصف الريل.";
 "row.noreelssearchbar.title" = "إزالة شريط البحث في Reels";
+"row.noseenposts.desc" = "يُبقي المنشورات التي مررت بها خارج آخر الأخبار لاحقًا. قائمة فيسبوك نفسها محدودة، لذا تعود القديمة.";
+"row.noseenposts.title" = "إخفاء المنشورات التي رأيتها";
 "row.nostories.desc" = "يُخفي بطاقات القصص الفردية وتوصيات القصص من آخر الأخبار.";
 "row.nostories.title" = "إزالة القصص من آخر الأخبار";
 "row.nostorypymk.desc" = "إزالة “أشخاص قد تعرفهم” من شريط القصص.";

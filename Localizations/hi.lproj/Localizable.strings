@@ -274,6 +274,8 @@
 "row.noailabels.desc" = "पोस्ट और रील से “AI से बना” बैज हटाता है।";
 "row.noailabels.title" = "AI लेबल छिपाएँ";
 "row.noautonext.title" = "ऑटो-आगे बढ़ना बंद करें";
+"row.noautorefresh.desc" = "नई फ़ीड लाने के बजाय वही दिखाता है जो आपने छोड़ी थी। नई पोस्ट के लिए खींचकर रिफ़्रेश करें।";
+"row.noautorefresh.title" = "लौटने पर रिफ़्रेश न करें";
 "row.nocommentbanner.desc" = "कमेंट शीट में पिन किया गया एफिलिएट / प्रोडक्ट लिंक बैनर छिपाता है।";
 "row.nocommentbanner.title" = "कमेंट प्रोडक्ट बैनर हटाएँ";
 "row.nocommentemojibar.desc" = "कमेंट लिखते समय इनपुट बॉक्स के ऊपर दिखने वाली क्विक इमोजी पट्टी को छुपाता है।";
@@ -293,6 +295,8 @@
 "row.noreelsrecommended.title" = "Reels का अनुशंसित कार्ड हटाएँ";
 "row.noreelssearchbar.desc" = "रील के विवरण के नीचे दिखने वाला सर्च सुझाव बार छिपाता है।";
 "row.noreelssearchbar.title" = "Reels सर्च बार हटाएँ";
+"row.noseenposts.desc" = "स्क्रॉल करके छोड़ी गई पोस्ट अगली बार फ़ीड में नहीं आतीं। फ़ेसबुक की अपनी सूची सीमित है, इसलिए पुरानी लौट आती हैं।";
+"row.noseenposts.title" = "देखी हुई पोस्ट छिपाएँ";
 "row.nostories.desc" = "फ़ीड में दिखने वाले अलग स्टोरी कार्ड और सुझाव छिपाता है।";
 "row.nostories.title" = "फ़ीड से स्टोरी हटाएँ";
 "row.nostorypymk.desc" = "स्टोरी ट्रे से “शायद आप जानते हों” हटाएँ।";
