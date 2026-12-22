@@ -1,11 +1,13 @@
 // Hiding posts already seen, and not refetching the feed on return.
 //
 // FBFeedCSRSignalStore is Facebook's own seen store: every seen write funnels
-// through -_markEdgeAsSeenInternal:..., _seenEdges is insertion-ordered and
-// evicted against _maxSeenCapacity, and _persistSeenEdges writes it behind
-// _enablePersistence. It exports no query selector, so the store is captured
-// from its write and read back by KVC, with a mirror of the keys this session
-// wrote in case _seenEdges holds edges rather than keys.
+// through -_markEdgeAsSeenInternal:..., which is where the keys are read.
+//
+// Only the keys marked in THIS run count. Facebook persists its store across
+// launches, and a cold start is served from cache, so a persisted store would
+// match nearly every post on the first page: the page would come back almost
+// empty and the reader would watch a spinner until the network answered. What
+// a session marked cannot contain the page that session is about to be shown.
 //
 // Return-refresh: -shouldDoNetworkOnlyFetchWithEntrypoint:... decides whether
 // coming back refetches instead of serving cache; decompiling it shows a config
@@ -23,12 +25,10 @@
 #pragma mark - The captured store
 
 static os_unfair_lock gSeenLock = OS_UNFAIR_LOCK_INIT;
-static __weak id gSeenStore;
 static NSMutableSet<NSString *> *gSeenMirror;
 
-static void FBPRememberSeenKey(id store, NSString *key) {
+static void FBPRememberSeenKey(NSString *key) {
     os_unfair_lock_lock(&gSeenLock);
-    gSeenStore = store;
     if (!gSeenMirror) gSeenMirror = [NSMutableSet set];
     // Bounded like Facebook's own store, so a long session cannot grow it.
     if (gSeenMirror.count >= 4096) [gSeenMirror removeAllObjects];
@@ -49,19 +49,9 @@ static NSString *FBPDedupKey(id model) {
 
 static BOOL FBPKeyWasSeen(NSString *key) {
     os_unfair_lock_lock(&gSeenLock);
-    BOOL mirrored = [gSeenMirror containsObject:key];
-    id store = gSeenStore;
+    BOOL seen = [gSeenMirror containsObject:key];
     os_unfair_lock_unlock(&gSeenLock);
-    if (mirrored) return YES;
-
-    @try {
-        id edges = [store valueForKey:@"seenEdges"];
-        if ([edges respondsToSelector:@selector(containsObject:)] &&
-            [edges containsObject:key]) {
-            return YES;
-        }
-    } @catch (__unused NSException *exception) {}
-    return NO;
+    return seen;
 }
 
 #pragma mark - The feed filter's predicate
@@ -103,7 +93,7 @@ BOOL FBPModelWasSeenBefore(id model) {
                     recordToCSR:(BOOL)recordToCSR
                        feedName:(id)feedName {
     FBPTraceFire("feed.FBFeedCSRSignalStore.markEdgeAsSeenInternal");
-    FBPRememberSeenKey(self, FBPDedupKey(edge));
+    FBPRememberSeenKey(FBPDedupKey(edge));
     %orig;
 }
 
