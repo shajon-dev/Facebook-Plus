@@ -52,6 +52,7 @@ FacebookPlus_FILES = \
 	src/Features/Feed/FBPFeedSeenHooks.xm \
 	src/Features/Feed/FBPAIPostHooks.xm \
 	src/Features/Reels/FBPReelsResumeHooks.xm \
+	src/Features/Reels/FBPReelsChromeHooks.xm \
 	src/Features/Privacy/FBPTelemetryHooks.xm \
 	src/Features/Privacy/FBPHistoryHooks.xm \
 	src/Features/Reels/FBPReelsCinemaFill.xm \

@@ -93,6 +93,11 @@ static NSHashTable<UIView *> *gSidebars = nil;
 // they untoggle, and resets to shown on relaunch.
 static BOOL gOverlayHidden = NO;
 
+/// Read by FBPReelsChromeHooks.xm, which hides the header and the seek bar
+/// the overlay does not cover. The preference is only whether the button
+/// exists; this is whether the reader has pressed it.
+BOOL FBPReelsOverlayHiddenNow(void) { return gOverlayHidden; }
+
 // The overlay container views hidden by the tweak, held weakly so recycled
 // ComponentKit views are not kept alive. Used to restore them on untoggle.
 static NSHashTable<UIView *> *gHiddenOverlays = nil;
