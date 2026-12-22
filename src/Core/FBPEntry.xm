@@ -8,6 +8,9 @@
 #import <mach-o/dyld.h>
 
 extern void FBPInitFeedHooks(void);
+extern void FBPInitFeedRestoreHooks(void);
+extern void FBPInitTelemetryHooks(void);
+extern void FBPInitHistoryHooks(void);
 extern void FBPInitLanguagePackHooks(void);
 extern void FBPInitFeedSurveyHooks(void);
 extern void FBPInitAdsHooks(void);
@@ -43,6 +46,9 @@ extern "C" void FBPVP9BridgePrewarm(void);
 /// Each group latches with FBP_ONCE, so repeat calls install each hook once.
 static void FBPInstallHooks(void) {
     FBPInitFeedHooks();
+    FBPInitFeedRestoreHooks();
+    FBPInitTelemetryHooks();
+    FBPInitHistoryHooks();
     FBPInitLanguagePackHooks();
     FBPInitFeedSurveyHooks();
     FBPInitAdsHooks();
