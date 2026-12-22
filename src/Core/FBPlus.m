@@ -3,6 +3,30 @@
 
 #import "FBPlus.h"
 
+#import <objc/runtime.h>
+
+// Read from the method lists, never resolved. An installer runs from a dyld
+// initializer, before main, and -instancesRespondToSelector: or
+// class_getInstanceMethod resolves through lookUpImpOrForward, which runs the
+// class's +initialize. +[UIScreen initialize] waits on a UIKit dispatch_once
+// that cannot complete until the app has started, so the launch parks there
+// until the watchdog kills it at twenty seconds. Reported on iOS 16.3.1, and
+// again on 17.1.1 from the telemetry installer.
+BOOL FBPClassDefinesSelector(Class cls, SEL sel) {
+    for (Class c = cls; c; c = class_getSuperclass(c)) {
+        unsigned int count = 0;
+        Method *methods = class_copyMethodList(c, &count);
+        if (!methods) continue;
+        BOOL found = NO;
+        for (unsigned int i = 0; i < count; i++) {
+            if (method_getName(methods[i]) == sel) { found = YES; break; }
+        }
+        free(methods);
+        if (found) return YES;
+    }
+    return NO;
+}
+
 // Shared latch: a confirmation is on screen. Both confirmation paths read and
 // set this so a second prompt never stacks on the first.
 static BOOL gFBPConfirmPromptVisible = NO;

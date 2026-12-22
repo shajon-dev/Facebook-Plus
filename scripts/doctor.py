@@ -720,6 +720,12 @@ class LintCheck(Check):
     # one exists the class has been initialized.
     RESOLVERS_HINT = ("class_getInstanceMethod", "class_getClassMethod",
                       "instancesRespondToSelector:")
+    # The same hazard with the class named outright rather than looked up:
+    # [UIScreen instancesRespondToSelector:...] or UIView.class. The check
+    # above keys on the quoted name and so cannot see this one.
+    PREMAIN_SEND = re.compile(
+        r"\[\s*(?:%s)\s+\w|\b(?:%s)\s*\.\s*class\b"
+        % ("|".join(PREMAIN_HINT), "|".join(PREMAIN_HINT)))
     UNGUARDED = re.compile(r"\b(FBPLog|FBPTraceLine|FBPTraceEmit|FBPDiag|FBPDiagFail)\s*\(")
 
     @staticmethod
@@ -793,6 +799,26 @@ class LintCheck(Check):
                     "class: resolving a selector runs +initialize and can hang "
                     "the launch watchdog. Walk the method lists instead",
                     path=ctx.repo.rel(path), line=i, detail=line.strip()[:110]))
+
+        # Scoped to the installer bodies rather than to the whole file: one
+        # message to a UIKit class runs its +initialize, but the same message
+        # after launch is ordinary and must not be reported.
+        for path in ctx.sources:
+            text = ctx.index.clean[path]
+            for m in self.INSTALLER.finditer(text):
+                start = text.index("{", m.end() - 1)
+                body = text[start:self._block_end(text, start)]
+                for send in self.PREMAIN_SEND.finditer(body):
+                    at = start + send.start()
+                    findings.append(Finding(
+                        self.name,
+                        f"{m.group(1)} sends a message to a UIKit class: that "
+                        "runs its +initialize, and +[UIScreen initialize] "
+                        "cannot finish before main, so the launch hangs until "
+                        "the watchdog. Ask objc_getClass and the method lists",
+                        path=ctx.repo.rel(path),
+                        line=text.count("\n", 0, at) + 1,
+                        detail=text[at:text.find("\n", at)].strip()[:110]))
 
         # The sideload redirects must ask whether this process actually holds
         # the entitlement before rewriting anything: on a jailbroken App Store

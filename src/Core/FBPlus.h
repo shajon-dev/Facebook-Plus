@@ -121,8 +121,7 @@ extern NSString *const FBPKeyKeychainRebind;
 
 extern NSString *const FBPKeyNotifClientSync;
 
-/// Flatten the notifications page: drop Facebook's own header and
-/// "See previous notifications" rows, and put what is left newest first.
+/// Flatten the notifications page: no header row, no "See previous" fold.
 extern NSString *const FBPKeyNotifFlatList;
 
 /// Put the notifications page newest-first within each of its groups.
@@ -187,6 +186,16 @@ extern BOOL FBPModelIsBlockedAd(id model);
 extern NSString *const FBPAXFeedLikeButton;     // cell-ufi-like-button
 extern NSString *const FBPAXReelsLikeButton;    // shorts-like-top-button
 extern NSString *const FBPAXNavSettingsButton;  // nav-settings-button
+
+#pragma mark - Pre-main selector probe
+
+/// Does @c cls, or a class it inherits from, define @c sel? Read rather than
+/// resolved, for the reason written beside the definition in FBPlus.m.
+#ifdef __cplusplus
+extern "C" BOOL FBPClassDefinesSelector(Class _Nullable cls, SEL sel);
+#else
+extern BOOL FBPClassDefinesSelector(Class _Nullable cls, SEL sel);
+#endif
 
 #pragma mark - View tags
 // Found again with -viewWithTag: rather than re-created, so repeated layout

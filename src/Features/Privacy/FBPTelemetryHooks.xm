@@ -237,7 +237,8 @@ void FBPInitTelemetryHooks(void) {
     // in FBRarelyUsedFramework, so the gates are separate and FBPEntry's
     // per-image re-run is what finally catches the late ones.
     Class emitter = objc_getClass("AdsScreenshotVisibilityEmitter");
-    if (emitter && [emitter respondsToSelector:@selector(onAdFocus:adId:analyticsModule:)]) {
+    if (FBPClassDefinesSelector(object_getClass(emitter),
+                                @selector(onAdFocus:adId:analyticsModule:))) {
         FBP_ONCE(gTelemetryAdScreenshot) { %init(FBPTelemetryAdScreenshot); }
     } else {
         FBPLogOnce(@"telemetry: AdsScreenshotVisibilityEmitter not found — "
@@ -245,9 +246,10 @@ void FBPInitTelemetryHooks(void) {
     }
 
     Class deliveryConfig = objc_getClass("FBSnacksAdsDeliveryConfig");
-    if (deliveryConfig &&
-        [deliveryConfig instancesRespondToSelector:@selector(enablePrefetchAdsOnBackground)] &&
-        [deliveryConfig instancesRespondToSelector:@selector(enablePrefetchAdsBackgroundTask)]) {
+    if (FBPClassDefinesSelector(deliveryConfig,
+                                @selector(enablePrefetchAdsOnBackground)) &&
+        FBPClassDefinesSelector(deliveryConfig,
+                                @selector(enablePrefetchAdsBackgroundTask))) {
         FBP_ONCE(gTelemetryPrefetchConfig) { %init(FBPTelemetryPrefetchConfig); }
     } else {
         FBPLogOnce(@"telemetry: FBSnacksAdsDeliveryConfig prefetch gates not found — "
@@ -255,20 +257,24 @@ void FBPInitTelemetryHooks(void) {
     }
 
     Class fetchCoordinator = objc_getClass("FBSnacksAdsFetchCoordinator");
-    if (fetchCoordinator &&
-        [fetchCoordinator instancesRespondToSelector:@selector(handlePrefetchAds)]) {
+    if (FBPClassDefinesSelector(fetchCoordinator, @selector(handlePrefetchAds))) {
         FBP_ONCE(gTelemetryPrefetchCoordinator) { %init(FBPTelemetryPrefetchCoordinator); }
     } else {
         FBPLogOnce(@"telemetry: FBSnacksAdsFetchCoordinator -handlePrefetchAds not found");
     }
 
-    // Foundation and UIKit, so this one installs on the first run and its
-    // failure costs only the blackout.
-    if ([NSNotificationCenter instancesRespondToSelector:
-             @selector(addObserverForName:object:queue:usingBlock:)] &&
-        [NSNotificationCenter instancesRespondToSelector:
-             @selector(addObserver:selector:name:object:)] &&
-        [UIScreen instancesRespondToSelector:@selector(isCaptured)]) {
+    // Asked through the runtime and never by message. This runs from a dylib
+    // initializer, before main, and the first message to UIScreen runs its
+    // +initialize, which waits on a dispatch_once UIKit cannot complete until
+    // the app has started: the launch parks there until the watchdog kills it
+    // at twenty seconds. class_getInstanceMethod answers without touching it.
+    Class centre = objc_getClass("NSNotificationCenter");
+    Class screen = objc_getClass("UIScreen");
+    if (FBPClassDefinesSelector(
+            centre, @selector(addObserverForName:object:queue:usingBlock:)) &&
+        FBPClassDefinesSelector(
+            centre, @selector(addObserver:selector:name:object:)) &&
+        FBPClassDefinesSelector(screen, @selector(isCaptured))) {
         FBP_ONCE(gTelemetryCaptureBlackout) { %init(FBPTelemetryCaptureBlackout); }
     } else {
         FBPLogOnce(@"telemetry: capture notification/state entry points not found — "
@@ -281,8 +287,7 @@ void FBPInitTelemetryHooks(void) {
         ?: NSClassFromString(@"FBOrphanSignalProvider.FBSignalScreenshotDetector")
         ?: objc_getClass("FBSignalScreenshotDetector");
 
-    if (detector &&
-        [detector instancesRespondToSelector:@selector(handleScreenshotNotification)]) {
+    if (FBPClassDefinesSelector(detector, @selector(handleScreenshotNotification))) {
         FBP_ONCE(gTelemetryScreenshotSignal) {
             %init(FBPTelemetryScreenshotSignal, FBPSignalScreenshotDetector = detector);
         }
@@ -292,8 +297,7 @@ void FBPInitTelemetryHooks(void) {
     }
 
     Class usageObserver = objc_getClass("FBMetricsUsageAnalyticsNotificationsObserver");
-    if (usageObserver &&
-        [usageObserver instancesRespondToSelector:@selector(_onUserDidTakeScreenshot:)]) {
+    if (FBPClassDefinesSelector(usageObserver, @selector(_onUserDidTakeScreenshot:))) {
         FBP_ONCE(gTelemetryScreenshotObserver) { %init(FBPTelemetryScreenshotObserver); }
     } else {
         FBPLogOnce(@"telemetry: FBMetricsUsageAnalyticsNotificationsObserver "
@@ -301,16 +305,14 @@ void FBPInitTelemetryHooks(void) {
     }
 
     Class webContainer = objc_getClass("FBWebViewContainerController");
-    if (webContainer &&
-        [webContainer instancesRespondToSelector:@selector(userDidTakeScreenshot)]) {
+    if (FBPClassDefinesSelector(webContainer, @selector(userDidTakeScreenshot))) {
         FBP_ONCE(gTelemetryWebViewScreenshot) { %init(FBPTelemetryWebViewScreenshot); }
     } else {
         FBPLogOnce(@"telemetry: FBWebViewContainerController -userDidTakeScreenshot not found");
     }
 
     Class profileProps = objc_getClass("FBProfileComponentPropManager");
-    if (profileProps &&
-        [profileProps instancesRespondToSelector:@selector(userDidTakeScreenshot)]) {
+    if (FBPClassDefinesSelector(profileProps, @selector(userDidTakeScreenshot))) {
         FBP_ONCE(gTelemetryProfileScreenshot) { %init(FBPTelemetryProfileScreenshot); }
     } else {
         FBPLogOnce(@"telemetry: FBProfileComponentPropManager -userDidTakeScreenshot not found");
@@ -321,8 +323,7 @@ void FBPInitTelemetryHooks(void) {
         ?: NSClassFromString(@"FBGenAIWidgetsViewer.FBGenAIWidgetsViewerViewController")
         ?: objc_getClass("FBGenAIWidgetsViewerViewController");
 
-    if (genAIViewer &&
-        [genAIViewer instancesRespondToSelector:@selector(handleUserDidTakeScreenshot)]) {
+    if (FBPClassDefinesSelector(genAIViewer, @selector(handleUserDidTakeScreenshot))) {
         FBP_ONCE(gTelemetryGenAIScreenshot) {
             %init(FBPTelemetryGenAIScreenshot,
                   FBPGenAIWidgetsViewerViewController = genAIViewer);
