@@ -18,9 +18,11 @@ Between them they also missed the one failure this project actually hit: on
 link, because a function the inline assembly called had C++ linkage. A tool that
 claims to find bugs has to link.
 
-So the file set here is **what git tracks** — `git ls-files`, nothing else. A
-file that is not tracked cannot break someone else's build, and a file that is
-tracked will.
+So the file set here is everything git would carry: what it tracks, plus what
+is written but not added yet. Both listings respect .gitignore and neither
+descends into a submodule, so .theos output, .temp scratch, packages/ and
+vendored clones stay out without a skip list. Waiting for `git add` was its own
+bug: a new file would pass every check and then fail the moment it was added.
 
 The checks are ordered by how early they catch a mistake, and each is
 independent: a missing host app disables the host-app checks and nothing else.
@@ -101,9 +103,10 @@ class Finding:
 class Repo:
     """The repository, as git sees it.
 
-    Every check takes its file list from here. `git ls-files` is the whole point:
-    it excludes .theos output, .temp scratch, packages/, vendored clones and
-    anything gitignored, without a hand-maintained skip list to fall out of date.
+    Every check takes its file list from here. Asking git is the whole point: it
+    excludes .theos output, .temp scratch, packages/, vendored clones, submodule
+    contents and anything gitignored, without a hand-maintained skip list to
+    fall out of date.
     """
 
     def __init__(self, root: Path = REPO):
@@ -120,7 +123,14 @@ class Repo:
         return [l for l in res.stdout.splitlines() if l]
 
     def tracked(self) -> list[Path]:
-        return [self.root / p for p in self._git("ls-files")]
+        """Tracked files, and the ones written but not added yet.
+
+        A file is checked from the moment it exists rather than the moment
+        someone remembers to add it. --exclude-standard keeps the ignored
+        directories out, and neither listing descends into a submodule.
+        """
+        names = self._git("ls-files") + self._git("ls-files", "--others", "--exclude-standard")
+        return [self.root / p for p in dict.fromkeys(names)]
 
     def changed(self) -> set[Path]:
         """Tracked files that differ from HEAD, plus files added to the index."""
@@ -128,12 +138,8 @@ class Repo:
         return {self.root / n for n in names}
 
     def untracked_sources(self) -> list[Path]:
-        """Source files git does not know about yet.
-
-        Not checked, since the file set is deliberately what git tracks, but
-        reported: a new file is the likeliest place for a new bug, and omitting
-        it without a word would look like it had passed.
-        """
+        """Checked like the rest, but named: a file nobody has added yet is
+        where a new bug most often is, and it is easy to forget to add it."""
         names = self._git("ls-files", "--others", "--exclude-standard")
         return sorted(self.root / n for n in names
                       if Path(n).suffix in SOURCE_SUFFIXES)
@@ -342,7 +348,7 @@ class Check:
 
 class CompileCheck(Check):
     name = "compile"
-    summary = "typecheck every tracked source, in all four shipped configurations"
+    summary = "typecheck every source, in all four shipped configurations"
 
     def run(self, ctx: "Doctor") -> list[Finding]:
         tool, repo = ctx.toolchain, ctx.repo
@@ -1295,15 +1301,15 @@ class Doctor:
             divider()
             return 0
 
-        plus(f"Tracked Sources: {len(self.sources)}"
+        plus(f"Sources: {len(self.sources)}"
              f"{' (changed only)' if self.only_changed else ''}")
         plus(f"Deployment Target: arm64-apple-ios{self.toolchain.min_ios}")
         plus(f"SDK: {self.toolchain.sdk or '(none found)'}")
 
         untracked = self.repo.untracked_sources()
         if untracked:
-            minus(f"Not checked, because git does not track them yet: "
-                  f"{', '.join(str(self.repo.rel(p)) for p in untracked)}")
+            plus(f"Checked but not added to git yet: "
+                 f"{', '.join(str(self.repo.rel(p)) for p in untracked)}")
 
         findings: list[Finding] = []
         for check in self.selected():
