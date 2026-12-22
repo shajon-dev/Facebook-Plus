@@ -1,4 +1,4 @@
-// Ad telemetry, background ad prefetch and screenshot detection.
+// Ad telemetry, background ad prefetch and screen-capture detection.
 //
 // Three things Facebook does whether or not the user ever reaches an ad: it
 // watches for screenshots of one, it downloads the next batch in the
@@ -7,6 +7,15 @@
 // none of them answers a caller that needs a value. The SKAdNetwork postback
 // is deliberately left alone: its first argument is a long long, and ARC on a
 // mis-declared enum is how we crashed last time.
+//
+// Screen capture is cut off where iOS hands it over rather than at each
+// consumer. Facebook's own capture watchers are pure Swift with no ObjC
+// surface, so no per-class hook can reach them, and a consumer added in the
+// next build would be missed again. Both notifications and the polled
+// UIScreen state cover every present and future reader at once, Swift
+// included. The registration hook is the broadest thing in our tree, so it
+// compares the name first and only then reads the preference: every other
+// name, and a nil name, goes through untouched.
 //
 // A group per class, because a rename should cost one surface, not the file.
 
@@ -82,7 +91,64 @@
 
 %end // FBPTelemetryPrefetchCoordinator
 
-#pragma mark - Screenshot detection
+#pragma mark - Screen capture: the handover from iOS
+
+// A name nothing in the process ever posts, so the token the block variant
+// hands back is a genuine observer that -removeObserver: accepts and that can
+// never fire.
+static NSNotificationName const FBPCaptureSinkNotification =
+    @"com.shajon.fbplus.captureSink";
+
+static BOOL FBPIsCaptureNotification(NSNotificationName _Nullable name) {
+    if (name == nil) return NO;
+    return [name isEqualToString:UIApplicationUserDidTakeScreenshotNotification] ||
+           [name isEqualToString:UIScreenCapturedDidChangeNotification];
+}
+
+%group FBPTelemetryCaptureBlackout
+
+%hook NSNotificationCenter
+
+- (void)addObserver:(id)observer
+           selector:(SEL)selector
+               name:(NSNotificationName)name
+             object:(id)object {
+    if (FBPIsCaptureNotification(name) && FBPEnabled(FBPKeyNoTelemetry)) {
+        FBPTraceFire("telemetry.NSNotificationCenter.addObserver.capture");
+        return;
+    }
+    %orig;
+}
+
+- (id)addObserverForName:(NSNotificationName)name
+                  object:(id)object
+                   queue:(NSOperationQueue *)queue
+              usingBlock:(void (^)(NSNotification *))block {
+    if (FBPIsCaptureNotification(name) && FBPEnabled(FBPKeyNoTelemetry)) {
+        FBPTraceFire("telemetry.NSNotificationCenter.addObserverForName.capture");
+        return %orig(FBPCaptureSinkNotification, nil, queue,
+                     ^(NSNotification *note) {});
+    }
+    return %orig;
+}
+
+%end
+
+// Nothing in these images implements -isCaptured, so this only answers callers
+// of UIKit's own. Forcing NO can only remove a blackout, never add one.
+%hook UIScreen
+
+- (BOOL)isCaptured {
+    FBPTraceFire("telemetry.UIScreen.isCaptured");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return NO;
+    return %orig;
+}
+
+%end
+
+%end // FBPTelemetryCaptureBlackout
+
+#pragma mark - Screenshot detection: per-surface handlers
 
 // Emits a "screenshot" signal into the Odin ingester and a story screenshot
 // event. Nothing reads its result; the class keeps its own state through
@@ -117,12 +183,59 @@
 
 %end // FBPTelemetryScreenshotObserver
 
+// A one-line forwarder: a single objc_msgSend and nothing else.
+%group FBPTelemetryWebViewScreenshot
+
+%hook FBWebViewContainerController
+
+- (void)userDidTakeScreenshot {
+    FBPTraceFire("telemetry.FBWebViewContainerController.userDidTakeScreenshot");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryWebViewScreenshot
+
+// Re-inflates a CKComponent on the profile when a screenshot lands, so with
+// this on the profile simply does not react.
+%group FBPTelemetryProfileScreenshot
+
+%hook FBProfileComponentPropManager
+
+- (void)userDidTakeScreenshot {
+    FBPTraceFire("telemetry.FBProfileComponentPropManager.userDidTakeScreenshot");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryProfileScreenshot
+
+// Takes the widget's own capture through AIWidgetScreenshotUtils.
+%group FBPTelemetryGenAIScreenshot
+
+%hook FBPGenAIWidgetsViewerViewController
+
+- (void)handleUserDidTakeScreenshot {
+    FBPTraceFire("telemetry.FBGenAIWidgetsViewer.handleUserDidTakeScreenshot");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryGenAIScreenshot
+
 #pragma mark - Init
 
 void FBPInitTelemetryHooks(void) {
     // The emitter and the two ads classes live in the main executable, the
-    // analytics observer in FBSharedFramework, so the gates are separate and
-    // FBPEntry's per-image re-run is what finally catches the late one.
+    // analytics observer and two handlers in FBSharedFramework, the GenAI one
+    // in FBRarelyUsedFramework, so the gates are separate and FBPEntry's
+    // per-image re-run is what finally catches the late ones.
     Class emitter = objc_getClass("AdsScreenshotVisibilityEmitter");
     if (emitter && [emitter respondsToSelector:@selector(onAdFocus:adId:analyticsModule:)]) {
         FBP_ONCE(gTelemetryAdScreenshot) { %init(FBPTelemetryAdScreenshot); }
@@ -149,6 +262,19 @@ void FBPInitTelemetryHooks(void) {
         FBPLogOnce(@"telemetry: FBSnacksAdsFetchCoordinator -handlePrefetchAds not found");
     }
 
+    // Foundation and UIKit, so this one installs on the first run and its
+    // failure costs only the blackout.
+    if ([NSNotificationCenter instancesRespondToSelector:
+             @selector(addObserverForName:object:queue:usingBlock:)] &&
+        [NSNotificationCenter instancesRespondToSelector:
+             @selector(addObserver:selector:name:object:)] &&
+        [UIScreen instancesRespondToSelector:@selector(isCaptured)]) {
+        FBP_ONCE(gTelemetryCaptureBlackout) { %init(FBPTelemetryCaptureBlackout); }
+    } else {
+        FBPLogOnce(@"telemetry: capture notification/state entry points not found — "
+                   @"screen capture detection left running");
+    }
+
     // Mangled Swift name, then the demangled form, then a plain ObjC class.
     Class detector =
         NSClassFromString(@"_TtC22FBOrphanSignalProvider26FBSignalScreenshotDetector")
@@ -172,5 +298,36 @@ void FBPInitTelemetryHooks(void) {
     } else {
         FBPLogOnce(@"telemetry: FBMetricsUsageAnalyticsNotificationsObserver "
                    @"screenshot handler not found");
+    }
+
+    Class webContainer = objc_getClass("FBWebViewContainerController");
+    if (webContainer &&
+        [webContainer instancesRespondToSelector:@selector(userDidTakeScreenshot)]) {
+        FBP_ONCE(gTelemetryWebViewScreenshot) { %init(FBPTelemetryWebViewScreenshot); }
+    } else {
+        FBPLogOnce(@"telemetry: FBWebViewContainerController -userDidTakeScreenshot not found");
+    }
+
+    Class profileProps = objc_getClass("FBProfileComponentPropManager");
+    if (profileProps &&
+        [profileProps instancesRespondToSelector:@selector(userDidTakeScreenshot)]) {
+        FBP_ONCE(gTelemetryProfileScreenshot) { %init(FBPTelemetryProfileScreenshot); }
+    } else {
+        FBPLogOnce(@"telemetry: FBProfileComponentPropManager -userDidTakeScreenshot not found");
+    }
+
+    Class genAIViewer =
+        NSClassFromString(@"_TtC20FBGenAIWidgetsViewer34FBGenAIWidgetsViewerViewController")
+        ?: NSClassFromString(@"FBGenAIWidgetsViewer.FBGenAIWidgetsViewerViewController")
+        ?: objc_getClass("FBGenAIWidgetsViewerViewController");
+
+    if (genAIViewer &&
+        [genAIViewer instancesRespondToSelector:@selector(handleUserDidTakeScreenshot)]) {
+        FBP_ONCE(gTelemetryGenAIScreenshot) {
+            %init(FBPTelemetryGenAIScreenshot,
+                  FBPGenAIWidgetsViewerViewController = genAIViewer);
+        }
+    } else {
+        FBPLogOnce(@"telemetry: FBGenAIWidgetsViewer screenshot handler not found");
     }
 }

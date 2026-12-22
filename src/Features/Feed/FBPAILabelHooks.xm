@@ -1,11 +1,10 @@
 // Hide Facebook's "AI info" / "Made with AI" transparency label.
 //
-// Every surface converges on one ObjC class: the feed, stories and Reels
-// binding builders each message FBGenAITransparencyLabelCandidate, then hand
-// the result to FBGenAITransparencySelectLabel, which answers the binding the
-// label is drawn from. A nil candidate is Facebook's own state when a story
-// carries no AI text, and the call arrives through objc_msgSend, so this
-// works sideloaded where a hook on those C functions would not.
+// Feed, stories and Reels all message one class, FBGenAITransparencyLabelCandidate,
+// and hand the result to the picker that answers the binding the label is drawn
+// from. A nil candidate is Facebook's own state for a story with no AI text, and
+// the call arrives through objc_msgSend, so this works sideloaded where a hook on
+// the C functions above it would not.
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
