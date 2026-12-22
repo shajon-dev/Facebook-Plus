@@ -1,19 +1,14 @@
 // The rest of the Reels chrome, for when the eye toggle is on.
 //
-// Hiding the per-reel overlay leaves Facebook's own player chrome up: the
-// header and the seek bar are not in the reel at all but views the player
-// controller holds itself, _headerContainerView and _persistentScrubberView
-// among them. Both paths reach a view only through object_getIvar on that
-// controller, so neither can reach a child of the window: the tweak's own
-// buttons stay, and so do the centre playback controls, which are not ivars
-// of it. The restore touches only what this file marked, so a pill Facebook
-// meant to keep hidden stays hidden.
+// Hiding the per-reel overlay leaves Facebook's own player chrome up: the header
+// and the seek bar are views the player controller holds itself. Each is reached
+// only through object_getIvar on that controller, so a child of the window is
+// unreachable here: the tweak's buttons and the centre playback controls stay.
+// The restore touches only what this file marked.
 //
 // ComponentKit re-mounts a hidden view at full alpha, which is the flicker, so
-// nothing here keeps a list to re-hide: every layout pass re-reads the ivars in
-// the same pass that mounted them. Each trigger traces under its own name, and
-// a pass that caught something traces again, so the log tells a re-assert that
-// never ran from one that found nothing to do.
+// nothing here keeps a list to re-hide: every trigger re-reads the ivars in the
+// pass that mounted them. Each one traces under its own name.
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
@@ -93,15 +88,29 @@ static NSUInteger FBPReelsChromeApply(UIViewController *player, BOOL stripped) {
     return changed;
 }
 
-static void FBPReelsChromeSyncPlayer(UIViewController *player, const char *trace) {
+static void FBPReelsChromeSyncPlayer(UIViewController *player) {
     if (!FBPEnabled(FBPKeyReelsHideOverlay))
         return;
 
-    FBPTraceFire(trace);
     if (FBPReelsChromeApply(player, FBPReelsOverlayHiddenNow()) > 0) {
         // A pass that had work to do: the toggle, or chrome mounted again.
         FBPTraceFire("reels.chrome.changed");
     }
+}
+
+// FBPTraceFire keeps its one-shot flag at the call site, so each trigger has to
+// fire its own name here: from inside a shared helper the first trigger to run
+// would mask every other one in the log.
+#define FBPReelsChromeSync(player, name)                                       \
+    do {                                                                       \
+        if (FBPEnabled(FBPKeyReelsHideOverlay))                                \
+            FBPTraceFire(name);                                                \
+        FBPReelsChromeSyncPlayer(player);                                      \
+    } while (0)
+
+/// Called by the eye toggle so the chrome moves with the tap.
+void FBPReelsChromeSyncNow(UIViewController *player) {
+    FBPReelsChromeSync(player, "reels.chrome.toggled");
 }
 
 #pragma mark - Keeping it in step
@@ -112,20 +121,23 @@ static void FBPReelsChromeSyncPlayer(UIViewController *player, const char *trace
 
 - (void)viewDidLayoutSubviews {
     %orig;
-    FBPReelsChromeSyncPlayer((UIViewController *)self, "reels.chrome.layoutPass");
+    FBPReelsChromeSync((UIViewController *)self, "reels.chrome.layoutPass");
 }
 
 // Fires when the seek bar asks to lay itself out again, which happens without a
 // pass of the player's own.
 - (void)persistentScrubberViewShouldUpdateLayout {
     %orig;
-    FBPReelsChromeSyncPlayer((UIViewController *)self, "reels.chrome.scrubberPass");
+    FBPReelsChromeSync((UIViewController *)self, "reels.chrome.scrubberPass");
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
-    FBPReelsChromeSyncPlayer((UIViewController *)self, "reels.chrome.appeared");
+    FBPReelsChromeSync((UIViewController *)self, "reels.chrome.appeared");
 }
+
+// Hiding the caption footer inside _showDynamicFooterInTabBar: and
+// _showDynamicFooterInCommentContainer: was tried: it flickered more, not less.
 
 %end
 
