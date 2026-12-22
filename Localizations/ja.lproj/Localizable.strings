@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Reels のおすすめカードを非表示";
 "row.noreelssearchbar.desc" = "リールの説明の下に出る検索候補バーを隠します。";
 "row.noreelssearchbar.title" = "Reels の検索バーを削除";
-"row.noseenposts.desc" = "スクロールして通り過ぎた投稿を次回フィードに出しません。Facebook側の記録には上限があるため、古いものは戻ります。";
+"row.noseenposts.desc" = "スクロールして通り過ぎた投稿を、このセッションのあいだフィードに出しません。アプリを閉じると再び表示されることがあります。";
 "row.noseenposts.title" = "見た投稿を隠す";
 "row.nostories.desc" = "フィード内の単体ストーリーズカードやおすすめを非表示にします。";
 "row.nostories.title" = "フィードからストーリーズを削除";

@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Remover cartão recomendado dos Reels";
 "row.noreelssearchbar.desc" = "Oculta a barra de sugestões de busca abaixo da descrição do reel.";
 "row.noreelssearchbar.title" = "Remover a barra de busca dos Reels";
-"row.noseenposts.desc" = "Mantém fora do feed as publicações que você passou. A lista do Facebook tem limite, então as antigas voltam.";
+"row.noseenposts.desc" = "Mantém fora do feed as publicações que você já passou pelo resto da sessão. Se fechar o app, elas podem voltar.";
 "row.noseenposts.title" = "Ocultar publicações já vistas";
 "row.nostories.desc" = "Oculta os cards de story individuais e sugestões do feed.";
 "row.nostories.title" = "Remover stories do feed";

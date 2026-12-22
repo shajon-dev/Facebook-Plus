@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Masquer la carte recommandée des Reels";
 "row.noreelssearchbar.desc" = "Masque la barre de suggestions de recherche sous la description d'un Reel.";
 "row.noreelssearchbar.title" = "Supprimer la barre de recherche des Reels";
-"row.noseenposts.desc" = "Garde hors du fil les publications déjà dépassées. La liste de Facebook est limitée, les anciennes reviennent donc.";
+"row.noseenposts.desc" = "Garde hors du fil les publications déjà passées pendant le reste de la session. Si vous fermez l'application, elles peuvent revenir.";
 "row.noseenposts.title" = "Masquer les publications vues";
 "row.nostories.desc" = "Masque les cartes de story individuelles et les recommandations du fil.";
 "row.nostories.title" = "Supprimer les stories du fil";

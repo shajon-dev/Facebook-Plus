@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Reels-এর Recommended কার্ড সরান";
 "row.noreelssearchbar.desc" = "রিলের বর্ণনার নিচের সার্চ সাজেশন বারটি লুকায়।";
 "row.noreelssearchbar.title" = "Reels-এর সার্চ বার সরান";
-"row.noseenposts.desc" = "স্ক্রল করে পেরিয়ে যাওয়া পোস্ট পরেরবার ফিডে আসে না। Facebook-এর নিজের তালিকা সীমিত, তাই পুরোনোগুলো ফিরে আসে।";
+"row.noseenposts.desc" = "স্ক্রল করে পেরিয়ে যাওয়া পোস্ট এই সেশনের বাকি সময় ফিডে আসে না। অ্যাপ বন্ধ করলে আবার আসতে পারে।";
 "row.noseenposts.title" = "দেখা পোস্ট লুকান";
 "row.nostories.desc" = "ফিড স্ক্রোল করার সময় আসা ইনলাইন স্টোরি কার্ড এবং সুপারিশগুলি লুকায়।";
 "row.nostories.title" = "ফিড থেকে স্টোরি সরান";

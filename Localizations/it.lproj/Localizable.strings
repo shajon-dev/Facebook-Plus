@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Rimuovi la scheda consigliata dei Reels";
 "row.noreelssearchbar.desc" = "Nasconde la barra dei suggerimenti di ricerca sotto la descrizione del reel.";
 "row.noreelssearchbar.title" = "Rimuovi la barra di ricerca dei Reels";
-"row.noseenposts.desc" = "Tiene fuori dal feed i post che hai già superato. L’elenco di Facebook è limitato, quindi i più vecchi tornano.";
+"row.noseenposts.desc" = "Tiene fuori dal feed i post che hai già superato per il resto della sessione. Chiudendo l'app possono tornare.";
 "row.noseenposts.title" = "Nascondi i post già visti";
 "row.nostories.desc" = "Nasconde le singole schede storia e i suggerimenti dal feed.";
 "row.nostories.title" = "Rimuovi le storie dal feed";

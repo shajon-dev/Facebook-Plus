@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Usuń kartę polecanych w Reels";
 "row.noreelssearchbar.desc" = "Ukrywa pasek sugestii wyszukiwania pod opisem rolki.";
 "row.noreelssearchbar.title" = "Usuń pasek wyszukiwania w Reels";
-"row.noseenposts.desc" = "Posty, które minąłeś, nie wracają do aktualności. Lista Facebooka ma limit, więc starsze wrócą.";
+"row.noseenposts.desc" = "Trzyma posty, które już przewinąłeś, poza kanałem do końca tej sesji. Po zamknięciu aplikacji mogą wrócić.";
 "row.noseenposts.title" = "Ukryj obejrzane posty";
 "row.nostories.desc" = "Ukrywa pojedyncze karty relacji i rekomendacje w aktualnościach.";
 "row.nostories.title" = "Usuń relacje z aktualności";

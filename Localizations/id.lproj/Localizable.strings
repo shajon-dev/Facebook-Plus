@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Hapus kartu Rekomendasi Reels";
 "row.noreelssearchbar.desc" = "Menyembunyikan bilah saran pencarian di bawah deskripsi reel.";
 "row.noreelssearchbar.title" = "Hapus Bilah Pencarian Reels";
-"row.noseenposts.desc" = "Kiriman yang sudah kamu lewati tidak muncul lagi di beranda. Daftar Facebook terbatas, jadi yang lama bisa kembali.";
+"row.noseenposts.desc" = "Menyembunyikan postingan yang sudah kamu lewati dari feed selama sisa sesi ini. Tutup aplikasi dan postingan itu bisa muncul lagi.";
 "row.noseenposts.title" = "Sembunyikan Kiriman yang Dilihat";
 "row.nostories.desc" = "Menyembunyikan kartu story tunggal dan rekomendasi dari feed.";
 "row.nostories.title" = "Hapus Story dari Feed";

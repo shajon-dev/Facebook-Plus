@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "移除 Reels 推薦卡片";
 "row.noreelssearchbar.desc" = "隱藏 Reel 說明下方的搜尋建議列。";
 "row.noreelssearchbar.title" = "移除 Reels 搜尋列";
-"row.noseenposts.desc" = "已經滑過的貼文下次不再出現在動態中。Facebook 自己的紀錄有上限，太舊的還會回來。";
+"row.noseenposts.desc" = "本次使用期間，已滑過的貼文不會再出現在動態中。關閉應用程式後可能會重新出現。";
 "row.noseenposts.title" = "隱藏看過的貼文";
 "row.nostories.desc" = "隱藏動態消息中的單則限時動態卡片與推薦。";
 "row.nostories.title" = "從動態消息中移除限時動態";

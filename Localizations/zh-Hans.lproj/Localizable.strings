@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "移除 Reels 推荐卡片";
 "row.noreelssearchbar.desc" = "隐藏 Reel 描述下方的搜索建议栏。";
 "row.noreelssearchbar.title" = "移除 Reels 搜索栏";
-"row.noseenposts.desc" = "已经划过的帖子下次不再出现在动态中。Facebook 自己的记录有上限，太旧的还会回来。";
+"row.noseenposts.desc" = "本次使用期间，已滑过的帖子不会再出现在动态中。关闭应用后可能会重新出现。";
 "row.noseenposts.title" = "隐藏看过的帖子";
 "row.nostories.desc" = "隐藏信息流中的单个快拍卡片和快拍推荐。";
 "row.nostories.title" = "从信息流中移除快拍";

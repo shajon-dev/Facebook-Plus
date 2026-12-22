@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Reels önerilen kartını kaldır";
 "row.noreelssearchbar.desc" = "Bir reel'in açıklamasının altındaki arama önerisi çubuğunu gizler.";
 "row.noreelssearchbar.title" = "Reels Arama Çubuğunu Kaldır";
-"row.noseenposts.desc" = "Kaydırıp geçtiğin gönderiler bir dahaki sefere akışta çıkmaz. Facebook’un listesi sınırlı, eskiler geri gelir.";
+"row.noseenposts.desc" = "Kaydırıp geçtiğin gönderileri oturumun kalanında akışta göstermez. Uygulamayı kapatınca yeniden görünebilirler.";
 "row.noseenposts.title" = "Görülen gönderileri gizle";
 "row.nostories.desc" = "Akıştaki tekil hikâye kartlarını ve önerileri gizler.";
 "row.nostories.title" = "Akıştan Hikâyeleri Kaldır";

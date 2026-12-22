@@ -56,7 +56,7 @@
     <tr><td>Remove Recommendations: drops a suggested post on the flag Facebook's own "hide suggested posts" setting drops it on, rather than on bucket tokens the app has renamed before</td></tr>
     <tr><td>Hide AI Posts: the whole post goes, not the badge on it — both what Facebook detected as AI and what the creator disclosed, in the feed and in Reels</td></tr>
     <tr><td>Keep Your Place: come back to the feed where you left it instead of the top</td></tr>
-    <tr><td>Hide Posts You Have Seen: a post scrolled past does not come back later in the same run. Only this run counts, so the first page after a cold start always renders in full</td></tr>
+    <tr><td>Hide Posts You Have Seen: a post scrolled past does not come back later in the same session. Only the session counts, so the first page after a cold start always renders in full</td></tr>
     <tr><td>Do Not Refresh On Return: coming back serves the feed you left rather than fetching a new one. Pull to refresh still does</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>

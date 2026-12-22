@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Ẩn thẻ Đề xuất trong Reels";
 "row.noreelssearchbar.desc" = "Ẩn thanh gợi ý tìm kiếm bên dưới phần mô tả của reel.";
 "row.noreelssearchbar.title" = "Bỏ thanh tìm kiếm trong Reels";
-"row.noseenposts.desc" = "Giữ các bài bạn đã lướt qua ra khỏi bảng tin lần sau. Danh sách của Facebook có giới hạn nên bài cũ sẽ quay lại.";
+"row.noseenposts.desc" = "Giữ những bài viết bạn đã lướt qua ra khỏi bảng tin trong phần còn lại của phiên. Đóng ứng dụng thì chúng có thể xuất hiện lại.";
 "row.noseenposts.title" = "Ẩn bài đã xem";
 "row.nostories.desc" = "Ẩn các thẻ tin đơn lẻ và gợi ý tin khỏi bảng tin.";
 "row.nostories.title" = "Xóa tin khỏi bảng tin";

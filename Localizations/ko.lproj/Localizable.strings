@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Reels 추천 카드 제거";
 "row.noreelssearchbar.desc" = "릴 설명 아래에 나오는 검색 추천 바를 숨깁니다.";
 "row.noreelssearchbar.title" = "Reels 검색 바 제거";
-"row.noseenposts.desc" = "스크롤해 지나친 게시물을 다음에 피드에서 뺍니다. 페이스북의 목록에는 한도가 있어 오래된 것은 다시 나옵니다.";
+"row.noseenposts.desc" = "스크롤해서 지나친 게시물을 이번 세션 동안 피드에 다시 띄우지 않습니다. 앱을 닫으면 다시 나타날 수 있습니다.";
 "row.noseenposts.title" = "본 게시물 숨기기";
 "row.nostories.desc" = "피드의 개별 스토리 카드 및 추천 스토리를 숨깁니다.";
 "row.nostories.title" = "피드에서 스토리 제거";

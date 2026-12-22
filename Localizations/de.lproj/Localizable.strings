@@ -295,7 +295,7 @@
 "row.noreelsrecommended.title" = "Reels-Empfehlungskarte entfernen";
 "row.noreelssearchbar.desc" = "Blendet die Suchvorschlagsleiste unter der Beschreibung eines Reels aus.";
 "row.noreelssearchbar.title" = "Reels-Suchleiste entfernen";
-"row.noseenposts.desc" = "Hält Beiträge, an denen du vorbeigescrollt bist, beim nächsten Mal aus dem Feed. Facebooks eigene Liste ist begrenzt, ältere kommen zurück.";
+"row.noseenposts.desc" = "Hält Beiträge, an denen du vorbeigescrollt hast, für den Rest der Sitzung aus dem Feed. Nach dem Schließen der App können sie wieder auftauchen.";
 "row.noseenposts.title" = "Gesehene Beiträge ausblenden";
 "row.nostories.desc" = "Blendet einzelne Story-Karten und Empfehlungen aus dem Feed aus.";
 "row.nostories.title" = "Storys aus dem Feed entfernen";
