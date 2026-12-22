@@ -4,7 +4,7 @@
 
   <p>
     <strong>The ultimate privacy and enhancement tweak for the Facebook iOS app.</strong><br>
-    <em>Quieten your feed, watch stories anonymously, download Reels & Stories, keep a Reel playing in Picture in Picture, block incoming calls, confirm interactions, and customize the app's appearance and font.</em>
+    <em>Quieten your feed, hold back the reports Facebook sends in the background, watch stories anonymously, download Reels &amp; Stories, keep a Reel playing in Picture in Picture, block incoming calls, confirm interactions, and customize the app's appearance and font.</em>
   </p>
 
   <p>
@@ -32,7 +32,7 @@
     <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, with adjustable size</td></tr>
     <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
     <tr><td nowrap rowspan="2">🔊 <b>Audio</b></td><td>Keep Other Apps' Audio: passive feed videos stay muted so music or a podcast keeps playing, while a deliberate tap on a video, Reel or Story takes the sound</td></tr>
-    <tr><td>A Reel carries on playing when you pull down Control Center or the notification panel, instead of stopping the moment the app is no longer in front</td></tr>
+    <tr><td>A Reel carries on playing when you pull down Control Center or the notification panel, instead of stopping the moment the app is no longer in front, and without Facebook taking over the Dynamic Island as the now-playing app</td></tr>
     <tr><td nowrap>🧹 <b>Cache</b></td><td>Scheduled automatic cache cleanup (every 12h, 24h, or off) running safely at startup without breaking feed pagination or deleting user sessions</td></tr>
     <tr><td nowrap>📞 <b>Calls</b></td><td>Silently block incoming VoIP and Messenger calls</td></tr>
     <tr><td nowrap rowspan="2">✅ <b>Confirmations</b></td><td>Opt-in prompts that catch accidental taps, with Cancel to stop the action</td></tr>
@@ -45,21 +45,31 @@
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="8">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace</td></tr>
+    <tr><td nowrap rowspan="13">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
-    <tr><td>Remove survey prompts ("Are you interested in this post?"), in the feed and in the modernized Reels viewer</td></tr>
+    <tr><td>Remove survey prompts ("Are you interested in this post?"), in the feed, in the modernized Reels viewer, and the Reels card Facebook files under show more / show less rather than under surveys</td></tr>
     <tr><td>Remove the affiliate / product banner: under a video post, in the comment sheet and on the Reel itself</td></tr>
     <tr><td>Hide the quick reaction strip above the comment box, with no empty gap left behind</td></tr>
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
+    <tr><td>Remove Recommendations: drops a suggested post on the flag Facebook's own "hide suggested posts" setting drops it on, rather than on bucket tokens the app has renamed before</td></tr>
+    <tr><td>Hide AI Posts: the whole post goes, not the badge on it — both what Facebook detected as AI and what the creator disclosed, in the feed and in Reels</td></tr>
+    <tr><td>Keep Your Place: come back to the feed where you left it instead of the top</td></tr>
+    <tr><td>Hide Posts You Have Seen: a post scrolled past does not come back later in the same run. Only this run counts, so the first page after a cold start always renders in full</td></tr>
+    <tr><td>Do Not Refresh On Return: coming back serves the feed you left rather than fetching a new one. Pull to refresh still does</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>
     <tr><td nowrap rowspan="4">📬 <b>Notifications</b></td><td>⭐ <b>Real notification text on a sideloaded build.</b> Likes, comments, tags and mentions arrive with their own sentence — <i>"James Ballard mentioned you in a comment."</i> — instead of <i>"You have a new notification"</i>, with the app in use, in the background, or closed. Facebook's servers send a sideloaded build no text to show, so the sentence is read from what the app has already fetched and the banner is posted by the tweak itself</td></tr>
     <tr><td>Newest first: order each group by when it arrived, reading the date off the row rather than assuming where Facebook keeps it</td></tr>
     <tr><td>Full list: show every notification, with no "See previous" row to unfold</td></tr>
     <tr><td>A page that checks why notifications arrive generic on a sideloaded build, with an exportable JSON report</td></tr>
-    <tr><td nowrap rowspan="7">🎬 <b>Reels</b></td><td>Full Screen Reels: one tap hides the overlay and the tab bar. The band the bar leaves behind stays dark for now — three ways to let the reel run to the bottom edge were measured on device and each put part of the next reel on screen</td></tr>
+    <tr><td nowrap rowspan="3">🔒 <b>Privacy</b></td><td>Block Telemetry: the ad-focus reports, the background ad prefetch and the screenshot-detection handlers are each held back behind their own gate</td></tr>
+    <tr><td>Do Not Send Watch History: the queue of watched Reel and post ids is never flushed to the server. Reels you have seen may come back, which is the price</td></tr>
+    <tr><td>Screenshot and screen-record detection cut where iOS hands the fact over: registration for both notifications is refused, so Swift observers are covered with the rest, and <code>-[UIScreen isCaptured]</code> answers no to anything that asks</td></tr>
+    <tr><td nowrap rowspan="9">🎬 <b>Reels</b></td><td>Full Screen Reels: one tap hides the overlay and the tab bar, and the reel fills the strip the bar leaves behind. Three sizes decide a reel and all three are raised together; raising fewer is what every earlier attempt got wrong</td></tr>
+    <tr><td>The same tap takes Facebook's own player chrome with it: the Reels header, the search glass, the overflow button and the seek bar. Play / pause, the five-second skips and the tweak's own download, hide and PiP buttons stay</td></tr>
+    <tr><td>Keep the Reels tab where it was left: returning serves the pooled reels instead of refetching. Pull to refresh and reselecting the tab still fetch</td></tr>
     <tr><td>Hide the full-screen "Recommended" card shown between Reels</td></tr>
     <tr><td>Remove the full-page cards wedged between Reels: friend requests, people you may know, Marketplace, games and trending searches</td></tr>
     <tr><td>Hide the search suggestion bar under a Reel's description, closing the gap it leaves behind</td></tr>
@@ -261,7 +271,8 @@ ones are missing, and exports the result as JSON for a bug report.
 │   │   ├── Downloads              # Quality picker, DASH manifest reader, two-stream fetch, lossless
 │   │   │                          # mux, AV1/VP9->HEVC conversion, add-only Photos save, download manager
 │   │   ├── FacebookPlus           # Preview paid subscriber benefits (client-side gate override)
-│   │   ├── Feed                   # Feed-related hooks (suggestions, Reels, Stories removal)
+│   │   ├── Feed                   # Feed-related hooks (suggestions, Reels, Stories removal, AI posts,
+│   │   │                          # seen posts, and coming back where you left off)
 │   │   ├── Fonts                  # Custom UI font replacement (Core Text registration + picker)
 │   │   ├── HDR                    # Force SDR rendering app-wide (comprehensive EDR and headroom clamp)
 │   │   ├── Language               # UI language override hooks
@@ -269,9 +280,12 @@ ones are missing, and exports the result as JSON for a bug report.
 │   │   ├── Notifications          # Newest-first sort that finds the date itself, full list, posting from the
 │   │   │                          # list on a push, and the page that checks why push arrives generic
 │   │   ├── OLED                   # True black dark mode that follows the iOS system appearance
+│   │   ├── Privacy                # Telemetry gates, watch-history flush, and screenshot/screen-record
+│   │   │                          # detection cut at the notification handover
 │   │   ├── Onboarding             # Welcome screen controller
-│   │   ├── Reels                  # Full Screen Reels (hide overlay/tab bar), picture-in-picture through
-│   │   │                          # Facebook's own controller, hide Recommended card & Reels download
+│   │   ├── Reels                  # Full Screen Reels (overlay, player chrome and tab bar, cinema fill),
+│   │   │                          # picture-in-picture through Facebook's own controller, hide Recommended
+│   │   │                          # card, keep the tab where it was left & Reels download
 │   │   ├── Sidebar                # Left menu cleaner (hide Upgrades / Also from Meta, add tweak entry)
 │   │   ├── Stories                # Story-related hooks (Ghost mode, auto-advance block, remove top stories tray)
 │   │   └── Update                 # In-app update checker + update screen (GitHub Releases)
