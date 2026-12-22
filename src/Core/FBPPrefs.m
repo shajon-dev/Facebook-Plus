@@ -31,7 +31,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoAds            : @YES,
         // Off: which suggested posts are worth seeing is a matter of taste, so
         // the choice stays the user's rather than one the tweak makes for them.
-        FBPKeyNoRecs           : @NO,
+        FBPKeyNoRecs           : @YES,
         FBPKeyNoPYMK           : @YES,
         FBPKeyNoReels          : @YES,
         FBPKeyNoStories        : @YES,
@@ -45,8 +45,8 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoSurveys        : @YES,
         FBPKeyNoAILabels       : @YES,
         FBPKeyKeepFeedPosition : @YES,
-        FBPKeyNoTelemetry      : @NO,
-        FBPKeyNoWatchHistory   : @NO,
+        FBPKeyNoTelemetry      : @YES,
+        FBPKeyNoWatchHistory   : @YES,
         FBPKeyNoCommentProductBanner : @YES,
         FBPKeyNoCommentEmojiBar : @YES,
         FBPKeyAllComments      : @YES,
