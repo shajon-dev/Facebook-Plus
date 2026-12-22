@@ -1,0 +1,176 @@
+// Ad telemetry, background ad prefetch and screenshot detection.
+//
+// Three things Facebook does whether or not the user ever reaches an ad: it
+// watches for screenshots of one, it downloads the next batch in the
+// background, and it reports every screenshot as a ranking signal. Each has a
+// chokepoint whose whole job is that side effect, so a bare return is enough —
+// none of them answers a caller that needs a value. The SKAdNetwork postback
+// is deliberately left alone: its first argument is a long long, and ARC on a
+// mis-declared enum is how we crashed last time.
+//
+// A group per class, because a rename should cost one surface, not the file.
+
+#import "FBPlus.h"
+#import "FBPPrefs.h"
+#import "FBPHeaders.h"
+#import "FBPTrace.h"
+
+#import <objc/runtime.h>
+
+#pragma mark - Ad screenshot watching
+
+// Class methods, three object arguments each, read from the method_t types
+// (v40@0:8@16@24@32) rather than guessed from the selector.
+%group FBPTelemetryAdScreenshot
+
+%hook AdsScreenshotVisibilityEmitter
+
++ (void)onAdFocus:(id)arg1 adId:(id)arg2 analyticsModule:(id)arg3 {
+    FBPTraceFire("telemetry.AdsScreenshotVisibilityEmitter.onAdFocus");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
++ (void)onAdUnfocus:(id)arg1 adId:(id)arg2 analyticsModule:(id)arg3 {
+    FBPTraceFire("telemetry.AdsScreenshotVisibilityEmitter.onAdUnfocus");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryAdScreenshot
+
+#pragma mark - Background ad prefetch gates
+
+// Both are one-byte ivar reads of a server config, so NO is a value Facebook
+// already ships. They sit on an address four unrelated getters share, which is
+// why this is a logos %hook on the class and never a hook on the address.
+%group FBPTelemetryPrefetchConfig
+
+%hook FBSnacksAdsDeliveryConfig
+
+- (BOOL)enablePrefetchAdsOnBackground {
+    FBPTraceFire("telemetry.FBSnacksAdsDeliveryConfig.enablePrefetchAdsOnBackground");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return NO;
+    return %orig;
+}
+
+- (BOOL)enablePrefetchAdsBackgroundTask {
+    FBPTraceFire("telemetry.FBSnacksAdsDeliveryConfig.enablePrefetchAdsBackgroundTask");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return NO;
+    return %orig;
+}
+
+%end
+
+%end // FBPTelemetryPrefetchConfig
+
+// -handlePrefetchAdsAndHeadloadWithSponsoredBuckets:… is deliberately absent:
+// the headload half fills the viewer the user is already looking at.
+%group FBPTelemetryPrefetchCoordinator
+
+%hook FBSnacksAdsFetchCoordinator
+
+- (void)handlePrefetchAds {
+    FBPTraceFire("telemetry.FBSnacksAdsFetchCoordinator.handlePrefetchAds");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryPrefetchCoordinator
+
+#pragma mark - Screenshot detection
+
+// Emits a "screenshot" signal into the Odin ingester and a story screenshot
+// event. Nothing reads its result; the class keeps its own state through
+// -videosOnScreenDisplayDidUpdateActiveContainer:, which is left running.
+%group FBPTelemetryScreenshotSignal
+
+%hook FBPSignalScreenshotDetector
+
+- (void)handleScreenshotNotification {
+    FBPTraceFire("telemetry.FBSignalScreenshotDetector.handleScreenshotNotification");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryScreenshotSignal
+
+// The handler, not -start: -start registers this observer's other
+// notifications in the same call, and -stop is folded onto a shared address.
+%group FBPTelemetryScreenshotObserver
+
+%hook FBMetricsUsageAnalyticsNotificationsObserver
+
+- (void)_onUserDidTakeScreenshot:(id)notification {
+    FBPTraceFire("telemetry.FBMetricsUsageAnalytics._onUserDidTakeScreenshot");
+    if (FBPEnabled(FBPKeyNoTelemetry)) return;
+    %orig;
+}
+
+%end
+
+%end // FBPTelemetryScreenshotObserver
+
+#pragma mark - Init
+
+void FBPInitTelemetryHooks(void) {
+    // The emitter and the two ads classes live in the main executable, the
+    // analytics observer in FBSharedFramework, so the gates are separate and
+    // FBPEntry's per-image re-run is what finally catches the late one.
+    Class emitter = objc_getClass("AdsScreenshotVisibilityEmitter");
+    if (emitter && [emitter respondsToSelector:@selector(onAdFocus:adId:analyticsModule:)]) {
+        FBP_ONCE(gTelemetryAdScreenshot) { %init(FBPTelemetryAdScreenshot); }
+    } else {
+        FBPLogOnce(@"telemetry: AdsScreenshotVisibilityEmitter not found — "
+                   @"ad screenshot watching left running");
+    }
+
+    Class deliveryConfig = objc_getClass("FBSnacksAdsDeliveryConfig");
+    if (deliveryConfig &&
+        [deliveryConfig instancesRespondToSelector:@selector(enablePrefetchAdsOnBackground)] &&
+        [deliveryConfig instancesRespondToSelector:@selector(enablePrefetchAdsBackgroundTask)]) {
+        FBP_ONCE(gTelemetryPrefetchConfig) { %init(FBPTelemetryPrefetchConfig); }
+    } else {
+        FBPLogOnce(@"telemetry: FBSnacksAdsDeliveryConfig prefetch gates not found — "
+                   @"background ad prefetch left running");
+    }
+
+    Class fetchCoordinator = objc_getClass("FBSnacksAdsFetchCoordinator");
+    if (fetchCoordinator &&
+        [fetchCoordinator instancesRespondToSelector:@selector(handlePrefetchAds)]) {
+        FBP_ONCE(gTelemetryPrefetchCoordinator) { %init(FBPTelemetryPrefetchCoordinator); }
+    } else {
+        FBPLogOnce(@"telemetry: FBSnacksAdsFetchCoordinator -handlePrefetchAds not found");
+    }
+
+    // Mangled Swift name, then the demangled form, then a plain ObjC class.
+    Class detector =
+        NSClassFromString(@"_TtC22FBOrphanSignalProvider26FBSignalScreenshotDetector")
+        ?: NSClassFromString(@"FBOrphanSignalProvider.FBSignalScreenshotDetector")
+        ?: objc_getClass("FBSignalScreenshotDetector");
+
+    if (detector &&
+        [detector instancesRespondToSelector:@selector(handleScreenshotNotification)]) {
+        FBP_ONCE(gTelemetryScreenshotSignal) {
+            %init(FBPTelemetryScreenshotSignal, FBPSignalScreenshotDetector = detector);
+        }
+    } else {
+        FBPLogOnce(@"telemetry: FBSignalScreenshotDetector not found — "
+                   @"screenshot signal left running");
+    }
+
+    Class usageObserver = objc_getClass("FBMetricsUsageAnalyticsNotificationsObserver");
+    if (usageObserver &&
+        [usageObserver instancesRespondToSelector:@selector(_onUserDidTakeScreenshot:)]) {
+        FBP_ONCE(gTelemetryScreenshotObserver) { %init(FBPTelemetryScreenshotObserver); }
+    } else {
+        FBPLogOnce(@"telemetry: FBMetricsUsageAnalyticsNotificationsObserver "
+                   @"screenshot handler not found");
+    }
+}
