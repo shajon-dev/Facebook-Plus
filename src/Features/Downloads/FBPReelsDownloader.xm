@@ -319,6 +319,9 @@ static inline id FBPSafeObjectGetter(
 // FBPDownloadVariantsForItem (FBPDownloadVariants.m) is now the one place that
 // knows how to read an FBVideoPlaybackItem.
 
+/// Whether the Reels player is still the screen, whatever the sidebars say.
+static BOOL FBPReelsPlayerIsOnScreen(UIWindow *window);
+
 static UIViewController *FBPFindControllerOfClass(UIViewController *vc, Class targetClass) {
     if (!vc || !targetClass) return nil;
     if ([vc isKindOfClass:targetClass]) return vc;
@@ -335,6 +338,12 @@ static UIViewController *FBPFindControllerOfClass(UIViewController *vc, Class ta
 }
 
 #pragma mark - Top VC
+
+static BOOL FBPReelsPlayerIsOnScreen(UIWindow *window) {
+    Class player = objc_getClass("FBVideoHomeUnifiedPlayerViewController");
+    if (!player || !window.rootViewController) return NO;
+    return FBPFindControllerOfClass(window.rootViewController, player) != nil;
+}
 
 static UIViewController *
 FBPTopViewController(void) {
@@ -1892,8 +1901,11 @@ static BOOL FBPPlusSettingsIsPresented(UIWindow *window) {
     }
 
     if (!bestSidebar) {
-        // No Reel on screen (another tab, feed, etc.) — the tab bar belongs there.
-        FBPShowTabBars();
+        // A missing sidebar is not the same as having left Reels: ComponentKit
+        // re-mounts a reel's overlay between swipes, and for a frame or two
+        // nothing matches. Restoring the bar on that gap is the half-second
+        // flash, so the player's own presence is what decides instead.
+        if (!FBPCinemaWanted() || !FBPReelsPlayerIsOnScreen(window)) FBPShowTabBars();
         [self hideButton:downloadButton andToggle:toggleButton];
         self.lastSidebar = nil;
         self.hasLastCandidateFrame = NO;
