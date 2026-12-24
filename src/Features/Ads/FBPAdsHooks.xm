@@ -32,6 +32,25 @@
 // this function and the feed filter calls it. So every ad rule stays in this
 // file, and the model is still hooked exactly once.
 
+/// The advertiser's pitch dressed as a comment: commentCtaData under a story's
+/// sponsoredData. FBCommentStreamAdsCTAPlugin draws it as a comment bubble whose
+/// tap opens Messenger, and FBUFICommentButtonComponent adds one to the comment
+/// count for it. Every reader treats nil as "no such comment", so dropping the
+/// model removes the bubble and the phantom count and leaves real comments be.
+/// Compared by class: this runs for every object the Pando tree materialises.
+static BOOL FBPIsCommentCTA(id model) {
+    static Class commentCTA;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        commentCTA = objc_getClass("FBMemFBFeedCommentCTAData");
+        if (!commentCTA) {
+            FBPLogOnce(@"FBMemFBFeedCommentCTAData not found — "
+                       @"Messenger ad comments not blocked");
+        }
+    });
+    return commentCTA && [model class] == commentCTA;
+}
+
 /// YES when a feed-unit model is a paid/ad unit the user has chosen to block.
 BOOL FBPModelIsBlockedAd(id model) {
     if (!model) return NO;
@@ -39,6 +58,10 @@ BOOL FBPModelIsBlockedAd(id model) {
     // "SPONSORED" category token, and any unit carrying sponsoredData (a paid
     // unit even when its category token says otherwise).
     if (FBPEnabled(FBPKeyNoAds)) {
+        if (FBPIsCommentCTA(model)) {
+            FBPTraceFire("ads.commentCTA.dropped");
+            return YES;
+        }
         if ([model respondsToSelector:@selector(category)]) {
             NSString *category = [model category];
             if ([category isKindOfClass:NSString.class] &&

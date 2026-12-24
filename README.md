@@ -45,7 +45,7 @@
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="13">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all</td></tr>
+    <tr><td nowrap rowspan="13">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
