@@ -283,6 +283,8 @@
 "row.nogroups.title" = "গ্রুপ সাজেশন সরান";
 "row.nomainstories.desc" = "ফিডের একেবারে শীর্ষে থাকা প্রধান অনুভূমিক স্টোরি বারটি লুকায়।";
 "row.nomainstories.title" = "শীর্ষের স্টোরি বার সরান";
+"row.nomessengerbar.desc" = "পেজের ছবির পোস্টের নিচে থাকা \"Messenger-এ খোলে\" বারটি লুকিয়ে রাখে।";
+"row.nomessengerbar.title" = "Messenger বার সরান";
 "row.nopymk.title" = "“আপনি চিনতে পারেন” সরান";
 "row.norecs.desc" = "অ্যালগরিদমে সাজেস্ট করা পোস্ট লুকায়।";
 "row.norecs.title" = "সুপারিশ সরান";

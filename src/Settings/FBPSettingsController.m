@@ -1039,6 +1039,7 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyNoWatchHistory, FBPL(@"row.nowatchhistory.title"), FBPL(@"row.nowatchhistory.desc"), @"reels"),
                 FBPSwitchRow(FBPKeyNoCommentProductBanner, FBPL(@"row.nocommentbanner.title"), FBPL(@"row.nocommentbanner.desc"), @"ads"),
                 FBPSwitchRow(FBPKeyNoCommentEmojiBar, FBPL(@"row.nocommentemojibar.title"), FBPL(@"row.nocommentemojibar.desc"), @"ads"),
+                FBPSwitchRow(FBPKeyNoMessengerBar, FBPL(@"row.nomessengerbar.title"), FBPL(@"row.nomessengerbar.desc"), @"ads"),
                 FBPSwitchRow(FBPKeyAllComments, FBPL(@"row.allcomments.title"), FBPL(@"row.allcomments.desc"), @"eye"),
             ]),
         ]},

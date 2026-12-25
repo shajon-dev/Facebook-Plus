@@ -45,13 +45,14 @@
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="13">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
+    <tr><td nowrap rowspan="14">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
     <tr><td>Remove survey prompts ("Are you interested in this post?"), in the feed, in the modernized Reels viewer, and the Reels card Facebook files under show more / show less rather than under surveys</td></tr>
     <tr><td>Remove the affiliate / product banner: under a video post, in the comment sheet and on the Reel itself</td></tr>
     <tr><td>Hide the quick reaction strip above the comment box, with no empty gap left behind</td></tr>
+    <tr><td>Remove the "Opens in Messenger / Send message" bar a Page can hang under a photo post or an album</td></tr>
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td>Remove Recommendations: drops a suggested post on the flag Facebook's own "hide suggested posts" setting drops it on, rather than on bucket tokens the app has renamed before</td></tr>
     <tr><td>Hide AI Posts: the whole post goes, not the badge on it — both what Facebook detected as AI and what the creator disclosed, in the feed and in Reels</td></tr>

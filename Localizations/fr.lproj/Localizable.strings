@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Supprimer les suggestions de groupes";
 "row.nomainstories.desc" = "Masque le bandeau principal des stories tout en haut du fil.";
 "row.nomainstories.title" = "Supprimer le bandeau supérieur de stories";
+"row.nomessengerbar.desc" = "Masque la barre « S’ouvre dans Messenger » sous les publications photo des Pages.";
+"row.nomessengerbar.title" = "Supprimer la barre Messenger";
 "row.nopymk.title" = "Masquer “Vous connaissez peut-être”";
 "row.norecs.desc" = "Masque les publications suggérées par l’algorithme.";
 "row.norecs.title" = "Supprimer les recommandations";

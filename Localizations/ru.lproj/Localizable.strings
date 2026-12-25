@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Убрать предложения групп";
 "row.nomainstories.desc" = "Скрывает главную панель историй в самом верху ленты.";
 "row.nomainstories.title" = "Убрать верхнюю панель историй";
+"row.nomessengerbar.desc" = "Скрывает панель «Откроется в Messenger» под публикациями с фото от Страниц.";
+"row.nomessengerbar.title" = "Убрать панель Messenger";
 "row.nopymk.title" = "Скрыть “Вы можете их знать”";
 "row.norecs.desc" = "Скрывает посты, предложенные алгоритмом.";
 "row.norecs.title" = "Убрать рекомендации";

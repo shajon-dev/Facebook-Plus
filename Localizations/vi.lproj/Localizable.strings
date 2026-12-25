@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Xóa đề xuất nhóm";
 "row.nomainstories.desc" = "Ẩn thanh tin chính ở đầu bảng tin.";
 "row.nomainstories.title" = "Xóa thanh tin đầu bảng tin";
+"row.nomessengerbar.desc" = "Ẩn thanh \"Mở trong Messenger\" bên dưới bài viết có ảnh của Trang.";
+"row.nomessengerbar.title" = "Xóa thanh Messenger";
 "row.nopymk.title" = "Ẩn “Những người bạn có thể biết”";
 "row.norecs.desc" = "Ẩn các bài viết được đề xuất theo thuật toán.";
 "row.norecs.title" = "Xóa đề xuất";

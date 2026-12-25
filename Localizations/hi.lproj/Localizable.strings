@@ -283,6 +283,8 @@
 "row.nogroups.title" = "समूह सुझाव हटाएँ";
 "row.nomainstories.desc" = "फ़ीड के सबसे ऊपर मौजूद मुख्य स्टोरी बार को छुपाता है।";
 "row.nomainstories.title" = "शीर्ष स्टोरी ट्रे हटाएँ";
+"row.nomessengerbar.desc" = "पेज की फ़ोटो पोस्ट के नीचे दिखने वाली \"Messenger में खुलता है\" पट्टी को छुपाता है।";
+"row.nomessengerbar.title" = "Messenger बार हटाएँ";
 "row.nopymk.title" = "“शायद आप जानते हों” छुपाएँ";
 "row.norecs.desc" = "एल्गोरिद्म द्वारा सुझाई गई पोस्ट छिपाता है।";
 "row.norecs.title" = "सुझाव हटाएँ";

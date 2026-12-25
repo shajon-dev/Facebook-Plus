@@ -283,6 +283,8 @@
 "row.nogroups.title" = "إزالة اقتراحات المجموعات";
 "row.nomainstories.desc" = "إخفاء شريط القصص الأفقي الرئيسي في أعلى الموجز.";
 "row.nomainstories.title" = "إزالة شريط القصص العلوي";
+"row.nomessengerbar.desc" = "يخفي شريط «يفتح في Messenger» أسفل منشورات الصور من الصفحات.";
+"row.nomessengerbar.title" = "إزالة شريط Messenger";
 "row.nopymk.title" = "إزالة “أشخاص قد تعرفهم”";
 "row.norecs.desc" = "يُخفي المنشورات المقترحة بواسطة الخوارزمية.";
 "row.norecs.title" = "إزالة التوصيات";

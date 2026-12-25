@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Remover sugestões de grupos";
 "row.nomainstories.desc" = "Oculta a barra principal de stories no topo do feed.";
 "row.nomainstories.title" = "Remover barra superior de stories";
+"row.nomessengerbar.desc" = "Oculta a barra \"Abre no Messenger\" abaixo das publicações com fotos das Páginas.";
+"row.nomessengerbar.title" = "Remover barra do Messenger";
 "row.nopymk.title" = "Ocultar “Pessoas que talvez você conheça”";
 "row.norecs.desc" = "Oculta as publicações sugeridas pelo algoritmo.";
 "row.norecs.title" = "Remover recomendações";
