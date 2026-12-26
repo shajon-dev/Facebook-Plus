@@ -15,14 +15,14 @@
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
 
-/// The factory's options, {UIEdgeInsets, id, id, id}. Declared in full, not as
-/// a pointer, because the callee owns the three references: ARC then releases
-/// them on the nil path too.
+/// The factory's options, declared in full so the argument lands where the
+/// callee reads it. Unretained because Facebook's factory releases none of the
+/// three: plain id members would have ARC release what this process never owned.
 typedef struct {
     UIEdgeInsets insets;
-    id first;
-    id second;
-    id third;
+    __unsafe_unretained id first;
+    __unsafe_unretained id second;
+    __unsafe_unretained id third;
 } FBPStoryCTAOptions;
 
 %group FBPFeedMessengerBar

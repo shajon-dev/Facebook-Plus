@@ -40,15 +40,16 @@
 /// Compared by class: this runs for every object the Pando tree materialises.
 static BOOL FBPIsCommentCTA(id model) {
     static Class commentCTA;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        commentCTA = objc_getClass("FBMemFBFeedCommentCTAData");
-        if (!commentCTA) {
-            FBPLogOnce(@"FBMemFBFeedCommentCTAData not found — "
-                       @"Messenger ad comments not blocked");
+    if (!commentCTA) {
+        Class found = objc_getClass("FBMemFBFeedCommentCTAData");
+        if (!found) {
+            return NO;
         }
-    });
-    return commentCTA && [model class] == commentCTA;
+        commentCTA = found;
+        FBPLogOnce(@"FBMemFBFeedCommentCTAData resolved — "
+                   @"Messenger ad comments blocked");
+    }
+    return [model class] == commentCTA;
 }
 
 /// YES when a feed-unit model is a paid/ad unit the user has chosen to block.
