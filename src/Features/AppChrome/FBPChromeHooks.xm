@@ -6,12 +6,14 @@
 #import "FBPTrace.h"
 #import "FBPResources.h"
 #import "FBPSettingsController.h"
+#import "FBPGlassNavBar.h"
 #import "FBPWelcomeController.h"
 #import "FBPUpdateChecker.h"
 #import "FBPCacheCleaner.h"
 #import "FBPSheet.h"
 #import "FBPToast.h"
 
+#import <dlfcn.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
 
@@ -178,6 +180,37 @@ static void FBPApplyTabBarGlass(UIView *bar) {
 %end
 
 %end // FBPLiquidTabBar
+
+#pragma mark - Liquid glass navigation bar
+
+/// Facebook's answer to whether this process may draw glass: iOS 26 and an app
+/// that has not opted out of the new design. Without it the capsules are solid.
+static BOOL FBPFacebookDrawsGlass(void) {
+    BOOL (*enabled)(void) =
+        (BOOL (*)(void))dlsym(RTLD_DEFAULT, "METAIsLiquidGlassEnabled");
+    return enabled && enabled();
+}
+
+%group FBPGlassNavBar
+
+%hook _TtC16FBFloatingNavBar22FBFloatingNavBarConfig
+
+- (id)initWithSession:(id)session hostViewController:(id)host {
+    FBPTraceFire("chrome.FBFloatingNavBarConfig.initWithSession");
+    if (!session || !FBPEnabled(FBPKeyGlassNavBar) || !FBPFacebookDrawsGlass()) {
+        return %orig;
+    }
+    id standIn = FBPGlassNavBarSession(session);
+    id config = %orig(standIn, host);
+    BOOL opened = config && FBPGlassNavBarOpen(config, standIn);
+    FBPTraceLine(@"glass navigation bar %@ · %@", opened ? @"opened" : @"left shut",
+                 NSStringFromClass([host class]));
+    return config;
+}
+
+%end
+
+%end // FBPGlassNavBar
 
 // The tab bar slides away as the user scrolls; the toast stack follows it so a
 // progress pill never sits over content or floats in empty space.
@@ -570,6 +603,9 @@ void FBPInitChromeHooks(void) {
         FBP_ONCE(gLiquidTabBar) { %init(FBPLiquidTabBar); }
     }
 
+    if (objc_getClass("_TtC16FBFloatingNavBar22FBFloatingNavBarConfig")) {
+        FBP_ONCE(gGlassNavBar) { %init(FBPGlassNavBar); }
+    }
 
     // The offset selector lives on the container controller, not FBTabBar.
     if (objc_getClass("FBTabBarAndContentViewController")) {
