@@ -46,7 +46,7 @@
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
     <tr><td nowrap rowspan="14">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
-    <tr><td>Hide "People you may know", Group and Page suggestions</td></tr>
+    <tr><td>Hide "People you may know", Group and Page suggestions, including the ones Marketplace puts between its listings</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
     <tr><td>Remove survey prompts ("Are you interested in this post?"), in the feed, in the modernized Reels viewer, and the Reels card Facebook files under show more / show less rather than under surveys</td></tr>
@@ -278,6 +278,7 @@ ones are missing, and exports the result as JSON for a bug report.
 │   │   ├── HDR                    # Force SDR rendering app-wide (comprehensive EDR and headroom clamp)
 │   │   ├── Language               # UI language override hooks
 │   │   ├── Links                  # Open external links in default browser & inbound link bridge
+│   │   ├── Marketplace            # Group & Page suggestion units cleared from Marketplace's Relay responses
 │   │   ├── Notifications          # Newest-first sort that finds the date itself, full list, posting from the
 │   │   │                          # list on a push, and the page that checks why push arrives generic
 │   │   ├── OLED                   # True black dark mode that follows the iOS system appearance

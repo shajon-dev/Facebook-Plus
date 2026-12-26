@@ -14,13 +14,16 @@
 //    they are dropped at the GraphQL layer instead (see the Marketplace section).
 //
 // Each hook installs only when its target class and selector are present, so a
-// build that renames one degrades just that surface. Everything here is gated on
-// the single "Remove Ads" preference (FBPKeyNoAds) — there is no separate toggle.
+// build that renames one degrades just that surface. Every ad rule here is gated
+// on the single "Remove Ads" preference (FBPKeyNoAds) — there is no separate
+// toggle. The Marketplace hook also clears the group and Page suggestion units,
+// which answer to their own two switches (see FBPMarketplaceSuggestions).
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
 #import "FBPHeaders.h"
 #import "FBPTrace.h"
+#import "FBPMarketplaceSuggestions.h"
 
 #import <objc/runtime.h>
 
@@ -322,10 +325,15 @@ static NSData *FBPMarketplaceFilterResponse(NSData *data, NSString *name) {
     NSString *body = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
     if (!body) return data;
 
+    BOOL ads = FBPEnabled(FBPKeyNoAds);
+    NSSet<NSString *> *suggestions = FBPMarketplaceActiveSuggestions();
+    BOOL suggested = FBPMarketplaceMentionsSuggestion(body, suggestions);
+    if (!ads && !suggested) return data;
+
     NSString *sep = [body containsString:@"\r\n"] ? @"\r\n" : @"\n";
     NSArray<NSString *> *parts = [body componentsSeparatedByString:sep];
     NSMutableArray<NSString *> *out = [NSMutableArray arrayWithCapacity:parts.count];
-    NSUInteger removed = 0;
+    NSUInteger removed = 0, cleared = 0;
 
     for (NSString *part in parts) {
         NSString *trimmed =
@@ -336,16 +344,20 @@ static NSData *FBPMarketplaceFilterResponse(NSData *data, NSString *name) {
                        options:NSJSONReadingMutableContainers
                          error:nil];
         if (!json) return data; // not JSON (multipart / unexpected): leave untouched
-        NSUInteger n = FBPMarketplaceStripAds(json);
-        if (n == 0) { [out addObject:part]; continue; }
+        NSUInteger units = suggested ? FBPMarketplaceClearSuggestions(json, suggestions) : 0;
+        NSUInteger n = ads ? FBPMarketplaceStripAds(json) : 0;
+        if (n + units == 0) { [out addObject:part]; continue; }
         NSData *re = [NSJSONSerialization dataWithJSONObject:json options:0 error:nil];
         if (!re) return data;
         [out addObject:[[NSString alloc] initWithData:re encoding:NSUTF8StringEncoding]];
         removed += n;
+        cleared += units;
     }
 
-    if (removed == 0) return data;
-    FBPLog(@"marketplace: stripped %lu ad item(s) from %@", (unsigned long)removed, name);
+    if (removed + cleared == 0) return data;
+    if (cleared) FBPTraceFire("marketplace.suggestions.networkCleared");
+    FBPLog(@"marketplace: stripped %lu ad item(s) and %lu suggestion(s) from %@",
+           (unsigned long)removed, (unsigned long)cleared, name);
     return [[out componentsJoinedByString:sep] dataUsingEncoding:NSUTF8StringEncoding];
 }
 
@@ -395,12 +407,14 @@ static NSData *FBPMarketplaceFilterResponse(NSData *data, NSString *name) {
 @end
 
 // Stands in for RCTNetworkTask as the inner handler's delegate: buffers the body
-// and hands the filtered result to the real delegate on completion. Everything
-// else the handler calls is forwarded untouched.
+// and hands the filtered result to the real delegate on completion, or with
+// `streams` hands on each newline-ended document as it lands. Everything else the
+// handler calls is forwarded untouched.
 @interface FBPMarketplaceFilteringDelegate : NSObject <FBPMarketplaceRequestDelegate>
 @property (nonatomic, strong) id realDelegate;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, strong) NSMutableData *buffer;
+@property (nonatomic, assign) BOOL streams;
 @end
 
 // Keeps in-flight proxies alive in case the inner handler holds its delegate weakly.
@@ -420,11 +434,28 @@ static NSMutableSet *FBPMarketplaceLiveDelegates(void) {
 - (id)forwardingTargetForSelector:(SEL)sel { return self.realDelegate; }
 
 - (void)URLRequest:(id)token didReceiveData:(NSData *)data {
-    @synchronized (self) { [self.buffer appendData:data]; }
+    NSData *ready = nil;
+    @synchronized (self) {
+        [self.buffer appendData:data];
+        if (self.streams) {
+            NSRange end = [self.buffer rangeOfData:[NSData dataWithBytes:"\n" length:1]
+                                           options:NSDataSearchBackwards
+                                             range:NSMakeRange(0, self.buffer.length)];
+            if (end.location != NSNotFound) {
+                NSRange whole = NSMakeRange(0, NSMaxRange(end));
+                ready = [self.buffer subdataWithRange:whole];
+                [self.buffer replaceBytesInRange:whole withBytes:NULL length:0];
+            }
+        }
+    }
+    if (ready) {
+        [self.realDelegate URLRequest:token
+                       didReceiveData:FBPMarketplaceFilterResponse(ready, self.name)];
+    }
 }
 
 - (void)URLRequest:(id)token didCompleteWithError:(NSError *)error {
-    if (!error) {
+    if (!error || self.streams) {
         NSData *body;
         @synchronized (self) { body = [self.buffer copy]; }
         body = FBPMarketplaceFilterResponse(body, self.name);
@@ -443,6 +474,7 @@ static NSMutableSet *FBPMarketplaceLiveDelegates(void) {
 @interface FBPMarketplaceFilteringHandler : NSObject
 @property (nonatomic, strong) id inner;
 @property (nonatomic, copy) NSString *name;
+@property (nonatomic, assign) BOOL streams;
 @end
 
 @implementation FBPMarketplaceFilteringHandler
@@ -457,6 +489,7 @@ static NSMutableSet *FBPMarketplaceLiveDelegates(void) {
     FBPMarketplaceFilteringDelegate *proxy = [FBPMarketplaceFilteringDelegate new];
     proxy.realDelegate = delegate;
     proxy.name = self.name;
+    proxy.streams = self.streams;
     proxy.buffer = [NSMutableData data];
     @synchronized (FBPMarketplaceLiveDelegates()) {
         [FBPMarketplaceLiveDelegates() addObject:proxy];
@@ -474,12 +507,13 @@ static NSMutableSet *FBPMarketplaceLiveDelegates(void) {
 
 - (id)handlerForRequest:(NSURLRequest *)request {
     FBPTraceFire("ads.RCTNetworking.handlerForRequest");
-    // Zero overhead and full fidelity when Remove Ads is off.
-    if (!FBPEnabled(FBPKeyNoAds)) return %orig;
+    // Zero overhead and full fidelity when every switch it serves is off.
+    BOOL ads = FBPEnabled(FBPKeyNoAds);
+    if (!ads && FBPMarketplaceActiveSuggestions().count == 0) return %orig;
 
     NSString *name = FBPMarketplaceFriendlyName(request);
 
-    if (FBPMarketplaceIsAdQuery(name)) {
+    if (ads && FBPMarketplaceIsAdQuery(name)) {
         FBPLog(@"marketplace: blocked %@", name);
         return [FBPMarketplaceBlockingHandler shared];
     }
@@ -489,6 +523,8 @@ static NSMutableSet *FBPMarketplaceLiveDelegates(void) {
         FBPMarketplaceFilteringHandler *wrapper = [FBPMarketplaceFilteringHandler new];
         wrapper.inner = handler;
         wrapper.name = name;
+        // With only suggestions to clear, a feed still fills in as it streams.
+        wrapper.streams = !ads;
         return wrapper;
     }
     return handler;
