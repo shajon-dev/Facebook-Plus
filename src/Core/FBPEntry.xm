@@ -20,6 +20,7 @@ extern void FBPInitLanguagePackHooks(void);
 extern void FBPInitFeedSurveyHooks(void);
 extern void FBPInitFeedMessengerBarHooks(void);
 extern void FBPInitAdsHooks(void);
+extern void FBPInitMarketplaceSuggestionHooks(void);
 extern void FBPInitCommentHooks(void);
 extern void FBPInitReelsSurveyHooks(void);
 extern void FBPInitReelsMidCardHooks(void);
@@ -64,6 +65,7 @@ static void FBPInstallHooks(void) {
     FBPInitFeedSurveyHooks();
     FBPInitFeedMessengerBarHooks();
     FBPInitAdsHooks();
+    FBPInitMarketplaceSuggestionHooks();
     FBPInitCommentHooks();
     FBPInitReelsSurveyHooks();
     FBPInitReelsMidCardHooks();

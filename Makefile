@@ -42,6 +42,8 @@ FacebookPlus_FILES = \
 	src/Features/Feed/FBPFeedSurveyHooks.xm \
 	src/Features/Feed/FBPFeedMessengerBarHooks.xm \
 	src/Features/Ads/FBPAdsHooks.xm \
+	src/Features/Marketplace/FBPMarketplaceSuggestions.m \
+	src/Features/Marketplace/FBPMarketplaceSuggestionHooks.xm \
 	src/Features/Audio/FBPAudioFocus.xm \
 	src/Features/Audio/FBPBackgroundPlay.xm \
 	src/Features/Comments/FBPCommentHooks.xm \
@@ -126,6 +128,7 @@ FBP_INCLUDE_DIRS = \
 	src/Features/Fonts \
 	src/Features/Language \
 	src/Features/Links \
+	src/Features/Marketplace \
 	src/Features/Notifications \
 	src/Features/OLED \
 	src/Features/Onboarding \
