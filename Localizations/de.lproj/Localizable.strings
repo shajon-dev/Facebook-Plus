@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Gruppenvorschläge entfernen";
 "row.nomainstories.desc" = "Blendet die Haupt-Story-Leiste ganz oben im Feed aus.";
 "row.nomainstories.title" = "Oberen Story-Bereich entfernen";
+"row.nomessengerbar.desc" = "Blendet die Leiste „Wird in Messenger geöffnet“ unter Fotobeiträgen von Seiten aus.";
+"row.nomessengerbar.title" = "Messenger-Leiste entfernen";
 "row.nopymk.title" = "„Personen, die du vielleicht kennst“ entfernen";
 "row.norecs.desc" = "Blendet algorithmisch vorgeschlagene Beiträge aus.";
 "row.norecs.title" = "Empfehlungen entfernen";

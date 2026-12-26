@@ -283,6 +283,8 @@
 "row.nogroups.title" = "グループの提案を削除";
 "row.nomainstories.desc" = "フィードの最上部にあるメインのストーリーズバーを非表示にします。";
 "row.nomainstories.title" = "上部ストーリーズバーを削除";
+"row.nomessengerbar.desc" = "ページの写真投稿の下に表示される「Messengerで開く」バーを非表示にします。";
+"row.nomessengerbar.title" = "Messengerバーを削除";
 "row.nopymk.title" = "「知り合いかも」を非表示";
 "row.norecs.desc" = "アルゴリズムによるおすすめ投稿を非表示にします。";
 "row.norecs.title" = "おすすめを削除";

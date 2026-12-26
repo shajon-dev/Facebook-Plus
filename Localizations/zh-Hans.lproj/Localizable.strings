@@ -283,6 +283,8 @@
 "row.nogroups.title" = "移除小组推荐";
 "row.nomainstories.desc" = "隐藏信息流最顶部的快拍栏。";
 "row.nomainstories.title" = "移除顶部快拍栏";
+"row.nomessengerbar.desc" = "隐藏公共主页照片帖子下方的“在 Messenger 中打开”栏。";
+"row.nomessengerbar.title" = "移除 Messenger 栏";
 "row.nopymk.title" = "移除“你可能认识的人”";
 "row.norecs.desc" = "隐藏算法推荐的帖子。";
 "row.norecs.title" = "移除推荐内容";

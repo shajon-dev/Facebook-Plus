@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Grup Önerilerini Kaldır";
 "row.nomainstories.desc" = "Akışın en üstündeki ana hikâye çubuğunu gizler.";
 "row.nomainstories.title" = "Üst Hikâye Şeridini Kaldır";
+"row.nomessengerbar.desc" = "Sayfaların fotoğraflı gönderilerinin altındaki \"Messenger'da açılır\" çubuğunu gizler.";
+"row.nomessengerbar.title" = "Messenger Çubuğunu Kaldır";
 "row.nopymk.title" = "“Tanıyor Olabileceğin Kişiler”i Kaldır";
 "row.norecs.desc" = "Algoritmanın önerdiği gönderileri gizler.";
 "row.norecs.title" = "Önerileri Kaldır";

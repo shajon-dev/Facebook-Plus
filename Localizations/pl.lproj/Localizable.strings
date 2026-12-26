@@ -283,6 +283,8 @@
 "row.nogroups.title" = "Usuń sugestie grup";
 "row.nomainstories.desc" = "Ukrywa główny pasek relacji na samej górze aktualności.";
 "row.nomainstories.title" = "Usuń górny pasek relacji";
+"row.nomessengerbar.desc" = "Ukrywa pasek „Otwiera się w Messengerze” pod postami ze zdjęciami ze stron.";
+"row.nomessengerbar.title" = "Usuń pasek Messengera";
 "row.nopymk.title" = "Ukryj „Osoby, które możesz znać”";
 "row.norecs.desc" = "Ukrywa posty sugerowane algorytmicznie.";
 "row.norecs.title" = "Usuń rekomendacje";

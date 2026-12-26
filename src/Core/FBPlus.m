@@ -79,6 +79,7 @@ NSString *const FBPKeyReelsPiPEnabled = @"reelsPiPEnabled";
 NSString *const FBPKeyReelsCinema     = @"reelsCinema";
 NSString *const FBPKeyAnonymousStories = @"anonymousStories";
 NSString *const FBPKeyNoCommentEmojiBar = @"noCommentEmojiBar";
+NSString *const FBPKeyNoMessengerBar   = @"noMessengerBar";
 NSString *const FBPKeyAllComments = @"allComments";
 NSString *const FBPKeyNoAutoNext       = @"noAutoNext";
 NSString *const FBPKeyFeedLike         = @"feedLike";

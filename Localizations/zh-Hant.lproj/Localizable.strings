@@ -283,6 +283,8 @@
 "row.nogroups.title" = "移除推薦社團";
 "row.nomainstories.desc" = "隱藏動態消息最頂端的限時動態列。";
 "row.nomainstories.title" = "移除頂端限時動態列";
+"row.nomessengerbar.desc" = "隱藏粉絲專頁相片貼文下方的「在 Messenger 中開啟」列。";
+"row.nomessengerbar.title" = "移除 Messenger 列";
 "row.nopymk.title" = "移除「你可能認識的人」";
 "row.norecs.desc" = "隱藏演算法推薦的貼文。";
 "row.norecs.title" = "移除推薦貼文";
