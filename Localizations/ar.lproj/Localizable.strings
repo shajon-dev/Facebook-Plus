@@ -29,6 +29,7 @@
 "cat.stories.title" = "القصص";
 "common.cancel" = "إلغاء";
 "common.confirm" = "تأكيد";
+"common.error" = "حدث خطأ ما";
 "common.ok" = "حسنًا";
 "common.unknown" = "غير معروف";
 "confirm.comment.message" = "نشر هذا التعليق الآن؟";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "تنفيذ إجراء طلب الصداقة هذا؟";
 "confirm.friend.title" = "تأكيد طلب الصداقة";
 "confirm.like.message" = "إرسال هذا التفاعل؟";
+"confirm.like.messageNamed" = "هل تريد إرسال تفاعل “%@”؟";
 "confirm.like.title" = "تأكيد الإعجاب";
 "confirm.like.verb" = "إعجاب";
 "confirm.post.message" = "النشر الآن؟";
@@ -60,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "جارٍ تنزيل الصورة والصوت…";
 "download.job.stage.queued" = "في الانتظار…";
 "download.job.stage.saving" = "جارٍ الحفظ في الصور…";
+"download.live.running" = "هذا البث مباشر الآن. أعد المحاولة بعد انتهائه.";
 "download.manager.activeCount" = "%ld جارٍ";
 "download.manager.cancel" = "إيقاف";
 "download.manager.clear" = "مسح";
@@ -107,6 +110,7 @@
 "download.stream.videoFailed" = "لم يتم تنزيل مسار الصورة.\n%@";
 "download.toast.finished" = "اكتمل التنزيل";
 "download.toast.started" = "جارٍ التنزيل";
+"download.video.a11y" = "تنزيل الفيديو";
 "fonts.added" = "تمت إضافة الخط";
 "fonts.applied" = "تم تطبيق خط %@";
 "fonts.default" = "افتراضي";
@@ -115,6 +119,18 @@
 "fonts.delete.title" = "حذف الخط؟";
 "fonts.deleted" = "تمت إزالة الخط";
 "fonts.importFailed" = "تعذّر استيراد الخط.";
+
+
+"media.error.audioOpen" = "تعذّر فتح الصوت للقراءة.";
+"media.error.cancelled" = "أُلغي الدمج.";
+"media.error.empty" = "لا يحتوي الملف الذي تم تنزيله على وسائط.";
+"media.error.finalize" = "تعذّر إنهاء الملف المدموج.";
+"media.error.frameSize" = "لا يملك الفيديو حجم إطار صالحًا للاستخدام.";
+"media.error.incomplete" = "الملف الذي تم تنزيله غير مكتمل.";
+"media.error.missingTrack" = "مسار الفيديو أو الصوت مفقود من الملف الذي تم تنزيله.";
+"media.error.reencode" = "لا يمكن حفظ تنسيق الفيديو أو الصوت هذا دون إعادة ترميزه.";
+"media.error.unreadable" = "تعذّرت قراءة الملف الذي تم تنزيله.";
+"media.error.write" = "تعذّرت كتابة ملف الإخراج.";
 "footer.confirm" = "تظهر رسالة تأكيد قبل تنفيذ الإجراء، ويمكنك الإلغاء لإيقافه.";
 "footer.metaplus" = "للمعاينة فقط. لن تعمل الميزات التي تتطلب خوادم فيسبوك.";
 "footer.notifyexport" = "يكتب كل ما سبق في ملف JSON، بما في ذلك مفاتيح entitlement، كي يحمل تقرير الخلل القراءات نفسها بدلاً من وصفها.";
@@ -248,6 +264,8 @@
 "row.feedlike.title" = "تأكيد الإعجاب";
 "row.fonts.desc" = "تغيير خط نص التطبيق.";
 "row.fonts.title" = "الخط";
+"row.glassnavbar.desc" = "يعرض أزرار فيسبوك الزجاجية العائمة أعلى الموجز بعد اختفاء الشريط الكامل عند التمرير. يتطلب iOS 26 وهاتف iPhone بلا زر رئيسي. يُطبَّق بعد إعادة فتح فيسبوك.";
+"row.glassnavbar.title" = "شريط التنقل بالزجاج السائل";
 "row.glasstabbar.desc" = "يستبدل الكبسولة الصلبة خلف شريط التبويب بالزجاج المصنفر الذي يرسمه iOS 26. الإصدارات الأقدم تُبقي الشريط الصلب.";
 "row.glasstabbar.title" = "شريط التبويب بالزجاج السائل";
 "row.hidemarkettab.desc" = "يزيل Marketplace من شريط التبويب. يبقى في القائمة، وتظل روابطه تُفتح.";
@@ -258,6 +276,8 @@
 "row.hidesidebarupgrades.title" = "إخفاء الترقيات";
 "row.keepfeedposition.desc" = "يعيدك إلى موضعك في آخر الأخبار بدلاً من أعلاها.";
 "row.keepfeedposition.title" = "الاحتفاظ بموضعك";
+"row.startupfeeds.desc" = "يفتح التطبيق على صفحة الموجزات من القائمة، والأحدث أولاً. ارجع للوصول إلى موجز الصفحة الرئيسية المعتاد.";
+"row.startupfeeds.title" = "البدء بصفحة الموجزات";
 "row.language.title" = "اللغة";
 "row.linksinsafari.desc" = "يفتح الروابط الخارجية في متصفحك الافتراضي بدلاً من المتصفح المدمج.";
 "row.linksinsafari.title" = "فتح الروابط في Safari";
@@ -340,6 +360,12 @@
 "row.suspend.desc" = "أغلق Facebook إجبارياً؛ أعد فتحه لتطبيق التغييرات.";
 "row.suspend.title" = "تعليق التطبيق";
 "row.welcome.title" = "عرض شاشة الترحيب";
+
+
+"story.seen.detail" = "إرسال إشعار القراءة لهذه القصة الآن.";
+"story.seen.done" = "تم وضع علامة كمشاهَدة";
+"story.seen.message" = "هل تريد إرسال إشعار القراءة لهذه القصة الآن؟";
+"story.seen.title" = "وضع علامة كمشاهَدة";
 "save.photos.denied" = "يحتاج Facebook Plus إلى إذن للإضافة إلى الصور. فعّله من الإعدادات.";
 "search.empty" = "لا يوجد ما يطابق ذلك.";
 "search.placeholder" = "البحث في الإعدادات";
@@ -371,3 +397,15 @@
 "vp9.error.undecodable" = "تعذّرت قراءة هذا الفيديو على هذا الـ iPhone.";
 "vp9.error.unreadable" = "تعذّرت قراءة الفيديو الذي تم تنزيله.";
 "vp9.error.write" = "رفض المُشفِّر أحد الإطارات.";
+
+
+"welcome.calm.desc" = "قلّل الإعلانات والاقتراحات، وفعّل مظهرًا ليليًا أسود بالكامل، وغيّر الأيقونة: لمسات صغيرة لا تعترض طريقك.";
+"welcome.calm.title" = "تطبيق أكثر هدوءًا";
+"welcome.confirm.desc" = "تأكيد قصير يفصل بين نقرة غير مقصودة وإعجاب لم ترغب في إرساله.";
+"welcome.confirm.title" = "لا نقرات بالخطأ";
+"welcome.dontShow" = "عدم إظهار هذه النافذة مجددًا";
+"welcome.panel.desc" = "كل المفاتيح في صفحة واحدة، ويبقى كل منها متوقفًا حتى تشغّله بنفسك.";
+"welcome.panel.title" = "لوحة واحدة مرتبة";
+"welcome.start" = "ابدأ";
+"welcome.stories.desc" = "افتح قصة دون أن يغادر جهازك أي إشعار بالقراءة، ولا ترسله إلا إذا أردت ومتى أردت.";
+"welcome.stories.title" = "شاهد دون أن يلاحظك أحد";

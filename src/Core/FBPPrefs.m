@@ -45,6 +45,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoSurveys        : @YES,
         FBPKeyNoAILabels       : @YES,
         FBPKeyKeepFeedPosition : @YES,
+        FBPKeyStartupFeeds     : @NO,
         // On at the owner's choice. Facebook's seen store is capped, so older
         // posts come back; a run cap keeps an all-seen page from rendering empty.
         FBPKeyNoSeenPosts      : @YES,
@@ -84,6 +85,8 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         // Off: an update must not take a tab away from someone who uses it.
         FBPKeyHideReelsTab     : @NO,
         FBPKeyHideMarketplaceTab : @NO,
+        // Off: a bar Facebook has not finished rolling out, so it is asked for.
+        FBPKeyGlassNavBar      : @NO,
         // On: Facebook drives the display's EDR headroom for an HDR reel, so
         // the video is brighter in the app than in the picture-in-picture
         // window, and leaving and re-entering the app swings the brightness

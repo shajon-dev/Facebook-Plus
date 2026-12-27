@@ -29,6 +29,7 @@
 "cat.stories.title" = "Tin";
 "common.cancel" = "Hủy";
 "common.confirm" = "Xác nhận";
+"common.error" = "Đã xảy ra lỗi";
 "common.ok" = "OK";
 "common.unknown" = "Không rõ";
 "confirm.comment.message" = "Đăng bình luận này ngay bây giờ?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Thực hiện thao tác lời mời kết bạn này?";
 "confirm.friend.title" = "Xác nhận lời mời kết bạn";
 "confirm.like.message" = "Gửi biểu cảm này?";
+"confirm.like.messageNamed" = "Gửi biểu cảm “%@”?";
 "confirm.like.title" = "Xác nhận lượt thích";
 "confirm.like.verb" = "Thích";
 "confirm.post.message" = "Đăng ngay bây giờ?";
@@ -60,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Đang tải hình và tiếng…";
 "download.job.stage.queued" = "Đang chờ…";
 "download.job.stage.saving" = "Đang lưu vào Photos…";
+"download.live.running" = "Video này vẫn đang phát trực tiếp. Hãy thử lại khi kết thúc.";
 "download.manager.activeCount" = "%ld đang tải";
 "download.manager.cancel" = "Dừng";
 "download.manager.clear" = "Xoá";
@@ -107,6 +110,7 @@
 "download.stream.videoFailed" = "Không tải được luồng hình ảnh.\n%@";
 "download.toast.finished" = "Đã tải xuống xong";
 "download.toast.started" = "Đang tải xuống";
+"download.video.a11y" = "Tải video";
 "fonts.added" = "Đã thêm phông chữ";
 "fonts.applied" = "Đã áp dụng phông chữ %@";
 "fonts.default" = "Mặc định";
@@ -115,6 +119,18 @@
 "fonts.delete.title" = "Xóa phông chữ?";
 "fonts.deleted" = "Đã xóa phông chữ";
 "fonts.importFailed" = "Không thể nhập phông chữ.";
+
+
+"media.error.audioOpen" = "Không thể mở âm thanh để đọc.";
+"media.error.cancelled" = "Đã hủy ghép tệp.";
+"media.error.empty" = "Tệp đã tải xuống không chứa nội dung đa phương tiện.";
+"media.error.finalize" = "Không thể hoàn tất tệp đã ghép.";
+"media.error.frameSize" = "Video không có kích thước khung hình hợp lệ.";
+"media.error.incomplete" = "Tệp đã tải xuống không đầy đủ.";
+"media.error.missingTrack" = "Tệp đã tải xuống thiếu phần hình hoặc phần tiếng.";
+"media.error.reencode" = "Không thể lưu định dạng video hoặc âm thanh này nếu không mã hóa lại.";
+"media.error.unreadable" = "Không thể đọc tệp đã tải xuống.";
+"media.error.write" = "Không thể ghi tệp đầu ra.";
 "footer.confirm" = "Một lời nhắc xuất hiện trước khi thao tác diễn ra. Hủy sẽ dừng lại.";
 "footer.metaplus" = "Chỉ xem trước. Các tính năng phía máy chủ sẽ không hoạt động.";
 "footer.notifyexport" = "Ghi toàn bộ nội dung ở trên ra một tệp JSON, kể cả các khóa entitlement, để báo cáo lỗi mang theo chính các số đọc được thay vì lời mô tả.";
@@ -248,6 +264,8 @@
 "row.feedlike.title" = "Xác nhận lượt thích";
 "row.fonts.desc" = "Đổi phông chữ văn bản của ứng dụng.";
 "row.fonts.title" = "Phông chữ";
+"row.glassnavbar.desc" = "Hiện các nút kính nổi của chính Facebook ở đầu bảng feed khi thanh đầy đủ đã cuộn khuất. Cần iOS 26 và iPhone không có nút Home. Áp dụng sau khi mở lại Facebook.";
+"row.glassnavbar.title" = "Thanh điều hướng Liquid Glass";
 "row.glasstabbar.desc" = "Thay viên thuốc đặc phía sau thanh tab bằng lớp kính mờ mà iOS 26 vẽ. Các phiên bản cũ hơn vẫn giữ thanh đặc.";
 "row.glasstabbar.title" = "Thanh tab Liquid Glass";
 "row.hidemarkettab.desc" = "Bỏ Marketplace khỏi thanh tab. Mục này vẫn có trong menu và các liên kết vẫn mở được.";
@@ -258,6 +276,8 @@
 "row.hidesidebarupgrades.title" = "Ẩn nâng cấp";
 "row.keepfeedposition.desc" = "Đưa bạn về chỗ đang xem trong bảng tin thay vì lên đầu.";
 "row.keepfeedposition.title" = "Giữ nguyên vị trí";
+"row.startupfeeds.desc" = "Mở ứng dụng ở trang Bảng feed trong menu, bài mới nhất trước. Quay lại để xem bảng tin Trang chủ như thường.";
+"row.startupfeeds.title" = "Bắt đầu ở Bảng feed";
 "row.language.title" = "Ngôn ngữ";
 "row.linksinsafari.desc" = "Mở liên kết ngoài trong trình duyệt mặc định thay vì trình duyệt trong ứng dụng.";
 "row.linksinsafari.title" = "Mở liên kết trong Safari";
@@ -340,6 +360,12 @@
 "row.suspend.desc" = "Buộc đóng Facebook; mở lại để áp dụng thay đổi.";
 "row.suspend.title" = "Thoát ứng dụng";
 "row.welcome.title" = "Hiển thị màn hình chào mừng";
+
+
+"story.seen.detail" = "Gửi xác nhận đã đọc cho tin này ngay bây giờ.";
+"story.seen.done" = "Đã đánh dấu là đã xem";
+"story.seen.message" = "Gửi xác nhận đã đọc cho tin này ngay bây giờ?";
+"story.seen.title" = "Đánh dấu là đã xem";
 "save.photos.denied" = "Facebook Plus cần quyền để thêm vào Ảnh. Hãy bật trong Cài đặt.";
 "search.empty" = "Không có gì khớp.";
 "search.placeholder" = "Tìm trong cài đặt";
@@ -371,3 +397,15 @@
 "vp9.error.undecodable" = "Không đọc được video này trên iPhone này.";
 "vp9.error.unreadable" = "Không đọc được video đã tải.";
 "vp9.error.write" = "Bộ mã hóa đã từ chối một khung hình.";
+
+
+"welcome.calm.desc" = "Bớt quảng cáo và đề xuất, bật giao diện đêm đen tuyền và đổi biểu tượng: những điểm nhỏ không làm phiền bạn.";
+"welcome.calm.title" = "Ứng dụng yên tĩnh hơn";
+"welcome.confirm.desc" = "Một bước xác nhận ngắn nằm giữa cú chạm vô ý và lượt thích bạn không định gửi.";
+"welcome.confirm.title" = "Không còn chạm nhầm";
+"welcome.dontShow" = "Không hiển thị cửa sổ này nữa";
+"welcome.panel.desc" = "Mọi công tắc nằm trên một trang duy nhất và đều tắt cho đến khi bạn tự bật.";
+"welcome.panel.title" = "Một bảng gọn gàng";
+"welcome.start" = "Bắt đầu";
+"welcome.stories.desc" = "Mở một tin mà không có xác nhận đã đọc nào rời khỏi thiết bị. Bạn chỉ gửi nếu và khi bạn muốn.";
+"welcome.stories.title" = "Xem mà không bị thấy";

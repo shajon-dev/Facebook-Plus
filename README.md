@@ -26,12 +26,13 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td nowrap rowspan="6">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
+    <tr><td nowrap rowspan="7">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
     <tr><td>Disable HDR: force SDR rendering across all EDR paths, tone-mapping video layers to SDR and disabling HDR image views. On by default, because Facebook drives the display's EDR headroom for an HDR reel, so leaving and re-entering the app swings the brightness back and forth</td></tr>
     <tr><td>Alternate app icons</td></tr>
-    <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, with adjustable size</td></tr>
+    <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, and an adjustable text size for any font, Facebook's own included</td></tr>
     <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
     <tr><td>Hide the Reels or Marketplace tab from the tab bar; links into them still open</td></tr>
+    <tr><td>Liquid Glass navigation bar (off by default): Facebook's own floating glass buttons at the top of the feed once the full bar has scrolled away, on iOS 26 and phones without a home button</td></tr>
     <tr><td nowrap rowspan="2">🔊 <b>Audio</b></td><td>Keep Other Apps' Audio: passive feed videos stay muted so music or a podcast keeps playing, while a deliberate tap on a video, Reel or Story takes the sound</td></tr>
     <tr><td>A Reel carries on playing when you pull down Control Center or the notification panel, instead of stopping the moment the app is no longer in front, and without Facebook taking over the Dynamic Island as the now-playing app</td></tr>
     <tr><td nowrap>🧹 <b>Cache</b></td><td>Scheduled automatic cache cleanup (every 12h, 24h, or off) running safely at startup without breaking feed pagination or deleting user sessions</td></tr>
@@ -47,7 +48,7 @@
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="14">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
+    <tr><td nowrap rowspan="15">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions, including the ones Marketplace puts between its listings</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
@@ -58,6 +59,7 @@
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td>Remove Recommendations: drops a suggested post on the flag Facebook's own "hide suggested posts" setting drops it on, rather than on bucket tokens the app has renamed before</td></tr>
     <tr><td>Hide AI Posts: the whole post goes, not the badge on it — both what Facebook detected as AI and what the creator disclosed, in the feed and in Reels</td></tr>
+    <tr><td>Start on Feeds: open the app on Facebook's own Feeds page, newest posts first, with Home one step back (off by default)</td></tr>
     <tr><td>Keep Your Place: come back to the feed where you left it instead of the top</td></tr>
     <tr><td>Hide Posts You Have Seen: a post scrolled past does not come back later in the same session. Only the session counts, so the first page after a cold start always renders in full</td></tr>
     <tr><td>Do Not Refresh On Return: coming back serves the feed you left rather than fetching a new one. Pull to refresh still does</td></tr>

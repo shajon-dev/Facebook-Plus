@@ -36,6 +36,7 @@
 "common.unknown" = "Unknown";
 "common.cancel" = "Cancel";
 "common.confirm" = "Confirm";
+"common.error" = "Something went wrong";
 "common.ok" = "OK";
 
 
@@ -47,6 +48,7 @@
 "confirm.friend.message" = "Apply this friend-request change?";
 "confirm.friend.title" = "Confirm friend request";
 "confirm.like.message" = "Send this reaction?";
+"confirm.like.messageNamed" = "Send a “%@” reaction?";
 "confirm.like.title" = "Confirm Like";
 "confirm.like.verb" = "Like";
 "confirm.post.message" = "Publish this now?";
@@ -70,6 +72,7 @@
 "download.job.stage.fetchingBoth" = "Downloading video and audio…";
 "download.job.stage.queued" = "Waiting…";
 "download.job.stage.saving" = "Saving to Photos…";
+"download.live.running" = "This is still live. Try again once it ends.";
 "download.manager.activeCount" = "%ld running";
 "download.manager.cancel" = "Stop";
 "download.manager.clear" = "Clear";
@@ -117,6 +120,7 @@
 "download.stream.videoFailed" = "The picture stream didn’t download.\n%@";
 "download.toast.finished" = "Download Completed";
 "download.toast.started" = "Downloading";
+"download.video.a11y" = "Download Video";
 
 
 "fonts.added" = "Font added";
@@ -127,6 +131,18 @@
 "fonts.delete.title" = "Delete Font?";
 "fonts.deleted" = "Font removed";
 "fonts.importFailed" = "Couldn’t import the font.";
+
+
+"media.error.audioOpen" = "The audio couldn’t be opened for reading.";
+"media.error.cancelled" = "Merging was cancelled.";
+"media.error.empty" = "The downloaded file contains no media.";
+"media.error.finalize" = "The merged file couldn’t be finished.";
+"media.error.frameSize" = "The video has no usable frame size.";
+"media.error.incomplete" = "The downloaded file is incomplete.";
+"media.error.missingTrack" = "The downloaded file is missing its video or audio track.";
+"media.error.reencode" = "This video or audio format can’t be saved without re-encoding.";
+"media.error.unreadable" = "The downloaded file couldn’t be read.";
+"media.error.write" = "The output file couldn’t be written.";
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
@@ -227,6 +243,8 @@
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
 "row.keepfeedposition.desc" = "Returns you to where you were in the feed instead of the top.";
 "row.keepfeedposition.title" = "Keep Your Place";
+"row.startupfeeds.desc" = "Opens the app on the Feeds page from the menu, newest posts first. Go back for the usual Home feed.";
+"row.startupfeeds.title" = "Start on Feeds";
 "row.noailabels.desc" = "Removes posts and Reels Facebook detected as made with AI, and ones the creator labelled as AI. The whole post goes, not just the badge.";
 "row.noailabels.title" = "Hide AI Posts";
 "row.noautorefresh.desc" = "Comes back to the feed you left instead of fetching a new one. Pull down when you want new posts.";
@@ -353,6 +371,8 @@
 "row.oled.title" = "OLED Dark Mode";
 "search.empty" = "Nothing matches that.";
 "search.placeholder" = "Search settings";
+"row.glassnavbar.desc" = "Shows Facebook's own floating glass buttons at the top of the feed once the full bar scrolls away. Needs iOS 26 and a phone without a home button. Applies after Facebook is reopened.";
+"row.glassnavbar.title" = "Liquid Glass Navigation Bar";
 "row.glasstabbar.desc" = "Replaces the solid pill behind the tab bar with the frosted glass iOS 26 draws. Older versions keep the solid bar.";
 "row.glasstabbar.title" = "Liquid Glass Tab Bar";
 "row.hidemarkettab.desc" = "Takes Marketplace out of the tab bar. It stays in the menu, and its links still open.";
@@ -369,6 +389,12 @@
 "row.suspend.desc" = "Force-close Facebook; reopen it to apply changes.";
 "row.suspend.title" = "Suspend App";
 "row.welcome.title" = "Show Welcome Screen";
+
+
+"story.seen.detail" = "Send the read receipt for this story now.";
+"story.seen.done" = "Marked as seen";
+"story.seen.message" = "Send the read receipt for this story now?";
+"story.seen.title" = "Mark as seen";
 
 
 "save.photos.denied" = "Facebook Plus needs permission to add to Photos. Turn it on in Settings.";
@@ -405,3 +431,15 @@
 "vp9.error.undecodable" = "This video couldn’t be read on this iPhone.";
 "vp9.error.unreadable" = "The downloaded video couldn’t be read.";
 "vp9.error.write" = "The encoder rejected a frame.";
+
+
+"welcome.calm.desc" = "Trim ads and suggestions, switch on a true-black night look, and repaint the icon — small touches, out of your way.";
+"welcome.calm.title" = "A calmer app";
+"welcome.confirm.desc" = "A short confirm sits between a careless tap and a like you never meant to give.";
+"welcome.confirm.title" = "No misfires";
+"welcome.dontShow" = "Don’t show this popup again";
+"welcome.panel.desc" = "Every switch lives in a single sheet, and each one stays off until you flip it yourself.";
+"welcome.panel.title" = "One tidy panel";
+"welcome.start" = "Get Started";
+"welcome.stories.desc" = "Open a story and no read receipt leaves your device — you send it only if and when you decide to.";
+"welcome.stories.title" = "Slip in unseen";

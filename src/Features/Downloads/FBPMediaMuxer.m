@@ -44,14 +44,20 @@
 
 NSString *const FBPMediaMuxerErrorDomain = @"com.shajon.fbplus.muxer";
 
+extern NSString *FBPLocalizedString(NSString *key);
+
 #pragma mark - Error construction
 
+/// @c messageKey is the localized reason the user is shown, @c logLine the English
+/// diagnostic behind it, which says more than the user has any use for.
 static NSError *FBPMuxError(FBPMediaMuxerError code,
-                            NSString *description,
+                            NSString *messageKey,
+                            NSString *logLine,
                             NSError *_Nullable underlying) {
     NSMutableDictionary *info = [NSMutableDictionary dictionaryWithCapacity:2];
-    info[NSLocalizedDescriptionKey] = description ?: @"Muxing failed.";
+    info[NSLocalizedDescriptionKey] = FBPLocalizedString(messageKey);
     if (underlying) info[NSUnderlyingErrorKey] = underlying;
+    FBPLog(@"muxer: %@", logLine);
 
     return [NSError errorWithDomain:FBPMediaMuxerErrorDomain
                                code:code
@@ -198,6 +204,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (!atomic_load_explicit(&_cancelled, memory_order_relaxed)) return NO;
 
     [self recordFailure:FBPMuxError(FBPMediaMuxerErrorCancelled,
+                                    @"media.error.cancelled",
                                     @"Muxing was cancelled.", nil)];
     return YES;
 }
@@ -224,6 +231,7 @@ static void FBPMuxEnsureRegistry(void) {
         FBPMediaMuxCompletion completion = _completion;
         _completion = nil;
         NSError *error = FBPMuxError(FBPMediaMuxerErrorBadArguments,
+                                     @"vp9.error.badArguments",
                                      @"Muxing needs a video, an audio and an "
                                      @"output URL.", nil);
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -289,6 +297,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (status != AVKeyValueStatusLoaded || !asset.readable) {
         if (errorOut) {
             *errorOut = FBPMuxError(unreadableCode,
+                                    @"media.error.unreadable",
                                     @"The downloaded file is not playable media.",
                                     loadError);
         }
@@ -298,6 +307,7 @@ static void FBPMuxEnsureRegistry(void) {
     if ([asset statusOfValueForKey:@"tracks" error:&loadError] != AVKeyValueStatusLoaded) {
         if (errorOut) {
             *errorOut = FBPMuxError(unreadableCode,
+                                    @"media.error.unreadable",
                                     @"The downloaded file's track list could not "
                                     @"be read.", loadError);
         }
@@ -308,6 +318,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (!track) {
         if (errorOut) {
             *errorOut = FBPMuxError(missingCode,
+                                    @"media.error.missingTrack",
                                     @"The downloaded file does not contain the "
                                     @"expected track.", nil);
         }
@@ -356,6 +367,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (!videoFormat || !audioFormat) {
         [self finishWithError:
             FBPMuxError(FBPMediaMuxerErrorMissingFormatDescription,
+                        @"media.error.reencode",
                         @"A track carries no format description, so it cannot be "
                         @"copied without re-encoding.", nil)];
         return;
@@ -396,6 +408,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (!_videoReader) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                    @"vp9.error.setup",
                                     @"The video file could not be opened for "
                                     @"reading.", readerError);
         }
@@ -406,6 +419,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (!_audioReader) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                    @"media.error.audioOpen",
                                     @"The audio file could not be opened for "
                                     @"reading.", readerError);
         }
@@ -431,6 +445,7 @@ static void FBPMuxEnsureRegistry(void) {
         ![_audioReader canAddOutput:_audioOutput]) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                    @"media.error.reencode",
                                     @"This media cannot be read without "
                                     @"re-encoding.", nil);
         }
@@ -444,6 +459,7 @@ static void FBPMuxEnsureRegistry(void) {
         NSError *underlying = _videoReader.error ?: _audioReader.error;
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorReadFailed,
+                                    @"vp9.error.read",
                                     @"Reading the downloaded media failed.",
                                     underlying);
         }
@@ -466,6 +482,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (!_writer) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                    @"vp9.error.output",
                                     @"The output file could not be created.",
                                     writerError);
         }
@@ -501,6 +518,7 @@ static void FBPMuxEnsureRegistry(void) {
     if (![_writer canAddInput:_videoInput] || ![_writer canAddInput:_audioInput]) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                    @"media.error.reencode",
                                     @"This combination of video and audio codecs "
                                     @"cannot be saved without re-encoding.", nil);
         }
@@ -513,6 +531,7 @@ static void FBPMuxEnsureRegistry(void) {
     } @catch (NSException *exception) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                    @"vp9.error.tracks",
                                     exception.reason ?: @"The output file would "
                                     @"not accept these tracks.", nil);
         }
@@ -541,11 +560,13 @@ static void FBPMuxEnsureRegistry(void) {
     if (reader.status == AVAssetReaderStatusFailed) {
         if (errorOut) {
             *errorOut = FBPMuxError(FBPMediaMuxerErrorReadFailed,
+                                    @"media.error.incomplete",
                                     @"The downloaded file is incomplete.",
                                     reader.error);
         }
     } else if (errorOut) {
         *errorOut = FBPMuxError(FBPMediaMuxerErrorNoSamples,
+                                @"media.error.empty",
                                 @"The downloaded file contains no media.", nil);
     }
     return NULL;
@@ -601,6 +622,7 @@ static CMTime FBPMuxStartTime(CMSampleBufferRef sample, AVAssetTrack *track) {
         CFRelease(firstVideo);
         CFRelease(firstAudio);
         [self finishWithError:FBPMuxError(FBPMediaMuxerErrorSetupFailed,
+                                          @"media.error.write",
                                           @"Writing the output file could not "
                                           @"start.", _writer.error)];
         return;
@@ -696,6 +718,7 @@ static CMTime FBPMuxStartTime(CMSampleBufferRef sample, AVAssetTrack *track) {
                 NSError *error = nil;
                 if (reader.status == AVAssetReaderStatusFailed) {
                     error = FBPMuxError(FBPMediaMuxerErrorReadFailed,
+                                        @"media.error.incomplete",
                                         @"The downloaded file is incomplete.",
                                         reader.error);
                 }
@@ -708,6 +731,7 @@ static CMTime FBPMuxStartTime(CMSampleBufferRef sample, AVAssetTrack *track) {
 
             if (!ok) {
                 finish(FBPMuxError(FBPMediaMuxerErrorWriteFailed,
+                                   @"media.error.write",
                                    @"A sample could not be written to the output "
                                    @"file.", self->_writer.error));
                 return;
@@ -736,6 +760,7 @@ static CMTime FBPMuxStartTime(CMSampleBufferRef sample, AVAssetTrack *track) {
             } else {
                 [self finishWithError:
                     FBPMuxError(FBPMediaMuxerErrorWriteFailed,
+                                @"media.error.finalize",
                                 @"The muxed file could not be finished.",
                                 self->_writer.error)];
             }

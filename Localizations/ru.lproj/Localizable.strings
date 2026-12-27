@@ -29,6 +29,7 @@
 "cat.stories.title" = "Истории";
 "common.cancel" = "Отмена";
 "common.confirm" = "Подтвердить";
+"common.error" = "Что-то пошло не так";
 "common.ok" = "OK";
 "common.unknown" = "Неизвестно";
 "confirm.comment.message" = "Опубликовать этот комментарий сейчас?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Выполнить это действие с заявкой в друзья?";
 "confirm.friend.title" = "Подтвердить заявку в друзья";
 "confirm.like.message" = "Отправить эту реакцию?";
+"confirm.like.messageNamed" = "Отправить реакцию «%@»?";
 "confirm.like.title" = "Подтверждение отметки “Нравится”";
 "confirm.like.verb" = "Нравится";
 "confirm.post.message" = "Опубликовать сейчас?";
@@ -60,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Загрузка видео и звука…";
 "download.job.stage.queued" = "Ожидание…";
 "download.job.stage.saving" = "Сохранение в Фото…";
+"download.live.running" = "Трансляция ещё идёт. Повторите попытку после её завершения.";
 "download.manager.activeCount" = "%ld выполняется";
 "download.manager.cancel" = "Остановить";
 "download.manager.clear" = "Очистить";
@@ -107,6 +110,7 @@
 "download.stream.videoFailed" = "Видеопоток не загрузился.\n%@";
 "download.toast.finished" = "Загрузка завершена";
 "download.toast.started" = "Загрузка";
+"download.video.a11y" = "Скачать видео";
 "fonts.added" = "Шрифт добавлен";
 "fonts.applied" = "Применен шрифт “%@”";
 "fonts.default" = "По умолчанию";
@@ -115,6 +119,18 @@
 "fonts.delete.title" = "Удалить шрифт?";
 "fonts.deleted" = "Шрифт удалён";
 "fonts.importFailed" = "Не удалось импортировать шрифт.";
+
+
+"media.error.audioOpen" = "Не удалось открыть звук для чтения.";
+"media.error.cancelled" = "Объединение отменено.";
+"media.error.empty" = "В скачанном файле нет медиаданных.";
+"media.error.finalize" = "Не удалось завершить объединённый файл.";
+"media.error.frameSize" = "У видео нет подходящего размера кадра.";
+"media.error.incomplete" = "Скачанный файл неполный.";
+"media.error.missingTrack" = "В скачанном файле нет видео- или звуковой дорожки.";
+"media.error.reencode" = "Этот формат видео или звука нельзя сохранить без перекодирования.";
+"media.error.unreadable" = "Не удалось прочитать скачанный файл.";
+"media.error.write" = "Не удалось записать выходной файл.";
 "footer.confirm" = "Перед выполнением действия появляется подтверждение. Отмена остановит его.";
 "footer.metaplus" = "Только предпросмотр. Функции, требующие связи с сервером, работать не будут.";
 "footer.notifyexport" = "Записывает всё перечисленное выше в файл JSON вместе с ключами entitlement, чтобы отчёт об ошибке нёс сами показания, а не их описание.";
@@ -248,6 +264,8 @@
 "row.feedlike.title" = "Подтверждение отметки “Нравится”";
 "row.fonts.desc" = "Меняет шрифт текста приложения.";
 "row.fonts.title" = "Шрифт";
+"row.glassnavbar.desc" = "Показывает собственные плавающие стеклянные кнопки Facebook вверху ленты, когда полная панель скрыта прокруткой. Нужны iOS 26 и iPhone без кнопки «Домой». Применяется после повторного открытия Facebook.";
+"row.glassnavbar.title" = "Панель навигации Liquid Glass";
 "row.glasstabbar.desc" = "Заменяет непрозрачную капсулу за панелью вкладок матовым стеклом, которое рисует iOS 26. В более старых версиях панель остаётся непрозрачной.";
 "row.glasstabbar.title" = "Панель вкладок Liquid Glass";
 "row.hidemarkettab.desc" = "Убирает Marketplace с панели вкладок. Он остаётся в меню, а ссылки по-прежнему открываются.";
@@ -258,6 +276,8 @@
 "row.hidesidebarupgrades.title" = "Скрыть обновления";
 "row.keepfeedposition.desc" = "Возвращает вас туда, где вы остановились, а не наверх ленты.";
 "row.keepfeedposition.title" = "Сохранять место";
+"row.startupfeeds.desc" = "Открывает приложение на странице «Ленты» из меню, сначала новые публикации. Назад — к обычной главной ленте.";
+"row.startupfeeds.title" = "Начинать с «Лент»";
 "row.language.title" = "Язык";
 "row.linksinsafari.desc" = "Открывает внешние ссылки в браузере по умолчанию вместо встроенного.";
 "row.linksinsafari.title" = "Открывать ссылки в Safari";
@@ -340,6 +360,12 @@
 "row.suspend.desc" = "Принудительно закрывает Facebook; откройте снова, чтобы применить изменения.";
 "row.suspend.title" = "Закрыть приложение";
 "row.welcome.title" = "Показать экран приветствия";
+
+
+"story.seen.detail" = "Отправляет отметку о просмотре этой истории сейчас.";
+"story.seen.done" = "Отмечено как просмотренное";
+"story.seen.message" = "Отправить отметку о просмотре этой истории сейчас?";
+"story.seen.title" = "Отметить как просмотренное";
 "save.photos.denied" = "Facebook Plus требуется доступ к приложению Фото. Включите его в Настройках.";
 "search.empty" = "Ничего не найдено.";
 "search.placeholder" = "Поиск в настройках";
@@ -371,3 +397,15 @@
 "vp9.error.undecodable" = "Не удалось прочитать это видео на этом iPhone.";
 "vp9.error.unreadable" = "Не удалось прочитать загруженное видео.";
 "vp9.error.write" = "Кодировщик отклонил кадр.";
+
+
+"welcome.calm.desc" = "Меньше рекламы и рекомендаций, ночной режим с настоящим чёрным и новый значок: небольшие улучшения, которые не мешают.";
+"welcome.calm.title" = "Приложение спокойнее";
+"welcome.confirm.desc" = "Короткое подтверждение стоит между случайным касанием и лайком, который вы не собирались ставить.";
+"welcome.confirm.title" = "Без случайных нажатий";
+"welcome.dontShow" = "Больше не показывать это окно";
+"welcome.panel.desc" = "Все переключатели собраны на одной странице, и каждый выключен, пока вы сами его не включите.";
+"welcome.panel.title" = "Всё в одном месте";
+"welcome.start" = "Начать";
+"welcome.stories.desc" = "Откройте историю, и отметка о просмотре не покинет устройство: вы отправите её, только если сами захотите.";
+"welcome.stories.title" = "Смотрите незаметно";

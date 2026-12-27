@@ -67,6 +67,8 @@ extern NSArray<FBPDownloadVariant *> *
 FBPDownloadVariantsForItem(id _Nullable item,
                            NSString *_Nullable *_Nullable videoIDOut);
 
+extern BOOL FBPDownloadItemIsBroadcastingNow(id _Nullable item);
+
 extern FBPDownloadSource *
 FBPDownloadSourceFromPlaybackController(id _Nullable playbackController);
 

@@ -29,6 +29,7 @@
 "cat.stories.title" = "Cerita";
 "common.cancel" = "Batal";
 "common.confirm" = "Konfirmasi";
+"common.error" = "Terjadi kesalahan";
 "common.ok" = "OK";
 "common.unknown" = "Tidak diketahui";
 "confirm.comment.message" = "Terbitkan komentar ini sekarang?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Terapkan tindakan permintaan pertemanan ini?";
 "confirm.friend.title" = "Konfirmasi permintaan pertemanan";
 "confirm.like.message" = "Kirim reaksi ini?";
+"confirm.like.messageNamed" = "Kirim reaksi “%@”?";
 "confirm.like.title" = "Konfirmasi Suka";
 "confirm.like.verb" = "Suka";
 "confirm.post.message" = "Terbitkan sekarang?";
@@ -60,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Mengunduh video dan audio…";
 "download.job.stage.queued" = "Menunggu…";
 "download.job.stage.saving" = "Menyimpan ke Foto…";
+"download.live.running" = "Ini masih live. Coba lagi setelah selesai.";
 "download.manager.activeCount" = "%ld berjalan";
 "download.manager.cancel" = "Hentikan";
 "download.manager.clear" = "Bersihkan";
@@ -107,6 +110,7 @@
 "download.stream.videoFailed" = "Aliran video gagal diunduh.\n%@";
 "download.toast.finished" = "Unduhan selesai";
 "download.toast.started" = "Mengunduh";
+"download.video.a11y" = "Unduh Video";
 "fonts.added" = "Font ditambahkan";
 "fonts.applied" = "Font %@ diterapkan";
 "fonts.default" = "Bawaan";
@@ -115,6 +119,18 @@
 "fonts.delete.title" = "Hapus Font?";
 "fonts.deleted" = "Font dihapus";
 "fonts.importFailed" = "Gagal mengimpor font.";
+
+
+"media.error.audioOpen" = "Audio tidak dapat dibuka untuk dibaca.";
+"media.error.cancelled" = "Penggabungan dibatalkan.";
+"media.error.empty" = "File yang diunduh tidak berisi media.";
+"media.error.finalize" = "File gabungan tidak dapat diselesaikan.";
+"media.error.frameSize" = "Video tidak memiliki ukuran bingkai yang dapat digunakan.";
+"media.error.incomplete" = "File yang diunduh tidak lengkap.";
+"media.error.missingTrack" = "Trek video atau audio tidak ada dalam file yang diunduh.";
+"media.error.reencode" = "Format video atau audio ini tidak dapat disimpan tanpa enkode ulang.";
+"media.error.unreadable" = "File yang diunduh tidak dapat dibaca.";
+"media.error.write" = "File keluaran tidak dapat ditulis.";
 "footer.confirm" = "Konfirmasi muncul sebelum tindakan dijalankan. Batal menghentikannya.";
 "footer.metaplus" = "Hanya pratinjau. Fitur sisi server tidak akan berfungsi.";
 "footer.notifyexport" = "Menulis semua di atas ke berkas JSON, termasuk kunci entitlement, agar laporan bug membawa hasil bacaannya sendiri, bukan penjelasannya.";
@@ -248,6 +264,8 @@
 "row.feedlike.title" = "Konfirmasi Suka";
 "row.fonts.desc" = "Ubah font teks aplikasi.";
 "row.fonts.title" = "Jenis Huruf";
+"row.glassnavbar.desc" = "Menampilkan tombol kaca mengambang milik Facebook di atas beranda setelah bilah penuh tergulir. Memerlukan iOS 26 dan iPhone tanpa tombol Utama. Berlaku setelah Facebook dibuka kembali.";
+"row.glassnavbar.title" = "Bilah Navigasi Liquid Glass";
 "row.glasstabbar.desc" = "Mengganti pil pekat di belakang bilah tab dengan kaca beku yang digambar iOS 26. Versi lama tetap memakai bilah pekat.";
 "row.glasstabbar.title" = "Bilah Tab Liquid Glass";
 "row.hidemarkettab.desc" = "Menghapus Marketplace dari bilah tab. Tetap ada di menu, dan tautannya tetap bisa dibuka.";
@@ -258,6 +276,8 @@
 "row.hidesidebarupgrades.title" = "Sembunyikan Peningkatan";
 "row.keepfeedposition.desc" = "Mengembalikan kamu ke posisi semula di beranda, bukan ke atas.";
 "row.keepfeedposition.title" = "Pertahankan Posisi";
+"row.startupfeeds.desc" = "Membuka aplikasi di halaman Feed dari menu, postingan terbaru lebih dulu. Kembali untuk melihat feed Beranda biasa.";
+"row.startupfeeds.title" = "Mulai dari Feed";
 "row.language.title" = "Bahasa";
 "row.linksinsafari.desc" = "Membuka tautan eksternal di browser default alih-alih browser dalam aplikasi.";
 "row.linksinsafari.title" = "Buka Tautan di Safari";
@@ -340,6 +360,12 @@
 "row.suspend.desc" = "Menutup paksa Facebook; buka lagi untuk menerapkan perubahan.";
 "row.suspend.title" = "Tutup Paksa Aplikasi";
 "row.welcome.title" = "Tampilkan Layar Selamat Datang";
+
+
+"story.seen.detail" = "Kirim tanda telah dibaca untuk story ini sekarang.";
+"story.seen.done" = "Ditandai telah dilihat";
+"story.seen.message" = "Kirim tanda telah dibaca untuk story ini sekarang?";
+"story.seen.title" = "Tandai telah dilihat";
 "save.photos.denied" = "Facebook Plus perlu izin untuk menambah ke Foto. Aktifkan di Pengaturan.";
 "search.empty" = "Tidak ada yang cocok.";
 "search.placeholder" = "Cari pengaturan";
@@ -371,3 +397,15 @@
 "vp9.error.undecodable" = "Video ini tidak bisa dibaca di iPhone ini.";
 "vp9.error.unreadable" = "Video yang diunduh tidak bisa dibaca.";
 "vp9.error.write" = "Encoder menolak sebuah bingkai.";
+
+
+"welcome.calm.desc" = "Kurangi iklan dan saran, aktifkan tampilan malam hitam pekat, dan ganti ikonnya: sentuhan kecil yang tidak mengganggu.";
+"welcome.calm.title" = "Aplikasi yang lebih tenang";
+"welcome.confirm.desc" = "Konfirmasi singkat berdiri di antara ketukan ceroboh dan suka yang tidak Anda maksudkan.";
+"welcome.confirm.title" = "Tanpa salah ketuk";
+"welcome.dontShow" = "Jangan tampilkan jendela ini lagi";
+"welcome.panel.desc" = "Semua tombol ada di satu halaman, dan masing-masing tetap mati sampai Anda menyalakannya sendiri.";
+"welcome.panel.title" = "Satu panel yang rapi";
+"welcome.start" = "Mulai";
+"welcome.stories.desc" = "Buka story tanpa ada tanda telah dibaca yang keluar dari perangkat Anda. Anda mengirimnya hanya jika dan saat Anda mau.";
+"welcome.stories.title" = "Lihat tanpa terlihat";

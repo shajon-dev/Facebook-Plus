@@ -29,6 +29,7 @@
 "cat.stories.title" = "Storys";
 "common.cancel" = "Abbrechen";
 "common.confirm" = "Bestätigen";
+"common.error" = "Etwas ist schiefgelaufen";
 "common.ok" = "OK";
 "common.unknown" = "Unbekannt";
 "confirm.comment.message" = "Diesen Kommentar jetzt posten?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Diese Freundschaftsanfrage-Aktion ausführen?";
 "confirm.friend.title" = "Freundschaftsanfrage bestätigen";
 "confirm.like.message" = "Diese Reaktion senden?";
+"confirm.like.messageNamed" = "Reaktion „%@“ senden?";
 "confirm.like.title" = "„Gefällt mir“ bestätigen";
 "confirm.like.verb" = "Gefällt mir";
 "confirm.post.message" = "Jetzt veröffentlichen?";
@@ -60,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Bild und Ton werden heruntergeladen…";
 "download.job.stage.queued" = "Wartet…";
 "download.job.stage.saving" = "Wird in Fotos gespeichert…";
+"download.live.running" = "Das läuft noch live. Versuch es, wenn es vorbei ist.";
 "download.manager.activeCount" = "%ld laufen";
 "download.manager.cancel" = "Stoppen";
 "download.manager.clear" = "Leeren";
@@ -107,6 +110,7 @@
 "download.stream.videoFailed" = "Die Bildspur wurde nicht heruntergeladen.\n%@";
 "download.toast.finished" = "Download abgeschlossen";
 "download.toast.started" = "Wird geladen";
+"download.video.a11y" = "Video herunterladen";
 "fonts.added" = "Schrift hinzugefügt";
 "fonts.applied" = "Schrift „%@“ übernommen";
 "fonts.default" = "Standard";
@@ -115,6 +119,18 @@
 "fonts.delete.title" = "Schrift löschen?";
 "fonts.deleted" = "Schrift entfernt";
 "fonts.importFailed" = "Schrift konnte nicht importiert werden.";
+
+
+"media.error.audioOpen" = "Der Ton konnte nicht zum Lesen geöffnet werden.";
+"media.error.cancelled" = "Das Zusammenfügen wurde abgebrochen.";
+"media.error.empty" = "Die heruntergeladene Datei enthält keine Medien.";
+"media.error.finalize" = "Die zusammengefügte Datei konnte nicht fertiggestellt werden.";
+"media.error.frameSize" = "Das Video hat keine verwendbare Bildgröße.";
+"media.error.incomplete" = "Die heruntergeladene Datei ist unvollständig.";
+"media.error.missingTrack" = "In der heruntergeladenen Datei fehlt die Video- oder Tonspur.";
+"media.error.reencode" = "Dieses Video- oder Audioformat kann nicht ohne erneutes Kodieren gespeichert werden.";
+"media.error.unreadable" = "Die heruntergeladene Datei konnte nicht gelesen werden.";
+"media.error.write" = "Die Ausgabedatei konnte nicht geschrieben werden.";
 "footer.confirm" = "Vor der Aktion erscheint eine Nachfrage. Mit „Abbrechen“ wird sie gestoppt.";
 "footer.metaplus" = "Nur Vorschau. Serverbasierte Funktionen funktionieren nicht.";
 "footer.notifyexport" = "Schreibt alles oben Stehende in eine JSON-Datei, Entitlement-Schlüssel inbegriffen, damit ein Fehlerbericht die Messwerte selbst enthält statt einer Beschreibung davon.";
@@ -248,6 +264,8 @@
 "row.feedlike.title" = "„Gefällt mir“ bestätigen";
 "row.fonts.desc" = "Ändert die Textschrift der App.";
 "row.fonts.title" = "Schrift";
+"row.glassnavbar.desc" = "Zeigt Facebooks eigene schwebende Glastasten oben im Feed, sobald die volle Leiste weggescrollt ist. Erfordert iOS 26 und ein iPhone ohne Home-Taste. Gilt nach erneutem Öffnen von Facebook.";
+"row.glassnavbar.title" = "Liquid Glass Navigationsleiste";
 "row.glasstabbar.desc" = "Ersetzt die undurchsichtige Kapsel hinter der Tab-Leiste durch das matte Glas von iOS 26. Ältere Versionen behalten die undurchsichtige Leiste.";
 "row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
 "row.hidemarkettab.desc" = "Entfernt Marketplace aus der Tab-Leiste. Im Menü bleibt es erhalten, und Links öffnen sich weiterhin.";
@@ -258,6 +276,8 @@
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
 "row.keepfeedposition.desc" = "Bringt dich zurück an deine Stelle im Feed statt nach oben.";
 "row.keepfeedposition.title" = "Position behalten";
+"row.startupfeeds.desc" = "Öffnet die App auf der Seite „Feeds“ aus dem Menü, neueste Beiträge zuerst. Zurück führt zum gewohnten Startseiten-Feed.";
+"row.startupfeeds.title" = "Mit „Feeds“ starten";
 "row.language.title" = "Sprache";
 "row.linksinsafari.desc" = "Öffnet externe Links im Standardbrowser statt im In-App-Browser.";
 "row.linksinsafari.title" = "Links in Safari öffnen";
@@ -340,6 +360,12 @@
 "row.suspend.desc" = "Facebook erzwungen schließen; zum Anwenden erneut öffnen.";
 "row.suspend.title" = "App beenden";
 "row.welcome.title" = "Willkommensbildschirm anzeigen";
+
+
+"story.seen.detail" = "Sendet jetzt die Lesebestätigung für diese Story.";
+"story.seen.done" = "Als gesehen markiert";
+"story.seen.message" = "Lesebestätigung für diese Story jetzt senden?";
+"story.seen.title" = "Als gesehen markieren";
 "save.photos.denied" = "Facebook Plus braucht die Erlaubnis, zu Fotos hinzuzufügen. Aktiviere sie in den Einstellungen.";
 "search.empty" = "Dazu passt nichts.";
 "search.placeholder" = "Einstellungen durchsuchen";
@@ -371,3 +397,15 @@
 "vp9.error.undecodable" = "Dieses Video konnte auf diesem iPhone nicht gelesen werden.";
 "vp9.error.unreadable" = "Das heruntergeladene Video konnte nicht gelesen werden.";
 "vp9.error.write" = "Der Encoder hat ein Einzelbild abgelehnt.";
+
+
+"welcome.calm.desc" = "Weniger Werbung und Vorschläge, ein tiefschwarzer Nachtmodus und ein neues App-Symbol: kleine Handgriffe, die nicht stören.";
+"welcome.calm.title" = "Eine ruhigere App";
+"welcome.confirm.desc" = "Eine kurze Rückfrage steht zwischen einem unbedachten Tippen und einem ungewollten „Gefällt mir“.";
+"welcome.confirm.title" = "Keine Fehltipper";
+"welcome.dontShow" = "Dieses Fenster nicht mehr anzeigen";
+"welcome.panel.desc" = "Alle Schalter liegen auf einer einzigen Seite, und jeder bleibt aus, bis du ihn selbst umlegst.";
+"welcome.panel.title" = "Alles an einem Ort";
+"welcome.start" = "Los geht’s";
+"welcome.stories.desc" = "Öffne eine Story, ohne dass eine Lesebestätigung dein Gerät verlässt. Du sendest sie nur, wenn du es willst.";
+"welcome.stories.title" = "Ungesehen zuschauen";

@@ -29,6 +29,7 @@
 "cat.stories.title" = "Hikâyeler";
 "common.cancel" = "İptal";
 "common.confirm" = "Onayla";
+"common.error" = "Bir şeyler ters gitti";
 "common.ok" = "Tamam";
 "common.unknown" = "Bilinmiyor";
 "confirm.comment.message" = "Bu yorum şimdi yayınlansın mı?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Bu arkadaşlık isteği işlemi uygulansın mı?";
 "confirm.friend.title" = "Arkadaşlık isteğini onayla";
 "confirm.like.message" = "Bu tepki gönderilsin mi?";
+"confirm.like.messageNamed" = "“%@” tepkisi gönderilsin mi?";
 "confirm.like.title" = "Beğeniyi Onayla";
 "confirm.like.verb" = "Beğen";
 "confirm.post.message" = "Şimdi yayınlansın mı?";
@@ -60,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Görüntü ve ses indiriliyor…";
 "download.job.stage.queued" = "Bekliyor…";
 "download.job.stage.saving" = "Fotoğraflar'a kaydediliyor…";
+"download.live.running" = "Bu yayın hâlâ sürüyor. Bittiğinde tekrar dene.";
 "download.manager.activeCount" = "%ld sürüyor";
 "download.manager.cancel" = "Durdur";
 "download.manager.clear" = "Temizle";
@@ -107,6 +110,7 @@
 "download.stream.videoFailed" = "Görüntü akışı indirilemedi.\n%@";
 "download.toast.finished" = "İndirme tamamlandı";
 "download.toast.started" = "İndiriliyor";
+"download.video.a11y" = "Videoyu İndir";
 "fonts.added" = "Yazı tipi eklendi";
 "fonts.applied" = "%@ yazı tipi uygulandı";
 "fonts.default" = "Varsayılan";
@@ -115,6 +119,18 @@
 "fonts.delete.title" = "Yazı Tipi Silinsin mi?";
 "fonts.deleted" = "Yazı tipi silindi";
 "fonts.importFailed" = "Yazı tipi içe aktarılamadı.";
+
+
+"media.error.audioOpen" = "Ses okuma için açılamadı.";
+"media.error.cancelled" = "Birleştirme iptal edildi.";
+"media.error.empty" = "İndirilen dosyada medya yok.";
+"media.error.finalize" = "Birleştirilen dosya tamamlanamadı.";
+"media.error.frameSize" = "Videonun kullanılabilir bir kare boyutu yok.";
+"media.error.incomplete" = "İndirilen dosya eksik.";
+"media.error.missingTrack" = "İndirilen dosyada video veya ses parçası yok.";
+"media.error.reencode" = "Bu video veya ses biçimi yeniden kodlanmadan kaydedilemez.";
+"media.error.unreadable" = "İndirilen dosya okunamadı.";
+"media.error.write" = "Çıktı dosyası yazılamadı.";
 "footer.confirm" = "İşlem gerçekleşmeden önce bir onay çıkar. İptal onu durdurur.";
 "footer.metaplus" = "Yalnızca önizleme. Sunucu taraflı özellikler çalışmayacaktır.";
 "footer.notifyexport" = "Yukarıdakilerin tamamını, entitlement anahtarları dahil, bir JSON dosyasına yazar; böylece hata bildirimi okumaların kendisini taşır, tarifini değil.";
@@ -248,6 +264,8 @@
 "row.feedlike.title" = "Beğenileri Onayla";
 "row.fonts.desc" = "Uygulamanın metin yazı tipini değiştirir.";
 "row.fonts.title" = "Yazı Tipi";
+"row.glassnavbar.desc" = "Tam çubuk kaydırılıp gizlendiğinde akışın üstünde Facebook'un kendi yüzen cam düğmelerini gösterir. iOS 26 ve ana ekran düğmesi olmayan bir iPhone gerekir. Facebook yeniden açıldığında uygulanır.";
+"row.glassnavbar.title" = "Liquid Glass Gezinme Çubuğu";
 "row.glasstabbar.desc" = "Sekme çubuğunun arkasındaki opak kapsülü, iOS 26'nın çizdiği buzlu camla değiştirir. Daha eski sürümlerde opak çubuk kalır.";
 "row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
 "row.hidemarkettab.desc" = "Marketplace'i sekme çubuğundan kaldırır. Menüde kalır ve bağlantıları açılmaya devam eder.";
@@ -258,6 +276,8 @@
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
 "row.keepfeedposition.desc" = "Akışta en üste değil, kaldığın yere döndürür.";
 "row.keepfeedposition.title" = "Yerini koru";
+"row.startupfeeds.desc" = "Uygulamayı menüdeki Akışlar sayfasında, en yeni gönderiler önce gelecek şekilde açar. Normal ana sayfa akışı için geri dönün.";
+"row.startupfeeds.title" = "Akışlar ile Başla";
 "row.language.title" = "Dil";
 "row.linksinsafari.desc" = "Harici bağlantıları uygulama içi tarayıcı yerine varsayılan tarayıcında açar.";
 "row.linksinsafari.title" = "Bağlantıları Safari'de aç";
@@ -340,6 +360,12 @@
 "row.suspend.desc" = "Facebook’u zorla kapatır; değişiklikleri uygulamak için yeniden açın.";
 "row.suspend.title" = "Uygulamayı Kapat";
 "row.welcome.title" = "Karşılama Ekranını Göster";
+
+
+"story.seen.detail" = "Bu hikâyenin okundu bilgisini şimdi gönderir.";
+"story.seen.done" = "Görüldü olarak işaretlendi";
+"story.seen.message" = "Bu hikâyenin okundu bilgisi şimdi gönderilsin mi?";
+"story.seen.title" = "Görüldü olarak işaretle";
 "save.photos.denied" = "Facebook Plus’ın Fotoğraflar’a ekleme izni gerekiyor. Ayarlar’dan açın.";
 "search.empty" = "Eşleşen bir şey yok.";
 "search.placeholder" = "Ayarlarda ara";
@@ -371,3 +397,15 @@
 "vp9.error.undecodable" = "Bu video bu iPhone'da okunamadı.";
 "vp9.error.unreadable" = "İndirilen video okunamadı.";
 "vp9.error.write" = "Kodlayıcı bir kareyi reddetti.";
+
+
+"welcome.calm.desc" = "Reklamları ve önerileri azaltın, tam siyah gece görünümünü açın, simgeyi değiştirin: ayağınıza dolanmayan küçük dokunuşlar.";
+"welcome.calm.title" = "Daha sakin bir uygulama";
+"welcome.confirm.desc" = "Dikkatsiz bir dokunuşla istemediğiniz bir beğeni arasında kısa bir onay durur.";
+"welcome.confirm.title" = "Yanlış dokunuşlara son";
+"welcome.dontShow" = "Bu pencereyi bir daha gösterme";
+"welcome.panel.desc" = "Tüm anahtarlar tek bir sayfada durur ve siz açana kadar her biri kapalı kalır.";
+"welcome.panel.title" = "Tek ve düzenli bir panel";
+"welcome.start" = "Başla";
+"welcome.stories.desc" = "Bir hikâyeyi açtığınızda cihazınızdan okundu bilgisi çıkmaz; yalnızca siz istediğinizde gönderirsiniz.";
+"welcome.stories.title" = "Görünmeden izleyin";

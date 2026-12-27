@@ -220,7 +220,7 @@ static BOOL gConfirmedPassthrough = NO;
     // The sender's label ("Like", "Love", …) names the exact reaction, so the
     // message stays correct across reaction types and languages for free.
     if (kind == FBPConfirmKindLike && view.accessibilityLabel.length) {
-        message = [NSString stringWithFormat:@"Send a “%@” reaction?",
+        message = [NSString stringWithFormat:FBPL(@"confirm.like.messageNamed"),
                    view.accessibilityLabel];
     }
 

@@ -50,6 +50,7 @@ FacebookPlus_FILES = \
 	src/Features/Reels/FBPReelsMidCardHooks.xm \
 	src/Features/Reels/FBPReelsOverlayHooks.xm \
 	src/Features/Feed/FBPFeedRestoreHooks.xm \
+	src/Features/Feed/FBPStartupFeedHooks.xm \
 	src/Features/Feed/FBPAILabelHooks.xm \
 	src/Features/Feed/FBPFeedSeenHooks.xm \
 	src/Features/Feed/FBPAIPostHooks.xm \
@@ -64,6 +65,7 @@ FacebookPlus_FILES = \
 	src/Features/Confirmation/FBPActionConfirm.mm \
 	src/Features/AppChrome/FBPChromeHooks.xm \
 	src/Features/AppChrome/FBPTabHideHooks.xm \
+	src/Features/AppChrome/FBPGlassNavBar.m \
 	src/Features/OLED/FBPOLEDHooks.xm \
 	src/Features/HDR/FBPHDRHooks.xm \
 	src/Features/FacebookPlus/FBPPlusHooks.xm \
@@ -81,6 +83,7 @@ FacebookPlus_FILES = \
 	src/Features/Downloads/FBPDownloadStore.m \
 	src/Features/Downloads/FBPDownloadManagerController.m \
 	src/Features/Downloads/FBPReelsDownloader.xm \
+	src/Features/Downloads/FBPVideoPlayerDownloader.xm \
 	src/Features/Notifications/FBPNotifyDiagnostics.mm \
 	src/Features/Reels/FBPReelsPiP.m \
 	src/Features/Downloads/FBPStoryDownloader.xm \

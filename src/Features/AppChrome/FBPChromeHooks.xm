@@ -6,12 +6,14 @@
 #import "FBPTrace.h"
 #import "FBPResources.h"
 #import "FBPSettingsController.h"
+#import "FBPGlassNavBar.h"
 #import "FBPWelcomeController.h"
 #import "FBPUpdateChecker.h"
 #import "FBPCacheCleaner.h"
 #import "FBPSheet.h"
 #import "FBPToast.h"
 
+#import <dlfcn.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
 
@@ -132,6 +134,13 @@ static void FBPApplyTabBarGlass(UIView *bar) {
     if (!glass) {
         UIVisualEffect *effect = [[glassClass alloc] init];
         if (![effect isKindOfClass:UIVisualEffect.class]) return;
+        // The lensing that answers a touch is what makes the material liquid
+        // rather than a frosted pane, and a plain UIGlassEffect is born without
+        // it. Facebook's own capsules ask for it, so this one must too.
+        SEL interactive = NSSelectorFromString(@"setInteractive:");
+        if ([effect respondsToSelector:interactive]) {
+            ((void (*)(id, SEL, BOOL))objc_msgSend)(effect, interactive, YES);
+        }
         objc_setAssociatedObject(capsule, kFBPSavedBarFill,
                                  capsule.backgroundColor ?: (id)NSNull.null,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -178,6 +187,87 @@ static void FBPApplyTabBarGlass(UIView *bar) {
 %end
 
 %end // FBPLiquidTabBar
+
+#pragma mark - Liquid glass navigation bar
+
+/// Facebook's answer to whether this process may draw glass: iOS 26 and an app
+/// that has not opted out of the new design. Without it the capsules are solid.
+static BOOL FBPFacebookDrawsGlass(void) {
+    BOOL (*enabled)(void) =
+        (BOOL (*)(void))dlsym(RTLD_DEFAULT, "METAIsLiquidGlassEnabled");
+    return enabled && enabled();
+}
+
+@protocol FBPGlassTintable <NSObject>
+- (UIColor *)tintColor;
+- (void)setTintColor:(UIColor *)tintColor;
+@end
+
+/// Only the capsules in the floating nav bar: this view class is Facebook's
+/// own and is free to be used, tinted as its owner wants, anywhere else.
+static BOOL FBPInsideFloatingNavBar(UIView *view) {
+    for (UIView *parent = view.superview; parent; parent = parent.superview) {
+        if ([NSStringFromClass(parent.class) isEqualToString:@"FBFloatingNavBarView"]) {
+            return YES;
+        }
+        if ([parent isKindOfClass:UIWindow.class]) break;
+    }
+    return NO;
+}
+
+// Facebook paints these capsules #0C1014 at 0.65 alpha, a black slab over a
+// dark feed rather than glass; the tab bar below carries no tint at all, which
+// is what Apple's material looks like. Setting the colour alone shows nothing:
+// UIKit reads the effect when it is assigned, so it is assigned again.
+static void FBPClearGlassTint(UIView *glass) {
+    Class glassEffect = objc_getClass("UIGlassEffect");
+    if (!glassEffect) return;
+    for (UIView *sub in glass.subviews) {
+        if (![sub isKindOfClass:UIVisualEffectView.class]) continue;
+        UIVisualEffectView *effectView = (UIVisualEffectView *)sub;
+        id<FBPGlassTintable> effect = (id<FBPGlassTintable>)effectView.effect;
+        if (![effect isKindOfClass:glassEffect] || !effect.tintColor) continue;
+        effect.tintColor = nil;
+        effectView.effect = (UIVisualEffect *)effect;
+        FBPTraceFire("chrome.FBLiquidGlassView.tintCleared");
+    }
+}
+
+%group FBPGlassNavBar
+
+%hook FBLiquidGlassView
+
+// Re-asserted on layout because the capsules are rebuilt as the bar collapses
+// and expands. Cleared only when a tint is there, so re-assigning the effect
+// cannot lay out forever.
+- (void)layoutSubviews {
+    %orig;
+    if (!FBPEnabled(FBPKeyGlassNavBar)) return;
+    UIView *glass = (UIView *)self;
+    if (!FBPInsideFloatingNavBar(glass)) return;
+    FBPClearGlassTint(glass);
+}
+
+%end
+
+%hook _TtC16FBFloatingNavBar22FBFloatingNavBarConfig
+
+- (id)initWithSession:(id)session hostViewController:(id)host {
+    FBPTraceFire("chrome.FBFloatingNavBarConfig.initWithSession");
+    if (!session || !FBPEnabled(FBPKeyGlassNavBar) || !FBPFacebookDrawsGlass()) {
+        return %orig;
+    }
+    id standIn = FBPGlassNavBarSession(session);
+    id config = %orig(standIn, host);
+    BOOL opened = config && FBPGlassNavBarOpen(config, standIn);
+    FBPTraceLine(@"glass navigation bar %@ · %@", opened ? @"opened" : @"left shut",
+                 NSStringFromClass([host class]));
+    return config;
+}
+
+%end
+
+%end // FBPGlassNavBar
 
 // The tab bar slides away as the user scrolls; the toast stack follows it so a
 // progress pill never sits over content or floats in empty space.
@@ -319,9 +409,15 @@ static CFAbsoluteTime gFBPWordmarkSearchedAt = 0;
 /// own brand face — with the image left underneath at zero alpha so the bar
 /// keeps its layout. The label shrinks itself to the room the bar leaves,
 /// which is what keeps it whole on a narrow screen.
+///
+/// Built inside the font scope: the size is fitted to the image, so neither the
+/// user's font nor their text size may change it.
 static UIFont *FBPWordmarkFont(CGFloat size) {
-    return [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite_Bold-95" size:size]
-           ?: [UIFont systemFontOfSize:size weight:UIFontWeightBold];
+    FBPSetFontScopeActive(YES);
+    UIFont *font = [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite_Bold-95" size:size]
+                   ?: [UIFont systemFontOfSize:size weight:UIFontWeightBold];
+    FBPSetFontScopeActive(NO);
+    return font;
 }
 
 static __weak UILabel *gFBPWordmarkLabel = nil;
@@ -329,6 +425,16 @@ static __weak UILabel *gFBPWordmarkLabel = nil;
 static void FBPApplyWordmarkPlus(UIView *logo) {
     CGRect box = logo.bounds;
     if (!logo || !logo.superview || box.size.height <= 0) return;
+
+    // Another tab's title takes this slot, and Facebook says so by hiding the
+    // image. The label hangs from an ancestor, so it does not go with it, and
+    // the title came out written across (issue #48). Alpha cannot carry this:
+    // zeroing it is how the image is replaced.
+    if (logo.hidden) {
+        gFBPWordmarkLabel.hidden = YES;
+        return;
+    }
+    gFBPWordmarkLabel.hidden = NO;
 
     // Kept by reference, not looked up under a host: the host it belongs in can
     // change from one pass to the next, and ComponentKit builds a new image
@@ -393,7 +499,19 @@ static void FBPAdoptWordmark(UIView *logo) {
     FBPApplyWordmarkPlus(logo);
 }
 
+/// Asked on every pass: a tab whose title takes the slot may never reach
+/// FBPApplyWordmarkPlus, and the label would stay up over that title.
+static void FBPSyncWordmarkVisibility(void) {
+    UILabel *mark = gFBPWordmarkLabel;
+    if (!mark) return;
+    UIView *logo = gFBPWordmarkLogo;
+    BOOL show = logo && logo.window && !logo.hidden;
+    if (mark.hidden == show) mark.hidden = !show;
+}
+
 static void FBPAttachWordmarkGesture(UIView *bar) {
+    FBPSyncWordmarkVisibility();
+
     // Gated on the LOGO, not on the gesture's target: the wrapper outlives the
     // image view it holds, so watching the wrapper meant never looking again.
     UIView *known = gFBPWordmarkLogo;
@@ -570,6 +688,9 @@ void FBPInitChromeHooks(void) {
         FBP_ONCE(gLiquidTabBar) { %init(FBPLiquidTabBar); }
     }
 
+    if (objc_getClass("_TtC16FBFloatingNavBar22FBFloatingNavBarConfig")) {
+        FBP_ONCE(gGlassNavBar) { %init(FBPGlassNavBar); }
+    }
 
     // The offset selector lives on the container controller, not FBTabBar.
     if (objc_getClass("FBTabBarAndContentViewController")) {
