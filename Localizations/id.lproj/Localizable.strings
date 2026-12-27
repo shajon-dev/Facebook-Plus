@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Konfirmasi Suka";
 "row.fonts.desc" = "Ubah font teks aplikasi.";
 "row.fonts.title" = "Jenis Huruf";
+"row.forcemaxquality.desc" = "Memutar setiap video pada kualitas tertinggi yang dimilikinya.";
+"row.forcemaxquality.title" = "Paksa Kualitas Tertinggi";
 "row.glassnavbar.desc" = "Menampilkan tombol kaca mengambang milik Facebook di atas beranda setelah bilah penuh tergulir. Memerlukan iOS 26 dan iPhone tanpa tombol Utama. Berlaku setelah Facebook dibuka kembali.";
 "row.glassnavbar.title" = "Bilah Navigasi Liquid Glass";
 "row.glasstabbar.desc" = "Mengganti pil pekat di belakang bilah tab dengan kaca beku yang digambar iOS 26. Versi lama tetap memakai bilah pekat.";

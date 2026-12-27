@@ -265,6 +265,8 @@
 "row.feedlike.title" = "„Gefällt mir“ bestätigen";
 "row.fonts.desc" = "Ändert die Textschrift der App.";
 "row.fonts.title" = "Schrift";
+"row.forcemaxquality.desc" = "Spielt jedes Video in der höchsten Qualität ab, die es hat.";
+"row.forcemaxquality.title" = "Höchste Qualität erzwingen";
 "row.glassnavbar.desc" = "Zeigt Facebooks eigene schwebende Glastasten oben im Feed, sobald die volle Leiste weggescrollt ist. Erfordert iOS 26 und ein iPhone ohne Home-Taste. Gilt nach erneutem Öffnen von Facebook.";
 "row.glassnavbar.title" = "Liquid Glass Navigationsleiste";
 "row.glasstabbar.desc" = "Ersetzt die undurchsichtige Kapsel hinter der Tab-Leiste durch das matte Glas von iOS 26. Ältere Versionen behalten die undurchsichtige Leiste.";

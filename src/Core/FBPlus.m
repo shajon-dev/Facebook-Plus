@@ -157,6 +157,7 @@ NSString *const FBPKeyLogKeychain      = @"logKeychain";
 NSString *const FBPKeyNotifyUpdates    = @"notifyUpdates";
 NSString *const FBPKeyAutoClearCache   = @"autoClearCache";
 NSString *const FBPKeyCacheSchedule    = @"cacheSchedule";
+NSString *const FBPKeyForceMaxQuality  = @"forceMaxQuality";
 NSString *const FBPKeyLanguage         = @"uiLanguage";
 NSString *const FBPKeyIntroduced       = @"introduced";
 NSString *const FBPKeyLastNotifiedVersion = @"lastNotifiedVersion";

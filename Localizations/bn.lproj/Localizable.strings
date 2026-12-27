@@ -265,6 +265,8 @@
 "row.feedlike.title" = "লাইক নিশ্চিত করুন";
 "row.fonts.desc" = "অ্যাপের লেখার ফন্ট পরিবর্তন করুন।";
 "row.fonts.title" = "ফন্ট";
+"row.forcemaxquality.desc" = "প্রতিটি ভিডিও তার সর্বোচ্চ মানেই চলে।";
+"row.forcemaxquality.title" = "সর্বোচ্চ মান বাধ্যতামূলক";
 "row.glassnavbar.desc" = "পুরো বারটি স্ক্রল করে সরে গেলে ফিডের উপরে Facebook-এর নিজস্ব ভাসমান কাচের বোতাম দেখায়। iOS 26 এবং হোম বোতাম ছাড়া iPhone প্রয়োজন। Facebook আবার খুললে কার্যকর হয়।";
 "row.glassnavbar.title" = "Liquid Glass নেভিগেশন বার";
 "row.glasstabbar.desc" = "ট্যাব বারের পেছনের শক্ত পিলের বদলে iOS 26-এর ফ্রস্টেড গ্লাস আঁকে। পুরনো সংস্করণে শক্ত বারই থাকে।";

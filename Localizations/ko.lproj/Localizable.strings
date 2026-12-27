@@ -265,6 +265,8 @@
 "row.feedlike.title" = "좋아요 확인";
 "row.fonts.desc" = "앱의 텍스트 글꼴을 바꿉니다.";
 "row.fonts.title" = "글꼴";
+"row.forcemaxquality.desc" = "모든 동영상을 그 동영상이 가진 최고 화질로 재생합니다.";
+"row.forcemaxquality.title" = "최고 화질 강제";
 "row.glassnavbar.desc" = "전체 바가 스크롤되어 사라지면 피드 상단에 Facebook의 플로팅 유리 버튼을 표시합니다. iOS 26과 홈 버튼이 없는 iPhone이 필요합니다. Facebook을 다시 열면 적용됩니다.";
 "row.glassnavbar.title" = "Liquid Glass 내비게이션 바";
 "row.glasstabbar.desc" = "탭 바 뒤의 불투명한 알약 모양을 iOS 26이 그리는 서리 유리로 바꿉니다. 이전 버전에서는 불투명한 바가 그대로 유지됩니다.";

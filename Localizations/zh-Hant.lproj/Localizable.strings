@@ -265,6 +265,8 @@
 "row.feedlike.title" = "確認按讚";
 "row.fonts.desc" = "更改 App 的文字字型。";
 "row.fonts.title" = "字型";
+"row.forcemaxquality.desc" = "以每部影片所能提供的最高畫質播放。";
+"row.forcemaxquality.title" = "強制最高畫質";
 "row.glassnavbar.desc" = "完整導覽列捲動隱藏後，在動態頂端顯示 Facebook 自帶的懸浮玻璃按鈕。需要 iOS 26 和沒有主畫面按鈕的 iPhone。重新開啟 Facebook 後生效。";
 "row.glassnavbar.title" = "Liquid Glass 導覽列";
 "row.glasstabbar.desc" = "將標籤列背後的實色膠囊換成 iOS 26 繪製的霧面玻璃。較舊的版本仍使用實色標籤列。";

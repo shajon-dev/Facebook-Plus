@@ -242,6 +242,8 @@
 "notifydiag.summary.ok" = "Everything the rich notification path needs is in place on this build.";
 "notifydiag.summary.separator" = ", ";
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
+"row.forcemaxquality.desc" = "Plays every video at the highest quality it has.";
+"row.forcemaxquality.title" = "Force Maximum Quality";
 "row.keepfeedposition.desc" = "Returns you to where you were in the feed instead of the top.";
 "row.keepfeedposition.title" = "Keep Your Place";
 "row.startupfeeds.desc" = "Opens the app on the Feeds page from the menu, newest posts first. Go back for the usual Home feed.";

@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Potwierdzaj polubienia";
 "row.fonts.desc" = "Zmienia czcionkę tekstu aplikacji.";
 "row.fonts.title" = "Czcionka";
+"row.forcemaxquality.desc" = "Odtwarza każdy film w najwyższej jakości, jaką ma.";
+"row.forcemaxquality.title" = "Wymuś najwyższą jakość";
 "row.glassnavbar.desc" = "Pokazuje własne pływające szklane przyciski Facebooka u góry aktualności, gdy pełny pasek zniknie podczas przewijania. Wymaga iOS 26 i iPhone'a bez przycisku Początek. Działa po ponownym otwarciu Facebooka.";
 "row.glassnavbar.title" = "Pasek nawigacji Liquid Glass";
 "row.glasstabbar.desc" = "Zastępuje nieprzezroczystą pigułkę za paskiem zakładek mrożonym szkłem rysowanym przez iOS 26. Starsze wersje zachowują nieprzezroczysty pasek.";

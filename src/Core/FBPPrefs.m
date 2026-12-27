@@ -119,6 +119,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         // A day is enough to keep the caches from growing without throwing
         // away what the app just prefetched.
         FBPKeyCacheSchedule    : @"24",
+        FBPKeyForceMaxQuality  : @NO,
         FBPKeyIntroduced       : @NO,
     };
 }

@@ -265,6 +265,8 @@
 "row.feedlike.title" = "लाइक की पुष्टि करें";
 "row.fonts.desc" = "ऐप के टेक्स्ट का फ़ॉन्ट बदलें।";
 "row.fonts.title" = "फ़ॉन्ट";
+"row.forcemaxquality.desc" = "हर वीडियो को उसकी उच्चतम गुणवत्ता में चलाता है।";
+"row.forcemaxquality.title" = "अधिकतम गुणवत्ता लागू करें";
 "row.glassnavbar.desc" = "पूरा बार स्क्रॉल होकर हटने पर फ़ीड के ऊपर Facebook के अपने तैरते काँच के बटन दिखाता है। iOS 26 और बिना होम बटन वाला iPhone चाहिए। Facebook दोबारा खोलने पर लागू होता है।";
 "row.glassnavbar.title" = "Liquid Glass नेविगेशन बार";
 "row.glasstabbar.desc" = "टैब बार के पीछे की ठोस पिल को iOS 26 के फ्रॉस्टेड ग्लास से बदल देता है। पुराने संस्करणों में ठोस बार ही रहता है।";

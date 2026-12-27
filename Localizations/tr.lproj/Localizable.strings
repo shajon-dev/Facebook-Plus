@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Beğenileri Onayla";
 "row.fonts.desc" = "Uygulamanın metin yazı tipini değiştirir.";
 "row.fonts.title" = "Yazı Tipi";
+"row.forcemaxquality.desc" = "Her videoyu sahip olduğu en yüksek kalitede oynatır.";
+"row.forcemaxquality.title" = "En Yüksek Kaliteyi Zorla";
 "row.glassnavbar.desc" = "Tam çubuk kaydırılıp gizlendiğinde akışın üstünde Facebook'un kendi yüzen cam düğmelerini gösterir. iOS 26 ve ana ekran düğmesi olmayan bir iPhone gerekir. Facebook yeniden açıldığında uygulanır.";
 "row.glassnavbar.title" = "Liquid Glass Gezinme Çubuğu";
 "row.glasstabbar.desc" = "Sekme çubuğunun arkasındaki opak kapsülü, iOS 26'nın çizdiği buzlu camla değiştirir. Daha eski sürümlerde opak çubuk kalır.";

@@ -1051,6 +1051,7 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyReelsPiPEnabled, FBPL(@"row.reelspip.title"), FBPL(@"row.reelspip.desc"), @"pip.enter"),
                 FBPSwitchRow(FBPKeyReelsCinema, FBPL(@"row.reelscinema.title"), FBPL(@"row.reelscinema.desc"), @"reels"),
                 FBPSwitchRow(FBPKeyReelsHideSeekBar, FBPL(@"row.reelshideseekbar.title"), FBPL(@"row.reelshideseekbar.desc"), @"reels"),
+                FBPSwitchRow(FBPKeyForceMaxQuality, FBPL(@"row.forcemaxquality.title"), FBPL(@"row.forcemaxquality.desc"), @"4k.tv"),
             ]),
         ]},
         @{ kRowTitle : FBPL(@"cat.confirm.title"), kRowDesc : FBPL(@"cat.confirm.summary"),

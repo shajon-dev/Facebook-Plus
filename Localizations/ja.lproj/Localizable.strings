@@ -265,6 +265,8 @@
 "row.feedlike.title" = "「いいね！」を確認";
 "row.fonts.desc" = "アプリの文字フォントを変更します。";
 "row.fonts.title" = "フォント";
+"row.forcemaxquality.desc" = "すべての動画を、その動画が持つ最高の画質で再生します。";
+"row.forcemaxquality.title" = "最高画質を強制";
 "row.glassnavbar.desc" = "通常のバーがスクロールで隠れたあと、フィード上部に Facebook 純正のフローティングガラスボタンを表示します。iOS 26 とホームボタンのない iPhone が必要です。Facebook を開き直すと適用されます。";
 "row.glassnavbar.title" = "Liquid Glass ナビゲーションバー";
 "row.glasstabbar.desc" = "タブバー背後の不透明なピルを、iOS 26 が描く曇りガラスに置き換えます。それ以前のバージョンでは不透明なバーのままです。";

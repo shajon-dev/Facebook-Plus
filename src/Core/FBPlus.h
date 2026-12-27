@@ -141,6 +141,7 @@ extern NSString *const FBPKeyLogKeychain;
 extern NSString *const FBPKeyNotifyUpdates;
 extern NSString *const FBPKeyAutoClearCache;    // Sweep the caches on every launch
 extern NSString *const FBPKeyCacheSchedule;     // Sweep on a UTC schedule instead: "off", "12" or "24" hours
+extern NSString *const FBPKeyForceMaxQuality;   // Play every video at the tallest rung its ladder carries
 extern NSString *const FBPKeyLanguage;          // In-tweak UI language ("" = English/Base, "fr", …)
 
 extern NSString *const FBPKeyIntroduced;        // Onboarding has been shown

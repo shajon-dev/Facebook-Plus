@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Xác nhận lượt thích";
 "row.fonts.desc" = "Đổi phông chữ văn bản của ứng dụng.";
 "row.fonts.title" = "Phông chữ";
+"row.forcemaxquality.desc" = "Phát mọi video ở chất lượng cao nhất mà nó có.";
+"row.forcemaxquality.title" = "Buộc chất lượng cao nhất";
 "row.glassnavbar.desc" = "Hiện các nút kính nổi của chính Facebook ở đầu bảng feed khi thanh đầy đủ đã cuộn khuất. Cần iOS 26 và iPhone không có nút Home. Áp dụng sau khi mở lại Facebook.";
 "row.glassnavbar.title" = "Thanh điều hướng Liquid Glass";
 "row.glasstabbar.desc" = "Thay viên thuốc đặc phía sau thanh tab bằng lớp kính mờ mà iOS 26 vẽ. Các phiên bản cũ hơn vẫn giữ thanh đặc.";

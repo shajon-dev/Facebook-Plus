@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Confirmar Me gusta";
 "row.fonts.desc" = "Cambia la fuente del texto de la app.";
 "row.fonts.title" = "Fuente";
+"row.forcemaxquality.desc" = "Reproduce cada vídeo con la mayor calidad que tenga.";
+"row.forcemaxquality.title" = "Forzar la calidad máxima";
 "row.glassnavbar.desc" = "Muestra los botones flotantes de cristal del propio Facebook en la parte superior del feed cuando la barra completa se oculta al desplazarse. Requiere iOS 26 y un iPhone sin botón de inicio. Se aplica al volver a abrir Facebook.";
 "row.glassnavbar.title" = "Barra de navegación Liquid Glass";
 "row.glasstabbar.desc" = "Sustituye la cápsula opaca detrás de la barra de pestañas por el cristal esmerilado que dibuja iOS 26. Las versiones anteriores mantienen la barra opaca.";

@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Confirmar curtidas";
 "row.fonts.desc" = "Muda a fonte do texto do app.";
 "row.fonts.title" = "Fonte";
+"row.forcemaxquality.desc" = "Reproduz cada vídeo na maior qualidade que ele tem.";
+"row.forcemaxquality.title" = "Forçar qualidade máxima";
 "row.glassnavbar.desc" = "Mostra os botões flutuantes de vidro do próprio Facebook no topo do feed quando a barra completa some ao rolar. Requer iOS 26 e um iPhone sem botão de Início. Vale após reabrir o Facebook.";
 "row.glassnavbar.title" = "Barra de navegação Liquid Glass";
 "row.glasstabbar.desc" = "Substitui a cápsula opaca atrás da barra de abas pelo vidro fosco que o iOS 26 desenha. Versões mais antigas mantêm a barra opaca.";

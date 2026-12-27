@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Conferma i Mi piace";
 "row.fonts.desc" = "Cambia il carattere del testo dell’app.";
 "row.fonts.title" = "Carattere";
+"row.forcemaxquality.desc" = "Riproduce ogni video alla qualità più alta che ha.";
+"row.forcemaxquality.title" = "Forza la qualità massima";
 "row.glassnavbar.desc" = "Mostra i pulsanti in vetro fluttuanti di Facebook in cima al feed quando la barra completa scorre via. Richiede iOS 26 e un iPhone senza tasto Home. Si applica dopo aver riaperto Facebook.";
 "row.glassnavbar.title" = "Barra di navigazione Liquid Glass";
 "row.glasstabbar.desc" = "Sostituisce la capsula opaca dietro la barra delle schede con il vetro satinato disegnato da iOS 26. Le versioni precedenti mantengono la barra opaca.";

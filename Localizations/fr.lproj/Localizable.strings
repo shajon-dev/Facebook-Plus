@@ -265,6 +265,8 @@
 "row.feedlike.title" = "Confirmer les J’aime";
 "row.fonts.desc" = "Change la police du texte de l’app.";
 "row.fonts.title" = "Police";
+"row.forcemaxquality.desc" = "Lit chaque vidéo à la plus haute qualité dont elle dispose.";
+"row.forcemaxquality.title" = "Forcer la qualité maximale";
 "row.glassnavbar.desc" = "Affiche les boutons flottants en verre de Facebook en haut du fil une fois la barre complète masquée par le défilement. Nécessite iOS 26 et un iPhone sans bouton principal. S'applique après la réouverture de Facebook.";
 "row.glassnavbar.title" = "Barre de navigation Liquid Glass";
 "row.glasstabbar.desc" = "Remplace la capsule opaque derrière la barre d'onglets par le verre dépoli dessiné par iOS 26. Les versions plus anciennes conservent la barre opaque.";

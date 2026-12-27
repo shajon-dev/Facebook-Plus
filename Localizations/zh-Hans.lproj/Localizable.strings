@@ -265,6 +265,8 @@
 "row.feedlike.title" = "确认点赞";
 "row.fonts.desc" = "更改应用的文字字体。";
 "row.fonts.title" = "字体";
+"row.forcemaxquality.desc" = "以每个视频所能提供的最高画质播放。";
+"row.forcemaxquality.title" = "强制最高画质";
 "row.glassnavbar.desc" = "完整导航栏滚动隐藏后，在动态顶部显示 Facebook 自带的悬浮玻璃按钮。需要 iOS 26 和没有主屏幕按钮的 iPhone。重新打开 Facebook 后生效。";
 "row.glassnavbar.title" = "Liquid Glass 导航栏";
 "row.glasstabbar.desc" = "将标签栏背后的实色胶囊替换为 iOS 26 绘制的磨砂玻璃。更早的版本仍使用实色标签栏。";
