@@ -29,6 +29,7 @@
 "cat.stories.title" = "Historias";
 "common.cancel" = "Cancelar";
 "common.confirm" = "Confirmar";
+"common.error" = "Algo salió mal";
 "common.ok" = "OK";
 "common.unknown" = "Desconocido";
 "confirm.comment.message" = "¿Publicar este comentario ahora?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "¿Aplicar esta acción de solicitud de amistad?";
 "confirm.friend.title" = "Confirmar solicitud de amistad";
 "confirm.like.message" = "¿Enviar esta reacción?";
+"confirm.like.messageNamed" = "¿Enviar la reacción «%@»?";
 "confirm.like.title" = "Confirmar Me gusta";
 "confirm.like.verb" = "Me gusta";
 "confirm.post.message" = "¿Publicar ahora?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "¿Eliminar la fuente?";
 "fonts.deleted" = "Fuente eliminada";
 "fonts.importFailed" = "No se pudo importar la fuente.";
+
+
+"media.error.audioOpen" = "No se pudo abrir el audio para leerlo.";
+"media.error.cancelled" = "Se canceló la combinación.";
+"media.error.empty" = "El archivo descargado no contiene medios.";
+"media.error.finalize" = "No se pudo terminar el archivo combinado.";
+"media.error.frameSize" = "El vídeo no tiene un tamaño de fotograma válido.";
+"media.error.incomplete" = "El archivo descargado está incompleto.";
+"media.error.missingTrack" = "Al archivo descargado le falta la pista de vídeo o de audio.";
+"media.error.reencode" = "Este formato de vídeo o audio no se puede guardar sin volver a codificarlo.";
+"media.error.unreadable" = "No se pudo leer el archivo descargado.";
+"media.error.write" = "No se pudo escribir el archivo de salida.";
 "footer.confirm" = "Aparece una confirmación antes de que la acción se realice. Cancelar la detiene.";
 "footer.metaplus" = "Solo vista previa. Las funciones del lado del servidor no estarán disponibles.";
 "footer.notifyexport" = "Escribe todo lo anterior en un archivo JSON, claves de entitlement incluidas, para que un informe de error lleve las lecturas en lugar de una descripción de ellas.";
@@ -336,6 +350,12 @@
 "row.suspend.desc" = "Fuerza el cierre de Facebook; vuelve a abrirlo para aplicar los cambios.";
 "row.suspend.title" = "Cerrar la app";
 "row.welcome.title" = "Mostrar pantalla de bienvenida";
+
+
+"story.seen.detail" = "Envía ahora la confirmación de lectura de esta historia.";
+"story.seen.done" = "Marcada como vista";
+"story.seen.message" = "¿Enviar ahora la confirmación de lectura de esta historia?";
+"story.seen.title" = "Marcar como vista";
 "save.photos.denied" = "Facebook Plus necesita permiso para añadir a Fotos. Actívalo en Ajustes.";
 "search.empty" = "No hay nada que coincida.";
 "search.placeholder" = "Buscar en los ajustes";
@@ -367,3 +387,15 @@
 "vp9.error.undecodable" = "No se pudo leer este vídeo en este iPhone.";
 "vp9.error.unreadable" = "No se pudo leer el vídeo descargado.";
 "vp9.error.write" = "El codificador rechazó un fotograma.";
+
+
+"welcome.calm.desc" = "Reduce anuncios y sugerencias, activa un modo nocturno de negro puro y cambia el icono: pequeños detalles que no estorban.";
+"welcome.calm.title" = "Una app más tranquila";
+"welcome.confirm.desc" = "Una breve confirmación separa un toque descuidado de un «Me gusta» que no querías dar.";
+"welcome.confirm.title" = "Sin toques por error";
+"welcome.dontShow" = "No volver a mostrar esta ventana";
+"welcome.panel.desc" = "Todos los interruptores están en una sola página y cada uno sigue apagado hasta que lo actives tú.";
+"welcome.panel.title" = "Un panel ordenado";
+"welcome.start" = "Empezar";
+"welcome.stories.desc" = "Abre una historia sin que salga ninguna confirmación de lectura de tu dispositivo: solo la envías si tú quieres y cuando quieras.";
+"welcome.stories.title" = "Mira sin ser visto";

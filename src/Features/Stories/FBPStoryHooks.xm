@@ -143,7 +143,7 @@ shouldMarkThreadSeenStateUpdates:(BOOL)shouldUpdate {
     UIViewController *controller = self.controller;
     id manager = [controller valueForKey:@"_bucketsSeenStateManager"];
     if (!manager) {
-        [FBPToastManager.shared showMessage:@"Something went wrong" success:NO];
+        [FBPToastManager.shared showMessage:FBPL(@"common.error") success:NO];
         return;
     }
 
@@ -163,7 +163,7 @@ shouldMarkThreadSeenStateUpdates:(BOOL)shouldUpdate {
     SEL selector = [manager respondsToSelector:modern] ? modern
                  : ([manager respondsToSelector:legacy] ? legacy : NULL);
     if (!selector) {
-        [FBPToastManager.shared showMessage:@"Something went wrong" success:NO];
+        [FBPToastManager.shared showMessage:FBPL(@"common.error") success:NO];
         return;
     }
 
@@ -183,7 +183,7 @@ shouldMarkThreadSeenStateUpdates:(BOOL)shouldUpdate {
     [invocation invoke];
     gAllowSeenPassthrough = NO;
 
-    [FBPToastManager.shared showMessage:@"Marked as seen" success:YES];
+    [FBPToastManager.shared showMessage:FBPL(@"story.seen.done") success:YES];
 }
 
 /// Asks first, then marks seen. Mark-as-seen is the eye button's only action, so
@@ -191,10 +191,10 @@ shouldMarkThreadSeenStateUpdates:(BOOL)shouldUpdate {
 /// — rather than an intermediate one-item menu.
 - (void)confirmAndMarkAsSeen {
     __weak typeof(self) weakSelf = self;
-    [FBPAlert showWithTitle:@"Mark as seen"
-                    message:@"Send the read receipt for this story now?"
+    [FBPAlert showWithTitle:FBPL(@"story.seen.title")
+                    message:FBPL(@"story.seen.message")
                 cancelTitle:FBPL(@"common.cancel")
-               confirmTitle:@"Mark as seen"
+               confirmTitle:FBPL(@"story.seen.title")
                 destructive:NO
                   onConfirm:^{ [weakSelf markCurrentThreadAsSeen]; }
                    onCancel:nil];
@@ -312,8 +312,8 @@ static BOOL gStoryRowInstalled = NO;
     objc_setAssociatedObject(viewer, kStoryTargetKey, target,
                              OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 
-    NSString *title  = @"Mark as seen";
-    NSString *detail = @"Send the read receipt for this story now.";
+    NSString *title  = FBPL(@"story.seen.title");
+    NSString *detail = FBPL(@"story.seen.detail");
 
     id bridge = [objc_getClass("FDSControl_SwiftBridge") alloc];
     SEL initSel = NSSelectorFromString(

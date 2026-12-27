@@ -29,6 +29,7 @@
 "cat.stories.title" = "快拍";
 "common.cancel" = "取消";
 "common.confirm" = "确认";
+"common.error" = "出了点问题";
 "common.ok" = "好";
 "common.unknown" = "未知";
 "confirm.comment.message" = "现在就发布这条评论吗？";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "要执行这个好友请求操作吗？";
 "confirm.friend.title" = "确认好友请求";
 "confirm.like.message" = "要发送这个心情吗？";
+"confirm.like.messageNamed" = "要发送“%@”心情吗？";
 "confirm.like.title" = "确认点赞";
 "confirm.like.verb" = "点赞";
 "confirm.post.message" = "现在就发布吗？";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "删除字体？";
 "fonts.deleted" = "已删除字体";
 "fonts.importFailed" = "无法导入字体。";
+
+
+"media.error.audioOpen" = "无法打开音频进行读取。";
+"media.error.cancelled" = "已取消合并。";
+"media.error.empty" = "下载的文件不包含媒体内容。";
+"media.error.finalize" = "无法完成合并后的文件。";
+"media.error.frameSize" = "视频没有可用的画面尺寸。";
+"media.error.incomplete" = "下载的文件不完整。";
+"media.error.missingTrack" = "下载的文件缺少视频或音频轨道。";
+"media.error.reencode" = "此视频或音频格式必须重新编码才能保存。";
+"media.error.unreadable" = "无法读取下载的文件。";
+"media.error.write" = "无法写入输出文件。";
 "footer.confirm" = "操作执行前会先弹出确认，点“取消”即可中止。";
 "footer.metaplus" = "仅供预览，服务端功能将无法使用。";
 "footer.notifyexport" = "把上面的一切连同 entitlement 键一起写入 JSON 文件，让错误报告带上读数本身，而不是对读数的描述。";
@@ -336,6 +350,12 @@
 "row.suspend.desc" = "强制关闭 Facebook；重新打开以应用更改。";
 "row.suspend.title" = "关闭应用";
 "row.welcome.title" = "显示欢迎界面";
+
+
+"story.seen.detail" = "立即发送此快拍的已读回执。";
+"story.seen.done" = "已标记为已看";
+"story.seen.message" = "要立即发送此快拍的已读回执吗？";
+"story.seen.title" = "标记为已看";
 "save.photos.denied" = "Facebook Plus 需要权限才能添加到“照片”。请在“设置”中开启。";
 "search.empty" = "没有匹配的结果。";
 "search.placeholder" = "搜索设置";
@@ -367,3 +387,15 @@
 "vp9.error.undecodable" = "此 iPhone 无法读取此视频。";
 "vp9.error.unreadable" = "无法读取已下载的视频。";
 "vp9.error.write" = "编码器拒绝了一帧。";
+
+
+"welcome.calm.desc" = "减少广告和推荐，开启纯黑夜间外观，再换个图标——小小改动，不打扰你。";
+"welcome.calm.title" = "更清爽的应用";
+"welcome.confirm.desc" = "在不小心的点按和无意的点赞之间，多一步简短确认。";
+"welcome.confirm.title" = "告别误触";
+"welcome.dontShow" = "不再显示此弹窗";
+"welcome.panel.desc" = "所有开关都在同一个页面，在你亲自打开之前都保持关闭。";
+"welcome.panel.title" = "一个整洁的面板";
+"welcome.start" = "开始使用";
+"welcome.stories.desc" = "打开快拍时，设备不会发出已读回执——是否发送、何时发送，由你决定。";
+"welcome.stories.title" = "悄悄观看";

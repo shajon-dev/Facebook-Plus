@@ -29,6 +29,7 @@
 "cat.stories.title" = "限時動態";
 "common.cancel" = "取消";
 "common.confirm" = "確認";
+"common.error" = "發生錯誤";
 "common.ok" = "好";
 "common.unknown" = "未知";
 "confirm.comment.message" = "要現在發佈這則留言嗎？";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "要執行這項交友邀請操作嗎？";
 "confirm.friend.title" = "確認交友邀請";
 "confirm.like.message" = "要送出這個心情嗎？";
+"confirm.like.messageNamed" = "要送出「%@」心情嗎？";
 "confirm.like.title" = "確認按讚";
 "confirm.like.verb" = "讚";
 "confirm.post.message" = "要現在發佈嗎？";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "刪除字型？";
 "fonts.deleted" = "已刪除字型";
 "fonts.importFailed" = "無法匯入字型。";
+
+
+"media.error.audioOpen" = "無法開啟音訊進行讀取。";
+"media.error.cancelled" = "已取消合併。";
+"media.error.empty" = "下載的檔案不含媒體內容。";
+"media.error.finalize" = "無法完成合併後的檔案。";
+"media.error.frameSize" = "影片沒有可用的畫面尺寸。";
+"media.error.incomplete" = "下載的檔案不完整。";
+"media.error.missingTrack" = "下載的檔案缺少視訊或音訊軌。";
+"media.error.reencode" = "此視訊或音訊格式必須重新編碼才能儲存。";
+"media.error.unreadable" = "無法讀取下載的檔案。";
+"media.error.write" = "無法寫入輸出檔案。";
 "footer.confirm" = "操作送出前會先跳出確認，點「取消」即可中止。";
 "footer.metaplus" = "僅供預覽，伺服器端功能將無法使用。";
 "footer.notifyexport" = "把上面的一切連同 entitlement 鍵一併寫入 JSON 檔，讓錯誤回報帶上讀數本身，而不是對讀數的描述。";
@@ -336,6 +350,12 @@
 "row.suspend.desc" = "強制關閉 Facebook；重新開啟以套用變更。";
 "row.suspend.title" = "關閉 App";
 "row.welcome.title" = "顯示歡迎畫面";
+
+
+"story.seen.detail" = "立即傳送此限時動態的已讀回條。";
+"story.seen.done" = "已標示為已看過";
+"story.seen.message" = "要立即傳送此限時動態的已讀回條嗎？";
+"story.seen.title" = "標示為已看過";
 "save.photos.denied" = "Facebook Plus 需要權限才能加入「照片」。請在「設定」中開啟。";
 "search.empty" = "沒有符合的結果。";
 "search.placeholder" = "搜尋設定";
@@ -367,3 +387,15 @@
 "vp9.error.undecodable" = "此 iPhone 無法讀取此影片。";
 "vp9.error.unreadable" = "無法讀取已下載的影片。";
 "vp9.error.write" = "編碼器拒絕了一個影格。";
+
+
+"welcome.calm.desc" = "減少廣告和推薦，開啟純黑夜間外觀，再換個圖示——小小改變，不打擾你。";
+"welcome.calm.title" = "更清爽的應用程式";
+"welcome.confirm.desc" = "在不小心的點按和無意的按讚之間，多一道簡短確認。";
+"welcome.confirm.title" = "告別誤觸";
+"welcome.dontShow" = "不再顯示此視窗";
+"welcome.panel.desc" = "所有開關都在同一個頁面，在你親自開啟之前都保持關閉。";
+"welcome.panel.title" = "一個整潔的面板";
+"welcome.start" = "開始使用";
+"welcome.stories.desc" = "開啟限時動態時，裝置不會送出已讀回條——是否傳送、何時傳送，由你決定。";
+"welcome.stories.title" = "悄悄觀看";

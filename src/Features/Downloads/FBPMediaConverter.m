@@ -22,14 +22,20 @@
 
 NSString *const FBPMediaConverterErrorDomain = @"com.shajon.fbplus.converter";
 
+extern NSString *FBPLocalizedString(NSString *key);
+
 #pragma mark - Error construction
 
+/// @c messageKey is the localized reason the user is shown, @c logLine the English
+/// diagnostic behind it, which says more than the user has any use for.
 static NSError *FBPConvertError(FBPMediaConverterError code,
-                                NSString *description,
+                                NSString *messageKey,
+                                NSString *logLine,
                                 NSError *_Nullable underlying) {
     NSMutableDictionary *info = [NSMutableDictionary dictionaryWithCapacity:2];
-    info[NSLocalizedDescriptionKey] = description ?: @"Converting failed.";
+    info[NSLocalizedDescriptionKey] = FBPLocalizedString(messageKey);
     if (underlying) info[NSUnderlyingErrorKey] = underlying;
+    FBPLog(@"converter: %@", logLine);
 
     return [NSError errorWithDomain:FBPMediaConverterErrorDomain
                                code:code
@@ -420,6 +426,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (!atomic_load_explicit(&_cancelled, memory_order_relaxed)) return NO;
 
     [self recordFailure:FBPConvertError(FBPMediaConverterErrorCancelled,
+                                        @"vp9.error.cancelled",
                                         @"Converting was cancelled.", nil)];
     return YES;
 }
@@ -444,6 +451,7 @@ static void FBPConvertEnsureRegistry(void) {
         FBPMediaConvertCompletion completion = _completion;
         _completion = nil;
         NSError *error = FBPConvertError(FBPMediaConverterErrorBadArguments,
+                                         @"vp9.error.badArguments",
                                          @"Converting needs a video and an output "
                                          @"URL.", nil);
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -474,6 +482,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (!FBPMediaConversionIsAvailable()) {
         [self finishWithError:
             FBPConvertError(FBPMediaConverterErrorNoConversionPath,
+                            @"vp9.error.unavailable",
                             @"This device cannot convert this video.", nil)];
         return;
     }
@@ -484,6 +493,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (![FBPMediaConverter canDecodeVideoAtURL:_videoURL]) {
         [self finishWithError:
             FBPConvertError(FBPMediaConverterErrorVideoUndecodable,
+                            @"vp9.error.undecodable",
                             @"This video cannot be decoded on this device.", nil)];
         return;
     }
@@ -521,6 +531,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (status != AVKeyValueStatusLoaded || !asset.readable) {
         if (errorOut) {
             *errorOut = FBPConvertError(unreadableCode,
+                                        @"media.error.unreadable",
                                         @"The downloaded file is not playable media.",
                                         loadError);
         }
@@ -530,6 +541,7 @@ static void FBPConvertEnsureRegistry(void) {
     if ([asset statusOfValueForKey:@"tracks" error:&loadError] != AVKeyValueStatusLoaded) {
         if (errorOut) {
             *errorOut = FBPConvertError(unreadableCode,
+                                        @"media.error.unreadable",
                                         @"The downloaded file's track list could "
                                         @"not be read.", loadError);
         }
@@ -540,6 +552,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (!track) {
         if (errorOut) {
             *errorOut = FBPConvertError(missingCode,
+                                        @"media.error.missingTrack",
                                         @"The downloaded file does not contain the "
                                         @"expected track.", nil);
         }
@@ -626,6 +639,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (!_videoReader) {
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                        @"vp9.error.setup",
                                         @"The video file could not be opened for "
                                         @"reading.", readerError);
         }
@@ -650,6 +664,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (![_videoReader canAddOutput:_videoOutput]) {
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorVideoUndecodable,
+                                        @"vp9.error.undecodable",
                                         @"This video cannot be decoded on this "
                                         @"device.", nil);
         }
@@ -662,6 +677,7 @@ static void FBPConvertEnsureRegistry(void) {
         if (!_audioReader) {
             if (errorOut) {
                 *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                            @"media.error.audioOpen",
                                             @"The audio file could not be opened "
                                             @"for reading.", readerError);
             }
@@ -676,6 +692,7 @@ static void FBPConvertEnsureRegistry(void) {
         if (![_audioReader canAddOutput:_audioOutput]) {
             if (errorOut) {
                 *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                            @"media.error.reencode",
                                             @"This audio cannot be read without "
                                             @"re-encoding.", nil);
             }
@@ -689,6 +706,7 @@ static void FBPConvertEnsureRegistry(void) {
         NSError *underlying = _videoReader.error ?: _audioReader.error;
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorReadFailed,
+                                        @"vp9.error.read",
                                         @"Reading the downloaded media failed.",
                                         underlying);
         }
@@ -784,6 +802,7 @@ static void FBPConvertEnsureRegistry(void) {
     if (!_writer) {
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                        @"vp9.error.output",
                                         @"The output file could not be created.",
                                         writerError);
         }
@@ -848,6 +867,8 @@ static void FBPConvertEnsureRegistry(void) {
     if (!accepted) {
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                        hadSettings ? @"vp9.error.encoder"
+                                                    : @"media.error.frameSize",
                                         hadSettings
                                             ? @"This device would not accept these "
                                               @"encoder settings."
@@ -863,6 +884,7 @@ static void FBPConvertEnsureRegistry(void) {
         if (!audioFormat) {
             if (errorOut) {
                 *errorOut = FBPConvertError(FBPMediaConverterErrorMissingFormatDescription,
+                                            @"media.error.reencode",
                                             @"The audio track carries no format "
                                             @"description, so it cannot be copied "
                                             @"without re-encoding.", nil);
@@ -878,6 +900,7 @@ static void FBPConvertEnsureRegistry(void) {
         if (![_writer canAddInput:_audioInput]) {
             if (errorOut) {
                 *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                            @"media.error.reencode",
                                             @"This audio codec cannot be saved "
                                             @"without re-encoding.", nil);
             }
@@ -891,6 +914,7 @@ static void FBPConvertEnsureRegistry(void) {
     } @catch (NSException *exception) {
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                        @"vp9.error.tracks",
                                         exception.reason ?: @"The output file would "
                                         @"not accept these tracks.", nil);
         }
@@ -910,11 +934,13 @@ static void FBPConvertEnsureRegistry(void) {
     if (reader.status == AVAssetReaderStatusFailed) {
         if (errorOut) {
             *errorOut = FBPConvertError(FBPMediaConverterErrorReadFailed,
+                                        @"media.error.incomplete",
                                         @"The downloaded file is incomplete.",
                                         reader.error);
         }
     } else if (errorOut) {
         *errorOut = FBPConvertError(FBPMediaConverterErrorNoSamples,
+                                    @"media.error.empty",
                                     @"The downloaded file contains no media.", nil);
     }
     return NULL;
@@ -966,6 +992,7 @@ static CMTime FBPConvertStartTime(CMSampleBufferRef sample, AVAssetTrack *track)
         CFRelease(firstVideo);
         if (firstAudio) CFRelease(firstAudio);
         [self finishWithError:FBPConvertError(FBPMediaConverterErrorSetupFailed,
+                                              @"media.error.write",
                                               @"Writing the output file could not "
                                               @"start.", _writer.error)];
         return;
@@ -1077,6 +1104,7 @@ static CMTime FBPConvertStartTime(CMSampleBufferRef sample, AVAssetTrack *track)
                 NSError *error = nil;
                 if (self->_videoReader.status == AVAssetReaderStatusFailed) {
                     error = FBPConvertError(FBPMediaConverterErrorReadFailed,
+                                            @"media.error.incomplete",
                                             @"The downloaded file is incomplete.",
                                             self->_videoReader.error);
                 }
@@ -1090,6 +1118,7 @@ static CMTime FBPConvertStartTime(CMSampleBufferRef sample, AVAssetTrack *track)
 
             if (!ok) {
                 finish(FBPConvertError(FBPMediaConverterErrorWriteFailed,
+                                       @"vp9.error.write",
                                        @"A frame could not be encoded into the "
                                        @"output file.", self->_writer.error));
                 return;
@@ -1147,6 +1176,7 @@ static CMTime FBPConvertStartTime(CMSampleBufferRef sample, AVAssetTrack *track)
                 NSError *error = nil;
                 if (self->_audioReader.status == AVAssetReaderStatusFailed) {
                     error = FBPConvertError(FBPMediaConverterErrorReadFailed,
+                                            @"media.error.incomplete",
                                             @"The downloaded file is incomplete.",
                                             self->_audioReader.error);
                 }
@@ -1159,6 +1189,7 @@ static CMTime FBPConvertStartTime(CMSampleBufferRef sample, AVAssetTrack *track)
 
             if (!ok) {
                 finish(FBPConvertError(FBPMediaConverterErrorWriteFailed,
+                                       @"media.error.write",
                                        @"A sample could not be written to the "
                                        @"output file.", self->_writer.error));
                 return;
@@ -1185,6 +1216,7 @@ static CMTime FBPConvertStartTime(CMSampleBufferRef sample, AVAssetTrack *track)
             } else {
                 [self finishWithError:
                     FBPConvertError(FBPMediaConverterErrorWriteFailed,
+                                    @"vp9.error.finalize",
                                     @"The converted file could not be finished.",
                                     self->_writer.error)];
             }

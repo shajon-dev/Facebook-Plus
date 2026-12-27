@@ -29,6 +29,7 @@
 "cat.stories.title" = "स्टोरी";
 "common.cancel" = "रद्द करें";
 "common.confirm" = "पुष्टि करें";
+"common.error" = "कुछ गड़बड़ हो गई";
 "common.ok" = "ठीक है";
 "common.unknown" = "अज्ञात";
 "confirm.comment.message" = "यह कमेंट अभी पोस्ट करें?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "यह फ्रेंड रिक्वेस्ट क्रिया लागू करें?";
 "confirm.friend.title" = "फ्रेंड रिक्वेस्ट की पुष्टि करें";
 "confirm.like.message" = "यह रिएक्शन भेजें?";
+"confirm.like.messageNamed" = "“%@” रिएक्शन भेजें?";
 "confirm.like.title" = "लाइक की पुष्टि करें";
 "confirm.like.verb" = "लाइक";
 "confirm.post.message" = "अभी प्रकाशित करें?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "फ़ॉन्ट हटाएं?";
 "fonts.deleted" = "फ़ॉन्ट हटाया गया";
 "fonts.importFailed" = "फ़ॉन्ट आयात नहीं किया जा सका।";
+
+
+"media.error.audioOpen" = "ऑडियो को पढ़ने के लिए खोला नहीं जा सका।";
+"media.error.cancelled" = "जोड़ना रद्द कर दिया गया।";
+"media.error.empty" = "डाउनलोड की गई फ़ाइल में कोई मीडिया नहीं है।";
+"media.error.finalize" = "जोड़ी गई फ़ाइल पूरी नहीं हो सकी।";
+"media.error.frameSize" = "वीडियो का फ़्रेम आकार इस्तेमाल लायक नहीं है।";
+"media.error.incomplete" = "डाउनलोड की गई फ़ाइल अधूरी है।";
+"media.error.missingTrack" = "डाउनलोड की गई फ़ाइल में वीडियो या ऑडियो ट्रैक नहीं है।";
+"media.error.reencode" = "इस वीडियो या ऑडियो फ़ॉर्मैट को दोबारा एन्कोड किए बिना सहेजा नहीं जा सकता।";
+"media.error.unreadable" = "डाउनलोड की गई फ़ाइल पढ़ी नहीं जा सकी।";
+"media.error.write" = "आउटपुट फ़ाइल लिखी नहीं जा सकी।";
 "footer.confirm" = "क्रिया होने से पहले एक पुष्टि दिखती है। रद्द करने पर वह रुक जाती है।";
 "footer.metaplus" = "केवल पूर्वावलोकन। सर्वर-आधारित सुविधाएँ काम नहीं करेंगी।";
 "footer.notifyexport" = "ऊपर का सब कुछ एक JSON फ़ाइल में लिखा जाता है, entitlement key सहित, ताकि बग रिपोर्ट में विवरण के बजाय असली रीडिंग जाए।";
@@ -336,6 +350,12 @@
 "row.suspend.desc" = "Facebook को ज़बरदस्ती बंद करें; बदलाव लागू करने के लिए फिर से खोलें।";
 "row.suspend.title" = "ऐप बंद करें";
 "row.welcome.title" = "स्वागत स्क्रीन दिखाएँ";
+
+
+"story.seen.detail" = "इस स्टोरी के पढ़े जाने की सूचना अभी भेजें।";
+"story.seen.done" = "देखा गया के रूप में मार्क किया गया";
+"story.seen.message" = "इस स्टोरी के पढ़े जाने की सूचना अभी भेजें?";
+"story.seen.title" = "देखा गया के रूप में मार्क करें";
 "save.photos.denied" = "Photos में जोड़ने के लिए Facebook Plus को अनुमति चाहिए। इसे Settings में चालू करें।";
 "search.empty" = "इससे कुछ मेल नहीं खाता।";
 "search.placeholder" = "सेटिंग खोजें";
@@ -367,3 +387,15 @@
 "vp9.error.undecodable" = "इस iPhone पर यह वीडियो पढ़ा नहीं जा सका।";
 "vp9.error.unreadable" = "डाउनलोड किया गया वीडियो पढ़ा नहीं जा सका।";
 "vp9.error.write" = "एन्कोडर ने एक फ़्रेम अस्वीकार कर दिया।";
+
+
+"welcome.calm.desc" = "विज्ञापन और सुझाव घटाएँ, पूरी तरह काला नाइट लुक चालू करें और आइकन बदलें: छोटे बदलाव जो आड़े नहीं आते।";
+"welcome.calm.title" = "ज़्यादा शांत ऐप";
+"welcome.confirm.desc" = "लापरवाही से हुए टैप और अनचाहे लाइक के बीच एक छोटी-सी पुष्टि रहती है।";
+"welcome.confirm.title" = "गलत टैप नहीं";
+"welcome.dontShow" = "यह पॉपअप दोबारा न दिखाएँ";
+"welcome.panel.desc" = "हर स्विच एक ही पेज पर है, और जब तक आप खुद चालू न करें, हर एक बंद रहता है।";
+"welcome.panel.title" = "एक सुव्यवस्थित पैनल";
+"welcome.start" = "शुरू करें";
+"welcome.stories.desc" = "स्टोरी खोलने पर आपके डिवाइस से पढ़े जाने की सूचना नहीं जाती। आप उसे तभी भेजते हैं जब आप चाहें।";
+"welcome.stories.title" = "बिना दिखे देखें";

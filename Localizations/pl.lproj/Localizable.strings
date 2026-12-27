@@ -29,6 +29,7 @@
 "cat.stories.title" = "Relacje";
 "common.cancel" = "Anuluj";
 "common.confirm" = "Potwierdź";
+"common.error" = "Coś poszło nie tak";
 "common.ok" = "OK";
 "common.unknown" = "Nieznane";
 "confirm.comment.message" = "Opublikować ten komentarz teraz?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Wykonać tę akcję zaproszenia do znajomych?";
 "confirm.friend.title" = "Potwierdź zaproszenie do znajomych";
 "confirm.like.message" = "Wysłać tę reakcję?";
+"confirm.like.messageNamed" = "Wysłać reakcję „%@”?";
 "confirm.like.title" = "Potwierdź polubienie";
 "confirm.like.verb" = "Lubię to";
 "confirm.post.message" = "Opublikować teraz?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "Usunąć czcionkę?";
 "fonts.deleted" = "Czcionka usunięta";
 "fonts.importFailed" = "Nie udało się zaimportować czcionki.";
+
+
+"media.error.audioOpen" = "Nie udało się otworzyć dźwięku do odczytu.";
+"media.error.cancelled" = "Łączenie zostało anulowane.";
+"media.error.empty" = "Pobrany plik nie zawiera multimediów.";
+"media.error.finalize" = "Nie udało się ukończyć połączonego pliku.";
+"media.error.frameSize" = "Wideo nie ma prawidłowego rozmiaru klatki.";
+"media.error.incomplete" = "Pobrany plik jest niekompletny.";
+"media.error.missingTrack" = "W pobranym pliku brakuje ścieżki wideo lub dźwięku.";
+"media.error.reencode" = "Tego formatu wideo lub dźwięku nie można zapisać bez ponownego kodowania.";
+"media.error.unreadable" = "Nie udało się odczytać pobranego pliku.";
+"media.error.write" = "Nie udało się zapisać pliku wyjściowego.";
 "footer.confirm" = "Przed wykonaniem akcji pojawia się pytanie. Anuluj ją zatrzymuje.";
 "footer.metaplus" = "Tylko podgląd. Funkcje wymagające serwera nie będą działać.";
 "footer.notifyexport" = "Zapisuje wszystko powyżej do pliku JSON, razem z kluczami entitlement, żeby zgłoszenie błędu niosło same odczyty, a nie ich opis.";
@@ -336,6 +350,12 @@
 "row.suspend.desc" = "Wymusza zamknięcie Facebooka; otwórz go ponownie, aby zastosować zmiany.";
 "row.suspend.title" = "Zamknij aplikację";
 "row.welcome.title" = "Pokaż ekran powitalny";
+
+
+"story.seen.detail" = "Wysyła teraz potwierdzenie odczytu tej relacji.";
+"story.seen.done" = "Oznaczono jako obejrzane";
+"story.seen.message" = "Wysłać teraz potwierdzenie odczytu tej relacji?";
+"story.seen.title" = "Oznacz jako obejrzane";
 "save.photos.denied" = "Facebook Plus potrzebuje zgody na dodawanie do Zdjęć. Włącz ją w Ustawieniach.";
 "search.empty" = "Nic nie pasuje.";
 "search.placeholder" = "Szukaj w ustawieniach";
@@ -367,3 +387,15 @@
 "vp9.error.undecodable" = "Nie udało się odczytać tego filmu na tym iPhonie.";
 "vp9.error.unreadable" = "Nie udało się odczytać pobranego filmu.";
 "vp9.error.write" = "Koder odrzucił klatkę.";
+
+
+"welcome.calm.desc" = "Mniej reklam i propozycji, tryb nocny z prawdziwą czernią i nowa ikona: drobne zmiany, które nie przeszkadzają.";
+"welcome.calm.title" = "Spokojniejsza aplikacja";
+"welcome.confirm.desc" = "Krótkie potwierdzenie stoi między nieuważnym dotknięciem a niechcianym polubieniem.";
+"welcome.confirm.title" = "Koniec z pomyłkami";
+"welcome.dontShow" = "Nie pokazuj więcej tego okna";
+"welcome.panel.desc" = "Wszystkie przełączniki są na jednej stronie, a każdy pozostaje wyłączony, dopóki go nie włączysz.";
+"welcome.panel.title" = "Wszystko w jednym miejscu";
+"welcome.start" = "Zaczynamy";
+"welcome.stories.desc" = "Otwórz relację, a żadne potwierdzenie odczytu nie opuści urządzenia. Wyślesz je tylko wtedy, gdy zechcesz.";
+"welcome.stories.title" = "Oglądaj niezauważenie";
