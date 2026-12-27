@@ -11,8 +11,7 @@
 // refused: a <BaseURL> that is not an absolute http(s) URL. AV1 and VP9 survive
 // only where a conversion path exists at runtime, marked -needsConversion.
 //
-// External entity resolution is off and there is no base URI to resolve against,
-// since the document arrived as a string. Free of every FBP header, so it
+// External entity resolution is off. Free of every FBP header, so it
 // compiles against desktop Foundation.
 
 #import "FBPDashManifest.h"
@@ -41,8 +40,9 @@ static const NSUInteger kFBPDashMaxXMLLength = 2u * 1024u * 1024u;
 /// Shortest MPD worth looking at. Anything shorter cannot hold an <MPD> plus a
 /// <BaseURL> plus a closing tag, so it is a stub, a placeholder or empty.
 static const NSUInteger kFBPDashMinXMLLength = 33;
-/// Total elements visited before we stop. A real ladder is a few dozen.
-static const NSUInteger kFBPDashMaxElements = 20000;
+/// Total elements visited before we stop. An ordinary ladder is a few dozen; a
+/// long broadcast repeats one <S> per segment under every rung.
+static const NSUInteger kFBPDashMaxElements = 120000;
 /// Representations collected before we stop looking for more.
 static const NSUInteger kFBPDashMaxRepresentations = 128;
 /// Longest <BaseURL> text we will accumulate. Signed Facebook URLs run to a few
@@ -321,6 +321,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
 
 @interface FBPDashRepresentation ()
 @property (nonatomic, assign) NSInteger codecRank;
+@property (nonatomic, strong, nullable) FBPDashSegments *segments;
 /// Video only, from @frameRate at either level. Set after construction rather
 /// than taken in the initializer, which already has six arguments and which
 /// every audio representation runs through too.
@@ -398,6 +399,8 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
 
 @property (nonatomic, assign) NSTimeInterval duration;
 @property (nonatomic, assign) BOOL sawMPD;
+@property (nonatomic, copy) NSURL *manifestURL;
+@property (nonatomic, strong) NSMutableDictionary<NSString *, FBPDashSegments *> *segmentsByID;
 /// MPD@type as written, kept only so a note can say what it was.
 @property (nonatomic, copy) NSString *mpdType;
 @property (nonatomic, strong) NSMutableArray<FBPDashRepresentation *> *videoCandidates;
@@ -437,16 +440,19 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
 
     // Tracked per scope, and inherited by every Representation in the set.
     // None of these refuses anything; they are only for the diagnostic.
-    BOOL _adaptationHasSegmentTemplate;
+    FBPDashSegments *_adaptationSegments;
     BOOL _adaptationHasContentProtection;
     NSString *_adaptationChannelScheme;
     BOOL _adaptationSawChannelConfig;
 
     BOOL _representationHasSegmentBase;
-    BOOL _representationHasSegmentTemplate;
+    FBPDashSegments *_representationSegments;
     BOOL _representationHasContentProtection;
     NSString *_representationChannelScheme;
     BOOL _representationSawChannelConfig;
+
+    /// The <SegmentTemplate> or <SegmentList> whose children are being read.
+    FBPDashSegments *_openSegments;
 
     BOOL _collectingBaseURL;
     NSMutableString *_text;
@@ -459,6 +465,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
         _videoCandidates = [NSMutableArray array];
         _audioCandidates = [NSMutableArray array];
         _droppedNotes = [NSMutableArray array];
+        _segmentsByID = [NSMutableDictionary dictionary];
     }
     return self;
 }
@@ -507,7 +514,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     if ([name isEqualToString:@"AdaptationSet"]) {
         _adaptationAttributes = attributes;
         _adaptationBase = nil;
-        _adaptationHasSegmentTemplate = NO;
+        _adaptationSegments = nil;
         _adaptationHasContentProtection = NO;
         _adaptationChannelScheme = nil;
         _adaptationSawChannelConfig = NO;
@@ -526,7 +533,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
         _representationAttributes = merged;
         _representationBase = nil;
         _representationHasSegmentBase = NO;
-        _representationHasSegmentTemplate = NO;
+        _representationSegments = nil;
         _representationHasContentProtection = NO;
         _representationChannelScheme = nil;
         _representationSawChannelConfig = NO;
@@ -554,8 +561,21 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     }
     if ([name isEqualToString:@"SegmentTemplate"] ||
         [name isEqualToString:@"SegmentList"]) {
-        if (inRepresentation) _representationHasSegmentTemplate = YES;
-        if (inAdaptationSet) _adaptationHasSegmentTemplate = YES;
+        _openSegments = [[FBPDashSegments alloc]
+            initWithAttributes:attributes
+                         outer:inRepresentation ? _adaptationSegments : nil];
+        if (inRepresentation) _representationSegments = _openSegments;
+        if (inAdaptationSet) _adaptationSegments = _openSegments;
+        return;
+    }
+    if (_openSegments) {
+        if ([name isEqualToString:@"S"]) {
+            [_openSegments addTimelineEntry:attributes];
+        } else if ([name isEqualToString:@"SegmentURL"]) {
+            [_openSegments addMedia:FBPDashAttr(attributes, @"media")];
+        } else if ([name isEqualToString:@"Initialization"]) {
+            [_openSegments setHeader:FBPDashAttr(attributes, @"sourceURL")];
+        }
         return;
     }
     if ([name isEqualToString:@"ContentProtection"]) {
@@ -611,6 +631,9 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
                 _mpdBase = text;
             }
         }
+    } else if ([name isEqualToString:@"SegmentTemplate"] ||
+               [name isEqualToString:@"SegmentList"]) {
+        _openSegments = nil;
     } else if ([name isEqualToString:@"Representation"]) {
         [self finishRepresentation];
         if (self.videoCandidates.count + self.audioCandidates.count >=
@@ -622,7 +645,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     } else if ([name isEqualToString:@"AdaptationSet"]) {
         _adaptationAttributes = nil;
         _adaptationBase = nil;
-        _adaptationHasSegmentTemplate = NO;
+        _adaptationSegments = nil;
         _adaptationHasContentProtection = NO;
         _adaptationChannelScheme = nil;
         _adaptationSawChannelConfig = NO;
@@ -635,19 +658,24 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
 
 #pragma mark Representation assembly
 
-/// Resolve the BaseURL chain into one absolute http(s) URL, or nil.
-- (NSURL *)resolvedURL {
-    if (_representationBase.length == 0) return nil;
-
-    NSURL *resolved = nil;
+/// The BaseURL chain applied to @c origin.
+- (NSURL *)resolveFrom:(NSURL *)origin {
+    NSURL *resolved = origin;
     for (NSString *part in @[_mpdBase ?: @"", _periodBase ?: @"",
-                             _adaptationBase ?: @"", _representationBase]) {
+                             _adaptationBase ?: @"", _representationBase ?: @""]) {
         if (part.length == 0) continue;
         NSURL *next = resolved ? [NSURL URLWithString:part relativeToURL:resolved]
                                : [NSURL URLWithString:part];
         if (next) resolved = next.absoluteURL;
     }
+    return resolved;
+}
 
+/// Resolve the BaseURL chain into one absolute http(s) URL, or nil.
+- (NSURL *)resolvedURL {
+    if (_representationBase.length == 0) return nil;
+
+    NSURL *resolved = [self resolveFrom:nil];
     NSString *scheme = resolved.scheme.lowercaseString;
     if (![scheme isEqualToString:@"http"] && ![scheme isEqualToString:@"https"]) {
         return nil;
@@ -660,7 +688,19 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     _representationAttributes = nil;
 
     NSString *identifier = FBPDashAttr(attributes, @"id") ?: @"?";
-    NSURL *url = [self resolvedURL];
+    // A list that names its segments wins over a BaseURL, which is then only the
+    // folder they sit in. One that does not is ignored, and the BaseURL is read
+    // as a whole file as before.
+    FBPDashSegments *segments =
+        [(_representationSegments ?: _adaptationSegments)
+            segmentsForRepresentation:identifier
+                            bandwidth:FBPDashLongLongAttr(attributes, @"bandwidth")
+                                 base:[self resolveFrom:self.manifestURL]
+                             duration:self.duration];
+    if ([self.mpdType isEqualToString:@"dynamic"]) segments.manifestURL = self.manifestURL;
+    if (segments) self.segmentsByID[identifier] = segments;
+
+    NSURL *url = segments ? segments.headerURL : [self resolvedURL];
     NSString *rawBase = _representationBase;
     _representationBase = nil;
 
@@ -706,10 +746,10 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     if (_representationHasContentProtection || _adaptationHasContentProtection) {
         self.keptWithContentProtection++;
     }
-    if (_representationHasSegmentTemplate || _adaptationHasSegmentTemplate) {
+    if (!segments && (_representationSegments || _adaptationSegments)) {
         self.keptWithSegmentTemplate++;
     }
-    if (!_representationHasSegmentBase) {
+    if (!segments && !_representationHasSegmentBase) {
         self.keptWithoutSegmentBase++;
         // What a Reels manifest carries instead. Worth separating in the note:
         // "no SegmentBase but byte ranges as attributes" is a healthy single-file
@@ -758,6 +798,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
         // converted: the promised size is bounded per pixel per frame, which
         // needs the frame rate. @frameRate is inherited into `attributes`.
         representation.frameRate = FBPDashFrameRateAttr(attributes, @"frameRate");
+        representation.segments = segments;
         if (representation.qualityRank <= 0) {
             [self note:@"rep %@: no FBQualityLabel and no dimensions — kept, "
                         "named by bitrate", identifier];
@@ -798,6 +839,7 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     audio.isDefaultQuality =
         [FBPDashTrim(FBPDashAttr(attributes, @"FBDefaultQuality")) isEqualToString:@"1"];
     audio.isAAC = FBPDashAudioCodecIsAAC(codecs);
+    audio.segments = segments;
     audio.hasKnownChannelLayout = knownLayout;
     [self.audioCandidates addObject:audio];
 }
@@ -1067,18 +1109,22 @@ static NSRegularExpression *FBPDashExpression(NSString *pattern,
 
 #pragma mark - Manifest
 
-@implementation FBPDashManifest
+@implementation FBPDashManifest {
+    NSDictionary<NSString *, FBPDashSegments *> *_segmentsByID;
+}
 
 - (instancetype)initWithVideo:(NSArray<FBPDashRepresentation *> *)video
                         audio:(FBPDashRepresentation *)audio
                 audioIsNotAAC:(BOOL)audioIsNotAAC
                      duration:(NSTimeInterval)duration
+                 segmentsByID:(NSDictionary<NSString *, FBPDashSegments *> *)segmentsByID
                  droppedNotes:(NSArray<NSString *> *)droppedNotes {
     if ((self = [super init])) {
         _videoRepresentations = [video copy];
         _audioRepresentation = audio;
         _audioIsNotAAC = audioIsNotAAC;
         _duration = duration;
+        _segmentsByID = [segmentsByID copy];
         _droppedNotes = [droppedNotes copy] ?: @[];
     }
     return self;
@@ -1162,7 +1208,12 @@ FBPDashPickAudio(NSArray<FBPDashRepresentation *> *candidates) {
     return best;
 }
 
-+ (FBPDashManifest *)manifestFromXMLString:(NSString *)xml {
+- (FBPDashSegments *)segmentsWithIdentifier:(NSString *)identifier {
+    return identifier ? _segmentsByID[identifier] : nil;
+}
+
++ (FBPDashManifest *)manifestFromXMLString:(NSString *)xml
+                               manifestURL:(NSURL *)manifestURL {
     if (![xml isKindOfClass:NSString.class]) return nil;
     // Under 33 characters there is no room for an <MPD>, a <BaseURL> and a
     // closing tag.
@@ -1187,6 +1238,7 @@ FBPDashPickAudio(NSArray<FBPDashRepresentation *> *candidates) {
     if (data.length == 0) return nil;
 
     FBPDashManifestParser *delegate = [[FBPDashManifestParser alloc] init];
+    delegate.manifestURL = manifestURL;
     NSXMLParser *parser = [[NSXMLParser alloc] initWithData:data];
     parser.delegate = delegate;
     parser.shouldProcessNamespaces = NO;
@@ -1235,8 +1287,9 @@ FBPDashPickAudio(NSArray<FBPDashRepresentation *> *candidates) {
                        (unsigned long)delegate.keptWithFBRangeAttributes];
     }
     if (delegate.keptWithSegmentTemplate > 0) {
-        [delegate note:@"%lu rep(s) under a <SegmentTemplate>/<SegmentList> — no "
-                        "longer refused; if its BaseURL is a path prefix the GET will fail",
+        [delegate note:@"%lu rep(s) under a <SegmentTemplate>/<SegmentList> that names "
+                        "no segments — BaseURL read as a whole file, and if it is a path "
+                        "prefix the GET will fail",
                        (unsigned long)delegate.keptWithSegmentTemplate];
     }
     if (delegate.keptWithContentProtection > 0) {
@@ -1248,10 +1301,14 @@ FBPDashPickAudio(NSArray<FBPDashRepresentation *> *candidates) {
     if (video.count == 0) return nil;
 
     FBPDashRepresentation *audio = FBPDashPickAudio(delegate.audioCandidates);
+    // A live document has no total of its own, so what is listed is the length.
+    NSTimeInterval listed = video.firstObject.segments.seconds;
+    NSTimeInterval duration = listed > 0 ? listed : delegate.duration;
     return [[FBPDashManifest alloc] initWithVideo:video
                                             audio:audio
                                     audioIsNotAAC:(audio != nil && !audio.isAAC)
-                                         duration:delegate.duration
+                                         duration:duration
+                                     segmentsByID:delegate.segmentsByID
                                      droppedNotes:delegate.droppedNotes];
 }
 

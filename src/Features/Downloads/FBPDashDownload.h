@@ -1,6 +1,8 @@
 // Two-stream download: fetch a DASH video rung and its audio, mux them, hand
 // back one file. Foundation-only and never touches Photos; the caller saves it.
 
+#import "FBPDashSegments.h"
+
 #import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
@@ -55,8 +57,11 @@ typedef void (^FBPDashDownloadCompletion)(NSURL *_Nullable outputURL,
 
 /// Re-encodes the picture, for an AV1 rung Photos refuses. @c sourceBitRate is
 /// the representation's own manifest @c bandwidth, or 0 when it stated none.
+/// With @c segments, a live video's, a stream is joined from its parts first.
 + (nullable instancetype)startWithVideoURL:(nullable NSURL *)videoURL
+                             videoSegments:(nullable FBPDashSegments *)videoSegments
                                   audioURL:(nullable NSURL *)audioURL
+                             audioSegments:(nullable FBPDashSegments *)audioSegments
                                  outputURL:(nullable NSURL *)outputURL
                               convertVideo:(BOOL)convertVideo
                              sourceBitRate:(long long)sourceBitRate

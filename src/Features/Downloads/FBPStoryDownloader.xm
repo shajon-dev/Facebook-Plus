@@ -518,7 +518,9 @@ static void FBPStoryStartDashDownload(FBPDownloadVariant *variant,
 
     FBPDashDownload *flow = [FBPDashDownload
         startWithVideoURL:variant.url
+            videoSegments:variant.videoSegments
                  audioURL:variant.audioURL
+            audioSegments:variant.audioSegments
                 outputURL:output
              convertVideo:variant.needsConversion
             sourceBitRate:variant.bitRate

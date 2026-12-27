@@ -899,7 +899,9 @@ static FBPDownloadJobStage FBPReelStageForDashStage(FBPDashDownloadStage stage) 
 
     self.dashDownload =
         [FBPDashDownload startWithVideoURL:self.variant.url
+                            videoSegments:self.variant.videoSegments
                                  audioURL:self.variant.audioURL
+                            audioSegments:self.variant.audioSegments
                                 outputURL:[self outputURL]
                              convertVideo:self.variant.needsConversion
                             sourceBitRate:self.variant.bitRate

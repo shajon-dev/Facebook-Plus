@@ -40,10 +40,11 @@
     <tr><td nowrap rowspan="3">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports, written as each line happens: kept across launches, cleared every 12 hours and again at a ceiling of 10,000 lines</td></tr>
     <tr><td>Every build records, release as well as debug, and the Logs screen decides what: a log is most needed where a rebuild is least possible. The extensions write to the same file and each line names the one it came from</td></tr>
     <tr><td>About card with Facebook Plus and Facebook versions, the host app's bundle identifier, and the system and device — the identifier read from the running bundle, so a re-signed or rebranded build says so</td></tr>
-    <tr><td nowrap rowspan="5">⬇️ <b>Downloads</b></td><td>Choose a quality before saving: every rung the video actually offers, not just HD/SD</td></tr>
+    <tr><td nowrap rowspan="6">⬇️ <b>Downloads</b></td><td>Choose a quality before saving: every rung the video actually offers, not just HD/SD</td></tr>
     <tr><td>Lossless merge of Facebook's separate video and audio streams</td></tr>
     <tr><td>AV1 and VP9 qualities re-encoded on-device so Photos accepts them (no shipped FFmpeg)</td></tr>
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
+    <tr><td>Live videos: saves what Facebook still lists of the broadcast at the moment you tap</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
     <tr><td nowrap rowspan="14">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>

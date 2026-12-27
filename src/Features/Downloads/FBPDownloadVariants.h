@@ -2,6 +2,8 @@
 // The two tiers never mix: a DASH ladder is the whole list, the progressive
 // HD/SD pair the fallback. @c byteSize is the download, @c detail the saved file.
 
+#import "FBPDashSegments.h"
+
 #import <UIKit/UIKit.h>
 #import <Foundation/Foundation.h>
 
@@ -19,6 +21,10 @@ typedef NS_ENUM(NSInteger, FBPDownloadVariantTier) {
 
 /// DASH only. Saving @c url alone when this is set would write a silent video.
 @property (nonatomic, copy, readonly, nullable) NSURL *audioURL;
+
+/// Live videos only, and the URLs above are then just the headers.
+@property (nonatomic, strong, readonly, nullable) FBPDashSegments *videoSegments;
+@property (nonatomic, strong, readonly, nullable) FBPDashSegments *audioSegments;
 
 @property (nonatomic, assign, readonly) BOOL needsMux;
 

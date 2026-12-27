@@ -65,6 +65,10 @@ static NSArray<NSString *> *FBPDownloadDashPlaylistNames(void) {
     return @[@"dashPlaylist", @"DashPlaylist"];
 }
 
+static NSArray<NSString *> *FBPDownloadDashURLNames(void) {
+    return @[@"dashPlaybackURL", @"DashPlaybackURL"];
+}
+
 static NSArray<NSString *> *FBPDownloadHDURLNames(void) {
     return @[@"HDPlaybackURL", @"hdPlaybackURL"];
 }
@@ -194,6 +198,8 @@ static NSURL *FBPDownloadURLFromObject(id object) {
 
 @interface FBPDownloadVariant ()
 @property (nonatomic, assign) BOOL needsConversion;
+@property (nonatomic, strong, nullable) FBPDashSegments *videoSegments;
+@property (nonatomic, strong, nullable) FBPDashSegments *audioSegments;
 - (instancetype)initWithURL:(NSURL *)url
                    audioURL:(nullable NSURL *)audioURL
                       title:(NSString *)title
@@ -336,8 +342,10 @@ FBPDownloadMergeDashLadder(id item,
     id playlist = FBPDownloadFirstGetter(item, FBPDownloadDashPlaylistNames());
     if (![playlist isKindOfClass:NSString.class]) return progressive;
 
-    FBPDashManifest *manifest =
-        [FBPDashManifest manifestFromXMLString:(NSString *)playlist];
+    FBPDashManifest *manifest = [FBPDashManifest
+        manifestFromXMLString:(NSString *)playlist
+                  manifestURL:FBPDownloadURLFromObject(
+                                  FBPDownloadFirstGetter(item, FBPDownloadDashURLNames()))];
     if (manifest.videoRepresentations.count == 0) return progressive;
 
     // Audio can no longer abandon the ladder. Returning the progressive pair
@@ -365,6 +373,10 @@ FBPDownloadMergeDashLadder(id item,
     // manifest's real 1080p rung as a duplicate, and neither item class carries
     // a per-rendition height to name it with instead.
     for (FBPDashRepresentation *representation in manifest.videoRepresentations) {
+        // Joined segments only become an ordinary file in the merge, and the
+        // merge needs a soundtrack.
+        if (representation.segments && !audio) continue;
+
         // The rung's own number: its shorter frame edge, falling back to
         // FBQualityLabel. Used for ordering and for the refresher's fallback
         // match, never for deciding whether two rungs are the same one.
@@ -419,6 +431,8 @@ FBPDownloadMergeDashLadder(id item,
         // already decided, per device, whether an AV1 rung is offerable at all,
         // so there is nothing left to judge here — only to pass along.
         variant.needsConversion = representation.needsConversion;
+        variant.videoSegments = representation.segments;
+        variant.audioSegments = audio.segments;
         [ranked addObject:variant];
     }
 
@@ -631,7 +645,8 @@ static FBPDownloadVariant *FBPDownloadFreshenVariant(
     BOOL sameAudio = (match.audioURL == picked.audioURL) ||
                      [match.audioURL.absoluteString
                          isEqualToString:picked.audioURL.absoluteString];
-    if ([match.url.absoluteString isEqualToString:picked.url.absoluteString] && sameAudio) {
+    if ([match.url.absoluteString isEqualToString:picked.url.absoluteString] && sameAudio &&
+        match.videoSegments.count == picked.videoSegments.count) {
         return picked;
     }
 
@@ -1011,7 +1026,10 @@ static void FBPDownloadLogDashPlaylist(os_log_t log, id item) {
     // against the raw-scan lines above: no <BaseURL> at all; every <BaseURL>
     // relative or not http(s); every representation AV1/VP9 with no conversion
     // path; or a document under 33 characters or over 2 MB.
-    FBPDashManifest *manifest = [FBPDashManifest manifestFromXMLString:mpd];
+    FBPDashManifest *manifest = [FBPDashManifest
+        manifestFromXMLString:mpd
+                  manifestURL:FBPDownloadURLFromObject(
+                                  FBPDownloadFirstGetter(item, FBPDownloadDashURLNames()))];
     if (!manifest) {
         os_log(log, "parsed    NO LADDER. Both readers (NSXMLParser, then the regex "
                     "scraper) found no representation with a fetchable BaseURL and a "

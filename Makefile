@@ -69,6 +69,7 @@ FacebookPlus_FILES = \
 	src/Features/Fonts/FBPFontHooks.xm \
 	src/Features/Fonts/FBPFontController.m \
 	src/Features/Downloads/FBPDashManifest.m \
+	src/Features/Downloads/FBPDashSegments.m \
 	src/Features/Downloads/FBPDownloadVariants.m \
 	src/Features/Downloads/FBPMediaMuxer.m \
 	src/Features/Downloads/FBPPhotoSave.m \

@@ -1,8 +1,8 @@
-// Minimal DASH MPD reader. The XML arrives inline from -DashPlaylist and each
-// <Representation>'s <BaseURL> is one complete MP4 fetched with one unranged
-// GET, so every byte range in the document is ignored. Never cache a parsed
-// manifest: the signed <BaseURL>s expire. A regex scraper backs up NSXMLParser,
-// which abandons a document at its first well-formedness error.
+// Minimal DASH MPD reader. Each <BaseURL> is one complete MP4, so byte ranges
+// are ignored; a live video has a list of segments instead. Never cache a parsed
+// manifest: its signed URLs expire. The .m has the reasoning.
+
+#import "FBPDashSegments.h"
 
 #import <Foundation/Foundation.h>
 
@@ -11,6 +11,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface FBPDashRepresentation : NSObject
 
 @property (nonatomic, copy, readonly) NSURL *url;
+
+/// Live videos only, and @c url is then just the header.
+@property (nonatomic, strong, readonly, nullable) FBPDashSegments *segments;
 
 @property (nonatomic, copy, readonly, nullable) NSString *qualityLabel;
 
@@ -45,7 +48,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy, readonly) NSArray<NSString *> *droppedNotes;
 
-+ (nullable FBPDashManifest *)manifestFromXMLString:(nullable NSString *)xml;
+/// @param manifestURL What a live document's segment names are relative to.
++ (nullable FBPDashManifest *)manifestFromXMLString:(nullable NSString *)xml
+                                        manifestURL:(nullable NSURL *)manifestURL;
+
+/// The same rung in this document, by its Representation@id.
+- (nullable FBPDashSegments *)segmentsWithIdentifier:(nullable NSString *)identifier;
 
 @end
 

@@ -1,4 +1,5 @@
 #import "FBPDashDownload.h"
+#import "FBPDashManifest.h"
 #import "FBPMediaConverter.h"
 #import "FBPVP9Converter.h"
 #import "FBPMediaMuxer.h"
@@ -35,6 +36,18 @@ static const float kFBPDashConvertFetchShare = 0.30f;
 static const NSTimeInterval kFBPDashRequestTimeout = 60.0;
 static const NSTimeInterval kFBPDashResourceTimeout = 180.0;
 
+// Asking again for a live manifest only adds what was broadcast since the first
+// copy, so it is not worth a long wait.
+static const NSTimeInterval kFBPDashManifestTimeout = 15.0;
+
+// Tries per part. An hour of live video is thousands of requests, and one of
+// them dropping should not throw the rest away.
+static const NSUInteger kFBPDashPartAttempts = 3;
+
+// NSURLSessionTask.taskDescription, saying which stream a part belongs to.
+static NSString *const kFBPDashVideoTask = @"video";
+static NSString *const kFBPDashAudioTask = @"audio";
+
 #pragma mark - Diagnostic
 
 // Same subsystem and category as the quality diagnostic in
@@ -68,6 +81,12 @@ typedef struct {
     /// also what it stays if the CDN answers chunked.
     int64_t expected;
     bool done;
+    /// A list of parts, counted in parts rather than bytes: no response says how
+    /// long the whole will be.
+    bool segmented;
+    NSUInteger part;
+    NSUInteger joined;
+    NSUInteger attempts;
 } FBPDashStreamProgress;
 
 /// How far along one stream is, 0…1. A stream whose length the CDN never
@@ -97,6 +116,13 @@ static BOOL FBPDashURLIsFetchable(NSURL *url) {
     NSURL *_videoURL;
     NSURL *_audioURL;
     NSURL *_outputURL;
+    FBPDashSegments *_videoSegments;
+    FBPDashSegments *_audioSegments;
+
+    /// What to fetch, in order: one URL, or a live stream's header and segments.
+    /// Settled before the first transfer starts.
+    NSArray<NSURL *> *_videoParts;
+    NSArray<NSURL *> *_audioParts;
 
     /// A directory rather than two loose files, so cleanup is one call that
     /// cannot half-succeed. Set once in -prepare and never cleared, so the
@@ -108,12 +134,9 @@ static BOOL FBPDashURLIsFetchable(NSURL *url) {
     FBPDashDownloadProgress _progress;
     FBPDashDownloadCompletion _completion;
 
+    /// Control queue only, and nil once invalidated: a task asked of an
+    /// invalidated session is an exception.
     NSURLSession *_session;
-    /// Write-once in -begin, before either is resumed, and never cleared: the
-    /// delegate callbacks compare against them from the session's own queue, and
-    /// a strong reference that is only ever read is one fewer thing to race on.
-    NSURLSessionDownloadTask *_videoTask;
-    NSURLSessionDownloadTask *_audioTask;
 
     /// Every decision is made here: which stream reported what, whether the flow
     /// is past the point of starting a merge, and the single exit. The URL session
@@ -184,7 +207,9 @@ static void FBPDashRelease(FBPDashDownload *download) {
                          progress:(FBPDashDownloadProgress)progress
                        completion:(FBPDashDownloadCompletion)completion {
     return [self startWithVideoURL:videoURL
+                     videoSegments:nil
                           audioURL:audioURL
+                     audioSegments:nil
                          outputURL:outputURL
                       convertVideo:NO
                      sourceBitRate:0
@@ -193,7 +218,9 @@ static void FBPDashRelease(FBPDashDownload *download) {
 }
 
 + (instancetype)startWithVideoURL:(NSURL *)videoURL
+                    videoSegments:(FBPDashSegments *)videoSegments
                          audioURL:(NSURL *)audioURL
+                    audioSegments:(FBPDashSegments *)audioSegments
                         outputURL:(NSURL *)outputURL
                      convertVideo:(BOOL)convertVideo
                     sourceBitRate:(long long)sourceBitRate
@@ -205,6 +232,8 @@ static void FBPDashRelease(FBPDashDownload *download) {
     download->_videoURL = [videoURL copy];
     download->_audioURL = [audioURL copy];
     download->_outputURL = [outputURL copy];
+    download->_videoSegments = videoSegments;
+    download->_audioSegments = audioSegments;
     download->_convertVideo = convertVideo;
     download->_sourceBitRate = MAX(sourceBitRate, 0LL);
     download->_progress = [progress copy];
@@ -243,18 +272,53 @@ static void FBPDashRelease(FBPDashDownload *download) {
                                              delegate:self
                                         delegateQueue:queue];
 
-    _videoTask = [_session downloadTaskWithRequest:[self requestForURL:_videoURL]];
-    if (_audioURL) {
-        _audioTask = [_session downloadTaskWithRequest:[self requestForURL:_audioURL]];
+    if (_videoSegments.manifestURL) {
+        [self refreshSegments];
+    } else {
+        [self startTransfers];
     }
+}
 
-    if (!_videoTask || (_audioURL && !_audioTask)) {
-        [self finishWithOutput:nil
-                         error:[self errorWithCode:FBPDashDownloadErrorBadArguments
-                                       description:@"could not create a transfer"
-                                   underlyingError:nil
-                                        statusCode:0]];
-        return;
+/// A broadcast has usually moved on since the player was handed its manifest, so
+/// ask for it again and take the longer list. Failing that costs only the part
+/// broadcast since: the list in hand is still used.
+- (void)refreshSegments {
+    NSURL *url = _videoSegments.manifestURL;
+    NSMutableURLRequest *request = [[self requestForURL:url] mutableCopy];
+    request.timeoutInterval = kFBPDashManifestTimeout;
+
+    [[_session dataTaskWithRequest:request
+                 completionHandler:^(NSData *data, __unused NSURLResponse *response,
+                                     __unused NSError *error) {
+        NSString *xml = data.length > 0
+            ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : nil;
+        FBPDashManifest *fresh = [FBPDashManifest manifestFromXMLString:xml manifestURL:url];
+
+        dispatch_async(self->_control, ^{
+            if (atomic_load(&self->_finishedFlag) || self->_cancelled) return;
+            FBPDashSegments *video =
+                [fresh segmentsWithIdentifier:self->_videoSegments.identifier];
+            FBPDashSegments *audio =
+                [fresh segmentsWithIdentifier:self->_audioSegments.identifier];
+            FBPDashLog("live manifest again: %lu segment(s), had %lu",
+                       (unsigned long)video.count, (unsigned long)self->_videoSegments.count);
+            // Together or not at all, or one stream would outlast the other.
+            if (video.count >= self->_videoSegments.count &&
+                (audio || !self->_audioSegments)) {
+                self->_videoSegments = video;
+                self->_audioSegments = audio;
+            }
+            [self startTransfers];
+        });
+    }] resume];
+}
+
+- (void)startTransfers {
+    _videoParts = _videoSegments ? _videoSegments.URLs : @[_videoURL];
+    _videoProgress.segmented = (_videoSegments != nil);
+    if (_audioURL) {
+        _audioParts = _audioSegments ? _audioSegments.URLs : @[_audioURL];
+        _audioProgress.segmented = (_audioSegments != nil);
     }
 
     FBPDashLog("start video=%{private}@ audio=%{private}@ convert=%{public}s",
@@ -263,10 +327,49 @@ static void FBPDashRelease(FBPDashDownload *download) {
 
     // Concurrently, on purpose: two independent complete files with no ordering
     // between them, and serialising would cost a whole extra round trip.
-    [_videoTask resume];
-    [_audioTask resume];
+    [self fetchPartOfVideo:YES];
+    if (_audioURL) [self fetchPartOfVideo:NO];
 
     [self reportProgress];
+}
+
+/// The part this stream has reached. Control queue only.
+- (void)fetchPartOfVideo:(BOOL)isVideo {
+    if (atomic_load(&_finishedFlag) || _cancelled) return;
+
+    FBPDashStreamProgress *stream = isVideo ? &_videoProgress : &_audioProgress;
+    NSURL *url = (isVideo ? _videoParts : _audioParts)[stream->part];
+    stream->attempts++;
+
+    NSURLSessionDownloadTask *task =
+        [_session downloadTaskWithRequest:[self requestForURL:url]];
+    if (!task) {
+        [self finishWithOutput:nil
+                         error:[self errorWithCode:FBPDashDownloadErrorBadArguments
+                                       description:@"could not create a transfer"
+                                   underlyingError:nil
+                                        statusCode:0]];
+        return;
+    }
+    task.taskDescription = isVideo ? kFBPDashVideoTask : kFBPDashAudioTask;
+    [task resume];
+}
+
+/// One part of a segmented stream is dealt with, joined or not. Starts the next,
+/// and returns NO once there is none.
+- (BOOL)advanceSegmentedVideo:(BOOL)isVideo joined:(BOOL)joined {
+    FBPDashStreamProgress *stream = isVideo ? &_videoProgress : &_audioProgress;
+    NSUInteger count = (isVideo ? _videoParts : _audioParts).count;
+    if (joined) stream->joined++;
+    stream->part++;
+    stream->attempts = 0;
+    stream->received = (int64_t)stream->part;
+    stream->expected = (int64_t)count;
+    if (stream->part >= count) return NO;
+
+    [self reportProgress];
+    [self fetchPartOfVideo:isVideo];
+    return YES;
 }
 
 /// Validate the arguments and build the scratch directory. NO when the flow has
@@ -345,10 +448,6 @@ static void FBPDashRelease(FBPDashDownload *download) {
                        ? (self->_convertVideo ? "conversion" : "merge")
                        : "fetch");
 
-        // Both, unconditionally: a task that has already finished ignores this.
-        [self->_videoTask cancel];
-        [self->_audioTask cancel];
-
         if (self->_muxStarted) {
             // The step's completion still fires, with its own cancel error,
             // and that is what reaches -finishWithOutput:error:.
@@ -366,7 +465,7 @@ static void FBPDashRelease(FBPDashDownload *download) {
 
         // Nothing in flight can be relied on to report back — a task cancelled
         // before it started may never reach the delegate at all — so close the
-        // flow out here.
+        // flow out here, which cancels every transfer along with the session.
         [self finishWithOutput:nil
                          error:[self errorWithCode:FBPDashDownloadErrorCancelled
                                        description:@"cancelled"
@@ -400,7 +499,8 @@ static void FBPDashRelease(FBPDashDownload *download) {
     int64_t videoWeight = _videoProgress.expected;
     int64_t audioWeight = _audioProgress.expected;
 
-    if (videoWeight > 0 && audioWeight > 0) {
+    if (videoWeight > 0 && audioWeight > 0 &&
+        _videoProgress.segmented == _audioProgress.segmented) {
         double total = (double)videoWeight + (double)audioWeight;
         return (float)(((double)videoWeight * (double)videoFraction +
                         (double)audioWeight * (double)audioFraction) / total);
@@ -467,10 +567,12 @@ static void FBPDashRelease(FBPDashDownload *download) {
     _lastReportedPercent = -1;
     [self reportProgress];
 
-    FBPDashLog("fetched video=%lld bytes type=%{public}@ · audio=%lld bytes "
-               "type=%{public}@ · %{public}s",
-               (long long)_videoProgress.received, _videoContentType ?: @"(none)",
-               (long long)_audioProgress.received, _audioContentType ?: @"(none)",
+    FBPDashLog("fetched video=%lld %{public}s type=%{public}@ · audio=%lld "
+               "%{public}s type=%{public}@ · %{public}s",
+               (long long)_videoProgress.received,
+               _videoProgress.segmented ? "parts" : "bytes", _videoContentType ?: @"(none)",
+               (long long)_audioProgress.received,
+               _audioProgress.segmented ? "parts" : "bytes", _audioContentType ?: @"(none)",
                _convertVideo ? "converting" : "merging");
 
     // Replace whatever is at the output path first: the single-URL path does the
@@ -657,12 +759,12 @@ static void FBPDashRelease(FBPDashDownload *download) {
       didWriteData:(int64_t)bytesWritten
  totalBytesWritten:(int64_t)totalBytesWritten
 totalBytesExpectedToWrite:(int64_t)totalBytesExpectedToWrite {
-    BOOL isVideo = (downloadTask == _videoTask);
-    if (!isVideo && downloadTask != _audioTask) return;
+    BOOL isVideo = [downloadTask.taskDescription isEqualToString:kFBPDashVideoTask];
 
     dispatch_async(_control, ^{
         FBPDashStreamProgress *stream =
             isVideo ? &self->_videoProgress : &self->_audioProgress;
+        if (stream->segmented) return;
         stream->received = totalBytesWritten;
         // NSURLSessionTransferSizeUnknown is -1; anything <= 0 means the CDN did
         // not say, so the weight stays 0 and the simple average takes over.
@@ -676,8 +778,7 @@ totalBytesExpectedToWrite:(int64_t)totalBytesExpectedToWrite {
 - (void)URLSession:(NSURLSession *)session
       downloadTask:(NSURLSessionDownloadTask *)downloadTask
 didFinishDownloadingToURL:(NSURL *)location {
-    BOOL isVideo = (downloadTask == _videoTask);
-    if (!isVideo && downloadTask != _audioTask) return;
+    BOOL isVideo = [downloadTask.taskDescription isEqualToString:kFBPDashVideoTask];
 
     NSHTTPURLResponse *response =
         [downloadTask.response isKindOfClass:NSHTTPURLResponse.class]
@@ -693,6 +794,18 @@ didFinishDownloadingToURL:(NSURL *)location {
         dispatch_async(_control, ^{
             FBPDashLog("%{public}s stream rejected HTTP %ld",
                        isVideo ? "video" : "audio", (long)status);
+            // A live segment that has aged out leaves a gap, not a failure: the
+            // ones around it carry their own times. The header has no substitute,
+            // nor does a stream with nothing left but its header.
+            FBPDashStreamProgress *stream =
+                isVideo ? &self->_videoProgress : &self->_audioProgress;
+            if (stream->segmented && stream->part > 0 && (status == 404 || status == 410)) {
+                if ([self advanceSegmentedVideo:isVideo joined:NO]) return;
+                if (stream->joined > 1) {
+                    [self streamFinished:isVideo contentType:nil];
+                    return;
+                }
+            }
             [self finishWithOutput:nil
                              error:[self errorWithCode:
                                         (isVideo ? FBPDashDownloadErrorVideoHTTP
@@ -709,12 +822,18 @@ didFinishDownloadingToURL:(NSURL *)location {
     // cannot be doing this at the same time.
     NSURL *destination = isVideo ? _videoFile : _audioFile;
     NSFileManager *fm = NSFileManager.defaultManager;
-    [fm removeItemAtURL:destination error:nil];
+    BOOL segmented = (isVideo ? _videoSegments : _audioSegments) != nil;
 
     NSError *moveError = nil;
-    BOOL moved = (destination != nil) && [fm moveItemAtURL:location
-                                                     toURL:destination
-                                                     error:&moveError];
+    BOOL moved = NO;
+    if (segmented) {
+        moved = FBPDashAppendSegment(location, destination, &moveError);
+    } else {
+        [fm removeItemAtURL:destination error:nil];
+        moved = (destination != nil) && [fm moveItemAtURL:location
+                                                    toURL:destination
+                                                    error:&moveError];
+    }
 
     // What is actually on disk, rather than the task's byte counter, so the
     // diagnostic reports the file the muxer will be handed.
@@ -741,19 +860,26 @@ didFinishDownloadingToURL:(NSURL *)location {
 
         FBPDashStreamProgress *stream =
             isVideo ? &self->_videoProgress : &self->_audioProgress;
-        stream->done = true;
-        stream->received = bytes;
-        if (bytes > 0) stream->expected = bytes;
-
-        if (isVideo) {
-            self->_videoContentType = [contentType copy];
+        if (segmented) {
+            if ([self advanceSegmentedVideo:isVideo joined:YES]) return;
         } else {
-            self->_audioContentType = [contentType copy];
+            stream->received = bytes;
+            if (bytes > 0) stream->expected = bytes;
         }
-
-        [self reportProgress];
-        [self startMuxIfReady];
+        [self streamFinished:isVideo contentType:contentType];
     });
+}
+
+- (void)streamFinished:(BOOL)isVideo contentType:(NSString *)contentType {
+    if (isVideo) {
+        _videoProgress.done = true;
+        _videoContentType = [contentType copy];
+    } else {
+        _audioProgress.done = true;
+        _audioContentType = [contentType copy];
+    }
+    [self reportProgress];
+    [self startMuxIfReady];
 }
 
 - (void)URLSession:(NSURLSession *)session
@@ -761,8 +887,7 @@ didFinishDownloadingToURL:(NSURL *)location {
 didCompleteWithError:(NSError *)error {
     if (!error) return;
 
-    BOOL isVideo = (task == _videoTask);
-    if (!isVideo && task != _audioTask) return;
+    BOOL isVideo = [task.taskDescription isEqualToString:kFBPDashVideoTask];
 
     NSError *captured = error;
     dispatch_async(_control, ^{
@@ -781,6 +906,13 @@ didCompleteWithError:(NSError *)error {
 
         FBPDashLog("%{public}s stream transport failure: %{public}@",
                    isVideo ? "video" : "audio", captured.localizedDescription);
+
+        FBPDashStreamProgress *stream =
+            isVideo ? &self->_videoProgress : &self->_audioProgress;
+        if (stream->segmented && stream->attempts < kFBPDashPartAttempts) {
+            [self fetchPartOfVideo:isVideo];
+            return;
+        }
 
         [self finishWithOutput:nil
                          error:[self errorWithCode:
