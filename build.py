@@ -957,7 +957,10 @@ class DeviceInstaller:
         if header_idx is None:
             return [], raw
         header = lines[header_idx]
-        columns = ["Name", "Hostname", "Identifier", "State", "Model", "Reality"]
+        # Xcode renamed the last column from Reality to Fidelity, so take
+        # whichever this one has.
+        last = "Reality" if "Reality" in header else "Fidelity"
+        columns = ["Name", "Hostname", "Identifier", "State", "Model", last]
         starts = [header.index(c) for c in columns]
         devices = []
         for ln in lines[header_idx + 1:]:
@@ -971,7 +974,7 @@ class DeviceInstaller:
             if not m:
                 continue
             devices.append({"name": fields["Name"], "udid": m.group(0), "state": fields["State"],
-                            "model": fields["Model"], "reality": fields["Reality"], "ios": ""})
+                            "model": fields["Model"], "reality": fields[last], "ios": ""})
         return devices, raw
 
     @staticmethod
