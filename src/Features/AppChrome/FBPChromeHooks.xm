@@ -136,8 +136,7 @@ static void FBPApplyTabBarGlass(UIView *bar) {
         if (![effect isKindOfClass:UIVisualEffect.class]) return;
         // The lensing that answers a touch is what makes the material liquid
         // rather than a frosted pane, and a plain UIGlassEffect is born without
-        // it. Facebook's own floating nav bar capsules ask for it, so the two
-        // bars match only once this one does too.
+        // it. Facebook's own capsules ask for it, so this one must too.
         SEL interactive = NSSelectorFromString(@"setInteractive:");
         if ([effect respondsToSelector:interactive]) {
             ((void (*)(id, SEL, BOOL))objc_msgSend)(effect, interactive, YES);
@@ -216,14 +215,10 @@ static BOOL FBPInsideFloatingNavBar(UIView *view) {
     return NO;
 }
 
-// Facebook paints these capsules #0C1014 at 0.65 alpha, which over a dark feed
-// reads as a black slab rather than glass. The tab bar glass this tweak draws
-// itself carries no tint at all, which is what Apple's own material looks like,
-// so the two never matched. Measured on a 16 Pro Max: cleared, the content
-// behind the bar shows through exactly as it does behind the tab bar.
-//
-// Setting the colour alone changes nothing on screen; UIKit reads the effect
-// when it is assigned, so it is assigned again.
+// Facebook paints these capsules #0C1014 at 0.65 alpha, a black slab over a
+// dark feed rather than glass; the tab bar below carries no tint at all, which
+// is what Apple's material looks like. Setting the colour alone shows nothing:
+// UIKit reads the effect when it is assigned, so it is assigned again.
 static void FBPClearGlassTint(UIView *glass) {
     Class glassEffect = objc_getClass("UIGlassEffect");
     if (!glassEffect) return;
@@ -425,6 +420,16 @@ static void FBPApplyWordmarkPlus(UIView *logo) {
     CGRect box = logo.bounds;
     if (!logo || !logo.superview || box.size.height <= 0) return;
 
+    // Another tab's title takes this slot, and Facebook says so by hiding the
+    // image. The label hangs from an ancestor, so it does not go with it, and
+    // the title came out written across (issue #48). Alpha cannot carry this:
+    // zeroing it is how the image is replaced.
+    if (logo.hidden) {
+        gFBPWordmarkLabel.hidden = YES;
+        return;
+    }
+    gFBPWordmarkLabel.hidden = NO;
+
     // Kept by reference, not looked up under a host: the host it belongs in can
     // change from one pass to the next, and ComponentKit builds a new image
     // view whenever it rebuilds the bar.
@@ -488,7 +493,19 @@ static void FBPAdoptWordmark(UIView *logo) {
     FBPApplyWordmarkPlus(logo);
 }
 
+/// Asked on every pass: a tab whose title takes the slot may never reach
+/// FBPApplyWordmarkPlus, and the label would stay up over that title.
+static void FBPSyncWordmarkVisibility(void) {
+    UILabel *mark = gFBPWordmarkLabel;
+    if (!mark) return;
+    UIView *logo = gFBPWordmarkLogo;
+    BOOL show = logo && logo.window && !logo.hidden;
+    if (mark.hidden == show) mark.hidden = !show;
+}
+
 static void FBPAttachWordmarkGesture(UIView *bar) {
+    FBPSyncWordmarkVisibility();
+
     // Gated on the LOGO, not on the gesture's target: the wrapper outlives the
     // image view it holds, so watching the wrapper meant never looking again.
     UIView *known = gFBPWordmarkLogo;
