@@ -12,10 +12,10 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 
-// FBMenuItem.bookmarkID, the server's own number for each section, so the match
-// does not depend on the language.
+// The server's own number for the section, read off the live bar where the item
+// is an FBNativeMenuItem, so the match does not depend on the language. Asked
+// for by selector rather than by class, since the item class differs by build.
 static NSString *const kReelsTab = @"2392950137";
-static NSString *const kMarketplaceTab = @"781638425287393";
 
 @interface FBPTabItemProbe : NSObject
 - (NSString *)bookmarkID;
@@ -27,7 +27,6 @@ static NSSet<NSString *> *gAppliedHidden = nil;
 static NSSet<NSString *> *FBPHiddenTabs(void) {
     NSMutableSet<NSString *> *hidden = [NSMutableSet set];
     if (FBPEnabled(FBPKeyHideReelsTab)) [hidden addObject:kReelsTab];
-    if (FBPEnabled(FBPKeyHideMarketplaceTab)) [hidden addObject:kMarketplaceTab];
     return hidden;
 }
 

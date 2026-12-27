@@ -1104,7 +1104,6 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
             ]),
             FBPSection(FBPL(@"footer.hidetabs"), @[
                 FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
-                FBPSwitchRow(FBPKeyHideMarketplaceTab, FBPL(@"row.hidemarkettab.title"), FBPL(@"row.hidemarkettab.desc"), @"cart.fill"),
             ]),
             FBPSection(nil, @[
                 FBPActionRow(kActionAppIcon, FBPL(@"row.appicon.title"), FBPL(@"row.appicon.desc"), @"app.badge.fill", NO),

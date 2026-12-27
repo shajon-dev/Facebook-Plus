@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "Bilah Navigasi Liquid Glass";
 "row.glasstabbar.desc" = "Mengganti pil pekat di belakang bilah tab dengan kaca beku yang digambar iOS 26. Versi lama tetap memakai bilah pekat.";
 "row.glasstabbar.title" = "Bilah Tab Liquid Glass";
-"row.hidemarkettab.desc" = "Menghapus Marketplace dari bilah tab. Tetap ada di menu, dan tautannya tetap bisa dibuka.";
-"row.hidemarkettab.title" = "Sembunyikan Tab Marketplace";
 "row.hidereelstab.desc" = "Menghapus Reels, bernama Video di beberapa versi, dari bilah tab. Tautan ke reel tetap bisa dibuka.";
 "row.hidereelstab.title" = "Sembunyikan Tab Reels";
 "row.hidesidebaralsometa.title" = "Sembunyikan “Juga dari Meta”";

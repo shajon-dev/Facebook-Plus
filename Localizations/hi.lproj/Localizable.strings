@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "Liquid Glass नेविगेशन बार";
 "row.glasstabbar.desc" = "टैब बार के पीछे की ठोस पिल को iOS 26 के फ्रॉस्टेड ग्लास से बदल देता है। पुराने संस्करणों में ठोस बार ही रहता है।";
 "row.glasstabbar.title" = "Liquid Glass टैब बार";
-"row.hidemarkettab.desc" = "टैब बार से Marketplace हटा देता है। यह मेन्यू में बना रहता है और इसके लिंक अब भी खुलते हैं।";
-"row.hidemarkettab.title" = "Marketplace टैब छिपाएँ";
 "row.hidereelstab.desc" = "टैब बार से Reels हटा देता है, जिसे कुछ संस्करणों में वीडियो कहा जाता है। Reels के लिंक अब भी खुलते हैं।";
 "row.hidereelstab.title" = "Reels टैब छिपाएँ";
 "row.hidesidebaralsometa.title" = "Meta की अन्य सेवाएँ छुपाएँ";

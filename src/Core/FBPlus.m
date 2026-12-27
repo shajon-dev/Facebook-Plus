@@ -139,7 +139,6 @@ NSString *const FBPKeyHideSidebarUpgrades     = @"hideSidebarUpgrades";
 NSString *const FBPKeyHideSidebarAlsoFromMeta = @"hideSidebarAlsoFromMeta";
 NSString *const FBPKeyGlassTabBar      = @"glassTabBar";
 NSString *const FBPKeyHideReelsTab     = @"hideReelsTab";
-NSString *const FBPKeyHideMarketplaceTab = @"hideMarketplaceTab";
 NSString *const FBPKeyGlassNavBar      = @"glassNavBar";
 NSString *const FBPKeyDisableHDR       = @"disableHDR";
 NSString *const FBPKeyFont             = @"uiFont";

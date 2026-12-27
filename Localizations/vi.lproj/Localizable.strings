@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "Thanh điều hướng Liquid Glass";
 "row.glasstabbar.desc" = "Thay viên thuốc đặc phía sau thanh tab bằng lớp kính mờ mà iOS 26 vẽ. Các phiên bản cũ hơn vẫn giữ thanh đặc.";
 "row.glasstabbar.title" = "Thanh tab Liquid Glass";
-"row.hidemarkettab.desc" = "Bỏ Marketplace khỏi thanh tab. Mục này vẫn có trong menu và các liên kết vẫn mở được.";
-"row.hidemarkettab.title" = "Ẩn tab Marketplace";
 "row.hidereelstab.desc" = "Bỏ Reels, có phiên bản gọi là Video, khỏi thanh tab. Liên kết đến reel vẫn mở được.";
 "row.hidereelstab.title" = "Ẩn tab Reels";
 "row.hidesidebaralsometa.title" = "Ẩn “Sản phẩm khác từ Meta”";

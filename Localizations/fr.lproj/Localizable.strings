@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "Barre de navigation Liquid Glass";
 "row.glasstabbar.desc" = "Remplace la capsule opaque derrière la barre d'onglets par le verre dépoli dessiné par iOS 26. Les versions plus anciennes conservent la barre opaque.";
 "row.glasstabbar.title" = "Barre d'onglets Liquid Glass";
-"row.hidemarkettab.desc" = "Retire Marketplace de la barre d’onglets. Il reste dans le menu et ses liens s’ouvrent toujours.";
-"row.hidemarkettab.title" = "Masquer l’onglet Marketplace";
 "row.hidereelstab.desc" = "Retire Reels, appelé Vidéo sur certaines versions, de la barre d’onglets. Les liens vers des Reels s’ouvrent toujours.";
 "row.hidereelstab.title" = "Masquer l’onglet Reels";
 "row.hidesidebaralsometa.title" = "Masquer “Autres produits Meta”";

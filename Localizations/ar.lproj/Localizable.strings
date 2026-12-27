@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "شريط التنقل بالزجاج السائل";
 "row.glasstabbar.desc" = "يستبدل الكبسولة الصلبة خلف شريط التبويب بالزجاج المصنفر الذي يرسمه iOS 26. الإصدارات الأقدم تُبقي الشريط الصلب.";
 "row.glasstabbar.title" = "شريط التبويب بالزجاج السائل";
-"row.hidemarkettab.desc" = "يزيل Marketplace من شريط التبويب. يبقى في القائمة، وتظل روابطه تُفتح.";
-"row.hidemarkettab.title" = "إخفاء تبويب Marketplace";
 "row.hidereelstab.desc" = "يزيل Reels، المسمى «فيديو» في بعض الإصدارات، من شريط التبويب. تظل روابط Reels تُفتح.";
 "row.hidereelstab.title" = "إخفاء تبويب Reels";
 "row.hidesidebaralsometa.title" = "إخفاء “أيضاً من Meta”";

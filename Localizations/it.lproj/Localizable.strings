@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "Barra di navigazione Liquid Glass";
 "row.glasstabbar.desc" = "Sostituisce la capsula opaca dietro la barra delle schede con il vetro satinato disegnato da iOS 26. Le versioni precedenti mantengono la barra opaca.";
 "row.glasstabbar.title" = "Barra schede Liquid Glass";
-"row.hidemarkettab.desc" = "Toglie Marketplace dalla barra delle schede. Resta nel menu e i suoi link si aprono ancora.";
-"row.hidemarkettab.title" = "Nascondi scheda Marketplace";
 "row.hidereelstab.desc" = "Toglie Reels, chiamata Video in alcune versioni, dalla barra delle schede. I link ai reel si aprono ancora.";
 "row.hidereelstab.title" = "Nascondi scheda Reels";
 "row.hidesidebaralsometa.title" = "Nascondi “Altro da Meta”";

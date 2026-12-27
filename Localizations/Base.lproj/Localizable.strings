@@ -376,8 +376,6 @@
 "row.glassnavbar.title" = "Liquid Glass Navigation Bar";
 "row.glasstabbar.desc" = "Replaces the solid pill behind the tab bar with the frosted glass iOS 26 draws. Older versions keep the solid bar.";
 "row.glasstabbar.title" = "Liquid Glass Tab Bar";
-"row.hidemarkettab.desc" = "Takes Marketplace out of the tab bar. It stays in the menu, and its links still open.";
-"row.hidemarkettab.title" = "Hide Marketplace Tab";
 "row.hidereelstab.desc" = "Takes Reels, called Video on some versions, out of the tab bar. Links to Reels still open.";
 "row.hidereelstab.title" = "Hide Reels Tab";
 "row.oleddividers.desc" = "Keeps the faint lines between posts in OLED mode. Turn off for a fully black feed.";

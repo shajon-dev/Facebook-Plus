@@ -269,8 +269,6 @@
 "row.glassnavbar.title" = "Liquid Glass ナビゲーションバー";
 "row.glasstabbar.desc" = "タブバー背後の不透明なピルを、iOS 26 が描く曇りガラスに置き換えます。それ以前のバージョンでは不透明なバーのままです。";
 "row.glasstabbar.title" = "Liquid Glass タブバー";
-"row.hidemarkettab.desc" = "タブバーから Marketplace を外します。メニューには残り、リンクも引き続き開けます。";
-"row.hidemarkettab.title" = "Marketplace タブを隠す";
 "row.hidereelstab.desc" = "タブバーからリール（バージョンによっては「動画」）を外します。リールへのリンクは引き続き開けます。";
 "row.hidereelstab.title" = "リールタブを隠す";
 "row.hidesidebaralsometa.title" = "「Metaのその他の製品」を非表示";

@@ -31,7 +31,7 @@
     <tr><td>Alternate app icons</td></tr>
     <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, and an adjustable text size for any font, Facebook's own included</td></tr>
     <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
-    <tr><td>Hide the Reels or Marketplace tab from the tab bar; links into them still open</td></tr>
+    <tr><td>Hide the Reels tab from the tab bar; links into Reels still open</td></tr>
     <tr><td>Liquid Glass navigation bar (off by default): Facebook's own floating glass buttons at the top of the feed once the full bar has scrolled away, on iOS 26 and phones without a home button</td></tr>
     <tr><td nowrap rowspan="2">🔊 <b>Audio</b></td><td>Keep Other Apps' Audio: passive feed videos stay muted so music or a podcast keeps playing, while a deliberate tap on a video, Reel or Story takes the sound</td></tr>
     <tr><td>A Reel carries on playing when you pull down Control Center or the notification panel, instead of stopping the moment the app is no longer in front, and without Facebook taking over the Dynamic Island as the now-playing app</td></tr>

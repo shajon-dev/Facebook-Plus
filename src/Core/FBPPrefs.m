@@ -84,7 +84,6 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyGlassTabBar      : @YES,
         // Off: an update must not take a tab away from someone who uses it.
         FBPKeyHideReelsTab     : @NO,
-        FBPKeyHideMarketplaceTab : @NO,
         // Off: a bar Facebook has not finished rolling out, so it is asked for.
         FBPKeyGlassNavBar      : @NO,
         // On: Facebook drives the display's EDR headroom for an HDR reel, so
