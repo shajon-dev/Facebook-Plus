@@ -1058,6 +1058,49 @@ static id FBPObjectIvar(id object, const char *name) {
     return nil;
 }
 
+/// What Facebook's own identifier calls the Reel's description: set on the
+/// caption's rich-text view and on the accessible wrapper around it.
+static NSString *const kFBPReelCaptionIdentifier = @"fbreels-description";
+
+/// The Reel's caption, read off the overlay the user is looking at.
+///
+/// Nothing on the playback side carries it. FBVideoPlaybackItem does have a
+/// -title, which is what this used to ask for, but on Reels it is empty: the
+/// item holds -owner, the page's name, and the caption is not in it, nor in the
+/// playback controller's asset metadata or its graph media store. The
+/// ComponentKit view that draws it is the only place it can be had.
+///
+/// Two cells are realized at once through a swipe, so the match nearest the
+/// middle of the screen wins — that is the Reel whose button was tapped.
+static NSString *FBPReelCaptionFromOverlay(UIViewController *playerVC) {
+    UIView *root = playerVC.viewIfLoaded;
+    if (!root) return nil;
+
+    CGFloat middle = CGRectGetMidY(UIScreen.mainScreen.bounds);
+    NSMutableArray<UIView *> *queue = [NSMutableArray arrayWithObject:root];
+    UIView *nearest = nil;
+    CGFloat nearestDistance = CGFLOAT_MAX;
+
+    while (queue.count) {
+        UIView *view = queue.firstObject;
+        [queue removeObjectAtIndex:0];
+        [queue addObjectsFromArray:view.subviews];
+
+        if (view.hidden || !view.window) continue;
+        if (![view.accessibilityIdentifier hasPrefix:kFBPReelCaptionIdentifier]) continue;
+        if (view.accessibilityLabel.length == 0) continue;
+
+        CGFloat distance =
+            ABS(CGRectGetMidY([view convertRect:view.bounds toView:nil]) - middle);
+        if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = view;
+        }
+    }
+
+    return nearest.accessibilityLabel;
+}
+
 /// Walk from the tapped button to Facebook's live playback controller and
 /// resolve it, writing nothing global.
 ///
@@ -1238,9 +1281,13 @@ static void FBPUpdateHideOverlayButtonIcon(UIButton *button);
     NSString *downloadID = [videoID copy];
 
     // Carried into the job so the download manager's row can show the video's
-    // own title and poster frame instead of a bare "Reel". Both are nil on
-    // plenty of real content, and nil is fine — the row falls back.
+    // own title and poster frame instead of a bare "Reel", and so the saved file
+    // is named after the caption. Both are nil on plenty of real content, and
+    // nil is fine — the row and the filename both fall back.
     NSString *mediaTitle = [live.mediaTitle copy];
+    if (mediaTitle.length == 0) {
+        mediaTitle = FBPReelCaptionFromOverlay(owner ?: gMediaOwnerPlayerVC);
+    }
     NSURL *thumbnailURL = [live.thumbnailURL copy];
 
     // Re-resolve on the pick, not just on the tap: the sheet can sit open while
