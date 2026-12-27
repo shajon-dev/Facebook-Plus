@@ -56,6 +56,7 @@ extern NSString *const FBPKeyNoSuggestedPages;  // Remove "suggested pages for y
 extern NSString *const FBPKeyNoSurveys;         // Remove "are you interested in this post?" surveys
 extern NSString *const FBPKeyNoAILabels;        // Hide the "made with AI" badge
 extern NSString *const FBPKeyKeepFeedPosition;  // Come back to the feed where you left it
+extern NSString *const FBPKeyStartupFeeds;      // Open the Feeds page, newest first, at launch
 extern NSString *const FBPKeyNoSeenPosts;       // Keep posts already scrolled past out of the feed
 extern NSString *const FBPKeyNoAutoRefresh;     // Serve the feed that was left, not a fresh one
 extern NSString *const FBPKeyNoTelemetry;       // Hold back the background ad and usage reports

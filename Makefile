@@ -50,6 +50,7 @@ FacebookPlus_FILES = \
 	src/Features/Reels/FBPReelsMidCardHooks.xm \
 	src/Features/Reels/FBPReelsOverlayHooks.xm \
 	src/Features/Feed/FBPFeedRestoreHooks.xm \
+	src/Features/Feed/FBPStartupFeedHooks.xm \
 	src/Features/Feed/FBPAILabelHooks.xm \
 	src/Features/Feed/FBPFeedSeenHooks.xm \
 	src/Features/Feed/FBPAIPostHooks.xm \

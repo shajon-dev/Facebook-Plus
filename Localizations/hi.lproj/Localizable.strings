@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "अपग्रेड छुपाएँ";
 "row.keepfeedposition.desc" = "फ़ीड में ऊपर ले जाने के बजाय पिछली जगह पर लौटाता है।";
 "row.keepfeedposition.title" = "जगह बनाए रखें";
+"row.startupfeeds.desc" = "ऐप को मेन्यू के फ़ीड पेज पर खोलता है, सबसे नई पोस्ट पहले। सामान्य होम फ़ीड के लिए वापस जाएँ।";
+"row.startupfeeds.title" = "फ़ीड पेज से शुरू करें";
 "row.language.title" = "भाषा";
 "row.linksinsafari.desc" = "बाहरी लिंक इन-ऐप ब्राउज़र के बजाय आपके डिफ़ॉल्ट ब्राउज़र में खोलता है।";
 "row.linksinsafari.title" = "लिंक Safari में खोलें";

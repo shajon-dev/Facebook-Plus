@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "Nascondi aggiornamenti";
 "row.keepfeedposition.desc" = "Ti riporta dov’eri nel feed invece che in cima.";
 "row.keepfeedposition.title" = "Mantieni il punto";
+"row.startupfeeds.desc" = "Apre l’app sulla pagina Feed del menu, con i post più recenti in alto. Torna indietro per il solito feed della Home.";
+"row.startupfeeds.title" = "Inizia da Feed";
 "row.language.title" = "Lingua";
 "row.linksinsafari.desc" = "Apre i link esterni nel browser predefinito invece che nel browser interno.";
 "row.linksinsafari.title" = "Apri i link in Safari";

@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "アップグレードを非表示";
 "row.keepfeedposition.desc" = "フィードの先頭ではなく、見ていた位置に戻します。";
 "row.keepfeedposition.title" = "位置を保つ";
+"row.startupfeeds.desc" = "メニューの「フィード」ページを新しい投稿順で開いて起動します。戻ると通常のホームフィードになります。";
+"row.startupfeeds.title" = "「フィード」から始める";
 "row.language.title" = "言語";
 "row.linksinsafari.desc" = "外部リンクをアプリ内ブラウザではなく既定のブラウザで開きます。";
 "row.linksinsafari.title" = "リンクを Safari で開く";

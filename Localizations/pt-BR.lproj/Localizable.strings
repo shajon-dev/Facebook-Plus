@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "Ocultar atualizações";
 "row.keepfeedposition.desc" = "Devolve você ao ponto onde estava no feed em vez do topo.";
 "row.keepfeedposition.title" = "Manter seu lugar";
+"row.startupfeeds.desc" = "Abre o app na página Feeds do menu, com as publicações mais recentes primeiro. Volte para ver o feed inicial de sempre.";
+"row.startupfeeds.title" = "Começar em Feeds";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre links externos no seu navegador padrão em vez do navegador interno.";
 "row.linksinsafari.title" = "Abrir links no Safari";

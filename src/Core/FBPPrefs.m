@@ -45,6 +45,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoSurveys        : @YES,
         FBPKeyNoAILabels       : @YES,
         FBPKeyKeepFeedPosition : @YES,
+        FBPKeyStartupFeeds     : @NO,
         // On at the owner's choice. Facebook's seen store is capped, so older
         // posts come back; a run cap keeps an all-seen page from rendering empty.
         FBPKeyNoSeenPosts      : @YES,

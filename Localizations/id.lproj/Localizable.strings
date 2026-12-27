@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "Sembunyikan Peningkatan";
 "row.keepfeedposition.desc" = "Mengembalikan kamu ke posisi semula di beranda, bukan ke atas.";
 "row.keepfeedposition.title" = "Pertahankan Posisi";
+"row.startupfeeds.desc" = "Membuka aplikasi di halaman Feed dari menu, postingan terbaru lebih dulu. Kembali untuk melihat feed Beranda biasa.";
+"row.startupfeeds.title" = "Mulai dari Feed";
 "row.language.title" = "Bahasa";
 "row.linksinsafari.desc" = "Membuka tautan eksternal di browser default alih-alih browser dalam aplikasi.";
 "row.linksinsafari.title" = "Buka Tautan di Safari";

@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "আপগ্রেড লুকান";
 "row.keepfeedposition.desc" = "ফিডে উপরে না নিয়ে আগের জায়গায় ফিরিয়ে আনে।";
 "row.keepfeedposition.title" = "জায়গা ধরে রাখুন";
+"row.startupfeeds.desc" = "অ্যাপটি মেনুর ফিড পাতায় খোলে, নতুন পোস্ট আগে। সাধারণ হোম ফিডের জন্য ফিরে যান।";
+"row.startupfeeds.title" = "ফিড পাতা দিয়ে শুরু করুন";
 "row.language.title" = "ভাষা";
 "row.linksinsafari.desc" = "বাইরের লিংক অ্যাপের ভেতরের ব্রাউজারের বদলে আপনার ডিফল্ট ব্রাউজারে খোলে।";
 "row.linksinsafari.title" = "লিংক Safari-তে খুলুন";

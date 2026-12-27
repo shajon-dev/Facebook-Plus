@@ -272,6 +272,8 @@
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
 "row.keepfeedposition.desc" = "Bringt dich zurück an deine Stelle im Feed statt nach oben.";
 "row.keepfeedposition.title" = "Position behalten";
+"row.startupfeeds.desc" = "Öffnet die App auf der Seite „Feeds“ aus dem Menü, neueste Beiträge zuerst. Zurück führt zum gewohnten Startseiten-Feed.";
+"row.startupfeeds.title" = "Mit „Feeds“ starten";
 "row.language.title" = "Sprache";
 "row.linksinsafari.desc" = "Öffnet externe Links im Standardbrowser statt im In-App-Browser.";
 "row.linksinsafari.title" = "Links in Safari öffnen";
