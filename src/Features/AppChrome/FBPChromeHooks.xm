@@ -452,6 +452,13 @@ static void FBPApplyWordmarkPlus(UIView *logo) {
     mark.textColor = logo.tintColor;
     CGFloat wide = ceil([mark sizeThatFits:CGSizeMake(CGFLOAT_MAX, high)].width) + 2;
 
+    // Which way the second word grows. The image is only as wide as "facebook",
+    // so the label always overhangs it; in a right-to-left bar the wordmark
+    // sits against the trailing edge with the menu button beyond it, and
+    // overhanging to the right wrote the words across that button.
+    BOOL rightToLeft = logo.effectiveUserInterfaceLayoutDirection ==
+                       UIUserInterfaceLayoutDirectionRightToLeft;
+
     // The view the image sits in is sized to the image, and a touch outside a
     // view never reaches its subviews however they are drawn, so a label hung
     // there answered a press on "facebook" and not on "plus". Hang it from the
@@ -459,7 +466,9 @@ static void FBPApplyWordmarkPlus(UIView *logo) {
     UIView *host = logo.superview;
     for (NSInteger step = 0; step < 5 && host.superview; step++) {
         CGRect at = [logo convertRect:box toView:host];
-        if (CGRectGetMinX(at) + wide <= host.bounds.size.width) break;
+        BOOL room = rightToLeft ? CGRectGetMaxX(at) - wide >= 0
+                                : CGRectGetMinX(at) + wide <= host.bounds.size.width;
+        if (room) break;
         host = host.superview;
     }
     if (mark.superview != host) [host addSubview:mark];
@@ -467,7 +476,8 @@ static void FBPApplyWordmarkPlus(UIView *logo) {
     logo.alpha = 0;
 
     CGRect at = [logo convertRect:box toView:host];
-    CGRect want = CGRectMake(CGRectGetMinX(at), CGRectGetMidY(at) - high / 2, wide, high);
+    CGFloat x = rightToLeft ? CGRectGetMaxX(at) - wide : CGRectGetMinX(at);
+    CGRect want = CGRectMake(x, CGRectGetMidY(at) - high / 2, wide, high);
     if (!CGRectEqualToRect(mark.frame, want)) mark.frame = want;
 
     // Nothing between the label and the bar may clip, or the word is cut off.
