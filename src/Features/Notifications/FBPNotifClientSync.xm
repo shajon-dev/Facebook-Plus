@@ -139,8 +139,7 @@ static const NSTimeInterval kEmptyListWait = 6;
 
 static void fbpReadNotificationList(NSString *when);
 
-/// Holds the process for that long, or until iOS says the time is up.
-static void fbpStayAwake(NSTimeInterval seconds) {
+void fbpStayAwake(NSTimeInterval seconds) {
 	UIApplication *app = UIApplication.sharedApplication;
 	__block UIBackgroundTaskIdentifier task = UIBackgroundTaskInvalid;
 	void (^release)(void) = ^{
