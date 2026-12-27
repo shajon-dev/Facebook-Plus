@@ -28,12 +28,13 @@
 // A post is not a banner: in the foreground the app's own delegate decides, so
 // FBPLocalNotifyPresent answers for ours rather than letting Facebook's silence it.
 //
-// It never posts while the app is foreground-active, never posts the same
-// notification twice (identifiers are claimed in a bounded persisted set, and
-// -addNotificationRequest:withCompletionHandler: is hooked so an identifier
-// Facebook posts itself is claimed too), and never requests authorization,
-// which cannot be answered from a background wake. It shares the
-// notifClientSync preference because the two halves are one promise.
+// It never posts while the app is foreground-active: FBPNotifClientSync asks the
+// list again once the app is put down, and what was seen meanwhile stays quiet.
+// It never posts the same notification twice (identifiers are claimed in a
+// bounded persisted set, and -addNotificationRequest:withCompletionHandler: is
+// hooked so an identifier Facebook posts itself is claimed too), and never
+// requests authorization, which cannot be answered from a background wake. It
+// shares the notifClientSync preference because the two halves are one promise.
 //
 // Logging goes through FBPDiag(@"notify", …), compiled into the release build,
 // because this feature's failure mode is "nothing happened" — which an absent
@@ -298,7 +299,11 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 
 // Main queue: -applicationState is a main-thread read, and the hooks that lead
 // here run on Facebook's own queues.
-static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body, NSString *source) {
+//
+// `seen` only silences what was held back while the app was in use: that one was
+// seen by the user in the list, so putting the phone down must not announce it.
+static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body, BOOL seen,
+                          NSString *source) {
 	dispatch_async(dispatch_get_main_queue(), ^{
 		UIApplication *application = UIApplication.sharedApplication;
 		if (!application) {
@@ -306,9 +311,21 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 			return;
 		}
 
+		// Main queue only. In memory is enough: a new process held nothing back.
+		static NSMutableOrderedSet<NSString *> *heldBack;
+		if (!heldBack) heldBack = [NSMutableOrderedSet orderedSet];
+
 		UIApplicationState state = application.applicationState;
 		if (state == UIApplicationStateActive) {
+			[heldBack addObject:identifier];
+			if (heldBack.count > kFBPNotifyPostedLimit) [heldBack removeObjectAtIndex:0];
 			FBPDiag(@"notify", @"%@: app active (state=%ld), skipping id=%@", source, (long)state,
+			        identifier);
+			return;
+		}
+
+		if (seen && [heldBack containsObject:identifier]) {
+			FBPDiag(@"notify", @"%@: id=%@ seen while the app was in use, skipping", source,
 			        identifier);
 			return;
 		}
@@ -407,7 +424,7 @@ static void fbpNotifyConsider(id object, NSString *source, NSString *detail) {
 		        (unsigned long)title.length, bodyKey ?: @"-", (unsigned long)body.length);
 		FBPDiagLog(@"local notify: title=%@ body=%@", title ?: @"(none)", body);
 
-		fbpNotifyPost(identifier, title, body, source);
+		fbpNotifyPost(identifier, title, body, NO, source);
 	} @catch (NSException *exception) {
 		FBPDiagFail(@"notify", @"%@: probe of %@ threw %@ — %@", source, className, exception.name,
 		            exception.reason ?: @"(no reason)");
@@ -569,17 +586,29 @@ static NSString *fbpNotifyNotificationText(id notification) {
 	return fbpNotifyFirstText(title, keys, NULL);
 }
 
+/// The state's name in capitals, or nil when the notification does not say.
+static NSString *fbpNotifySeenState(id notification) {
+	id state = fbpNotifySend(notification, @selector(seenState));
+	if (!state) return nil;
+	NSString *name = [state isKindOfClass:NSString.class] ? state : [state description];
+	return name.uppercaseString;
+}
+
 /// Has the user already read this one?
 ///
 /// The states seen on device are UNSEEN_AND_UNREAD, SEEN_BUT_UNREAD and
 /// SEEN_AND_READ, so "seen" is not the test — a notification can be seen in
 /// the list and still unread. Unread is what deserves a banner.
 static BOOL fbpNotifyIsUnread(id notification) {
-	id state = fbpNotifySend(notification, @selector(seenState));
+	NSString *state = fbpNotifySeenState(notification);
 	if (!state) return YES;
-	NSString *name = [state isKindOfClass:NSString.class] ? state : [state description];
-	NSString *upper = name.uppercaseString;
-	return [upper containsString:@"UNREAD"] || [upper containsString:@"UNSEEN"];
+	return [state containsString:@"UNREAD"] || [state containsString:@"UNSEEN"];
+}
+
+/// Has the list been opened over this one, read or not?
+static BOOL fbpNotifyIsSeen(id notification) {
+	NSString *state = fbpNotifySeenState(notification);
+	return state && ![state containsString:@"UNSEEN"];
 }
 
 /// Posts whatever a list load brought in that is worth showing.
@@ -702,7 +731,7 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		}
 
 		considered++;
-		fbpNotifyPost(identifier, nil, sentence, source);
+		fbpNotifyPost(identifier, nil, sentence, fbpNotifyIsSeen(notification), source);
 	}
 
 	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing "

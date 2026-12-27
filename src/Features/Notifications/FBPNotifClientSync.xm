@@ -132,15 +132,8 @@ static const NSTimeInterval kRefreshAnswerTime = 5;
 
 static void fbpReadNotificationList(NSString *when);
 
-/// One more ask when the spacing allows it, on behalf of every push that landed
-/// inside it: without it the end of a burst waits for the next push or for the
-/// app to be opened. It goes back through the read, so every guard there is
-/// checked again. If iOS suspends the process first the ask is late, not lost.
-static void fbpAskAgainAfter(NSTimeInterval wait) {
-	static BOOL pending = NO;
-	if (pending) return;
-	pending = YES;
-
+/// Holds the process for that long, or until iOS says the time is up.
+static void fbpStayAwake(NSTimeInterval seconds) {
 	UIApplication *app = UIApplication.sharedApplication;
 	__block UIBackgroundTaskIdentifier task = UIBackgroundTaskInvalid;
 	void (^release)(void) = ^{
@@ -150,15 +143,26 @@ static void fbpAskAgainAfter(NSTimeInterval wait) {
 		[app endBackgroundTask:held];
 	};
 	task = [app beginBackgroundTaskWithName:@"FBPlusNotificationTail" expirationHandler:release];
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(seconds * NSEC_PER_SEC)),
+	               dispatch_get_main_queue(), release);
+}
+
+/// One more ask when the spacing allows it, on behalf of every push that landed
+/// inside it: without it the end of a burst waits for the next push or for the
+/// app to be opened. It goes back through the read, so every guard there is
+/// checked again. If iOS suspends the process first the ask is late, not lost.
+static void fbpAskAgainAfter(NSTimeInterval wait) {
+	static BOOL pending = NO;
+	if (pending) return;
+	pending = YES;
+
+	fbpStayAwake(wait + kRefreshAnswerTime);
 	FBPDiag(@"notify", @"list refresh: asking again in %.0fs", wait);
 
 	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(wait * NSEC_PER_SEC)),
 	               dispatch_get_main_queue(), ^{
 		pending = NO;
 		fbpReadNotificationList(@"for the pushes held off");
-		dispatch_after(
-			dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kRefreshAnswerTime * NSEC_PER_SEC)),
-			dispatch_get_main_queue(), release);
 	});
 }
 
@@ -197,6 +201,9 @@ static void fbpAskNotificationListToRefresh(id loader) {
 	                                                               loadSize, NO);
 }
 
+// A push arrived with the app in front, where nothing is posted for it.
+static BOOL gPushWhileInFront = NO;
+
 /// Reads what the notifications list holds when a push wakes the app, and asks
 /// for a refresh when there is something to lose if the answer comes back
 /// empty.
@@ -210,7 +217,9 @@ static void fbpReadNotificationList(NSString *when) {
 	// Inactive, not Active.
 	UIApplicationState state = UIApplication.sharedApplication.applicationState;
 	if (state != UIApplicationStateBackground) {
-		FBPDiag(@"notify", @"list read: app is not in the background (state=%ld)", (long)state);
+		gPushWhileInFront = YES;
+		FBPDiag(@"notify", @"list read: app is not in the background (state=%ld), left for when "
+		                   @"it is", (long)state);
 		return;
 	}
 
@@ -247,6 +256,24 @@ static void fbpReadNotificationList(NSString *when) {
 	} @catch (NSException *exception) {
 		FBPDiagFail(@"notify", @"list read: threw %@", exception.name);
 	}
+}
+
+/// Does for those pushes, once the app is put down, what a push in the background
+/// gets at once. The flag outlives the ask until the answer has had its time, so
+/// coming straight back to the app leaves it standing for the next time.
+static void fbpReadListWhenPutDown(void) {
+	if (!gPushWhileInFront || !FBPEnabled(FBPKeyNotifClientSync)) return;
+
+	fbpReadNotificationList(@"as the app was put down");
+	dispatch_after(
+		dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kRefreshAnswerTime * NSEC_PER_SEC)),
+		dispatch_get_main_queue(), ^{
+		if (UIApplication.sharedApplication.applicationState == UIApplicationStateBackground) {
+			gPushWhileInFront = NO;
+		}
+	});
+	// After the block above, which has to run before the process is let go.
+	fbpStayAwake(kRefreshAnswerTime);
 }
 
 // A push-woken process is suspended within seconds and the sync is a network
@@ -685,6 +712,13 @@ static NSString *fbpDescribeResult(id value) {
 	}
 	FBPDiag(@"notify", @"client sync: hook installed");
 	%init(FBPClientSync);
+	[NSNotificationCenter.defaultCenter
+	    addObserverForName:UIApplicationDidEnterBackgroundNotification
+	                object:nil
+	                 queue:nil
+	            usingBlock:^(__unused NSNotification *note) {
+		fbpReadListWhenPutDown();
+	}];
 
 	// Only where Facebook still declares it: see the group's own comment.
 	SEL request =
