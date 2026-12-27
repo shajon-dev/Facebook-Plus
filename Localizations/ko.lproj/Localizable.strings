@@ -29,6 +29,7 @@
 "cat.stories.title" = "스토리";
 "common.cancel" = "취소";
 "common.confirm" = "확인";
+"common.error" = "문제가 발생했습니다";
 "common.ok" = "확인";
 "common.unknown" = "알 수 없음";
 "confirm.comment.message" = "이 댓글을 지금 게시할까요?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "이 친구 요청 작업을 진행할까요?";
 "confirm.friend.title" = "친구 요청 확인";
 "confirm.like.message" = "이 반응을 보낼까요?";
+"confirm.like.messageNamed" = "“%@” 반응을 보낼까요?";
 "confirm.like.title" = "좋아요 확인";
 "confirm.like.verb" = "좋아요";
 "confirm.post.message" = "지금 게시할까요?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "글꼴을 삭제할까요?";
 "fonts.deleted" = "글꼴 삭제됨";
 "fonts.importFailed" = "글꼴을 가져오지 못했습니다.";
+
+
+"media.error.audioOpen" = "오디오를 읽기 위해 열 수 없습니다.";
+"media.error.cancelled" = "병합이 취소되었습니다.";
+"media.error.empty" = "다운로드한 파일에 미디어가 없습니다.";
+"media.error.finalize" = "병합한 파일을 완료할 수 없습니다.";
+"media.error.frameSize" = "동영상의 프레임 크기를 사용할 수 없습니다.";
+"media.error.incomplete" = "다운로드한 파일이 불완전합니다.";
+"media.error.missingTrack" = "다운로드한 파일에 비디오 또는 오디오 트랙이 없습니다.";
+"media.error.reencode" = "이 비디오 또는 오디오 형식은 다시 인코딩하지 않으면 저장할 수 없습니다.";
+"media.error.unreadable" = "다운로드한 파일을 읽을 수 없습니다.";
+"media.error.write" = "출력 파일을 쓸 수 없습니다.";
 "footer.confirm" = "동작이 실행되기 전에 확인 창이 표시됩니다. 취소하면 중단됩니다.";
 "footer.metaplus" = "미리보기 전용입니다. 서버 측 기능은 작동하지 않습니다.";
 "footer.notifyexport" = "위의 모든 내용을 entitlement 키까지 포함해 JSON 파일로 기록합니다. 버그 신고에 설명 대신 실제 판독값을 그대로 담을 수 있습니다.";
@@ -338,6 +352,12 @@
 "row.suspend.desc" = "Facebook을 강제 종료합니다. 변경 사항을 적용하려면 다시 염니다.";
 "row.suspend.title" = "앱 종료";
 "row.welcome.title" = "시작 화면 표시";
+
+
+"story.seen.detail" = "이 스토리의 읽음 표시를 지금 보냅니다.";
+"story.seen.done" = "읽음으로 표시됨";
+"story.seen.message" = "이 스토리의 읽음 표시를 지금 보낼까요?";
+"story.seen.title" = "읽음으로 표시";
 "save.photos.denied" = "사진에 추가하려면 Facebook Plus 권한이 필요합니다. 설정에서 켜 주세요.";
 "search.empty" = "일치하는 항목이 없습니다.";
 "search.placeholder" = "설정 검색";
@@ -369,3 +389,15 @@
 "vp9.error.undecodable" = "이 iPhone에서 이 동영상을 읽을 수 없습니다.";
 "vp9.error.unreadable" = "다운로드한 동영상을 읽을 수 없습니다.";
 "vp9.error.write" = "인코더가 프레임을 거부했습니다.";
+
+
+"welcome.calm.desc" = "광고와 추천을 줄이고, 완전히 검은 야간 화면을 켜고, 아이콘도 바꿔 보세요. 방해되지 않는 작은 변화입니다.";
+"welcome.calm.title" = "더 차분한 앱";
+"welcome.confirm.desc" = "부주의한 탭과 의도하지 않은 좋아요 사이에 짧은 확인 단계가 있습니다.";
+"welcome.confirm.title" = "실수 없는 탭";
+"welcome.dontShow" = "이 팝업 다시 표시하지 않기";
+"welcome.panel.desc" = "모든 스위치가 한 페이지에 모여 있으며, 직접 켜기 전까지는 모두 꺼져 있습니다.";
+"welcome.panel.title" = "깔끔한 하나의 패널";
+"welcome.start" = "시작하기";
+"welcome.stories.desc" = "스토리를 열어도 읽음 표시가 기기에서 전송되지 않습니다. 원할 때만 직접 보내세요.";
+"welcome.stories.title" = "들키지 않고 보기";

@@ -29,6 +29,7 @@
 "cat.stories.title" = "স্টোরি";
 "common.cancel" = "বাতিল";
 "common.confirm" = "নিশ্চিত করুন";
+"common.error" = "কিছু একটা সমস্যা হয়েছে";
 "common.ok" = "ঠিক আছে";
 "common.unknown" = "অজানা";
 "confirm.comment.message" = "এই কমেন্টটি এখনই প্রকাশ করবেন?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "এই ফ্রেন্ড রিকোয়েস্টের কাজটি করবেন?";
 "confirm.friend.title" = "ফ্রেন্ড রিকোয়েস্ট নিশ্চিত করুন";
 "confirm.like.message" = "এই রিয়্যাকশনটি পাঠাবেন?";
+"confirm.like.messageNamed" = "“%@” রিয়্যাকশন পাঠাবেন?";
 "confirm.like.title" = "লাইক নিশ্চিত করুন";
 "confirm.like.verb" = "লাইক";
 "confirm.post.message" = "এখনই প্রকাশ করবেন?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "ফন্ট মুছবেন?";
 "fonts.deleted" = "ফন্ট সরানো হয়েছে";
 "fonts.importFailed" = "ফন্ট ইম্পোর্ট করা যায়নি।";
+
+
+"media.error.audioOpen" = "পড়ার জন্য অডিও খোলা যায়নি।";
+"media.error.cancelled" = "জোড়া লাগানো বাতিল করা হয়েছে।";
+"media.error.empty" = "ডাউনলোড করা ফাইলে কোনো মিডিয়া নেই।";
+"media.error.finalize" = "জোড়া লাগানো ফাইলটি সম্পূর্ণ করা যায়নি।";
+"media.error.frameSize" = "ভিডিওটির ফ্রেমের আকার ব্যবহারযোগ্য নয়।";
+"media.error.incomplete" = "ডাউনলোড করা ফাইলটি অসম্পূর্ণ।";
+"media.error.missingTrack" = "ডাউনলোড করা ফাইলে ভিডিও বা অডিও ট্র্যাক নেই।";
+"media.error.reencode" = "এই ভিডিও বা অডিও ফরম্যাট আবার এনকোড না করে সংরক্ষণ করা যায় না।";
+"media.error.unreadable" = "ডাউনলোড করা ফাইলটি পড়া যায়নি।";
+"media.error.write" = "আউটপুট ফাইল লেখা যায়নি।";
 "footer.confirm" = "কাজটি হওয়ার আগে একটি নিশ্চিতকরণ দেখায়। বাতিল করলে থেমে যায়।";
 "footer.metaplus" = "শুধুমাত্র প্রিভিউ। সার্ভার-নির্ভর ফিচারগুলো কাজ করবে না।";
 "footer.notifyexport" = "উপরের সবকিছু একটি JSON ফাইলে লেখা হয়, entitlement key সহ, যাতে বাগ রিপোর্টে বর্ণনার বদলে আসল পাঠ থাকে।";
@@ -338,6 +352,12 @@
 "row.suspend.desc" = "Facebook জোর করে বন্ধ করে; পরিবর্তন প্রয়োগ করতে আবার খুলুন।";
 "row.suspend.title" = "অ্যাপ বন্ধ করুন";
 "row.welcome.title" = "স্বাগত স্ক্রিন দেখান";
+
+
+"story.seen.detail" = "এই স্টোরির পড়ার রসিদ এখনই পাঠান।";
+"story.seen.done" = "দেখা হয়েছে হিসেবে চিহ্নিত";
+"story.seen.message" = "এই স্টোরির পড়ার রসিদ এখনই পাঠাবেন?";
+"story.seen.title" = "দেখা হয়েছে হিসেবে চিহ্নিত করুন";
 "save.photos.denied" = "Photos-এ যোগ করতে Facebook Plus-এর অনুমতি দরকার। Settings থেকে চালু করুন।";
 "search.empty" = "এর সাথে কিছু মেলেনি।";
 "search.placeholder" = "সেটিং খুঁজুন";
@@ -369,3 +389,15 @@
 "vp9.error.undecodable" = "এই iPhone-এ এই ভিডিওটি পড়া গেল না।";
 "vp9.error.unreadable" = "ডাউনলোড করা ভিডিওটি পড়া গেল না।";
 "vp9.error.write" = "এনকোডার একটি ফ্রেম প্রত্যাখ্যান করল।";
+
+
+"welcome.calm.desc" = "বিজ্ঞাপন ও সাজেশন কমান, পুরো কালো নাইট লুক চালু করুন আর আইকন বদলান: ছোট ছোট পরিবর্তন, যা পথে বাধা হয় না।";
+"welcome.calm.title" = "আরও শান্ত অ্যাপ";
+"welcome.confirm.desc" = "অসাবধানী ট্যাপ আর অনিচ্ছাকৃত লাইকের মাঝে থাকে ছোট্ট একটি নিশ্চিতকরণ।";
+"welcome.confirm.title" = "ভুল ট্যাপ আর নয়";
+"welcome.dontShow" = "এই পপআপ আর দেখাবেন না";
+"welcome.panel.desc" = "সব সুইচ একটি পেজেই আছে, আর আপনি নিজে চালু না করা পর্যন্ত প্রতিটি বন্ধ থাকে।";
+"welcome.panel.title" = "একটি গোছানো প্যানেল";
+"welcome.start" = "শুরু করুন";
+"welcome.stories.desc" = "স্টোরি খুললে আপনার ডিভাইস থেকে কোনো পড়ার রসিদ যায় না। আপনি চাইলে তবেই তা পাঠাবেন।";
+"welcome.stories.title" = "অদেখা থেকে দেখুন";

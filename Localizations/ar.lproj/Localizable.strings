@@ -29,6 +29,7 @@
 "cat.stories.title" = "القصص";
 "common.cancel" = "إلغاء";
 "common.confirm" = "تأكيد";
+"common.error" = "حدث خطأ ما";
 "common.ok" = "حسنًا";
 "common.unknown" = "غير معروف";
 "confirm.comment.message" = "نشر هذا التعليق الآن؟";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "تنفيذ إجراء طلب الصداقة هذا؟";
 "confirm.friend.title" = "تأكيد طلب الصداقة";
 "confirm.like.message" = "إرسال هذا التفاعل؟";
+"confirm.like.messageNamed" = "هل تريد إرسال تفاعل “%@”؟";
 "confirm.like.title" = "تأكيد الإعجاب";
 "confirm.like.verb" = "إعجاب";
 "confirm.post.message" = "النشر الآن؟";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "حذف الخط؟";
 "fonts.deleted" = "تمت إزالة الخط";
 "fonts.importFailed" = "تعذّر استيراد الخط.";
+
+
+"media.error.audioOpen" = "تعذّر فتح الصوت للقراءة.";
+"media.error.cancelled" = "أُلغي الدمج.";
+"media.error.empty" = "لا يحتوي الملف الذي تم تنزيله على وسائط.";
+"media.error.finalize" = "تعذّر إنهاء الملف المدموج.";
+"media.error.frameSize" = "لا يملك الفيديو حجم إطار صالحًا للاستخدام.";
+"media.error.incomplete" = "الملف الذي تم تنزيله غير مكتمل.";
+"media.error.missingTrack" = "مسار الفيديو أو الصوت مفقود من الملف الذي تم تنزيله.";
+"media.error.reencode" = "لا يمكن حفظ تنسيق الفيديو أو الصوت هذا دون إعادة ترميزه.";
+"media.error.unreadable" = "تعذّرت قراءة الملف الذي تم تنزيله.";
+"media.error.write" = "تعذّرت كتابة ملف الإخراج.";
 "footer.confirm" = "تظهر رسالة تأكيد قبل تنفيذ الإجراء، ويمكنك الإلغاء لإيقافه.";
 "footer.metaplus" = "للمعاينة فقط. لن تعمل الميزات التي تتطلب خوادم فيسبوك.";
 "footer.notifyexport" = "يكتب كل ما سبق في ملف JSON، بما في ذلك مفاتيح entitlement، كي يحمل تقرير الخلل القراءات نفسها بدلاً من وصفها.";
@@ -338,6 +352,12 @@
 "row.suspend.desc" = "أغلق Facebook إجبارياً؛ أعد فتحه لتطبيق التغييرات.";
 "row.suspend.title" = "تعليق التطبيق";
 "row.welcome.title" = "عرض شاشة الترحيب";
+
+
+"story.seen.detail" = "إرسال إشعار القراءة لهذه القصة الآن.";
+"story.seen.done" = "تم وضع علامة كمشاهَدة";
+"story.seen.message" = "هل تريد إرسال إشعار القراءة لهذه القصة الآن؟";
+"story.seen.title" = "وضع علامة كمشاهَدة";
 "save.photos.denied" = "يحتاج Facebook Plus إلى إذن للإضافة إلى الصور. فعّله من الإعدادات.";
 "search.empty" = "لا يوجد ما يطابق ذلك.";
 "search.placeholder" = "البحث في الإعدادات";
@@ -369,3 +389,15 @@
 "vp9.error.undecodable" = "تعذّرت قراءة هذا الفيديو على هذا الـ iPhone.";
 "vp9.error.unreadable" = "تعذّرت قراءة الفيديو الذي تم تنزيله.";
 "vp9.error.write" = "رفض المُشفِّر أحد الإطارات.";
+
+
+"welcome.calm.desc" = "قلّل الإعلانات والاقتراحات، وفعّل مظهرًا ليليًا أسود بالكامل، وغيّر الأيقونة: لمسات صغيرة لا تعترض طريقك.";
+"welcome.calm.title" = "تطبيق أكثر هدوءًا";
+"welcome.confirm.desc" = "تأكيد قصير يفصل بين نقرة غير مقصودة وإعجاب لم ترغب في إرساله.";
+"welcome.confirm.title" = "لا نقرات بالخطأ";
+"welcome.dontShow" = "عدم إظهار هذه النافذة مجددًا";
+"welcome.panel.desc" = "كل المفاتيح في صفحة واحدة، ويبقى كل منها متوقفًا حتى تشغّله بنفسك.";
+"welcome.panel.title" = "لوحة واحدة مرتبة";
+"welcome.start" = "ابدأ";
+"welcome.stories.desc" = "افتح قصة دون أن يغادر جهازك أي إشعار بالقراءة، ولا ترسله إلا إذا أردت ومتى أردت.";
+"welcome.stories.title" = "شاهد دون أن يلاحظك أحد";

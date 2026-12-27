@@ -29,6 +29,7 @@
 "cat.stories.title" = "ストーリーズ";
 "common.cancel" = "キャンセル";
 "common.confirm" = "確認";
+"common.error" = "問題が発生しました";
 "common.ok" = "OK";
 "common.unknown" = "不明";
 "confirm.comment.message" = "このコメントを今すぐ投稿しますか？";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "この友達リクエストの操作を実行しますか？";
 "confirm.friend.title" = "友達リクエストの確認";
 "confirm.like.message" = "このリアクションを送りますか？";
+"confirm.like.messageNamed" = "「%@」のリアクションを送りますか？";
 "confirm.like.title" = "「いいね！」の確認";
 "confirm.like.verb" = "いいね！";
 "confirm.post.message" = "今すぐ公開しますか？";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "フォントを削除しますか？";
 "fonts.deleted" = "フォントを削除しました";
 "fonts.importFailed" = "フォントを読み込めませんでした。";
+
+
+"media.error.audioOpen" = "音声を読み込み用に開けませんでした。";
+"media.error.cancelled" = "結合をキャンセルしました。";
+"media.error.empty" = "ダウンロードしたファイルにメディアが含まれていません。";
+"media.error.finalize" = "結合したファイルを完了できませんでした。";
+"media.error.frameSize" = "動画のフレームサイズが正しくありません。";
+"media.error.incomplete" = "ダウンロードしたファイルが不完全です。";
+"media.error.missingTrack" = "ダウンロードしたファイルに映像または音声のトラックがありません。";
+"media.error.reencode" = "この映像または音声の形式は、再エンコードしないと保存できません。";
+"media.error.unreadable" = "ダウンロードしたファイルを読み込めませんでした。";
+"media.error.write" = "出力ファイルに書き込めませんでした。";
 "footer.confirm" = "操作が実行される前に確認が表示されます。キャンセルで中止できます。";
 "footer.metaplus" = "プレビュー専用です。サーバー側で処理される機能は動作しません。";
 "footer.notifyexport" = "上記のすべてを entitlement キーごと JSON ファイルに書き出します。バグ報告に説明ではなく実際の読み取り結果をそのまま添えられます。";
@@ -338,6 +352,12 @@
 "row.suspend.desc" = "Facebook を強制終了します。変更を適用するには開き直してください。";
 "row.suspend.title" = "アプリを終了";
 "row.welcome.title" = "ようこそ画面を表示";
+
+
+"story.seen.detail" = "このストーリーズの既読を今すぐ送ります。";
+"story.seen.done" = "既読にしました";
+"story.seen.message" = "このストーリーズの既読を今すぐ送りますか？";
+"story.seen.title" = "既読にする";
 "save.photos.denied" = "「写真」に追加するには Facebook Plus の許可が必要です。「設定」でオンにしてください。";
 "search.empty" = "一致するものはありません。";
 "search.placeholder" = "設定を検索";
@@ -369,3 +389,15 @@
 "vp9.error.undecodable" = "この iPhone ではこの動画を読み込めませんでした。";
 "vp9.error.unreadable" = "ダウンロードした動画を読み込めませんでした。";
 "vp9.error.write" = "エンコーダがフレームを拒否しました。";
+
+
+"welcome.calm.desc" = "広告やおすすめを減らし、真っ黒なナイト表示に切り替え、アイコンも変更。じゃまにならない、ちょっとした工夫です。";
+"welcome.calm.title" = "もっと落ち着いたアプリ";
+"welcome.confirm.desc" = "うっかりタップしても、短い確認が入るので意図しない「いいね！」を防げます。";
+"welcome.confirm.title" = "誤タップを防止";
+"welcome.dontShow" = "このポップアップを今後表示しない";
+"welcome.panel.desc" = "すべてのスイッチを1つのページに集約。自分でオンにするまで、どれもオフのままです。";
+"welcome.panel.title" = "すっきりした設定画面";
+"welcome.start" = "始める";
+"welcome.stories.desc" = "ストーリーズを開いても、既読はデバイスから送信されません。送るのは、自分で決めたときだけです。";
+"welcome.stories.title" = "気づかれずに見る";

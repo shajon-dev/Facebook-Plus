@@ -36,6 +36,7 @@
 "common.unknown" = "Unknown";
 "common.cancel" = "Cancel";
 "common.confirm" = "Confirm";
+"common.error" = "Something went wrong";
 "common.ok" = "OK";
 
 
@@ -47,6 +48,7 @@
 "confirm.friend.message" = "Apply this friend-request change?";
 "confirm.friend.title" = "Confirm friend request";
 "confirm.like.message" = "Send this reaction?";
+"confirm.like.messageNamed" = "Send a “%@” reaction?";
 "confirm.like.title" = "Confirm Like";
 "confirm.like.verb" = "Like";
 "confirm.post.message" = "Publish this now?";
@@ -127,6 +129,18 @@
 "fonts.delete.title" = "Delete Font?";
 "fonts.deleted" = "Font removed";
 "fonts.importFailed" = "Couldn’t import the font.";
+
+
+"media.error.audioOpen" = "The audio couldn’t be opened for reading.";
+"media.error.cancelled" = "Merging was cancelled.";
+"media.error.empty" = "The downloaded file contains no media.";
+"media.error.finalize" = "The merged file couldn’t be finished.";
+"media.error.frameSize" = "The video has no usable frame size.";
+"media.error.incomplete" = "The downloaded file is incomplete.";
+"media.error.missingTrack" = "The downloaded file is missing its video or audio track.";
+"media.error.reencode" = "This video or audio format can’t be saved without re-encoding.";
+"media.error.unreadable" = "The downloaded file couldn’t be read.";
+"media.error.write" = "The output file couldn’t be written.";
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
@@ -369,6 +383,12 @@
 "row.welcome.title" = "Show Welcome Screen";
 
 
+"story.seen.detail" = "Send the read receipt for this story now.";
+"story.seen.done" = "Marked as seen";
+"story.seen.message" = "Send the read receipt for this story now?";
+"story.seen.title" = "Mark as seen";
+
+
 "save.photos.denied" = "Facebook Plus needs permission to add to Photos. Turn it on in Settings.";
 
 
@@ -403,3 +423,15 @@
 "vp9.error.undecodable" = "This video couldn’t be read on this iPhone.";
 "vp9.error.unreadable" = "The downloaded video couldn’t be read.";
 "vp9.error.write" = "The encoder rejected a frame.";
+
+
+"welcome.calm.desc" = "Trim ads and suggestions, switch on a true-black night look, and repaint the icon — small touches, out of your way.";
+"welcome.calm.title" = "A calmer app";
+"welcome.confirm.desc" = "A short confirm sits between a careless tap and a like you never meant to give.";
+"welcome.confirm.title" = "No misfires";
+"welcome.dontShow" = "Don’t show this popup again";
+"welcome.panel.desc" = "Every switch lives in a single sheet, and each one stays off until you flip it yourself.";
+"welcome.panel.title" = "One tidy panel";
+"welcome.start" = "Get Started";
+"welcome.stories.desc" = "Open a story and no read receipt leaves your device — you send it only if and when you decide to.";
+"welcome.stories.title" = "Slip in unseen";

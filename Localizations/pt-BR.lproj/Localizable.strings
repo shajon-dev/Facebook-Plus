@@ -29,6 +29,7 @@
 "cat.stories.title" = "Stories";
 "common.cancel" = "Cancelar";
 "common.confirm" = "Confirmar";
+"common.error" = "Algo deu errado";
 "common.ok" = "OK";
 "common.unknown" = "Desconhecido";
 "confirm.comment.message" = "Publicar este comentário agora?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Aplicar esta ação de solicitação de amizade?";
 "confirm.friend.title" = "Confirmar solicitação de amizade";
 "confirm.like.message" = "Enviar esta reação?";
+"confirm.like.messageNamed" = "Enviar a reação “%@”?";
 "confirm.like.title" = "Confirmar curtida";
 "confirm.like.verb" = "Curtir";
 "confirm.post.message" = "Publicar agora?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "Excluir a fonte?";
 "fonts.deleted" = "Fonte removida";
 "fonts.importFailed" = "Não foi possível importar a fonte.";
+
+
+"media.error.audioOpen" = "Não foi possível abrir o áudio para leitura.";
+"media.error.cancelled" = "A junção foi cancelada.";
+"media.error.empty" = "O arquivo baixado não contém mídia.";
+"media.error.finalize" = "Não foi possível concluir o arquivo combinado.";
+"media.error.frameSize" = "O vídeo não tem um tamanho de quadro utilizável.";
+"media.error.incomplete" = "O arquivo baixado está incompleto.";
+"media.error.missingTrack" = "Falta a faixa de vídeo ou de áudio no arquivo baixado.";
+"media.error.reencode" = "Este formato de vídeo ou áudio não pode ser salvo sem recodificação.";
+"media.error.unreadable" = "Não foi possível ler o arquivo baixado.";
+"media.error.write" = "Não foi possível gravar o arquivo de saída.";
 "footer.confirm" = "Uma confirmação aparece antes de a ação acontecer. Cancelar a interrompe.";
 "footer.metaplus" = "Apenas prévia. Recursos que dependem do servidor não funcionarão.";
 "footer.notifyexport" = "Grava tudo acima em um arquivo JSON, chaves de entitlement inclusive, para que um relatório de bug leve as leituras em vez de uma descrição delas.";
@@ -338,6 +352,12 @@
 "row.suspend.desc" = "Força o fechamento do Facebook; reabra para aplicar as alterações.";
 "row.suspend.title" = "Fechar o app";
 "row.welcome.title" = "Mostrar tela de boas-vindas";
+
+
+"story.seen.detail" = "Envia agora a confirmação de leitura deste story.";
+"story.seen.done" = "Marcado como visto";
+"story.seen.message" = "Enviar agora a confirmação de leitura deste story?";
+"story.seen.title" = "Marcar como visto";
 "save.photos.denied" = "O Facebook Plus precisa de permissão para adicionar às Fotos. Ative nos Ajustes.";
 "search.empty" = "Nada corresponde a isso.";
 "search.placeholder" = "Buscar nos ajustes";
@@ -369,3 +389,15 @@
 "vp9.error.undecodable" = "Não foi possível ler este vídeo neste iPhone.";
 "vp9.error.unreadable" = "Não foi possível ler o vídeo baixado.";
 "vp9.error.write" = "O codificador rejeitou um quadro.";
+
+
+"welcome.calm.desc" = "Reduza anúncios e sugestões, ative um visual noturno em preto puro e troque o ícone: pequenos toques que não atrapalham.";
+"welcome.calm.title" = "Um app mais tranquilo";
+"welcome.confirm.desc" = "Uma confirmação rápida separa um toque descuidado de uma curtida que você não queria dar.";
+"welcome.confirm.title" = "Sem toques acidentais";
+"welcome.dontShow" = "Não mostrar esta janela novamente";
+"welcome.panel.desc" = "Todas as opções ficam em uma única página, e cada uma permanece desligada até você ativá-la.";
+"welcome.panel.title" = "Um painel organizado";
+"welcome.start" = "Começar";
+"welcome.stories.desc" = "Abra um story sem que nenhuma confirmação de leitura saia do seu aparelho: você só envia se e quando quiser.";
+"welcome.stories.title" = "Veja sem ser visto";

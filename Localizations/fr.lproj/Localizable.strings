@@ -29,6 +29,7 @@
 "cat.stories.title" = "Stories";
 "common.cancel" = "Annuler";
 "common.confirm" = "Confirmer";
+"common.error" = "Une erreur s’est produite";
 "common.ok" = "OK";
 "common.unknown" = "Inconnu";
 "confirm.comment.message" = "Publier ce commentaire maintenant ?";
@@ -39,6 +40,7 @@
 "confirm.friend.message" = "Appliquer cette action de demande d’ami ?";
 "confirm.friend.title" = "Confirmer la demande d’ami";
 "confirm.like.message" = "Envoyer cette réaction ?";
+"confirm.like.messageNamed" = "Envoyer la réaction « %@ » ?";
 "confirm.like.title" = "Confirmer le J’aime";
 "confirm.like.verb" = "J’aime";
 "confirm.post.message" = "Publier maintenant ?";
@@ -115,6 +117,18 @@
 "fonts.delete.title" = "Supprimer la police ?";
 "fonts.deleted" = "Police supprimée";
 "fonts.importFailed" = "Impossible d’importer la police.";
+
+
+"media.error.audioOpen" = "Impossible d’ouvrir l’audio pour le lire.";
+"media.error.cancelled" = "La fusion a été annulée.";
+"media.error.empty" = "Le fichier téléchargé ne contient aucun média.";
+"media.error.finalize" = "Impossible de finaliser le fichier fusionné.";
+"media.error.frameSize" = "La vidéo n’a pas de taille d’image utilisable.";
+"media.error.incomplete" = "Le fichier téléchargé est incomplet.";
+"media.error.missingTrack" = "Il manque la piste vidéo ou audio dans le fichier téléchargé.";
+"media.error.reencode" = "Ce format vidéo ou audio ne peut pas être enregistré sans réencodage.";
+"media.error.unreadable" = "Impossible de lire le fichier téléchargé.";
+"media.error.write" = "Impossible d’écrire le fichier de sortie.";
 "footer.confirm" = "Une demande apparaît avant que l’action ne s’exécute. Annuler l’arrête.";
 "footer.metaplus" = "Aperçu uniquement. Les fonctionnalités dépendant des serveurs ne fonctionneront pas.";
 "footer.notifyexport" = "Écrit tout ce qui précède dans un fichier JSON, clés d'entitlement comprises, pour qu'un rapport de bug porte les relevés eux-mêmes plutôt qu'une description.";
@@ -338,6 +352,12 @@
 "row.suspend.desc" = "Force la fermeture de Facebook ; rouvre-le pour appliquer les changements.";
 "row.suspend.title" = "Fermer l’app";
 "row.welcome.title" = "Afficher l’écran d’accueil";
+
+
+"story.seen.detail" = "Envoie maintenant l’accusé de lecture de cette story.";
+"story.seen.done" = "Marquée comme vue";
+"story.seen.message" = "Envoyer maintenant l’accusé de lecture de cette story ?";
+"story.seen.title" = "Marquer comme vue";
 "save.photos.denied" = "Facebook Plus a besoin de l’autorisation d’ajouter à Photos. Activez-la dans Réglages.";
 "search.empty" = "Aucun résultat.";
 "search.placeholder" = "Rechercher dans les réglages";
@@ -369,3 +389,15 @@
 "vp9.error.undecodable" = "Impossible de lire cette vidéo sur cet iPhone.";
 "vp9.error.unreadable" = "Impossible de lire la vidéo téléchargée.";
 "vp9.error.write" = "L’encodeur a refusé une image.";
+
+
+"welcome.calm.desc" = "Moins de publicités et de suggestions, un mode nuit d’un noir profond et une nouvelle icône : de petites touches qui savent se faire oublier.";
+"welcome.calm.title" = "Une app plus calme";
+"welcome.confirm.desc" = "Une brève confirmation s’interpose entre un geste maladroit et un « J’aime » involontaire.";
+"welcome.confirm.title" = "Fini les faux gestes";
+"welcome.dontShow" = "Ne plus afficher cette fenêtre";
+"welcome.panel.desc" = "Toutes les options sont réunies sur une seule page, et chacune reste désactivée tant que vous ne l’activez pas.";
+"welcome.panel.title" = "Tout au même endroit";
+"welcome.start" = "Commencer";
+"welcome.stories.desc" = "Ouvrez une story sans qu’aucun accusé de lecture ne quitte votre appareil : vous ne l’envoyez que si vous le décidez.";
+"welcome.stories.title" = "Regardez en toute discrétion";
