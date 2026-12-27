@@ -22,9 +22,10 @@
 
 @interface FBPDashRungProbe : NSObject
 - (id)trackMetadata;
+- (CGSize)videoSize;
+- (NSInteger)width;
 - (NSInteger)height;
 - (NSInteger)bandwidth;
-- (NSString *)qualityLabel;
 - (NSString *)representationId;
 @end
 
@@ -36,52 +37,57 @@ static NSInteger FBPVideoRungHeight(id rung) {
     return [(FBPDashRungProbe *)metadata height];
 }
 
-static NSString *FBPVideoRungLabel(id rung) {
-    return [rung respondsToSelector:@selector(qualityLabel)]
-               ? [(FBPDashRungProbe *)rung qualityLabel] : nil;
-}
-
 static NSString *FBPVideoRungIdentifier(id rung) {
     return [rung respondsToSelector:@selector(representationId)]
                ? [(FBPDashRungProbe *)rung representationId] : nil;
 }
 
-/// How good a rung is, or zero where it does not say. The label is the only
-/// number that tracks quality: on a portrait ladder read off the device, 1080p
-/// and 2160p both report a metadata height of 1920, so ranking by height took
-/// whichever came first and left 4K on the table.
-static NSInteger FBPVideoRungRank(id rung) {
-    NSString *label = FBPVideoRungLabel(rung);
-    return [label hasSuffix:@"p"] ? label.integerValue : 0;
+/// Zero alongside the height, so the two always agree about what is a picture.
+static NSInteger FBPVideoRungWidth(id rung) {
+    if (![rung respondsToSelector:@selector(trackMetadata)]) return 0;
+    id metadata = [(FBPDashRungProbe *)rung trackMetadata];
+    if (![metadata respondsToSelector:@selector(width)]) return 0;
+    return [(FBPDashRungProbe *)metadata width];
 }
 
-/// Separates two rungs carrying the same label.
+/// How good a rung is: the frame's shorter edge, which is what reaches the
+/// screen. Not FBQualityLabel — that names the tier the upload was graded into,
+/// so a ladder whose every stream is 1080x1920 still carries a rung called
+/// "2160p", and a "1280p" rung is 720x1280 sitting under a 1080x1920 one.
+/// Ranking by the label chose the smaller picture and called it the bigger.
+static NSInteger FBPVideoRungRank(id rung) {
+    NSInteger height = FBPVideoRungHeight(rung);
+    NSInteger width = FBPVideoRungWidth(rung);
+    return (width > 0 && height > 0) ? MIN(width, height) : height;
+}
+
+/// Separates two rungs of the same size.
 static NSInteger FBPVideoRungBandwidth(id rung) {
     return [rung respondsToSelector:@selector(bandwidth)]
                ? [(FBPDashRungProbe *)rung bandwidth] : 0;
 }
 
 static NSString *FBPVideoRungDescription(id rung) {
-    return [NSString stringWithFormat:@"%@/%ldk", FBPVideoRungLabel(rung) ?: @"(unnamed)",
+    return [NSString stringWithFormat:@"%ldp/%ldk", (long)FBPVideoRungRank(rung),
                                       (long)(FBPVideoRungBandwidth(rung) / 1000)];
 }
 
-/// The whole ladder, lowest first, one entry per name: a ladder carries the
-/// same quality twice where Facebook has it in two codecs, and only the fatter
-/// of those is worth reading. A rung that does not say how tall it is goes
-/// last, where the original belongs, rather than first as a rank of zero would.
+/// The whole ladder, lowest first, one entry per frame size. Facebook ships a
+/// dozen rungs at one size, differing only in bitrate, and the fattest stands
+/// for the rest rather than printing the same resolution a dozen times.
 static NSString *FBPVideoLadderDescription(NSArray *rungs) {
-    NSMutableDictionary<NSString *, id> *best = [NSMutableDictionary dictionary];
+    NSMutableDictionary<NSNumber *, id> *best = [NSMutableDictionary dictionary];
     for (id rung in rungs) {
-        if (FBPVideoRungHeight(rung) <= 0) continue;
-        NSString *name = FBPVideoRungLabel(rung) ?: @"(unnamed)";
-        id held = best[name];
-        if (!held || FBPVideoRungBandwidth(rung) > FBPVideoRungBandwidth(held)) best[name] = rung;
+        NSInteger rank = FBPVideoRungRank(rung);
+        if (rank <= 0) continue;
+        NSNumber *size = @(rank);
+        id held = best[size];
+        if (!held || FBPVideoRungBandwidth(rung) > FBPVideoRungBandwidth(held)) best[size] = rung;
     }
 
     NSArray *ordered = [best.allValues sortedArrayUsingComparator:^(id a, id b) {
-        NSInteger left = FBPVideoRungRank(a) ?: NSIntegerMax;
-        NSInteger right = FBPVideoRungRank(b) ?: NSIntegerMax;
+        NSInteger left = FBPVideoRungRank(a);
+        NSInteger right = FBPVideoRungRank(b);
         if (left != right) return left < right ? NSOrderedAscending : NSOrderedDescending;
         return NSOrderedSame;
     }];
@@ -165,31 +171,22 @@ static BOOL FBPQualityAnswerChanged(id playlist, NSInteger track, NSInteger rank
     if (!FBPEnabled(FBPKeyForceMaxQuality) || rungs.count < 2) return rungs;
 
     id best = nil;
-    id unnamedBest = nil;
     NSInteger bestRank = 0;
     NSInteger bestBandwidth = 0;
-    NSInteger unnamedBandwidth = 0;
     NSInteger videoRungs = 0;
     for (id rung in rungs) {
         if (FBPVideoRungHeight(rung) <= 0) continue;
         videoRungs += 1;
         NSInteger bandwidth = FBPVideoRungBandwidth(rung);
         NSInteger rank = FBPVideoRungRank(rung);
-        if (rank == 0) {
-            // It does not say how tall it is. Facebook's own name for the file
-            // as it was uploaded is one of these, and that is the best there is.
-            if (bandwidth > unnamedBandwidth) { unnamedBandwidth = bandwidth; unnamedBest = rung; }
-            continue;
-        }
+        // The biggest frame, and of those the one carrying the most bits. The
+        // rung Facebook named after the upload itself needs no case of its own:
+        // it is the largest frame at the fattest bitrate, so it wins here.
         if (rank < bestRank || (rank == bestRank && bandwidth <= bestBandwidth)) continue;
         bestRank = rank;
         bestBandwidth = bandwidth;
         best = rung;
     }
-    // Taken over a named rung only when it carries more than the best of them,
-    // which is what the original does and what another kind of rung would not.
-    BOOL unnamed = unnamedBest && unnamedBandwidth > bestBandwidth;
-    if (unnamed) best = unnamedBest;
     // Sound and subtitle ladders come through here too: nothing to choose
     // between, so they pass without a word.
     if (!best || videoRungs < 2) return rungs;
@@ -202,8 +199,7 @@ static BOOL FBPQualityAnswerChanged(id playlist, NSInteger track, NSInteger rank
         if (height <= 0 || rung == best) [kept addObject:rung];
     }
 
-    NSInteger chosenBandwidth = unnamed ? unnamedBandwidth : bestBandwidth;
-    if (FBPQualityAnswerChanged(self, track, bestRank, chosenBandwidth, videoRungs)) {
+    if (FBPQualityAnswerChanged(self, track, bestRank, bestBandwidth, videoRungs)) {
         FBPQualityRemember(FBPVideoRungIdentifier(best),
                            [NSString stringWithFormat:@"%@ of %ld rungs (%@)",
                                                       FBPVideoRungDescription(best),
@@ -238,6 +234,30 @@ static BOOL FBPQualityAnswerChanged(id playlist, NSInteger track, NSInteger rank
 
 %end // FBPVideoQualityPlaying
 
+%group FBPVideoQualityName
+
+%hook FNFDashRepresentationMetadata
+
+/// What Facebook's own quality sheet prints. FBQualityLabel is a tier name, so
+/// that sheet read "Auto · 2160p" over a stream this very object states is
+/// 1080x1920. Renamed from the frame it carries, which is the same number the
+/// download picker offers and the same one that lands in Photos.
+///
+/// Only while the switch is on: that is when the ladder holds a single picture
+/// rung, so the sheet has one name to print and Facebook has nothing to match a
+/// remembered choice against. Off, its own names are left alone.
+- (NSString *)qualityLabel {
+    if (!FBPEnabled(FBPKeyForceMaxQuality)) return %orig;
+    CGSize frame = [(FBPDashRungProbe *)self videoSize];
+    NSInteger shorter = (NSInteger)llround(MIN(frame.width, frame.height));
+    if (shorter <= 0) return %orig;
+    return [NSString stringWithFormat:@"%ldp", (long)shorter];
+}
+
+%end
+
+%end // FBPVideoQualityName
+
 void FBPInitVideoQualityHooks(void) {
     Class playlist = objc_getClass("FNFDashPlaylist");
     if (!playlist || !class_getInstanceMethod(playlist, @selector(representationsForTrack:))) {
@@ -257,4 +277,14 @@ void FBPInitVideoQualityHooks(void) {
         return;
     }
     FBP_ONCE(gVideoQualityPlaying) { %init(FBPVideoQualityPlaying); }
+
+    // Its own gate again, and a stricter one: the rename needs the frame, so a
+    // build of Facebook that stopped stating it keeps its own names.
+    Class metadata = objc_getClass("FNFDashRepresentationMetadata");
+    if (!metadata || !class_getInstanceMethod(metadata, @selector(qualityLabel)) ||
+        !class_getInstanceMethod(metadata, @selector(videoSize))) {
+        FBPLogOnce(@"[quality] FNFDashRepresentationMetadata states no frame — its names stand");
+        return;
+    }
+    FBP_ONCE(gVideoQualityName) { %init(FBPVideoQualityName); }
 }
