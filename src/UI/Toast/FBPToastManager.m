@@ -125,6 +125,13 @@ static const CGFloat kTabBarHeight = 49.0;
 
 - (void)unregisterToast:(FBPToastView *)toast {
     [self.toasts removeObject:toast];
+
+    // The stashed constraint points at a host this toast has just left, and the
+    // window goes with the last toast. Kept, it is what the restack below would
+    // find and merely re-aim on a toast that is shown a second time, which
+    // leaves that toast with no vertical constraint at all: Auto Layout then
+    // parks the pill at the top of the screen.
+    FBPSetBottomConstraint(toast, nil);
     if (self.toasts.count == 0) {
         self.window.hidden = YES;
         self.window = nil;
