@@ -32,8 +32,8 @@ typedef NS_ENUM(NSInteger, FBPDownloadVariantTier) {
 
 @property (nonatomic, copy, readonly, nullable) NSString *detail;
 
-/// The FBQualityLabel rung, not the pixel height despite the name: Facebook
-/// encodes several rungs per resolution. 0 for a row that sits on no rung.
+/// The frame's shorter edge, which is also what the row is named after. 0 for a
+/// row that sits on no rung.
 @property (nonatomic, assign, readonly) NSInteger pixelHeight;
 @property (nonatomic, assign, readonly) long long bitRate;
 @property (nonatomic, assign, readonly) long long byteSize;

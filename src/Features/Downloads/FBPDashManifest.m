@@ -370,14 +370,17 @@ static BOOL FBPDashCodecsLookLikeAudio(NSString *codecs) {
     return FBPDashRankFromQualityLabel(_qualityLabel);
 }
 
-/// What goes in front of the user; FBQualityLabel leads, the opposite order to
-/// -qualityRank, because Meta's CRF ladder puts 480p, 540p, 640p and 720p rungs
-/// all at 1280x720: naming those from dimensions would print "720p" four times.
+/// What goes in front of the user: the frame, not FBQualityLabel. That label is
+/// a tier name, not a resolution — measured on device, a reel whose every stream
+/// is 1080x1920 still ships a rung labelled "2160p", and Facebook's own
+/// FNFDashRepresentationMetadata agrees it is 1080x1920. Printing the label
+/// promised 4K and saved 1080p. It survives only for a rung with no dimensions.
 - (NSString *)displayLabel {
-    if (_qualityLabel.length > 0) return _qualityLabel;
-    NSInteger rank = self.qualityRank;
-    if (rank > 0) return [NSString stringWithFormat:@"%ldp", (long)rank];
-    return nil;
+    if (_width > 0 || _height > 0) {
+        NSInteger rank = self.qualityRank;
+        if (rank > 0) return [NSString stringWithFormat:@"%ldp", (long)rank];
+    }
+    return _qualityLabel.length > 0 ? _qualityLabel : nil;
 }
 
 - (NSString *)description {
@@ -1094,12 +1097,11 @@ FBPDashDedupeVideo(NSArray<FBPDashRepresentation *> *candidates) {
         [NSMutableDictionary dictionaryWithCapacity:candidates.count];
 
     for (FBPDashRepresentation *candidate in candidates) {
-        // The label as written is the key, so two spellings of the same rung
-        // ("720p" twice, in an AVC and an HEVC AdaptationSet) collapse; an
-        // unlabelled rung keys on the rank its dimensions imply.
-        NSString *key = candidate.qualityLabel.length > 0
-            ? [@"q" stringByAppendingString:candidate.qualityLabel.lowercaseString]
-            : [NSString stringWithFormat:@"r%ld", (long)candidate.qualityRank];
+        // One row per frame size, which is what the row now says. Meta ships a
+        // dozen CRF rungs at one size; they differ only in bitrate, an ABR
+        // detail, so the fattest stands for the rest rather than printing the
+        // same resolution a dozen times over a dozen different sizes.
+        NSString *key = candidate.displayLabel.lowercaseString ?: @"(unnamed)";
 
         FBPDashRepresentation *incumbent = best[key];
         if (!incumbent) {
