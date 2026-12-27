@@ -146,6 +146,7 @@
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
+"footer.hidetabs" = "Facebook’s own tab bar settings apply too. A tab hidden there stays hidden, even with its switch off here.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 
@@ -375,6 +376,10 @@
 "row.glassnavbar.title" = "Liquid Glass Navigation Bar";
 "row.glasstabbar.desc" = "Replaces the solid pill behind the tab bar with the frosted glass iOS 26 draws. Older versions keep the solid bar.";
 "row.glasstabbar.title" = "Liquid Glass Tab Bar";
+"row.hidemarkettab.desc" = "Takes Marketplace out of the tab bar. It stays in the menu, and its links still open.";
+"row.hidemarkettab.title" = "Hide Marketplace Tab";
+"row.hidereelstab.desc" = "Takes Reels, called Video on some versions, out of the tab bar. Links to Reels still open.";
+"row.hidereelstab.title" = "Hide Reels Tab";
 "row.oleddividers.desc" = "Keeps the faint lines between posts in OLED mode. Turn off for a fully black feed.";
 "row.oleddividers.title" = "Show Post Dividers";
 "row.plusmode.desc" = "How the Plus features are unlocked. If one does not work, try the other.";

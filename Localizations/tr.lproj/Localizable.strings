@@ -132,6 +132,7 @@
 "media.error.unreadable" = "İndirilen dosya okunamadı.";
 "media.error.write" = "Çıktı dosyası yazılamadı.";
 "footer.confirm" = "İşlem gerçekleşmeden önce bir onay çıkar. İptal onu durdurur.";
+"footer.hidetabs" = "Facebook’un kendi sekme çubuğu ayarları da geçerlidir. Orada gizlenen bir sekme, buradaki anahtarı kapalı olsa bile gizli kalır.";
 "footer.metaplus" = "Yalnızca önizleme. Sunucu taraflı özellikler çalışmayacaktır.";
 "footer.notifyexport" = "Yukarıdakilerin tamamını, entitlement anahtarları dahil, bir JSON dosyasına yazar; böylece hata bildirimi okumaların kendisini taşır, tarifini değil.";
 "footer.plusmode" = "Doğrudan modu özellikleri anında zorlayarak açar.\nDeneme modu uygulamada aktif bir deneme süresi simüle eder.";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Liquid Glass Gezinme Çubuğu";
 "row.glasstabbar.desc" = "Sekme çubuğunun arkasındaki opak kapsülü, iOS 26'nın çizdiği buzlu camla değiştirir. Daha eski sürümlerde opak çubuk kalır.";
 "row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
+"row.hidemarkettab.desc" = "Marketplace'i sekme çubuğundan kaldırır. Menüde kalır ve bağlantıları açılmaya devam eder.";
+"row.hidemarkettab.title" = "Marketplace Sekmesini Gizle";
+"row.hidereelstab.desc" = "Bazı sürümlerde Video adıyla geçen Reels'i sekme çubuğundan kaldırır. Reels bağlantıları açılmaya devam eder.";
+"row.hidereelstab.title" = "Reels Sekmesini Gizle";
 "row.hidesidebaralsometa.title" = "“Meta'dan Diğer Ürünler”i Gizle";
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
 "row.keepfeedposition.desc" = "Akışta en üste değil, kaldığın yere döndürür.";

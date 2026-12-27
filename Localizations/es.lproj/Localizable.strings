@@ -132,6 +132,7 @@
 "media.error.unreadable" = "No se pudo leer el archivo descargado.";
 "media.error.write" = "No se pudo escribir el archivo de salida.";
 "footer.confirm" = "Aparece una confirmación antes de que la acción se realice. Cancelar la detiene.";
+"footer.hidetabs" = "También se aplican los ajustes de la barra de pestañas de Facebook. Una pestaña oculta allí sigue oculta, aunque su interruptor esté desactivado aquí.";
 "footer.metaplus" = "Solo vista previa. Las funciones del lado del servidor no estarán disponibles.";
 "footer.notifyexport" = "Escribe todo lo anterior en un archivo JSON, claves de entitlement incluidas, para que un informe de error lleve las lecturas en lugar de una descripción de ellas.";
 "footer.plusmode" = "Directo fuerza la activación de las funciones.\nPrueba simula un periodo de prueba activo en la app.";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Barra de navegación Liquid Glass";
 "row.glasstabbar.desc" = "Sustituye la cápsula opaca detrás de la barra de pestañas por el cristal esmerilado que dibuja iOS 26. Las versiones anteriores mantienen la barra opaca.";
 "row.glasstabbar.title" = "Barra de pestañas Liquid Glass";
+"row.hidemarkettab.desc" = "Quita Marketplace de la barra de pestañas. Sigue en el menú y sus enlaces se siguen abriendo.";
+"row.hidemarkettab.title" = "Ocultar pestaña Marketplace";
+"row.hidereelstab.desc" = "Quita Reels, llamada Video en algunas versiones, de la barra de pestañas. Los enlaces a reels se siguen abriendo.";
+"row.hidereelstab.title" = "Ocultar pestaña Reels";
 "row.hidesidebaralsometa.title" = "Ocultar “También de Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar mejoras";
 "row.keepfeedposition.desc" = "Te devuelve a donde estabas en el feed en lugar de al principio.";

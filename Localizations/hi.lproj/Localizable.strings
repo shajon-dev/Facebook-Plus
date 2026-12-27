@@ -132,6 +132,7 @@
 "media.error.unreadable" = "डाउनलोड की गई फ़ाइल पढ़ी नहीं जा सकी।";
 "media.error.write" = "आउटपुट फ़ाइल लिखी नहीं जा सकी।";
 "footer.confirm" = "क्रिया होने से पहले एक पुष्टि दिखती है। रद्द करने पर वह रुक जाती है।";
+"footer.hidetabs" = "Facebook की अपनी टैब बार सेटिंग भी लागू होती हैं। वहाँ छिपाया गया टैब छिपा ही रहता है, भले ही यहाँ उसका स्विच बंद हो।";
 "footer.metaplus" = "केवल पूर्वावलोकन। सर्वर-आधारित सुविधाएँ काम नहीं करेंगी।";
 "footer.notifyexport" = "ऊपर का सब कुछ एक JSON फ़ाइल में लिखा जाता है, entitlement key सहित, ताकि बग रिपोर्ट में विवरण के बजाय असली रीडिंग जाए।";
 "footer.plusmode" = "डायरेक्ट सीधे सुविधाओं को लागू करता है।\nट्रायल ऐप में एक सक्रिय परीक्षण का अनुकरण करता है।";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Liquid Glass नेविगेशन बार";
 "row.glasstabbar.desc" = "टैब बार के पीछे की ठोस पिल को iOS 26 के फ्रॉस्टेड ग्लास से बदल देता है। पुराने संस्करणों में ठोस बार ही रहता है।";
 "row.glasstabbar.title" = "Liquid Glass टैब बार";
+"row.hidemarkettab.desc" = "टैब बार से Marketplace हटा देता है। यह मेन्यू में बना रहता है और इसके लिंक अब भी खुलते हैं।";
+"row.hidemarkettab.title" = "Marketplace टैब छिपाएँ";
+"row.hidereelstab.desc" = "टैब बार से Reels हटा देता है, जिसे कुछ संस्करणों में वीडियो कहा जाता है। Reels के लिंक अब भी खुलते हैं।";
+"row.hidereelstab.title" = "Reels टैब छिपाएँ";
 "row.hidesidebaralsometa.title" = "Meta की अन्य सेवाएँ छुपाएँ";
 "row.hidesidebarupgrades.title" = "अपग्रेड छुपाएँ";
 "row.keepfeedposition.desc" = "फ़ीड में ऊपर ले जाने के बजाय पिछली जगह पर लौटाता है।";

@@ -132,6 +132,7 @@
 "media.error.unreadable" = "Não foi possível ler o arquivo baixado.";
 "media.error.write" = "Não foi possível gravar o arquivo de saída.";
 "footer.confirm" = "Uma confirmação aparece antes de a ação acontecer. Cancelar a interrompe.";
+"footer.hidetabs" = "As configurações da barra de abas do próprio Facebook também valem. Uma aba oculta lá continua oculta, mesmo com a chave desligada aqui.";
 "footer.metaplus" = "Apenas prévia. Recursos que dependem do servidor não funcionarão.";
 "footer.notifyexport" = "Grava tudo acima em um arquivo JSON, chaves de entitlement inclusive, para que um relatório de bug leve as leituras em vez de uma descrição delas.";
 "footer.plusmode" = "Direto força a ativação imediata dos recursos.\nTeste simula um período de testes ativo no app.";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Barra de navegação Liquid Glass";
 "row.glasstabbar.desc" = "Substitui a cápsula opaca atrás da barra de abas pelo vidro fosco que o iOS 26 desenha. Versões mais antigas mantêm a barra opaca.";
 "row.glasstabbar.title" = "Barra de abas Liquid Glass";
+"row.hidemarkettab.desc" = "Tira o Marketplace da barra de abas. Ele continua no menu e os links ainda abrem.";
+"row.hidemarkettab.title" = "Ocultar aba Marketplace";
+"row.hidereelstab.desc" = "Tira a aba Reels, chamada Vídeo em algumas versões, da barra de abas. Links para reels ainda abrem.";
+"row.hidereelstab.title" = "Ocultar aba Reels";
 "row.hidesidebaralsometa.title" = "Ocultar “Também da Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar atualizações";
 "row.keepfeedposition.desc" = "Devolve você ao ponto onde estava no feed em vez do topo.";

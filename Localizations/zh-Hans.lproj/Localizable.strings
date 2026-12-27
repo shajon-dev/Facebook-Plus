@@ -132,6 +132,7 @@
 "media.error.unreadable" = "无法读取下载的文件。";
 "media.error.write" = "无法写入输出文件。";
 "footer.confirm" = "操作执行前会先弹出确认，点“取消”即可中止。";
+"footer.hidetabs" = "Facebook 自身的标签栏设置同样有效。在那里隐藏的标签，即使此处开关关闭，也会保持隐藏。";
 "footer.metaplus" = "仅供预览，服务端功能将无法使用。";
 "footer.notifyexport" = "把上面的一切连同 entitlement 键一起写入 JSON 文件，让错误报告带上读数本身，而不是对读数的描述。";
 "footer.plusmode" = "直接挂钩会直接强制开启功能。\n试用模式会让应用模拟处于有效试用期。";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Liquid Glass 导航栏";
 "row.glasstabbar.desc" = "将标签栏背后的实色胶囊替换为 iOS 26 绘制的磨砂玻璃。更早的版本仍使用实色标签栏。";
 "row.glasstabbar.title" = "Liquid Glass 标签栏";
+"row.hidemarkettab.desc" = "从标签栏移除 Marketplace。它仍保留在菜单中，相关链接也能照常打开。";
+"row.hidemarkettab.title" = "隐藏 Marketplace 标签";
+"row.hidereelstab.desc" = "从标签栏移除 Reels（某些版本中称为“视频”）。Reel 链接仍可打开。";
+"row.hidereelstab.title" = "隐藏 Reels 标签";
 "row.hidesidebaralsometa.title" = "隐藏“来自 Meta 的更多内容”";
 "row.hidesidebarupgrades.title" = "隐藏升级提示";
 "row.keepfeedposition.desc" = "回到你在动态中停下的位置，而不是回到顶部。";

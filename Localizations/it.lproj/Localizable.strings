@@ -132,6 +132,7 @@
 "media.error.unreadable" = "Impossibile leggere il file scaricato.";
 "media.error.write" = "Impossibile scrivere il file di output.";
 "footer.confirm" = "Prima dell’azione compare una richiesta di conferma. Annulla la interrompe.";
+"footer.hidetabs" = "Valgono anche le impostazioni della barra delle schede di Facebook. Una scheda nascosta lì resta nascosta, anche se qui il suo interruttore è disattivato.";
 "footer.metaplus" = "Solo anteprima. Le funzionalità lato server non funzioneranno.";
 "footer.notifyexport" = "Scrive tutto quanto sopra in un file JSON, chiavi di entitlement comprese, così una segnalazione porta le letture invece di una loro descrizione.";
 "footer.plusmode" = "Diretto forza l'attivazione immediata delle funzioni.\nProva fa simulare all'app un periodo di prova attivo.";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Barra di navigazione Liquid Glass";
 "row.glasstabbar.desc" = "Sostituisce la capsula opaca dietro la barra delle schede con il vetro satinato disegnato da iOS 26. Le versioni precedenti mantengono la barra opaca.";
 "row.glasstabbar.title" = "Barra schede Liquid Glass";
+"row.hidemarkettab.desc" = "Toglie Marketplace dalla barra delle schede. Resta nel menu e i suoi link si aprono ancora.";
+"row.hidemarkettab.title" = "Nascondi scheda Marketplace";
+"row.hidereelstab.desc" = "Toglie Reels, chiamata Video in alcune versioni, dalla barra delle schede. I link ai reel si aprono ancora.";
+"row.hidereelstab.title" = "Nascondi scheda Reels";
 "row.hidesidebaralsometa.title" = "Nascondi “Altro da Meta”";
 "row.hidesidebarupgrades.title" = "Nascondi aggiornamenti";
 "row.keepfeedposition.desc" = "Ti riporta dov’eri nel feed invece che in cima.";

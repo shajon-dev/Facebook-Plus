@@ -132,6 +132,7 @@
 "media.error.unreadable" = "Nie udało się odczytać pobranego pliku.";
 "media.error.write" = "Nie udało się zapisać pliku wyjściowego.";
 "footer.confirm" = "Przed wykonaniem akcji pojawia się pytanie. Anuluj ją zatrzymuje.";
+"footer.hidetabs" = "Obowiązują też ustawienia paska zakładek w samym Facebooku. Zakładka ukryta tam pozostaje ukryta, nawet gdy jej przełącznik tutaj jest wyłączony.";
 "footer.metaplus" = "Tylko podgląd. Funkcje wymagające serwera nie będą działać.";
 "footer.notifyexport" = "Zapisuje wszystko powyżej do pliku JSON, razem z kluczami entitlement, żeby zgłoszenie błędu niosło same odczyty, a nie ich opis.";
 "footer.plusmode" = "Metoda bezpośrednia wymusza włączenie funkcji.\nTryb próbny symuluje aktywny okres próbny w aplikacji.";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Pasek nawigacji Liquid Glass";
 "row.glasstabbar.desc" = "Zastępuje nieprzezroczystą pigułkę za paskiem zakładek mrożonym szkłem rysowanym przez iOS 26. Starsze wersje zachowują nieprzezroczysty pasek.";
 "row.glasstabbar.title" = "Pasek zakładek Liquid Glass";
+"row.hidemarkettab.desc" = "Usuwa Marketplace z paska zakładek. Pozostaje w menu, a linki nadal się otwierają.";
+"row.hidemarkettab.title" = "Ukryj zakładkę Marketplace";
+"row.hidereelstab.desc" = "Usuwa zakładkę Reels, w niektórych wersjach Wideo, z paska zakładek. Linki do rolek nadal się otwierają.";
+"row.hidereelstab.title" = "Ukryj zakładkę Reels";
 "row.hidesidebaralsometa.title" = "Ukryj „Również od Meta”";
 "row.hidesidebarupgrades.title" = "Ukryj uaktualnienia";
 "row.keepfeedposition.desc" = "Wraca do miejsca w aktualnościach zamiast na górę.";

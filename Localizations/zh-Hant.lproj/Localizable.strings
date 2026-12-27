@@ -132,6 +132,7 @@
 "media.error.unreadable" = "無法讀取下載的檔案。";
 "media.error.write" = "無法寫入輸出檔案。";
 "footer.confirm" = "操作送出前會先跳出確認，點「取消」即可中止。";
+"footer.hidetabs" = "Facebook 本身的標籤列設定同樣有效。在那裡隱藏的標籤，即使此處開關關閉，也會保持隱藏。";
 "footer.metaplus" = "僅供預覽，伺服器端功能將無法使用。";
 "footer.notifyexport" = "把上面的一切連同 entitlement 鍵一併寫入 JSON 檔，讓錯誤回報帶上讀數本身，而不是對讀數的描述。";
 "footer.plusmode" = "直接掛鉤會直接強制開啟功能。\n試用模式會讓應用程式模擬處於有效試用期。";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Liquid Glass 導覽列";
 "row.glasstabbar.desc" = "將標籤列背後的實色膠囊換成 iOS 26 繪製的霧面玻璃。較舊的版本仍使用實色標籤列。";
 "row.glasstabbar.title" = "Liquid Glass 標籤列";
+"row.hidemarkettab.desc" = "從標籤列移除 Marketplace。它仍保留在選單中，相關連結也能照常開啟。";
+"row.hidemarkettab.title" = "隱藏 Marketplace 標籤";
+"row.hidereelstab.desc" = "從標籤列移除 Reels（某些版本稱為「影片」）。Reel 連結仍可開啟。";
+"row.hidereelstab.title" = "隱藏 Reels 標籤";
 "row.hidesidebaralsometa.title" = "隱藏「Meta 的其他產品」";
 "row.hidesidebarupgrades.title" = "隱藏升級提示";
 "row.keepfeedposition.desc" = "回到你在動態中停下的位置，而不是回到頂端。";

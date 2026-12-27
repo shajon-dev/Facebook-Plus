@@ -30,6 +30,7 @@ extern void FBPInitStoryHooks(void);
 extern void FBPInitConfirmHooks(void);
 extern void FBPInitActionConfirm(void);
 extern void FBPInitChromeHooks(void);
+extern void FBPInitTabHideHooks(void);
 extern void FBPInitOLEDHooks(void);
 extern void FBPInitHDRHooks(void);
 extern void FBPInitPlusHooks(void);
@@ -76,6 +77,7 @@ static void FBPInstallHooks(void) {
     FBPInitConfirmHooks();
     FBPInitActionConfirm();
     FBPInitChromeHooks();
+    FBPInitTabHideHooks();
     FBPInitOLEDHooks();
     FBPInitHDRHooks();
     FBPInitPlusHooks();

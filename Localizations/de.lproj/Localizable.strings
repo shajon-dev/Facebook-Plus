@@ -132,6 +132,7 @@
 "media.error.unreadable" = "Die heruntergeladene Datei konnte nicht gelesen werden.";
 "media.error.write" = "Die Ausgabedatei konnte nicht geschrieben werden.";
 "footer.confirm" = "Vor der Aktion erscheint eine Nachfrage. Mit „Abbrechen“ wird sie gestoppt.";
+"footer.hidetabs" = "Die Tab-Leisten-Einstellungen von Facebook gelten ebenfalls. Ein dort ausgeblendeter Tab bleibt ausgeblendet, auch wenn sein Schalter hier aus ist.";
 "footer.metaplus" = "Nur Vorschau. Serverbasierte Funktionen funktionieren nicht.";
 "footer.notifyexport" = "Schreibt alles oben Stehende in eine JSON-Datei, Entitlement-Schlüssel inbegriffen, damit ein Fehlerbericht die Messwerte selbst enthält statt einer Beschreibung davon.";
 "footer.plusmode" = "Direkt erzwingt die Funktionen sofort.\nTestphase simuliert eine aktive Testphase in der App.";
@@ -268,6 +269,10 @@
 "row.glassnavbar.title" = "Liquid Glass Navigationsleiste";
 "row.glasstabbar.desc" = "Ersetzt die undurchsichtige Kapsel hinter der Tab-Leiste durch das matte Glas von iOS 26. Ältere Versionen behalten die undurchsichtige Leiste.";
 "row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
+"row.hidemarkettab.desc" = "Entfernt Marketplace aus der Tab-Leiste. Im Menü bleibt es erhalten, und Links öffnen sich weiterhin.";
+"row.hidemarkettab.title" = "Marketplace-Tab ausblenden";
+"row.hidereelstab.desc" = "Entfernt Reels, in manchen Versionen „Video“, aus der Tab-Leiste. Links zu Reels öffnen sich weiterhin.";
+"row.hidereelstab.title" = "Reels-Tab ausblenden";
 "row.hidesidebaralsometa.title" = "„Auch von Meta“ ausblenden";
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
 "row.keepfeedposition.desc" = "Bringt dich zurück an deine Stelle im Feed statt nach oben.";
