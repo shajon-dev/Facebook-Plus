@@ -1,8 +1,8 @@
 // Opens Facebook's own Feeds page, newest posts first, over Home at launch.
 //
-// It is the page behind menu > Feeds, made the way Facebook's own "most recent"
-// link makes it: a session and an entry point. Home stays underneath, so going
-// back or tapping the Home tab leads to the usual feed.
+// It is the page behind menu > Feeds, and it is Facebook's own menu handler that
+// makes it, so this gets whatever that menu row would have got. Home stays
+// underneath, so going back or tapping the Home tab leads to the usual feed.
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
@@ -14,15 +14,17 @@
 
 /// The Home tab's FBMenuItem.bookmarkID, the server's number for the section.
 static NSString *const kHomeTab = @"4748854339";
-/// What Facebook passes when the page is opened from a link.
-static const NSInteger kFeedsEntryPointLink = 2;
+/// Make the page; the other value switches tabs to a page that already exists.
+static const NSInteger kTabSwitchNone = 0;
 
 static const NSInteger kStackTries = 10;
 static const NSTimeInterval kStackWait = 0.2;
 
 @interface FBPFeedsPageProbe : NSObject
-- (instancetype)initWithFeedsPillsEntryPoint:(NSInteger)entryPoint;
-- (instancetype)initWithSession:(id)session configuration:(id)configuration;
+- (instancetype)initWithSession:(id)session;
+- (UIViewController *)viewControllerForMenuItem:(id)menuItem
+                           viewportSizeEstimate:(CGSize)viewport
+                               tabSwitchingType:(NSInteger)switching;
 - (id)session;
 - (NSString *)selectedTabID;
 - (UIViewController *)contentViewController;
@@ -57,16 +59,24 @@ static UIViewController *FBPNavigationStackIn(UIViewController *controller, int 
     return nil;
 }
 
+/// Facebook's own handler for the Feeds row of the menu, asked for the page that
+/// row would open. Building the page here instead was what put a chooser holding
+/// one pill, and the empty band it reserves, above the posts: read in the binary,
+/// this handler only reaches for that chooser where the account has more than one
+/// feed to choose between, and hands back the plain page otherwise.
 static UIViewController *FBPMakeFeedsPage(id session) {
-    Class configuration = objc_getClass("FBFeedsPillsContainerViewControllerConfiguration");
-    Class page = objc_getClass("FBFeedsPillsContainerViewController");
-    if (!session ||
-        ![configuration instancesRespondToSelector:@selector(initWithFeedsPillsEntryPoint:)] ||
-        ![page instancesRespondToSelector:@selector(initWithSession:configuration:)]) return nil;
+    Class handler = objc_getClass("FBNewsFeedMostRecentMenuItemHandler");
+    SEL make = @selector(viewControllerForMenuItem:viewportSizeEstimate:tabSwitchingType:);
+    if (!session || ![handler instancesRespondToSelector:@selector(initWithSession:)] ||
+        ![handler instancesRespondToSelector:make]) return nil;
 
-    id entry = [(FBPFeedsPageProbe *)[configuration alloc]
-        initWithFeedsPillsEntryPoint:kFeedsEntryPointLink];
-    id made = [(FBPFeedsPageProbe *)[page alloc] initWithSession:session configuration:entry];
+    // shortcut: no menu item, which the handler reads only to ask the server
+    // whether this account has the feeds chooser; without one it asks the
+    // defaults already on the phone. Pass the real row if that ever diverges.
+    UIViewController *made = [[(FBPFeedsPageProbe *)[handler alloc] initWithSession:session]
+        viewControllerForMenuItem:nil
+             viewportSizeEstimate:UIScreen.mainScreen.bounds.size
+                 tabSwitchingType:kTabSwitchNone];
     return [made isKindOfClass:UIViewController.class] ? made : nil;
 }
 
