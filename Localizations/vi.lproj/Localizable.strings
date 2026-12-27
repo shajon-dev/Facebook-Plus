@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Đang tải hình và tiếng…";
 "download.job.stage.queued" = "Đang chờ…";
 "download.job.stage.saving" = "Đang lưu vào Photos…";
+"download.live.running" = "Video này vẫn đang phát trực tiếp. Hãy thử lại khi kết thúc.";
 "download.manager.activeCount" = "%ld đang tải";
 "download.manager.cancel" = "Dừng";
 "download.manager.clear" = "Xoá";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "Không tải được luồng hình ảnh.\n%@";
 "download.toast.finished" = "Đã tải xuống xong";
 "download.toast.started" = "Đang tải xuống";
+"download.video.a11y" = "Tải video";
 "fonts.added" = "Đã thêm phông chữ";
 "fonts.applied" = "Đã áp dụng phông chữ %@";
 "fonts.default" = "Mặc định";

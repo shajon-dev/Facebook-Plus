@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "영상과 소리를 다운로드 중…";
 "download.job.stage.queued" = "대기 중…";
 "download.job.stage.saving" = "사진에 저장 중…";
+"download.live.running" = "아직 라이브 중입니다. 끝난 뒤에 다시 시도해 주세요.";
 "download.manager.activeCount" = "%ld개 진행 중";
 "download.manager.cancel" = "중지";
 "download.manager.clear" = "지우기";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "영상 스트림을 다운로드하지 못했습니다.\n%@";
 "download.toast.finished" = "다운로드 완료";
 "download.toast.started" = "다운로드 중";
+"download.video.a11y" = "동영상 다운로드";
 "fonts.added" = "글꼴 추가됨";
 "fonts.applied" = "%@ 글꼴 적용됨";
 "fonts.default" = "기본";

@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "映像と音声をダウンロード中…";
 "download.job.stage.queued" = "待機中…";
 "download.job.stage.saving" = "写真に保存中…";
+"download.live.running" = "まだライブ配信中です。終了後にもう一度お試しください。";
 "download.manager.activeCount" = "%ld 件実行中";
 "download.manager.cancel" = "停止";
 "download.manager.clear" = "消去";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "映像ストリームをダウンロードできませんでした。\n%@";
 "download.toast.finished" = "ダウンロード完了";
 "download.toast.started" = "ダウンロード中";
+"download.video.a11y" = "動画をダウンロード";
 "fonts.added" = "フォントを追加しました";
 "fonts.applied" = "%@ フォントを適用しました";
 "fonts.default" = "デフォルト";

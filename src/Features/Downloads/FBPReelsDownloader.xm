@@ -3,6 +3,7 @@
 #import "FBPPrefs.h"
 #import "FBPResources.h"
 #import "FBPDownloadVariants.h"
+#import "FBPReelsDownloader.h"
 #import "FBPDashDownload.h"
 #import "FBPDownloadStore.h"
 #import "FBPPhotoSave.h"
@@ -57,6 +58,10 @@ static NSString *gCurrentVideoID = nil;
 // accessor; comparing against the hook argument would risk a format mismatch
 // that silently rejected every refresh.
 static NSString *gCurrentItemVideoID = nil;
+
+// Captured beside the variants above: the fallback path has no item to ask, and
+// a live caught only when the live resolve happens to succeed is not caught.
+static BOOL gCurrentIsBroadcasting = NO;
 
 static void (*gOriginalHitTestLayoutSubviews)(
     id, SEL
@@ -499,6 +504,18 @@ FBPTopViewController(void) {
 
 // The tweak's own card rather than a UIAlertController: it is what the rest of
 // the tweak shows, and it needs no view controller to present from.
+// "Facebook Plus" centred above the message: FBPAlert owns its own layout, so
+// the title stays centred on an iOS that lays a UIAlertController out leading.
+static void FBPShowDownloadMessage(NSString *message) {
+    [FBPAlert showWithTitle:FBPL(@"download.appName")
+                    message:message
+                cancelTitle:nil
+               confirmTitle:FBPL(@"common.ok")
+                destructive:NO
+                  onConfirm:nil
+                   onCancel:nil];
+}
+
 static void FBPShowPiPMessage(NSString *message) {
     [FBPAlert showWithTitle:FBPL(@"row.reelspip.title")
                     message:message
@@ -1033,6 +1050,19 @@ static FBPDownloadJobStage FBPReelStageForDashStage(FBPDashDownloadStage stage) 
 
 @end
 
+// The Video tab's player hands its downloads to the same task: the surfaces
+// differ in how a playback controller is found and where the button sits, not
+// in how a file is fetched, muxed and saved.
+void FBPStartVideoDownload(FBPDownloadVariant *variant,
+                           NSString *videoID,
+                           NSString *title,
+                           NSURL *thumbnailURL) {
+    [FBPReelDownloadTask startWithVariant:variant
+                                  videoID:videoID
+                                    title:title
+                             thumbnailURL:thumbnailURL];
+}
+
 #pragma mark - Active playback fallback
 
 static id FBPObjectIvar(id object, const char *name) {
@@ -1249,6 +1279,24 @@ static void FBPUpdateHideOverlayButtonIcon(UIButton *button);
      */
     UIViewController *owner = nil;
     FBPDownloadSource *live = FBPResolveActivePlayback(sender, &owner);
+
+    // Reels carries live broadcasts too, and a running one is refused here as it
+    // is in the Video player: said rather than hidden, because a broadcast ends
+    // while it is being watched and a button that came and went would read as a
+    // glitch.
+    // The live item answers where there is one; where the resolve gave nothing
+    // the flag captured at didStartPlayback does, so a tap that falls back to
+    // the captured variants is not also falling back to no check at all.
+    BOOL broadcasting = live.item
+                            ? FBPDownloadItemIsBroadcastingNow(live.item)
+                            : gCurrentIsBroadcasting;
+    if (live.item) gCurrentIsBroadcasting = broadcasting;
+
+    if (broadcasting) {
+        FBPShowDownloadMessage(FBPL(@"download.live.running"));
+        FBPTraceFire("downloads.reels.live.refused");
+        return;
+    }
 
     if (live &&
         (!itemVideoID || !live.videoID ||
@@ -2351,6 +2399,7 @@ FBPDidStartPlayback(
         gCurrentVariants = source.variants;
         gCurrentVideoID = [newID copy];
         gCurrentItemVideoID = [source.videoID copy];
+        gCurrentIsBroadcasting = FBPDownloadItemIsBroadcastingNow(source.item);
         gMediaOwnerPlayerVC = self;
     }
 }
@@ -2375,6 +2424,7 @@ FBPPlayerViewWillAppear(
             gCurrentVariants = nil;
             gCurrentVideoID = nil;
             gCurrentItemVideoID = nil;
+            gCurrentIsBroadcasting = NO;
             gMediaOwnerPlayerVC = nil;
         }
     }
@@ -2416,6 +2466,7 @@ FBPPlayerViewDidDisappear(
             gCurrentVariants = nil;
             gCurrentVideoID = nil;
             gCurrentItemVideoID = nil;
+            gCurrentIsBroadcasting = NO;
             gMediaOwnerPlayerVC = nil;
         }
     }

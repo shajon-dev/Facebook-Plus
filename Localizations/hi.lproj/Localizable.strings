@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "वीडियो और ऑडियो डाउनलोड हो रहे हैं…";
 "download.job.stage.queued" = "इंतज़ार में…";
 "download.job.stage.saving" = "Photos में सहेजा जा रहा है…";
+"download.live.running" = "यह अभी भी लाइव है। खत्म होने पर दोबारा कोशिश करें।";
 "download.manager.activeCount" = "%ld चल रहे";
 "download.manager.cancel" = "रोकें";
 "download.manager.clear" = "साफ़ करें";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "वीडियो स्ट्रीम डाउनलोड नहीं हुई।\n%@";
 "download.toast.finished" = "डाउनलोड पूरा हुआ";
 "download.toast.started" = "डाउनलोड हो रहा है";
+"download.video.a11y" = "वीडियो डाउनलोड करें";
 "fonts.added" = "फ़ॉन्ट जोड़ा गया";
 "fonts.applied" = "%@ फ़ॉन्ट लागू किया गया";
 "fonts.default" = "ड़िफ़ॉल्ट";

@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "正在下載畫面與聲音⋯";
 "download.job.stage.queued" = "等待中⋯";
 "download.job.stage.saving" = "正在儲存至「照片」⋯";
+"download.live.running" = "直播還在進行中，結束後再試。";
 "download.manager.activeCount" = "%ld 項進行中";
 "download.manager.cancel" = "停止";
 "download.manager.clear" = "清除";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "畫面串流未能下載。\n%@";
 "download.toast.finished" = "下載完成";
 "download.toast.started" = "正在下載";
+"download.video.a11y" = "下載影片";
 "fonts.added" = "已新增字型";
 "fonts.applied" = "已套用「%@」字型";
 "fonts.default" = "預設";

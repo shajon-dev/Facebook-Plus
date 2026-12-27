@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Baixando vídeo e áudio…";
 "download.job.stage.queued" = "Aguardando…";
 "download.job.stage.saving" = "Salvando em Fotos…";
+"download.live.running" = "Ainda está ao vivo. Tente de novo quando terminar.";
 "download.manager.activeCount" = "%ld em andamento";
 "download.manager.cancel" = "Parar";
 "download.manager.clear" = "Limpar";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "O fluxo de vídeo não foi baixado.\n%@";
 "download.toast.finished" = "Download concluído";
 "download.toast.started" = "Baixando";
+"download.video.a11y" = "Baixar vídeo";
 "fonts.added" = "Fonte adicionada";
 "fonts.applied" = "Fonte %@ aplicada";
 "fonts.default" = "Padrão";

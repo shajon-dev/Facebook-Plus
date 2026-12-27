@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Загрузка видео и звука…";
 "download.job.stage.queued" = "Ожидание…";
 "download.job.stage.saving" = "Сохранение в Фото…";
+"download.live.running" = "Трансляция ещё идёт. Повторите попытку после её завершения.";
 "download.manager.activeCount" = "%ld выполняется";
 "download.manager.cancel" = "Остановить";
 "download.manager.clear" = "Очистить";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "Видеопоток не загрузился.\n%@";
 "download.toast.finished" = "Загрузка завершена";
 "download.toast.started" = "Загрузка";
+"download.video.a11y" = "Скачать видео";
 "fonts.added" = "Шрифт добавлен";
 "fonts.applied" = "Применен шрифт “%@”";
 "fonts.default" = "По умолчанию";

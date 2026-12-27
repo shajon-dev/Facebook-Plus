@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Pobieranie obrazu i dźwięku…";
 "download.job.stage.queued" = "Oczekuje…";
 "download.job.stage.saving" = "Zapisywanie w Zdjęciach…";
+"download.live.running" = "To wciąż jest na żywo. Spróbuj po zakończeniu.";
 "download.manager.activeCount" = "%ld w toku";
 "download.manager.cancel" = "Zatrzymaj";
 "download.manager.clear" = "Wyczyść";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "Strumień obrazu nie został pobrany.\n%@";
 "download.toast.finished" = "Pobieranie ukończone";
 "download.toast.started" = "Pobieranie";
+"download.video.a11y" = "Pobierz wideo";
 "fonts.added" = "Dodano czcionkę";
 "fonts.applied" = "Zastosowano czcionkę %@";
 "fonts.default" = "Domyślna";

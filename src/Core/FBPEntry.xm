@@ -34,6 +34,7 @@ extern void FBPInitHDRHooks(void);
 extern void FBPInitPlusHooks(void);
 extern void FBPInitFontHooks(void);
 extern void FBPInitReelsDownloader(void);
+extern void FBPInitVideoPlayerDownloader(void);
 extern void FBPInitLinkHooks(void);
 extern void FBPInitLinkBridge(void);
 extern void FBPInitCallBlocker(void);
@@ -78,6 +79,7 @@ static void FBPInstallHooks(void) {
     FBPInitPlusHooks();
     FBPInitFontHooks();
     FBPInitReelsDownloader();
+    FBPInitVideoPlayerDownloader();
     FBPInitLinkHooks();
     FBPInitLinkBridge();
     FBPInitCallBlocker();

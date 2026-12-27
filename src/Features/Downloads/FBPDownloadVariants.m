@@ -548,6 +548,38 @@ static NSString *FBPDownloadItemTitle(id item) {
     return [title copy];
 }
 
+/// FBPDownloadSafeObjectGetter's counterpart for a flag.
+static BOOL FBPDownloadSafeBoolGetter(id object, NSString *getterName) {
+    if (!object) return NO;
+
+    SEL selector = NSSelectorFromString(getterName);
+    Method method = class_getInstanceMethod(object_getClass(object), selector);
+    if (!method || method_getNumberOfArguments(method) != 2) return NO;
+
+    char returnType[8] = {0};
+    method_getReturnType(method, returnType, sizeof(returnType));
+    if (returnType[0] != _C_BOOL && returnType[0] != _C_CHR) return NO;
+
+    return ((BOOL (*)(id, SEL))objc_msgSend)(object, selector);
+}
+
+/// A broadcast still running, which no surface downloads: the file is written
+/// as it plays, so what came back would be however much had aired.
+///
+/// Read on device, -broadcastStatus is "LIVE" while a stream runs; the other
+/// values the binary carries are LIVE_STOPPED, SEAL_STARTED, PROCESSING and
+/// UNPUBLISHED, all finished. Hence the whole-string compare: LIVE_STOPPED
+/// begins with LIVE and must not match.
+BOOL FBPDownloadItemIsBroadcastingNow(id item) {
+    id status = FBPDownloadSafeObjectGetter(item, @"broadcastStatus");
+    if ([status isKindOfClass:NSString.class]) {
+        return [(NSString *)status isEqualToString:@"LIVE"];
+    }
+
+    // No status to read: this flag is YES only while the stream is running.
+    return FBPDownloadSafeBoolGetter(item, @"isLiveStreaming");
+}
+
 @implementation FBPDownloadSource
 
 - (instancetype)initWithItem:(id)item

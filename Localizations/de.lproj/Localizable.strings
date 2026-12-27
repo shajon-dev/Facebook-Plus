@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Bild und Ton werden heruntergeladen…";
 "download.job.stage.queued" = "Wartet…";
 "download.job.stage.saving" = "Wird in Fotos gespeichert…";
+"download.live.running" = "Das läuft noch live. Versuch es, wenn es vorbei ist.";
 "download.manager.activeCount" = "%ld laufen";
 "download.manager.cancel" = "Stoppen";
 "download.manager.clear" = "Leeren";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "Die Bildspur wurde nicht heruntergeladen.\n%@";
 "download.toast.finished" = "Download abgeschlossen";
 "download.toast.started" = "Wird geladen";
+"download.video.a11y" = "Video herunterladen";
 "fonts.added" = "Schrift hinzugefügt";
 "fonts.applied" = "Schrift „%@“ übernommen";
 "fonts.default" = "Standard";

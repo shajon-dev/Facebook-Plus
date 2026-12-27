@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Görüntü ve ses indiriliyor…";
 "download.job.stage.queued" = "Bekliyor…";
 "download.job.stage.saving" = "Fotoğraflar'a kaydediliyor…";
+"download.live.running" = "Bu yayın hâlâ sürüyor. Bittiğinde tekrar dene.";
 "download.manager.activeCount" = "%ld sürüyor";
 "download.manager.cancel" = "Durdur";
 "download.manager.clear" = "Temizle";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "Görüntü akışı indirilemedi.\n%@";
 "download.toast.finished" = "İndirme tamamlandı";
 "download.toast.started" = "İndiriliyor";
+"download.video.a11y" = "Videoyu İndir";
 "fonts.added" = "Yazı tipi eklendi";
 "fonts.applied" = "%@ yazı tipi uygulandı";
 "fonts.default" = "Varsayılan";

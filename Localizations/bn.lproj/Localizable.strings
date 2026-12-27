@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "ভিডিও আর অডিও ডাউনলোড হচ্ছে…";
 "download.job.stage.queued" = "অপেক্ষা করছে…";
 "download.job.stage.saving" = "Photos-এ সংরক্ষণ হচ্ছে…";
+"download.live.running" = "এটি এখনো লাইভ। শেষ হলে আবার চেষ্টা করুন।";
 "download.manager.activeCount" = "%ld টি চলছে";
 "download.manager.cancel" = "থামান";
 "download.manager.clear" = "মুছুন";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "ছবির স্ট্রিম ডাউনলোড হয়নি।\n%@";
 "download.toast.finished" = "ডাউনলোড সম্পন্ন";
 "download.toast.started" = "ডাউনলোড হচ্ছে";
+"download.video.a11y" = "ভিডিও ডাউনলোড";
 "fonts.added" = "ফন্ট যোগ হয়েছে";
 "fonts.applied" = "%@ ফন্ট প্রয়োগ হয়েছে";
 "fonts.default" = "ডিফল্ট";

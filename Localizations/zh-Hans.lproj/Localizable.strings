@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "正在下载画面和声音…";
 "download.job.stage.queued" = "等待中…";
 "download.job.stage.saving" = "正在保存到照片…";
+"download.live.running" = "直播还在进行中，结束后再试。";
 "download.manager.activeCount" = "%ld 项进行中";
 "download.manager.cancel" = "停止";
 "download.manager.clear" = "清除";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "画面流未能下载。\n%@";
 "download.toast.finished" = "下载完成";
 "download.toast.started" = "正在下载";
+"download.video.a11y" = "下载视频";
 "fonts.added" = "已添加字体";
 "fonts.applied" = "已应用“%@”字体";
 "fonts.default" = "默认";

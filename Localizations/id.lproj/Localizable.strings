@@ -62,6 +62,7 @@
 "download.job.stage.fetchingBoth" = "Mengunduh video dan audio…";
 "download.job.stage.queued" = "Menunggu…";
 "download.job.stage.saving" = "Menyimpan ke Foto…";
+"download.live.running" = "Ini masih live. Coba lagi setelah selesai.";
 "download.manager.activeCount" = "%ld berjalan";
 "download.manager.cancel" = "Hentikan";
 "download.manager.clear" = "Bersihkan";
@@ -109,6 +110,7 @@
 "download.stream.videoFailed" = "Aliran video gagal diunduh.\n%@";
 "download.toast.finished" = "Unduhan selesai";
 "download.toast.started" = "Mengunduh";
+"download.video.a11y" = "Unduh Video";
 "fonts.added" = "Font ditambahkan";
 "fonts.applied" = "Font %@ diterapkan";
 "fonts.default" = "Bawaan";
