@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "隐藏升级提示";
 "row.keepfeedposition.desc" = "回到你在动态中停下的位置，而不是回到顶部。";
 "row.keepfeedposition.title" = "保留浏览位置";
+"row.startupfeeds.desc" = "启动时打开菜单中的“动态”页面，最新帖子在前。返回即可看到平常的首页动态。";
+"row.startupfeeds.title" = "从“动态”页面开始";
 "row.language.title" = "语言";
 "row.linksinsafari.desc" = "在默认浏览器而非应用内浏览器中打开外部链接。";
 "row.linksinsafari.title" = "在 Safari 中打开链接";

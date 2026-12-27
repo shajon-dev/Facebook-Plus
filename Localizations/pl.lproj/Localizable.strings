@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "Ukryj uaktualnienia";
 "row.keepfeedposition.desc" = "Wraca do miejsca w aktualnościach zamiast na górę.";
 "row.keepfeedposition.title" = "Zachowaj miejsce";
+"row.startupfeeds.desc" = "Otwiera aplikację na stronie Aktualności z menu, od najnowszych postów. Cofnij, aby wrócić do zwykłej strony głównej.";
+"row.startupfeeds.title" = "Zaczynaj od Aktualności";
 "row.language.title" = "Język";
 "row.linksinsafari.desc" = "Otwiera zewnętrzne łącza w domyślnej przeglądarce zamiast w przeglądarce w aplikacji.";
 "row.linksinsafari.title" = "Otwieraj łącza w Safari";

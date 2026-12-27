@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "Скрыть обновления";
 "row.keepfeedposition.desc" = "Возвращает вас туда, где вы остановились, а не наверх ленты.";
 "row.keepfeedposition.title" = "Сохранять место";
+"row.startupfeeds.desc" = "Открывает приложение на странице «Ленты» из меню, сначала новые публикации. Назад — к обычной главной ленте.";
+"row.startupfeeds.title" = "Начинать с «Лент»";
 "row.language.title" = "Язык";
 "row.linksinsafari.desc" = "Открывает внешние ссылки в браузере по умолчанию вместо встроенного.";
 "row.linksinsafari.title" = "Открывать ссылки в Safari";

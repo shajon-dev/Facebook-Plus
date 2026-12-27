@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "隱藏升級提示";
 "row.keepfeedposition.desc" = "回到你在動態中停下的位置，而不是回到頂端。";
 "row.keepfeedposition.title" = "保留瀏覽位置";
+"row.startupfeeds.desc" = "啟動時開啟選單中的「動態」頁面，最新貼文在前。返回即可看到平常的首頁動態。";
+"row.startupfeeds.title" = "從「動態」頁面開始";
 "row.language.title" = "語言";
 "row.linksinsafari.desc" = "使用系統預設瀏覽器開啟外部連結，而非 App 內建瀏覽器。";
 "row.linksinsafari.title" = "在 Safari 中開啟連結";

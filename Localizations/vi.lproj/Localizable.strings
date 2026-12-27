@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "Ẩn nâng cấp";
 "row.keepfeedposition.desc" = "Đưa bạn về chỗ đang xem trong bảng tin thay vì lên đầu.";
 "row.keepfeedposition.title" = "Giữ nguyên vị trí";
+"row.startupfeeds.desc" = "Mở ứng dụng ở trang Bảng feed trong menu, bài mới nhất trước. Quay lại để xem bảng tin Trang chủ như thường.";
+"row.startupfeeds.title" = "Bắt đầu ở Bảng feed";
 "row.language.title" = "Ngôn ngữ";
 "row.linksinsafari.desc" = "Mở liên kết ngoài trong trình duyệt mặc định thay vì trình duyệt trong ứng dụng.";
 "row.linksinsafari.title" = "Mở liên kết trong Safari";

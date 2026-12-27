@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "إخفاء الترقيات";
 "row.keepfeedposition.desc" = "يعيدك إلى موضعك في آخر الأخبار بدلاً من أعلاها.";
 "row.keepfeedposition.title" = "الاحتفاظ بموضعك";
+"row.startupfeeds.desc" = "يفتح التطبيق على صفحة الموجزات من القائمة، والأحدث أولاً. ارجع للوصول إلى موجز الصفحة الرئيسية المعتاد.";
+"row.startupfeeds.title" = "البدء بصفحة الموجزات";
 "row.language.title" = "اللغة";
 "row.linksinsafari.desc" = "يفتح الروابط الخارجية في متصفحك الافتراضي بدلاً من المتصفح المدمج.";
 "row.linksinsafari.title" = "فتح الروابط في Safari";

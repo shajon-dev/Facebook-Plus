@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
 "row.keepfeedposition.desc" = "Akışta en üste değil, kaldığın yere döndürür.";
 "row.keepfeedposition.title" = "Yerini koru";
+"row.startupfeeds.desc" = "Uygulamayı menüdeki Akışlar sayfasında, en yeni gönderiler önce gelecek şekilde açar. Normal ana sayfa akışı için geri dönün.";
+"row.startupfeeds.title" = "Akışlar ile Başla";
 "row.language.title" = "Dil";
 "row.linksinsafari.desc" = "Harici bağlantıları uygulama içi tarayıcı yerine varsayılan tarayıcında açar.";
 "row.linksinsafari.title" = "Bağlantıları Safari'de aç";

@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "업그레이드 숨기기";
 "row.keepfeedposition.desc" = "피드 맨 위가 아니라 보던 위치로 되돌립니다.";
 "row.keepfeedposition.title" = "위치 유지";
+"row.startupfeeds.desc" = "메뉴의 피드 페이지에서 최신 게시물부터 보이도록 앱을 엽니다. 뒤로 가면 평소의 홈 피드가 나옵니다.";
+"row.startupfeeds.title" = "피드 페이지로 시작";
 "row.language.title" = "언어";
 "row.linksinsafari.desc" = "외부 링크를 인앱 브라우저 대신 기본 브라우저에서 엽니다.";
 "row.linksinsafari.title" = "링크를 Safari에서 열기";

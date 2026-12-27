@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "Masquer les mises à niveau";
 "row.keepfeedposition.desc" = "Vous ramène où vous étiez dans le fil plutôt qu’en haut.";
 "row.keepfeedposition.title" = "Garder votre position";
+"row.startupfeeds.desc" = "Ouvre l’app sur la page Fils du menu, publications récentes en premier. Revenez en arrière pour le fil d’accueil habituel.";
+"row.startupfeeds.title" = "Démarrer sur Fils";
 "row.language.title" = "Langue";
 "row.linksinsafari.desc" = "Ouvre les liens externes dans votre navigateur par défaut plutôt que dans le navigateur intégré.";
 "row.linksinsafari.title" = "Ouvrir les liens dans Safari";

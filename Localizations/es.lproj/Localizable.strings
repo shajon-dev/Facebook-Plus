@@ -254,6 +254,8 @@
 "row.hidesidebarupgrades.title" = "Ocultar mejoras";
 "row.keepfeedposition.desc" = "Te devuelve a donde estabas en el feed en lugar de al principio.";
 "row.keepfeedposition.title" = "Mantener tu posición";
+"row.startupfeeds.desc" = "Abre la app en la página Feeds del menú, con lo más reciente primero. Vuelve atrás para ver el feed de inicio habitual.";
+"row.startupfeeds.title" = "Empezar en Feeds";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre los enlaces externos en tu navegador predeterminado en vez del navegador integrado.";
 "row.linksinsafari.title" = "Abrir enlaces en Safari";
