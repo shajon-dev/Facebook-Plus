@@ -48,6 +48,7 @@
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
+#import "FBPNotifyList.h"
 #import <dlfcn.h>
 
 #import "FBPTrace.h"
@@ -146,6 +147,26 @@ static BOOL fbpNotifyClaim(NSString *identifier) {
 		}
 		[store setObject:[updated copy] forKey:kFBPNotifyPostedKey];
 		return YES;
+	}
+}
+
+static BOOL fbpNotifyIsClaimed(NSString *identifier) {
+	@synchronized (fbpNotifyLock()) {
+		NSUserDefaults *store = [[NSUserDefaults alloc] initWithSuiteName:kFBPNotifySuite];
+		id stored = [store objectForKey:kFBPNotifyPostedKey];
+		return [stored isKindOfClass:NSArray.class] && [stored containsObject:identifier];
+	}
+}
+
+// For a post iOS refused: nothing was shown, so a later load may try again.
+static void fbpNotifyUnclaim(NSString *identifier) {
+	@synchronized (fbpNotifyLock()) {
+		NSUserDefaults *store = [[NSUserDefaults alloc] initWithSuiteName:kFBPNotifySuite];
+		id stored = [store objectForKey:kFBPNotifyPostedKey];
+		if (![stored isKindOfClass:NSArray.class]) return;
+		NSMutableArray *left = [stored mutableCopy];
+		[left removeObject:identifier];
+		[store setObject:[left copy] forKey:kFBPNotifyPostedKey];
 	}
 }
 
@@ -268,9 +289,19 @@ static void fbpNotifyTakeDown(NSArray<NSString *> *stale, NSString *ours, BOOL a
 
 // Facebook delivers its own placeholder for the same event straight from APNs:
 // pim.nt calls it a badge_update and the alert is the untranslated "You have a
-// new notification". Ours says the same thing with the text, so once ours is
-// delivered the placeholder is a duplicate and comes down. Title-less and
-// self-declared contentless, both, so a real push is never taken for one.
+// new notification". Title-less and self-declared contentless, both, so a real
+// push is never taken for one.
+static BOOL fbpNotifyIsPlaceholder(UNNotification *shown) {
+	if ([shown.request.identifier hasPrefix:@"fbplus."]) return NO;
+	UNNotificationContent *content = shown.request.content;
+	id meta = content.userInfo[@"pim"];
+	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
+	return content.title.length == 0 && [kind isKindOfClass:NSString.class] &&
+	       [kind isEqualToString:@"badge_update"];
+}
+
+// Ours says the same thing with the text, so once ours is delivered the
+// placeholder is a duplicate and comes down.
 static void fbpNotifyClearPlaceholder(NSString *ours) {
 	[UNUserNotificationCenter.currentNotificationCenter
 	    getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *delivered) {
@@ -278,15 +309,10 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 		for (UNNotification *shown in delivered) {
 			NSString *identifier = shown.request.identifier ?: @"(nil)";
 			if ([identifier hasPrefix:@"fbplus."]) continue;
-			UNNotificationContent *content = shown.request.content;
-			id meta = content.userInfo[@"pim"];
-			id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
-			BOOL placeholder = content.title.length == 0 &&
-			                   [kind isKindOfClass:NSString.class] &&
-			                   [kind isEqualToString:@"badge_update"];
-			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu nt=%@ placeholder=%d",
-			        ours, identifier, (unsigned long)content.title.length,
-			        (unsigned long)content.body.length, kind ?: @"(none)", placeholder);
+			BOOL placeholder = fbpNotifyIsPlaceholder(shown);
+			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu placeholder=%d", ours,
+			        identifier, (unsigned long)shown.request.content.title.length,
+			        (unsigned long)shown.request.content.body.length, placeholder);
 			if (placeholder) {
 				[stale addObject:identifier];
 			}
@@ -295,6 +321,56 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 			fbpNotifyTakeDown(stale, ours, NO);
 		}
 	}];
+}
+
+// Fifteen minutes covers a delayed background wake without announcing history.
+static const NSTimeInterval kFBPNotifyWindow = 15 * 60;
+
+// How far a placeholder's arrival may be from the time Facebook gives its event.
+static const NSTimeInterval kFBPNotifySameEvent = 15;
+
+/// A placeholder comes down with a delivery of ours, so one that no delivery
+/// follows would stand for good. That happens when its banner went out first,
+/// when it was read elsewhere, or when its row was not in the list yet. The
+/// three look alike from here, so the list is asked once more for the last of
+/// them, and only then is the placeholder of an event already dealt with taken
+/// down. One that matches nothing stays: it is all the user has.
+static void fbpNotifySettle(NSDictionary<NSString *, NSDate *> *unread,
+                            NSArray<NSDate *> *read) {
+	// Late enough for our own deliveries to have done their sweep.
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)),
+	               dispatch_get_main_queue(), ^{
+		if (UIApplication.sharedApplication.applicationState == UIApplicationStateActive) return;
+
+		NSMutableArray<NSDate *> *dealtWith = [read mutableCopy];
+		for (NSString *identifier in unread) {
+			if (fbpNotifyIsClaimed(identifier)) [dealtWith addObject:unread[identifier]];
+		}
+		[UNUserNotificationCenter.currentNotificationCenter
+		    getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *delivered) {
+			NSUInteger standing = 0;
+			NSMutableArray<NSString *> *stale = [NSMutableArray array];
+			for (UNNotification *shown in delivered) {
+				NSString *identifier = shown.request.identifier;
+				if (!identifier || !fbpNotifyIsPlaceholder(shown)) continue;
+				if ([NSDate.date timeIntervalSinceDate:shown.date] > kFBPNotifyWindow) continue;
+				standing++;
+				for (NSDate *sent in dealtWith) {
+					if (fabs([shown.date timeIntervalSinceDate:sent]) > kFBPNotifySameEvent) continue;
+					[stale addObject:identifier];
+					break;
+				}
+			}
+			if (standing == 0) return;
+			dispatch_async(dispatch_get_main_queue(), ^{
+				BOOL asking = fbpAskListOnceMore();
+				FBPDiag(@"notify", @"placeholder: %lu standing, %lu already dealt with%@",
+				        (unsigned long)standing, (unsigned long)stale.count,
+				        asking ? @", asking the list once more first" : @"");
+				if (!asking && stale.count > 0) fbpNotifyTakeDown(stale, @"nothing", NO);
+			});
+		}];
+	});
 }
 
 // Main queue: -applicationState is a main-thread read, and the hooks that lead
@@ -325,6 +401,7 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 		}
 
 		if (seen && [heldBack containsObject:identifier]) {
+			fbpNotifyClaim(identifier);
 			FBPDiag(@"notify", @"%@: id=%@ seen while the app was in use, skipping", source,
 			        identifier);
 			return;
@@ -356,6 +433,7 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 		    addNotificationRequest:request
 		     withCompletionHandler:^(NSError *error) {
 			if (error) {
+				fbpNotifyUnclaim(identifier);
 				FBPDiagFail(@"notify", @"%@: post of id=%@ failed — %@", source, identifier,
 				            error.localizedDescription ?: error);
 			} else {
@@ -701,10 +779,10 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		return;
 	}
 
-	// Fifteen minutes covers a delayed background wake without announcing history.
 	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
-	const NSTimeInterval window = 15 * 60;
 	NSUInteger considered = 0;
+	NSMutableDictionary<NSString *, NSDate *> *unread = [NSMutableDictionary dictionary];
+	NSMutableArray<NSDate *> *read = [NSMutableArray array];
 
 	// Why each row was passed over, counted: every test below returns in
 	// silence, so "none worth showing" read the same whether the page was
@@ -716,10 +794,13 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		if (!notification) { unreadable++; continue; }
 
 		id sent = fbpNotifySend(notification, @selector(notifSentTime));
-		if ([sent isKindOfClass:NSDate.class]) {
-			if ((now - [sent timeIntervalSince1970]) > window) { stale++; continue; }
+		BOOL dated = [sent isKindOfClass:NSDate.class];
+		if (dated && now - [sent timeIntervalSince1970] > kFBPNotifyWindow) { stale++; continue; }
+		if (!fbpNotifyIsUnread(notification)) {
+			alreadyRead++;
+			if (dated) [read addObject:sent];
+			continue;
 		}
-		if (!fbpNotifyIsUnread(notification)) { alreadyRead++; continue; }
 
 		NSString *sentence = fbpNotifyNotificationText(notification);
 		if (!sentence.length) { textless++; continue; }
@@ -731,8 +812,11 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		}
 
 		considered++;
+		if (dated) unread[identifier] = sent;
 		fbpNotifyPost(identifier, nil, sentence, fbpNotifyIsSeen(notification), source);
 	}
+
+	fbpNotifySettle(unread, read);
 
 	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing "
 	                   @"(unreadable %lu, older than the window %lu, already read %lu, "
