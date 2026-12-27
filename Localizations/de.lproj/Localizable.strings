@@ -250,6 +250,10 @@
 "row.fonts.title" = "Schrift";
 "row.glasstabbar.desc" = "Ersetzt die undurchsichtige Kapsel hinter der Tab-Leiste durch das matte Glas von iOS 26. Ältere Versionen behalten die undurchsichtige Leiste.";
 "row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
+"row.hidemarkettab.desc" = "Entfernt Marketplace aus der Tab-Leiste. Im Menü bleibt es erhalten, und Links öffnen sich weiterhin.";
+"row.hidemarkettab.title" = "Marketplace-Tab ausblenden";
+"row.hidereelstab.desc" = "Entfernt Reels, in manchen Versionen „Video“, aus der Tab-Leiste. Links zu Reels öffnen sich weiterhin.";
+"row.hidereelstab.title" = "Reels-Tab ausblenden";
 "row.hidesidebaralsometa.title" = "„Auch von Meta“ ausblenden";
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
 "row.keepfeedposition.desc" = "Bringt dich zurück an deine Stelle im Feed statt nach oben.";

@@ -250,6 +250,10 @@
 "row.fonts.title" = "ফন্ট";
 "row.glasstabbar.desc" = "ট্যাব বারের পেছনের শক্ত পিলের বদলে iOS 26-এর ফ্রস্টেড গ্লাস আঁকে। পুরনো সংস্করণে শক্ত বারই থাকে।";
 "row.glasstabbar.title" = "Liquid Glass ট্যাব বার";
+"row.hidemarkettab.desc" = "ট্যাব বার থেকে Marketplace সরিয়ে দেয়। মেনুতে এটি থাকে, আর এর লিংকও খোলে।";
+"row.hidemarkettab.title" = "Marketplace ট্যাব লুকান";
+"row.hidereelstab.desc" = "ট্যাব বার থেকে Reels সরিয়ে দেয়, কিছু সংস্করণে যার নাম ভিডিও। Reels-এর লিংক তবুও খোলে।";
+"row.hidereelstab.title" = "Reels ট্যাব লুকান";
 "row.hidesidebaralsometa.title" = "Also from Meta লুকান";
 "row.hidesidebarupgrades.title" = "আপগ্রেড লুকান";
 "row.keepfeedposition.desc" = "ফিডে উপরে না নিয়ে আগের জায়গায় ফিরিয়ে আনে।";

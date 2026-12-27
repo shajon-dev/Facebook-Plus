@@ -250,6 +250,10 @@
 "row.fonts.title" = "字型";
 "row.glasstabbar.desc" = "將標籤列背後的實色膠囊換成 iOS 26 繪製的霧面玻璃。較舊的版本仍使用實色標籤列。";
 "row.glasstabbar.title" = "Liquid Glass 標籤列";
+"row.hidemarkettab.desc" = "從標籤列移除 Marketplace。它仍保留在選單中，相關連結也能照常開啟。";
+"row.hidemarkettab.title" = "隱藏 Marketplace 標籤";
+"row.hidereelstab.desc" = "從標籤列移除 Reels（某些版本稱為「影片」）。Reel 連結仍可開啟。";
+"row.hidereelstab.title" = "隱藏 Reels 標籤";
 "row.hidesidebaralsometa.title" = "隱藏「Meta 的其他產品」";
 "row.hidesidebarupgrades.title" = "隱藏升級提示";
 "row.keepfeedposition.desc" = "回到你在動態中停下的位置，而不是回到頂端。";

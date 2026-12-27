@@ -250,6 +250,10 @@
 "row.fonts.title" = "Yazı Tipi";
 "row.glasstabbar.desc" = "Sekme çubuğunun arkasındaki opak kapsülü, iOS 26'nın çizdiği buzlu camla değiştirir. Daha eski sürümlerde opak çubuk kalır.";
 "row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
+"row.hidemarkettab.desc" = "Marketplace'i sekme çubuğundan kaldırır. Menüde kalır ve bağlantıları açılmaya devam eder.";
+"row.hidemarkettab.title" = "Marketplace Sekmesini Gizle";
+"row.hidereelstab.desc" = "Bazı sürümlerde Video adıyla geçen Reels'i sekme çubuğundan kaldırır. Reels bağlantıları açılmaya devam eder.";
+"row.hidereelstab.title" = "Reels Sekmesini Gizle";
 "row.hidesidebaralsometa.title" = "“Meta'dan Diğer Ürünler”i Gizle";
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
 "row.keepfeedposition.desc" = "Akışta en üste değil, kaldığın yere döndürür.";

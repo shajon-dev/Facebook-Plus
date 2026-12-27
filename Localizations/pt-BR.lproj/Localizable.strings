@@ -250,6 +250,10 @@
 "row.fonts.title" = "Fonte";
 "row.glasstabbar.desc" = "Substitui a cápsula opaca atrás da barra de abas pelo vidro fosco que o iOS 26 desenha. Versões mais antigas mantêm a barra opaca.";
 "row.glasstabbar.title" = "Barra de abas Liquid Glass";
+"row.hidemarkettab.desc" = "Tira o Marketplace da barra de abas. Ele continua no menu e os links ainda abrem.";
+"row.hidemarkettab.title" = "Ocultar aba Marketplace";
+"row.hidereelstab.desc" = "Tira a aba Reels, chamada Vídeo em algumas versões, da barra de abas. Links para reels ainda abrem.";
+"row.hidereelstab.title" = "Ocultar aba Reels";
 "row.hidesidebaralsometa.title" = "Ocultar “Também da Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar atualizações";
 "row.keepfeedposition.desc" = "Devolve você ao ponto onde estava no feed em vez do topo.";

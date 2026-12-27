@@ -250,6 +250,10 @@
 "row.fonts.title" = "Шрифт";
 "row.glasstabbar.desc" = "Заменяет непрозрачную капсулу за панелью вкладок матовым стеклом, которое рисует iOS 26. В более старых версиях панель остаётся непрозрачной.";
 "row.glasstabbar.title" = "Панель вкладок Liquid Glass";
+"row.hidemarkettab.desc" = "Убирает Marketplace с панели вкладок. Он остаётся в меню, а ссылки по-прежнему открываются.";
+"row.hidemarkettab.title" = "Скрыть вкладку Marketplace";
+"row.hidereelstab.desc" = "Убирает Reels (в некоторых версиях «Видео») с панели вкладок. Ссылки на Reels по-прежнему открываются.";
+"row.hidereelstab.title" = "Скрыть вкладку Reels";
 "row.hidesidebaralsometa.title" = "Скрыть “Другие продукты Meta”";
 "row.hidesidebarupgrades.title" = "Скрыть обновления";
 "row.keepfeedposition.desc" = "Возвращает вас туда, где вы остановились, а не наверх ленты.";

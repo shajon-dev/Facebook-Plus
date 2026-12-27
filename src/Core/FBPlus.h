@@ -99,6 +99,8 @@ extern NSString *const FBPKeyOLEDDividers;      // Show the faint post separator
 extern NSString *const FBPKeyHideSidebarUpgrades;     // Hide the "Upgrades" row in the left menu
 extern NSString *const FBPKeyHideSidebarAlsoFromMeta; // Hide the "Also from Meta" row in the left menu
 extern NSString *const FBPKeyGlassTabBar;       // Liquid glass behind the floating tab bar (iOS 26+)
+extern NSString *const FBPKeyHideReelsTab;      // Take the Reels / Video tab out of the tab bar
+extern NSString *const FBPKeyHideMarketplaceTab; // Take the Marketplace tab out of the tab bar
 extern NSString *const FBPKeyDisableHDR;        // Force SDR rendering (clamp HDR photos and video)
 extern NSString *const FBPKeyFont;              // Chosen UI font family ("" / unset = original)
 extern NSString *const FBPKeyFontScale;         // Custom-font size multiplier ("" / unset = 1.0)

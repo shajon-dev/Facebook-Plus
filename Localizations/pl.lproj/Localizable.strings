@@ -250,6 +250,10 @@
 "row.fonts.title" = "Czcionka";
 "row.glasstabbar.desc" = "Zastępuje nieprzezroczystą pigułkę za paskiem zakładek mrożonym szkłem rysowanym przez iOS 26. Starsze wersje zachowują nieprzezroczysty pasek.";
 "row.glasstabbar.title" = "Pasek zakładek Liquid Glass";
+"row.hidemarkettab.desc" = "Usuwa Marketplace z paska zakładek. Pozostaje w menu, a linki nadal się otwierają.";
+"row.hidemarkettab.title" = "Ukryj zakładkę Marketplace";
+"row.hidereelstab.desc" = "Usuwa zakładkę Reels, w niektórych wersjach Wideo, z paska zakładek. Linki do rolek nadal się otwierają.";
+"row.hidereelstab.title" = "Ukryj zakładkę Reels";
 "row.hidesidebaralsometa.title" = "Ukryj „Również od Meta”";
 "row.hidesidebarupgrades.title" = "Ukryj uaktualnienia";
 "row.keepfeedposition.desc" = "Wraca do miejsca w aktualnościach zamiast na górę.";

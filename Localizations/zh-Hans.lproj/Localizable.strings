@@ -250,6 +250,10 @@
 "row.fonts.title" = "字体";
 "row.glasstabbar.desc" = "将标签栏背后的实色胶囊替换为 iOS 26 绘制的磨砂玻璃。更早的版本仍使用实色标签栏。";
 "row.glasstabbar.title" = "Liquid Glass 标签栏";
+"row.hidemarkettab.desc" = "从标签栏移除 Marketplace。它仍保留在菜单中，相关链接也能照常打开。";
+"row.hidemarkettab.title" = "隐藏 Marketplace 标签";
+"row.hidereelstab.desc" = "从标签栏移除 Reels（某些版本中称为“视频”）。Reel 链接仍可打开。";
+"row.hidereelstab.title" = "隐藏 Reels 标签";
 "row.hidesidebaralsometa.title" = "隐藏“来自 Meta 的更多内容”";
 "row.hidesidebarupgrades.title" = "隐藏升级提示";
 "row.keepfeedposition.desc" = "回到你在动态中停下的位置，而不是回到顶部。";

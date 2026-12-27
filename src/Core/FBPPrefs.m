@@ -81,6 +81,9 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyHideSidebarUpgrades     : @YES,
         FBPKeyHideSidebarAlsoFromMeta : @YES,
         FBPKeyGlassTabBar      : @YES,
+        // Off: an update must not take a tab away from someone who uses it.
+        FBPKeyHideReelsTab     : @NO,
+        FBPKeyHideMarketplaceTab : @NO,
         // On: Facebook drives the display's EDR headroom for an HDR reel, so
         // the video is brighter in the app than in the picture-in-picture
         // window, and leaving and re-entering the app swings the brightness

@@ -250,6 +250,10 @@
 "row.fonts.title" = "Fuente";
 "row.glasstabbar.desc" = "Sustituye la cápsula opaca detrás de la barra de pestañas por el cristal esmerilado que dibuja iOS 26. Las versiones anteriores mantienen la barra opaca.";
 "row.glasstabbar.title" = "Barra de pestañas Liquid Glass";
+"row.hidemarkettab.desc" = "Quita Marketplace de la barra de pestañas. Sigue en el menú y sus enlaces se siguen abriendo.";
+"row.hidemarkettab.title" = "Ocultar pestaña Marketplace";
+"row.hidereelstab.desc" = "Quita Reels, llamada Video en algunas versiones, de la barra de pestañas. Los enlaces a reels se siguen abriendo.";
+"row.hidereelstab.title" = "Ocultar pestaña Reels";
 "row.hidesidebaralsometa.title" = "Ocultar “También de Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar mejoras";
 "row.keepfeedposition.desc" = "Te devuelve a donde estabas en el feed en lugar de al principio.";
