@@ -55,10 +55,21 @@ static const CGFloat kBadgeRadius   = 7.0;
     _content.layer.cornerCurve = kCACornerCurveContinuous;
     _content.layer.borderWidth = 1.0;
     _content.layer.borderColor = [UIColor colorWithWhite:1.0 alpha:0.14].CGColor;
-    _content.backgroundColor = [UIColor colorWithRed:0.12 green:0.12 blue:0.14 alpha:0.95];
     [self addSubview:_content];
 
-    UIBlurEffect *effect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemMaterialDark];
+    // Liquid glass where iOS 26 has it, the old dark material below it. The
+    // tint is what the white text reads against over a bright photo, and it is
+    // all the fill the pill gets: the opaque colour this used to carry sat
+    // behind the material and left it nothing to refract, so the pill read as
+    // a solid card on an OS that had glass to give it.
+    UIVisualEffect *glass = FBPGlassEffect([UIColor colorWithWhite:0.10 alpha:0.30], YES);
+    if (!glass) {
+        _content.backgroundColor =
+            [UIColor colorWithRed:0.12 green:0.12 blue:0.14 alpha:0.95];
+    }
+
+    UIVisualEffect *effect = glass
+        ?: [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemMaterialDark];
     UIVisualEffectView *blurView = [[UIVisualEffectView alloc] initWithEffect:effect];
     blurView.translatesAutoresizingMaskIntoConstraints = NO;
     blurView.clipsToBounds = YES;

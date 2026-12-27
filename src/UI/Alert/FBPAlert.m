@@ -36,21 +36,12 @@ static FBPAlert *gFBPAlertShowing;
     return nil;
 }
 
-/// Liquid glass where iOS has it, the old dark material everywhere else.
-///
-/// UIGlassEffect arrived in iOS 26 and the tweak builds against an older SDK,
-/// so it is looked up at runtime rather than linked. A tint keeps the card
-/// readable over a bright photo, which plain glass does not guarantee.
+/// Liquid glass where iOS has it, the old dark material everywhere else. The
+/// tint keeps the card readable over a bright photo, which plain glass does not
+/// guarantee.
 + (UIVisualEffect *)cardEffect {
-    Class glass = NSClassFromString(@"UIGlassEffect");
-    if (glass) {
-        id effect = [[glass alloc] init];
-        if ([effect respondsToSelector:@selector(setTintColor:)]) {
-            [effect setTintColor:[UIColor colorWithWhite:0.10 alpha:0.30]];
-        }
-        if ([effect isKindOfClass:UIVisualEffect.class]) return effect;
-    }
-    return [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThickMaterialDark];
+    return FBPGlassEffect([UIColor colorWithWhite:0.10 alpha:0.30], NO)
+        ?: [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThickMaterialDark];
 }
 
 + (UIButton *)buttonWithTitle:(NSString *)title

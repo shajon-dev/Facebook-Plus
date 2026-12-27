@@ -4,6 +4,7 @@
 #import "FBPPrefs.h"
 
 #import <dlfcn.h>
+#import <objc/message.h>
 
 #if __has_include(<rootless.h>)
 #import <rootless.h>
@@ -128,6 +129,9 @@ UIColor *FBPIconColor(void) { return UIColor.whiteColor; }
 - (BOOL)hidesSharedBackground { return self.fbpPlain; }
 @end
 
+/// The repository mark that sits opposite the back button on every page of the
+/// tweak's own UI: the bundle artwork redrawn at bar size, tinted to match, and
+/// without the glass capsule iOS 26 puts behind a bar item.
 UIBarButtonItem *FBPRepositoryBarButtonItem(id target, SEL action) {
     // The artwork is 40pt square, which a bar item would otherwise show at its
     // full size, so it is redrawn at bar size first.
@@ -189,6 +193,32 @@ NSString *FBPLocalizedString(NSString *key) {
 
     value = FBPStringsForLanguage(@"Base")[key];
     return value ?: key;
+}
+
+/// Liquid glass, or nil below iOS 26 — where the caller falls back to whatever
+/// it drew before, because an imitation reads worse than the older material.
+/// UIGlassEffect arrived in iOS 26 and the tweak builds against an older SDK, so
+/// it is looked up at runtime rather than linked.
+///
+/// A nil tint is clear glass. A surface carrying white text wants one: plain
+/// glass over a white photo leaves the text nothing to read against. Interactive
+/// is the lensing that makes the material look liquid rather than frosted, and a
+/// plain UIGlassEffect is born without it.
+UIVisualEffect *FBPGlassEffect(UIColor *tint, BOOL interactive) {
+    Class glass = NSClassFromString(@"UIGlassEffect");
+    if (!glass) return nil;
+
+    id effect = [[glass alloc] init];
+    if (![effect isKindOfClass:UIVisualEffect.class]) return nil;
+
+    if (tint && [effect respondsToSelector:@selector(setTintColor:)]) {
+        [effect setTintColor:tint];
+    }
+    SEL setInteractive = NSSelectorFromString(@"setInteractive:");
+    if (interactive && [effect respondsToSelector:setInteractive]) {
+        ((void (*)(id, SEL, BOOL))objc_msgSend)(effect, setInteractive, YES);
+    }
+    return effect;
 }
 
 UIFont *FBPFont(CGFloat size, UIFontWeight weight) {
