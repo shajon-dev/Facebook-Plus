@@ -319,9 +319,15 @@ static CFAbsoluteTime gFBPWordmarkSearchedAt = 0;
 /// own brand face — with the image left underneath at zero alpha so the bar
 /// keeps its layout. The label shrinks itself to the room the bar leaves,
 /// which is what keeps it whole on a narrow screen.
+///
+/// Built inside the font scope: the size is fitted to the image, so neither the
+/// user's font nor their text size may change it.
 static UIFont *FBPWordmarkFont(CGFloat size) {
-    return [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite_Bold-95" size:size]
-           ?: [UIFont systemFontOfSize:size weight:UIFontWeightBold];
+    FBPSetFontScopeActive(YES);
+    UIFont *font = [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite_Bold-95" size:size]
+                   ?: [UIFont systemFontOfSize:size weight:UIFontWeightBold];
+    FBPSetFontScopeActive(NO);
+    return font;
 }
 
 static __weak UILabel *gFBPWordmarkLabel = nil;

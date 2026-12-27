@@ -19,7 +19,7 @@ extern void FBPDeleteUserFont(NSString *family);              // remove an impor
 static NSString *const kFontCell = @"fbp.font.row";
 static NSString *const kSizeCell = @"fbp.font.size";
 
-// The slider's range for the custom-font size multiplier (100 %–300 %).
+// The slider's range for the text size multiplier (100 %–300 %).
 static const float kScaleMin = 1.0f;
 static const float kScaleMax = 3.0f;
 
@@ -108,7 +108,7 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
 @interface FBPFontController () <UIDocumentPickerDelegate>
 @property (nonatomic, copy) NSArray<NSString *> *families;
 @property (nonatomic, copy, nullable) NSString *selected;   // nil = original
-@property (nonatomic, assign) CGFloat scale;                 // custom-font size multiplier
+@property (nonatomic, assign) CGFloat scale;                 // text size multiplier
 @end
 
 @implementation FBPFontController
@@ -216,7 +216,7 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
 - (UIFont *)previewFontForFamily:(nullable NSString *)family size:(CGFloat)size {
     FBPSetFontScopeActive(YES);
     UIFont *font = nil;
-    CGFloat scaled = family.length ? size * self.scale : size;   // scale only custom faces
+    CGFloat scaled = size * self.scale;
     if (family.length) {
         UIFontDescriptor *descriptor =
             [UIFontDescriptor fontDescriptorWithFontAttributes:@{ UIFontDescriptorFamilyAttribute : family }];
@@ -224,8 +224,9 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
     } else {
         font = [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite" size:scaled];
     }
+    if (!font) font = [UIFont systemFontOfSize:scaled];
     FBPSetFontScopeActive(NO);
-    return font ?: [UIFont systemFontOfSize:scaled];
+    return font;
 }
 
 #pragma mark - Sections

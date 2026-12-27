@@ -101,7 +101,7 @@ extern NSString *const FBPKeyHideSidebarAlsoFromMeta; // Hide the "Also from Met
 extern NSString *const FBPKeyGlassTabBar;       // Liquid glass behind the floating tab bar (iOS 26+)
 extern NSString *const FBPKeyDisableHDR;        // Force SDR rendering (clamp HDR photos and video)
 extern NSString *const FBPKeyFont;              // Chosen UI font family ("" / unset = original)
-extern NSString *const FBPKeyFontScale;         // Custom-font size multiplier ("" / unset = 1.0)
+extern NSString *const FBPKeyFontScale;         // Text size multiplier, any font ("" / unset = 1.0)
 
 // Facebook Plus
 extern NSString *const FBPKeyMetaPlus;          // Unlock paid subscriber benefits for preview
