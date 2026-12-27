@@ -69,9 +69,9 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyStoryDownloaderEnabled : @YES,
         FBPKeyDownloadQualityPicker : @YES,
         FBPKeyReelsHideOverlay : @YES,
-        FBPKeyReelsPiPEnabled  : @NO,
+        FBPKeyReelsPiPEnabled  : @YES,
         FBPKeyReelsHideSeekBar : @YES,
-        FBPKeyReelsCinema      : @NO,
+        FBPKeyReelsCinema      : @YES,
         FBPKeyAnonymousStories : @YES,
         FBPKeyNoAutoNext       : @YES,
         FBPKeyFeedLike         : @YES,
@@ -119,7 +119,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         // A day is enough to keep the caches from growing without throwing
         // away what the app just prefetched.
         FBPKeyCacheSchedule    : @"24",
-        FBPKeyForceMaxQuality  : @NO,
+        FBPKeyForceMaxQuality  : @YES,
         FBPKeyIntroduced       : @NO,
     };
 }
