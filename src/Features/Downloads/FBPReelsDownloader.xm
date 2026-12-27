@@ -724,14 +724,100 @@ static NSError *FBPReelError(NSString *message) {
 
 #pragma mark Destination
 
-/// The same name, in the same directory, as this file has always used — so the
-/// asset Photos ends up with is indistinguishable from one saved before any of
-/// this existed, right down to its originalFilename.
+/// How much of a caption the name carries. Facebook puts whole paragraphs in
+/// this field on some surfaces, and a name is read at a glance or not at all.
+static const NSUInteger kFBPReelNameLimit = 64;
+
+/// Marks the per-job directories below as ours, so cleanup never reaches past
+/// one into the temporary directory itself.
+static NSString *const kFBPReelJobDirectoryPrefix = @"FBP-Reel-Job-";
+
+/// The caption, cut to something a filesystem will take. Photos reads the saved
+/// file's own name as the asset's originalFilename, so this is the name the user
+/// is left with.
 ///
-/// The job identifier is mixed in because several downloads can now be in
-/// flight: two taps on the same Reel would otherwise race for one path, and the
-/// second would delete the first's file out from under it.
+/// Returns nil for a caption that is empty, or that was nothing but characters
+/// this has to drop — the caller then falls back to the old identifier name.
+static NSString *FBPReelCaptionStem(NSString *caption) {
+    if (caption.length == 0) return nil;
+
+    // The separators of this volume and of the ones a file may be copied to,
+    // plus the control characters, which no name has a use for.
+    NSMutableCharacterSet *unsafe = [NSMutableCharacterSet new];
+    [unsafe formUnionWithCharacterSet:
+        [NSCharacterSet characterSetWithCharactersInString:@"/\\:*?\"<>|"]];
+    [unsafe formUnionWithCharacterSet:NSCharacterSet.controlCharacterSet];
+    [unsafe formUnionWithCharacterSet:NSCharacterSet.newlineCharacterSet];
+
+    NSString *stem = [[caption componentsSeparatedByCharactersInSet:unsafe]
+                         componentsJoinedByString:@" "];
+    stem = [stem stringByReplacingOccurrencesOfString:@" {2,}"
+                                           withString:@" "
+                                              options:NSRegularExpressionSearch
+                                                range:NSMakeRange(0, stem.length)];
+    stem = [stem stringByTrimmingCharactersInSet:
+                NSCharacterSet.whitespaceAndNewlineCharacterSet];
+
+    if (stem.length > kFBPReelNameLimit) {
+        // Cut on a character boundary, not a unit one: these captions are as
+        // often Bengali or emoji as not, and half a conjunct or half a flag is
+        // a name the user cannot read back.
+        stem = [stem substringToIndex:
+            [stem rangeOfComposedCharacterSequenceAtIndex:kFBPReelNameLimit].location];
+        stem = [stem stringByTrimmingCharactersInSet:
+                    NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    }
+
+    // A leading dot hides the file from the very tools used to work out why a
+    // save failed, and a trailing one lands next to the extension's own.
+    stem = [stem stringByTrimmingCharactersInSet:
+                [NSCharacterSet characterSetWithCharactersInString:@". "]];
+
+    return stem.length ? stem : nil;
+}
+
+/// The finished file and, where there is one, the directory held for it alone.
+/// An empty directory per download left behind in tmp is litter the user can
+/// neither see nor clear.
+static void FBPReelRemoveOutput(NSURL *fileURL) {
+    NSFileManager *fm = NSFileManager.defaultManager;
+    [fm removeItemAtURL:fileURL error:nil];
+
+    NSURL *parent = fileURL.URLByDeletingLastPathComponent;
+    if ([parent.lastPathComponent hasPrefix:kFBPReelJobDirectoryPrefix]) {
+        [fm removeItemAtURL:parent error:nil];
+    }
+}
+
+/// Named for the video's own caption where it has one, because a folder of
+/// FBP-Reel-<id> files says nothing about what is in them.
+///
+/// The uniqueness moved into a directory of its own per job. Several downloads
+/// can be in flight, and two taps on the same Reel would otherwise race for one
+/// path and the second would delete the first's file out from under it — but
+/// mixing the identifier into the name would put it in front of the user in
+/// Photos, which is the whole thing being fixed.
+///
+/// No caption, or no directory: the name this file has always used, so the
+/// asset is indistinguishable from one saved before any of this existed.
 - (NSURL *)outputURL {
+    NSString *stem = FBPReelCaptionStem(self.job.title);
+    NSString *jobDirectory =
+        self.job.identifier.length
+            ? [NSTemporaryDirectory() stringByAppendingPathComponent:
+                  [kFBPReelJobDirectoryPrefix stringByAppendingString:self.job.identifier]]
+            : nil;
+
+    if (stem && jobDirectory &&
+        [NSFileManager.defaultManager createDirectoryAtPath:jobDirectory
+                               withIntermediateDirectories:YES
+                                                attributes:nil
+                                                     error:NULL]) {
+        return [NSURL fileURLWithPath:
+            [jobDirectory stringByAppendingPathComponent:
+                [stem stringByAppendingPathExtension:@"mp4"]]];
+    }
+
     NSString *filename =
         [NSString stringWithFormat:@"FBP-Reel-%@-%@.mp4",
                                    self.videoID ?: @"unknown",
@@ -757,7 +843,7 @@ static NSError *FBPReelError(NSString *message) {
         assetIdentifier = request.placeholderForCreatedAsset.localIdentifier;
 
     }, ^(BOOL success, NSError *error) {
-        [[NSFileManager defaultManager] removeItemAtURL:fileURL error:nil];
+        FBPReelRemoveOutput(fileURL);
 
         if (success) {
             [FBPDownloadStore.shared job:self.job
