@@ -221,6 +221,19 @@ UIVisualEffect *FBPGlassEffect(UIColor *tint, BOOL interactive) {
     return effect;
 }
 
+/// Facebook's own brand face, which is what "facebook plus" is drawn in.
+///
+/// Asked for inside the font scope: the size is chosen by the caller to fit
+/// what it sits beside, so neither the user's font nor their text size may
+/// change it.
+UIFont *FBPWordmarkFont(CGFloat size) {
+    FBPSetFontScopeActive(YES);
+    UIFont *font = [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite_Bold-95" size:size]
+                   ?: [UIFont systemFontOfSize:size weight:UIFontWeightBold];
+    FBPSetFontScopeActive(NO);
+    return font;
+}
+
 UIFont *FBPFont(CGFloat size, UIFontWeight weight) {
     UIFont *base = [UIFont systemFontOfSize:size weight:weight];
     if (@available(iOS 13.0, *)) {

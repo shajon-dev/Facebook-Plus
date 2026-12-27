@@ -32,6 +32,8 @@ extern UIColor *FBPIconColor(void);
 
 extern UIFont *FBPFont(CGFloat size, UIFontWeight weight);
 
+extern UIFont *FBPWordmarkFont(CGFloat size);
+
 extern UIVisualEffect *_Nullable FBPGlassEffect(UIColor *_Nullable tint,
                                                 BOOL interactive);
 

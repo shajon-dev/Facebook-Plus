@@ -405,20 +405,10 @@ static CFAbsoluteTime gFBPWordmarkSearchedAt = 0;
 
 /// Facebook's wordmark is a template IMAGE of its logotype, so "plus" cannot be
 /// appended to it, and a label set beside it never matches: two faces, two
-/// sizes. Both words are drawn as ONE label instead, in Optimistic — Facebook's
-/// own brand face — with the image left underneath at zero alpha so the bar
-/// keeps its layout. The label shrinks itself to the room the bar leaves,
+/// sizes. Both words are drawn as ONE label instead, in the brand face
+/// FBPWordmarkFont gives, with the image left underneath at zero alpha so the
+/// bar keeps its layout. The label shrinks itself to the room the bar leaves,
 /// which is what keeps it whole on a narrow screen.
-///
-/// Built inside the font scope: the size is fitted to the image, so neither the
-/// user's font nor their text size may change it.
-static UIFont *FBPWordmarkFont(CGFloat size) {
-    FBPSetFontScopeActive(YES);
-    UIFont *font = [UIFont fontWithName:@"OptimisticVFApp-Regular-Lite_Bold-95" size:size]
-                   ?: [UIFont systemFontOfSize:size weight:UIFontWeightBold];
-    FBPSetFontScopeActive(NO);
-    return font;
-}
 
 static __weak UILabel *gFBPWordmarkLabel = nil;
 
