@@ -586,6 +586,147 @@ static void FBPAdoptWordmarkSoon(UIView *view) {
 
 %end // FBPWordmarkBirth
 
+#pragma mark - Feeds page title
+
+@interface FBPRichTextProbe : UIView
+@property(nonatomic, copy) NSString *text;
+@property(nonatomic, strong) UIFont *font;
+@end
+
+/// How much bigger than Facebook's own the Feeds title is drawn.
+static const CGFloat kFBPFeedsTitleGrowth = 1.2;
+
+/// Held so the bar is not searched again while the same title is still up.
+static __weak UIView *gFBPFeedsTitle = nil;
+
+/// The size Facebook gave the title, kept from the first sighting: after one
+/// pass its own font no longer says what that was. A re-mounted title is a new
+/// object carrying no note, so it is read again.
+static const void *kFBPFeedsTitleBaseKey = &kFBPFeedsTitleBaseKey;
+
+static CGFloat FBPFeedsTitleBaseSize(UIView *title, UIFont *font) {
+    NSNumber *base = objc_getAssociatedObject(title, kFBPFeedsTitleBaseKey);
+    if (!base) {
+        base = @(font.pointSize);
+        objc_setAssociatedObject(title, kFBPFeedsTitleBaseKey, base,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    return base.doubleValue;
+}
+
+/// Whether the page under this bar is the Feeds page, which is the only title
+/// grown. Both ways in reach it through the same container.
+static BOOL FBPBarShowsFeedsPage(UIView *bar) {
+    Class feeds = objc_getClass("FBNewsFeedViewControllerContainer");
+    UIResponder *responder = bar.nextResponder;
+    while (responder && ![responder isKindOfClass:UIViewController.class]) {
+        responder = responder.nextResponder;
+    }
+    if (!feeds || ![responder respondsToSelector:@selector(topViewController)]) return NO;
+
+    UIViewController *top = [(UINavigationController *)responder topViewController];
+    for (UIViewController *child in top.childViewControllers) {
+        if ([child isKindOfClass:feeds]) return YES;
+    }
+    return NO;
+}
+
+/// ComponentKit gives this view exactly the room Facebook's own size needs, so a
+/// bigger font alone leaves the words nowhere to go and the title draws nothing.
+/// The box grows with the font, around the centre the bar put it on, which is
+/// also what makes the pass safe to repeat.
+static BOOL FBPGrowFeedsTitle(UIView *bar) {
+    if (!FBPBarShowsFeedsPage(bar)) return NO;
+
+    FBPRichTextProbe *title = (FBPRichTextProbe *)gFBPFeedsTitle;
+    if (!title.superview || title.window != bar.window) {
+        Class rich = objc_getClass("FBRichTextComponentView");
+        title = (FBPRichTextProbe *)FBPFirstViewWhere(bar, 120, ^BOOL(UIView *candidate) {
+            return rich && [candidate isKindOfClass:rich] &&
+                   [(FBPRichTextProbe *)candidate text].length > 0;
+        });
+        gFBPFeedsTitle = title;
+    }
+    // Page up, title not mounted yet: worth asking again shortly.
+    if (![title respondsToSelector:@selector(setFont:)] || !title.font) return YES;
+
+    CGFloat size = FBPFeedsTitleBaseSize(title, title.font) * kFBPFeedsTitleGrowth;
+    UIFont *grown = [title.font fontWithSize:size];
+    CGSize need = [title.text sizeWithAttributes:@{ NSFontAttributeName: grown }];
+    CGFloat wide = ceil(need.width) + 2;
+    CGFloat high = ceil(need.height);
+
+    CGRect box = title.frame;
+    CGRect want = CGRectMake(CGRectGetMidX(box) - wide / 2,
+                             CGRectGetMidY(box) - high / 2, wide, high);
+    BOOL already = CGRectEqualToRect(box, want) && fabs(title.font.pointSize - size) <= 0.5;
+    if (!already) {
+        title.frame = want;
+        title.font = grown;
+    }
+    return !already;
+}
+
+/// Found again each time: the page can arrive before the bar that carries it.
+static UIView *FBPNavigationBarIn(UIWindow *window) {
+    Class bar = objc_getClass("FBNavigationBar");
+    if (!bar || !window) return nil;
+    return FBPFirstViewWhere(window, 400, ^BOOL(UIView *candidate) {
+        return [candidate isKindOfClass:bar];
+    });
+}
+
+/// How long to keep asking, and how often.
+static const NSTimeInterval kFBPFeedsTitleWait = 0.1;
+static const NSInteger kFBPFeedsTitleTries = 30;
+
+/// After the pass, never inside it: the title is mounted by a ComponentKit view
+/// that is a SUBVIEW of the bar, so its own layout runs after the bar's and puts
+/// back anything written from there. Then a short chain, because at launch the
+/// bar lays out while Home is still up and does not lay out again for seconds,
+/// which left the title at Facebook's size all that time. It stops as soon as a
+/// pass finds the title already as asked, so it also confirms the change stuck.
+static BOOL gFBPFeedsTitlePending = NO;
+
+static void FBPGrowFeedsTitleStep(UIWindow *window, NSInteger triesLeft, BOOL wait) {
+    if (gFBPFeedsTitlePending || !window || !NSThread.isMainThread) return;
+    gFBPFeedsTitlePending = YES;
+
+    __weak UIWindow *weakWindow = window;
+    void (^attempt)(void) = ^{
+        gFBPFeedsTitlePending = NO;
+        UIWindow *live = weakWindow;
+        UIView *bar = FBPNavigationBarIn(live);
+        if (!bar || !FBPGrowFeedsTitle(bar) || triesLeft <= 0) return;
+        FBPGrowFeedsTitleStep(live, triesLeft - 1, YES);
+    };
+
+    if (!wait) {
+        dispatch_async(dispatch_get_main_queue(), attempt);
+        return;
+    }
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kFBPFeedsTitleWait * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), attempt);
+}
+
+static void FBPGrowFeedsTitleSoon(UIWindow *window) {
+    FBPGrowFeedsTitleStep(window, kFBPFeedsTitleTries, NO);
+}
+
+// What starts the work at launch: the bar's own layout runs before this page.
+%group FBPFeedsTitle
+
+%hook FBNewsFeedViewControllerContainer
+
+- (void)viewDidAppear:(BOOL)animated {
+    %orig;
+    FBPGrowFeedsTitleSoon(((UIViewController *)self).viewIfLoaded.window);
+}
+
+%end
+
+%end // FBPFeedsTitle
+
 %group FBPNavLogo
 
 %hook FBNavigationBar
@@ -597,6 +738,7 @@ static void FBPAdoptWordmarkSoon(UIView *view) {
     // headers, so cast to reach the view-tree helpers. The hook also runs for the
     // KVO subclass (NSKVONotifying_FBNavigationBar), the live instance on device.
     FBPAttachWordmarkGesture((UIView *)self);
+    FBPGrowFeedsTitleSoon(((UIView *)self).window);
 }
 
 %end
@@ -700,6 +842,10 @@ void FBPInitChromeHooks(void) {
 
     if (objc_getClass("FBMovableNavigationBarView")) {
         FBP_ONCE(gNavLogoMovable) { %init(FBPNavLogoMovable); }
+    }
+
+    if (objc_getClass("FBNewsFeedViewControllerContainer")) {
+        FBP_ONCE(gFeedsTitle) { %init(FBPFeedsTitle); }
     }
 
     // No class of Facebook's to gate on: the hook is on UIView, and the name it
