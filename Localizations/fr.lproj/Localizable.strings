@@ -132,6 +132,7 @@
 "media.error.unreadable" = "Impossible de lire le fichier téléchargé.";
 "media.error.write" = "Impossible d’écrire le fichier de sortie.";
 "footer.confirm" = "Une demande apparaît avant que l’action ne s’exécute. Annuler l’arrête.";
+"footer.hidetabs" = "Les réglages de la barre d’onglets de Facebook s’appliquent aussi. Un onglet masqué là-bas reste masqué, même si son interrupteur est désactivé ici.";
 "footer.metaplus" = "Aperçu uniquement. Les fonctionnalités dépendant des serveurs ne fonctionneront pas.";
 "footer.notifyexport" = "Écrit tout ce qui précède dans un fichier JSON, clés d'entitlement comprises, pour qu'un rapport de bug porte les relevés eux-mêmes plutôt qu'une description.";
 "footer.plusmode" = "Direct active directement les fonctionnalités.\nEssai simule une période d'essai active dans l'application.";

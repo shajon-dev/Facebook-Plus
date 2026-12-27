@@ -146,6 +146,7 @@
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
+"footer.hidetabs" = "Facebook’s own tab bar settings apply too. A tab hidden there stays hidden, even with its switch off here.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 

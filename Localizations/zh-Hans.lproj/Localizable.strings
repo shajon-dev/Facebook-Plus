@@ -132,6 +132,7 @@
 "media.error.unreadable" = "无法读取下载的文件。";
 "media.error.write" = "无法写入输出文件。";
 "footer.confirm" = "操作执行前会先弹出确认，点“取消”即可中止。";
+"footer.hidetabs" = "Facebook 自身的标签栏设置同样有效。在那里隐藏的标签，即使此处开关关闭，也会保持隐藏。";
 "footer.metaplus" = "仅供预览，服务端功能将无法使用。";
 "footer.notifyexport" = "把上面的一切连同 entitlement 键一起写入 JSON 文件，让错误报告带上读数本身，而不是对读数的描述。";
 "footer.plusmode" = "直接挂钩会直接强制开启功能。\n试用模式会让应用模拟处于有效试用期。";

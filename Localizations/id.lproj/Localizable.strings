@@ -132,6 +132,7 @@
 "media.error.unreadable" = "File yang diunduh tidak dapat dibaca.";
 "media.error.write" = "File keluaran tidak dapat ditulis.";
 "footer.confirm" = "Konfirmasi muncul sebelum tindakan dijalankan. Batal menghentikannya.";
+"footer.hidetabs" = "Pengaturan bilah tab milik Facebook juga berlaku. Tab yang disembunyikan di sana tetap tersembunyi, meski sakelarnya di sini mati.";
 "footer.metaplus" = "Hanya pratinjau. Fitur sisi server tidak akan berfungsi.";
 "footer.notifyexport" = "Menulis semua di atas ke berkas JSON, termasuk kunci entitlement, agar laporan bug membawa hasil bacaannya sendiri, bukan penjelasannya.";
 "footer.plusmode" = "Langsung mengaktifkan fitur secara langsung.\nUji Coba membuat aplikasi mensimulasikan uji coba aktif.";

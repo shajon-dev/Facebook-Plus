@@ -1102,7 +1102,7 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyGlassNavBar, FBPL(@"row.glassnavbar.title"), FBPL(@"row.glassnavbar.desc"), @"menubar.rectangle"),
                 FBPSwitchRow(FBPKeyDisableHDR, FBPL(@"row.disablehdr.title"), FBPL(@"row.disablehdr.desc"), @"sun.max"),
             ]),
-            FBPSection(nil, @[
+            FBPSection(FBPL(@"footer.hidetabs"), @[
                 FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
                 FBPSwitchRow(FBPKeyHideMarketplaceTab, FBPL(@"row.hidemarkettab.title"), FBPL(@"row.hidemarkettab.desc"), @"cart.fill"),
             ]),

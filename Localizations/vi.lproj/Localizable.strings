@@ -132,6 +132,7 @@
 "media.error.unreadable" = "Không thể đọc tệp đã tải xuống.";
 "media.error.write" = "Không thể ghi tệp đầu ra.";
 "footer.confirm" = "Một lời nhắc xuất hiện trước khi thao tác diễn ra. Hủy sẽ dừng lại.";
+"footer.hidetabs" = "Cài đặt thanh tab của chính Facebook cũng có hiệu lực. Tab đã ẩn ở đó vẫn bị ẩn, kể cả khi công tắc ở đây đang tắt.";
 "footer.metaplus" = "Chỉ xem trước. Các tính năng phía máy chủ sẽ không hoạt động.";
 "footer.notifyexport" = "Ghi toàn bộ nội dung ở trên ra một tệp JSON, kể cả các khóa entitlement, để báo cáo lỗi mang theo chính các số đọc được thay vì lời mô tả.";
 "footer.plusmode" = "Trực tiếp kích hoạt tính năng ngay lập tức.\nDùng thử mô phỏng thời gian dùng thử đang hoạt động trong ứng dụng.";
