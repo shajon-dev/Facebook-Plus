@@ -3,7 +3,8 @@
 // Every visible label asks UIFont for a face, either a system font or a named
 // one (the bundled "Optimistic" family), so those factory methods are the
 // single chokepoint: they are hooked and re-pointed at the user's font at the
-// same size and nearest weight.
+// nearest weight. The text size set on the Fonts page is applied here too, to
+// the original font as well as a custom one.
 //
 // Only *text* is swapped. Facebook draws its tab-bar and button glyphs from a
 // private "Facebook-Icons" font, and replacing that turns every icon into
@@ -122,9 +123,9 @@ static NSString *FBPSelectedFontFamily(void) {
     return family.length ? family : nil;
 }
 
-/// Custom-font size multiplier. Custom faces often render smaller than the app's
-/// own font at the same point size, so the Fonts page lets the user scale them.
-/// 1.0 (unset) leaves sizes exactly as the app asked; clamped to a sane range.
+/// Text size multiplier from the Fonts page, for the original font as well as a
+/// custom one. 1.0 (unset) leaves sizes exactly as the app asked; clamped to a
+/// sane range.
 static CGFloat FBPFontScale(void) {
     NSString *raw = [FBPPrefs.shared stringForKey:FBPKeyFontScale];
     if (raw.length == 0) return 1.0;
@@ -146,30 +147,42 @@ static dispatch_once_t gFBPScaledOnce;
 
 static inline NSNumber *FBPScaledSizeKey(CGFloat s) { return @(llround(s * 10.0)); }
 
-/// Builds the replacement face at the requested size and weight. Guarded by the
-/// scope latch so the UIFont calls here are not themselves replaced.
+/// The size to build a face at when the app asks for @c size.
+static CGFloat FBPScaledSize(CGFloat size) {
+    CGFloat scale = FBPFontScale();
+    if (scale == 1.0 || size <= 0) return size;
+
+    dispatch_once(&gFBPScaledOnce, ^{ gFBPScaledSizes = [NSMutableSet set]; });
+    @synchronized (gFBPScaledSizes) {
+        if (gFBPScaledForScale != scale) {   // scale changed — old sizes are stale
+            [gFBPScaledSizes removeAllObjects];
+            gFBPScaledForScale = scale;
+        }
+        if ([gFBPScaledSizes containsObject:FBPScaledSizeKey(size)]) return size;
+        CGFloat outSize = size * scale;
+        if (gFBPScaledSizes.count < 512) [gFBPScaledSizes addObject:FBPScaledSizeKey(outSize)];
+        return outSize;
+    }
+}
+
+/// Holds the scope latch around a call to the original factory, which may reach
+/// another hooked one and have its already scaled size scaled again.
+struct FBPOriginalFont {
+    CGFloat size;
+    explicit FBPOriginalFont(CGFloat asked) : size(FBPScaledSize(asked)) {
+        FBPSetFontScopeActive(YES);
+    }
+    ~FBPOriginalFont() { FBPSetFontScopeActive(NO); }
+};
+
+/// Builds the replacement face at the requested size and weight, or nil when the
+/// user is on the original font. Guarded by the scope latch so the UIFont calls
+/// here are not themselves replaced.
 static UIFont *FBPReplacementFont(CGFloat size, UIFontWeight weight) {
     NSString *family = FBPSelectedFontFamily();
     if (!family || size <= 0) return nil;
 
-    CGFloat scale = FBPFontScale();
-    CGFloat outSize = size;
-    if (scale != 1.0) {
-        dispatch_once(&gFBPScaledOnce, ^{ gFBPScaledSizes = [NSMutableSet set]; });
-        @synchronized (gFBPScaledSizes) {
-            if (gFBPScaledForScale != scale) {   // scale changed — old sizes are stale
-                [gFBPScaledSizes removeAllObjects];
-                gFBPScaledForScale = scale;
-            }
-            if ([gFBPScaledSizes containsObject:FBPScaledSizeKey(size)]) {
-                outSize = size;                  // already scaled once — do not scale again
-            } else {
-                outSize = size * scale;
-                if (gFBPScaledSizes.count < 512) [gFBPScaledSizes addObject:FBPScaledSizeKey(outSize)];
-            }
-        }
-    }
-
+    CGFloat outSize = FBPScaledSize(size);
     FBPSetFontScopeActive(YES);
     UIFontDescriptor *descriptor =
         [UIFontDescriptor fontDescriptorWithFontAttributes:@{
@@ -224,38 +237,56 @@ static BOOL FBPShouldReplaceName(NSString *name) {
 + (UIFont *)systemFontOfSize:(CGFloat)fontSize {
     FBPTraceFire("fonts.UIFont.systemFontOfSize");
     if (FBPFontScopeActive()) return %orig;
-    return FBPReplacementFont(fontSize, UIFontWeightRegular) ?: %orig;
+    UIFont *custom = FBPReplacementFont(fontSize, UIFontWeightRegular);
+    if (custom) return custom;
+    FBPOriginalFont original(fontSize);
+    return %orig(original.size);
 }
 
 + (UIFont *)boldSystemFontOfSize:(CGFloat)fontSize {
     FBPTraceFire("fonts.UIFont.boldSystemFontOfSize");
     if (FBPFontScopeActive()) return %orig;
-    return FBPReplacementFont(fontSize, UIFontWeightBold) ?: %orig;
+    UIFont *custom = FBPReplacementFont(fontSize, UIFontWeightBold);
+    if (custom) return custom;
+    FBPOriginalFont original(fontSize);
+    return %orig(original.size);
 }
 
 + (UIFont *)italicSystemFontOfSize:(CGFloat)fontSize {
     FBPTraceFire("fonts.UIFont.italicSystemFontOfSize");
     if (FBPFontScopeActive()) return %orig;
-    return FBPReplacementFont(fontSize, UIFontWeightRegular) ?: %orig;
+    UIFont *custom = FBPReplacementFont(fontSize, UIFontWeightRegular);
+    if (custom) return custom;
+    FBPOriginalFont original(fontSize);
+    return %orig(original.size);
 }
 
 + (UIFont *)systemFontOfSize:(CGFloat)fontSize weight:(UIFontWeight)weight {
     FBPTraceFire("fonts.UIFont.systemFontOfSizeWeight");
     if (FBPFontScopeActive()) return %orig;
-    return FBPReplacementFont(fontSize, weight) ?: %orig;
+    UIFont *custom = FBPReplacementFont(fontSize, weight);
+    if (custom) return custom;
+    FBPOriginalFont original(fontSize);
+    return %orig(original.size, weight);
 }
 
 + (UIFont *)preferredFontForTextStyle:(UIFontTextStyle)style {
     FBPTraceFire("fonts.UIFont.preferredFontForTextStyle");
-    UIFont *original = %orig;
-    if (FBPFontScopeActive()) return original;
-    return FBPReplacementFont(original.pointSize, UIFontWeightRegular) ?: original;
+    UIFont *styled = %orig;
+    if (FBPFontScopeActive()) return styled;
+    UIFont *custom = FBPReplacementFont(styled.pointSize, UIFontWeightRegular);
+    if (custom) return custom;
+    FBPOriginalFont original(styled.pointSize);
+    return original.size == styled.pointSize ? styled : [styled fontWithSize:original.size];
 }
 
 + (UIFont *)fontWithName:(NSString *)name size:(CGFloat)fontSize {
     FBPTraceFire("fonts.UIFont.fontWithName");
     if (FBPFontScopeActive() || !FBPShouldReplaceName(name)) return %orig;
-    return FBPReplacementFont(fontSize, FBPWeightFromName(name.lowercaseString)) ?: %orig;
+    UIFont *custom = FBPReplacementFont(fontSize, FBPWeightFromName(name.lowercaseString));
+    if (custom) return custom;
+    FBPOriginalFont original(fontSize);
+    return %orig(name, original.size);
 }
 
 + (UIFont *)fontWithDescriptor:(UIFontDescriptor *)descriptor size:(CGFloat)fontSize {
@@ -272,7 +303,10 @@ static BOOL FBPShouldReplaceName(NSString *name) {
     NSNumber *w = traits[UIFontWeightTrait];
     if ([w isKindOfClass:NSNumber.class]) weight = w.doubleValue;
 
-    return FBPReplacementFont(size, weight) ?: %orig;
+    UIFont *custom = FBPReplacementFont(size, weight);
+    if (custom) return custom;
+    FBPOriginalFont original(size);
+    return %orig(descriptor, original.size);
 }
 
 %end
