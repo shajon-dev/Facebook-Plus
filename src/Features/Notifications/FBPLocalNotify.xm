@@ -942,12 +942,18 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 	// quiet or nothing on it could be read at all.
 	NSUInteger unreadable = 0, stale = 0, alreadyRead = 0, textless = 0;
 
+	// The freshest row in hand, which is what says whether an ask of ours reached
+	// the network: a push has just landed, so seconds mean it did and hours mean
+	// the answer came out of the rows already held.
+	NSTimeInterval newest = 0;
+
 	for (id row in rows) {
 		id notification = fbpNotifyNotificationForRow(row);
 		if (!notification) { unreadable++; continue; }
 
 		id sent = fbpNotifySend(notification, @selector(notifSentTime));
 		BOOL dated = [sent isKindOfClass:NSDate.class];
+		if (dated && [sent timeIntervalSince1970] > newest) newest = [sent timeIntervalSince1970];
 		if (dated && now - [sent timeIntervalSince1970] > kFBPNotifyWindow) { stale++; continue; }
 		if (!fbpNotifyIsUnread(notification)) {
 			alreadyRead++;
@@ -973,10 +979,11 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 
 	fbpNotifySettle(unread, read);
 
-	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing "
+	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing, newest %@ old "
 	                   @"(unreadable %lu, older than the window %lu, already read %lu, "
 	                   @"no text %lu)",
 	        source, (unsigned long)rows.count, (unsigned long)considered,
+	        newest > 0 ? [NSString stringWithFormat:@"%.0fs", now - newest] : @"(undated)",
 	        (unsigned long)unreadable, (unsigned long)stale,
 	        (unsigned long)alreadyRead, (unsigned long)textless);
 }
