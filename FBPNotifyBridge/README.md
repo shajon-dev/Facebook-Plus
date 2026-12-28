@@ -160,6 +160,34 @@ So the earlier conclusion in this file — that Facebook's delivery is generic
 because the extension never gets a session — is wrong twice over. The extension
 gets its session, and for one of the two shapes that is enough.
 
+### Reading a capture of the two shapes
+
+`pim.nt` cannot sort them. Every contentless push captured so far calls itself
+`badge_update`, whatever the event was, so a mention that arrives both ways is
+listed under two names and each name still looks as if it only ever arrives one
+way. If sealed pushes turn out to use `badge_update` as well, that one name shows
+both every time. Either way the answer is the same whatever the cause is.
+
+What does tell them apart is what became of each push. `NSE push kind` and
+`NSE RESULT` carry the same request id:
+
+| In the log | What it means |
+|---|---|
+| `ep=1`, then `CONTENT REPLACED` | Sealed, and opened. Nothing to fix. |
+| `ep=1`, then `UNCHANGED (sealed content not opened)` | Sealed, and this install could not open it. **This is the one that can be fixed here.** |
+| `ep=0` on an install that gets `ep=1` in the same capture | The server holds a key for this install and left the content out, so a missing key is not the reason. |
+| `ep=0` every time | No sealed content for this install at all. Its key registration is the next thing to look at. |
+| No `NSE` line, and `PUSH SHAPE` says `mutable-content=0` | iOS never started the extension. The push says nothing about keys. |
+
+To learn whether one type arrives both ways, the type has to come from outside
+the push. From a second account, cause one event at a time, at least 30 seconds
+apart, and write down what it was and when. Do each type three times or more. The
+`pim=[…]` and `p=[…]` lists are names only, and are there in case a contentless
+push names its event somewhere else.
+
+`UNCHANGED (expansion failed)` in the older captures above is the same line from
+before the two cases were told apart.
+
 ### Why a refresh of ours brought back the same rows
 
 The tweak's answer to an `is` + `p` push is to ask the notifications list to
