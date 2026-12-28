@@ -14,7 +14,7 @@ time.
 | | On a re-signed (sideloaded) build |
 |---|---|
 | Messenger messages and calls | **Detailed.** The extension launches, this bridge gives it the session, and the text appears: `NSE RAN … body 'You missed a call from Zhai.'` |
-| Likes, comments, replies, tags, mentions, friend requests | **Detailed, in every application state, and posted by the tweak rather than by Facebook.** Facebook's own delivery is a bare badge or a generic banner, and nothing here changes that; the sentence the user reads comes from `FBPLocalNotify.xm`, out of text Facebook has already fetched. See [Why Facebook's own delivery is still generic](#why-facebooks-own-delivery-is-still-generic) and [What does work](#what-does-work-and-is-worth-keeping). |
+| Likes, comments, replies, tags, mentions, friend requests | **Detailed in every application state, from one of two places.** Where the push carries the content encrypted (`ep` + `ki` keys) Facebook's own extension decrypts it and delivers the real title and body itself — measured on 2026-12-27, 0.48 s, `CONTENT REPLACED`. Where it carries only routing (`is` + `p`), nothing can be expanded and the sentence the user reads comes from `FBPLocalNotify.xm` instead, out of text Facebook has already fetched. See [Two content shapes, not one](#two-content-shapes-not-one). |
 | An original-entitlements install (TrollStore, or the `.deb` on a jailbroken App Store Facebook) | **Untouched.** The redirects stand down where Facebook's own entitlements are intact. |
 
 > [!IMPORTANT]
@@ -126,6 +126,75 @@ needs `com.apple.developer.usernotifications.filtering`, which no certificate
 available to this project grants, and
 `-userNotificationCenter:willPresentNotification:` is only consulted while the
 app is in the foreground. These arrive in the background.
+
+### Two content shapes, not one
+
+Measured on 2026-12-27, with the extension running and this bridge inside it.
+The same account receives both of these, and they behave nothing alike:
+
+```
+NSE RAN for request 10177134090980790 — incoming body 'You have a new notification.'
+NSE payload keys: aps,ep,ki,pim,pnid
+NSE RESULT after 0.48s: CONTENT REPLACED
+  — title 'Official International Queen Fan Club'
+    body  'You were mentioned in this comment: "…"'
+
+NSE RAN for request 5FB68D99-3A3C-4B4E-88DC-2E17E6E8CE61 — incoming body 'You have a new notification.'
+NSE payload keys: aps,is,p,pim,pnid
+NSE RESULT after 0.02s: UNCHANGED (expansion failed)
+```
+
+`ep` is the content, encrypted, and `ki` the key it was encrypted under. That
+one Facebook's own `FBNotificationService` opens locally, and it opens it on a
+re-signed build, because this bridge has already given the extension the
+keychain and the App Group it needs. Nothing else is required and nothing is
+fetched: 0.48 s is decryption, not a round trip.
+
+The `is` + `p` shape carries no content at all. Nought point nought two seconds
+is Facebook's extension looking and finding nothing to open. **This is the
+notification that stays generic**, and it is the one the tweak's own posting
+exists for. Both arrive for the same event when the event has content; only the
+second arrives when it does not.
+
+So the earlier conclusion in this file — that Facebook's delivery is generic
+because the extension never gets a session — is wrong twice over. The extension
+gets its session, and for one of the two shapes that is enough.
+
+### Why a refresh of ours brought back the same rows
+
+The tweak's answer to an `is` + `p` push is to ask the notifications list to
+refresh and then read the text off the new row. In the 12:27 capture that ask
+ran three times and each time the list came back with the same seven rows, the
+newest of them hours old, so nothing was posted and the generic banner stood.
+
+That capture was taken on the v1.1.5 build, which is before the burst-tail fix
+but already carries the cache flag described below unchanged — and no ask in it
+was ever held off, so every push did get its own refresh. Holding off the end of
+a burst is therefore not what left those three banners generic.
+
+The reason is the cache flag, and it was ours. `-[FBNotificationsDataObservable
+refreshWithReason:loadSize:shouldClearCache:]` dispatches a block, at
+`0x1af1f38` in `FBSharedFramework`:
+
+```
+0x01af1f54   ldr  x2, [x23, 0x28]    ; reason
+0x01af1f58   sub  x8, x2, 6
+0x01af1f5c   cmp  x8, 3
+0x01af1f60   b.lo 0x01af1f6c         ; reason 6, 7 or 8 → clear
+0x01af1f64   ldrb w8, [x23, 0x38]    ; shouldClearCache
+0x01af1f68   tbz  w8, 0, 0x01af1fc0  ; NO → straight to the tail
+…
+0x01af1fb8   (the clear path walks -_inMemoryRowCacheTokens, invalidating each)
+0x01af1fc0   ldr  x3, [x23, 0x30]    ; loadSize
+0x01af1fcc   bl   …                  ; -_refreshWithReason:loadSize:isRetry:
+```
+
+Only the clear path invalidates the in-memory row cache tokens; the worker is
+then called either way, with the same reason and load size. The tweak replayed
+Facebook's own reason — 1 or 4, never 6 to 8 — and passed `NO`, which is the one
+combination that lets the answer come back out of the rows already held.
+Nothing is deleted on the clear path: the tokens are what send the next query
+to the network. The ask now passes `YES`.
 
 ### What is not the problem
 
@@ -753,6 +822,7 @@ being fixed one at a time rather than in one sweep.
 
 | | What happens | Where it is |
 |---|---|---|
+| **Two readable banners when the extension succeeds** | Where the push carries `ep` + `ki`, Facebook's own extension decrypts the content and delivers the real title and body itself, and the tweak then posts the same event from the list. Neither of the two is a placeholder, so nothing takes either down, and now that ours carries a title and the actor's picture the pair read alike. No key ties them: Facebook delivers under a numeric id of its own, `-notifId` on the row is a different number, and the row's graph id came back empty on device. The route left is the bridge recording its own successful expansions in the shared container for the app to read before it posts. | `fbpNotifyClearPlaceholder`, `FBPNotifyBridge.mm` |
 | **Nothing is posted while the app is in use** | Deliberate. A push that arrives then is remembered, and the list is asked again when the app is put down, so the banner comes a moment after. What was already seen in the notifications list stays quiet, and anything older than fifteen minutes by then is not announced. | `fbpReadListWhenPutDown`, `fbpNotifyPost` |
 | **The end of a burst can be up to 20 seconds late** | The refresh is asked for at most once every 20 seconds, since every ask is a network round trip. A push that lands inside that window is covered by one more ask at the end of it, with the process held awake until then. If iOS suspends the process anyway, that ask runs the next time it wakes. The held ask has not been measured on a device. | `fbpAskAgainAfter` |
 | **A wake with no list yet is up to 6 seconds late** | With no rows or no session in hand, Facebook is given six seconds to load the list by itself, which it does on a cold launch. If it has not asked by then the tweak does. Not measured on a device. | `fbpLookAgainLater` |
