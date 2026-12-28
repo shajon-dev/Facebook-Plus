@@ -313,7 +313,7 @@
 "row.nogroups.title" = "Eliminar sugerencias de grupos";
 "row.nomainstories.desc" = "Oculta la barra principal de historias en la parte superior del feed.";
 "row.nomainstories.title" = "Eliminar barra superior de historias";
-"row.nomessengerbar.desc" = "Oculta la barra «Se abre en Messenger» bajo las publicaciones con fotos de las páginas.";
+"row.nomessengerbar.desc" = "Oculta lo que abre Messenger desde una publicación: la barra bajo fotos y álbumes, la tarjeta de mensaje en los comentarios y los botones de enlaces y contenido compartido.";
 "row.nomessengerbar.title" = "Eliminar barra de Messenger";
 "row.nopymk.title" = "Ocultar “Personas que quizás conozcas”";
 "row.norecs.desc" = "Oculta las publicaciones sugeridas por el algoritmo.";

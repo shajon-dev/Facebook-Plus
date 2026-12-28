@@ -368,6 +368,7 @@ static BOOL FBPShouldFilterModel(id model) {
 
     // Ad rules live beside the other ad hooks, so this stays the only hook.
     if (FBPModelIsBlockedAd(model)) return YES;
+    if (FBPModelIsMessengerLink(model)) return YES;
 
     // Read once: eight of the tests below key on it.
     NSString *className = NSStringFromClass([model class]);

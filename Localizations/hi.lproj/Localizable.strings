@@ -313,7 +313,7 @@
 "row.nogroups.title" = "समूह सुझाव हटाएँ";
 "row.nomainstories.desc" = "फ़ीड के सबसे ऊपर मौजूद मुख्य स्टोरी बार को छुपाता है।";
 "row.nomainstories.title" = "शीर्ष स्टोरी ट्रे हटाएँ";
-"row.nomessengerbar.desc" = "पेज की फ़ोटो पोस्ट के नीचे दिखने वाली \"Messenger में खुलता है\" पट्टी को छुपाता है।";
+"row.nomessengerbar.desc" = "पोस्ट से Messenger खोलने वाली चीज़ें छुपाता है: फ़ोटो और एल्बम के नीचे की पट्टी, कमेंट में मैसेज कार्ड, और लिंक व शेयर पर लगे बटन।";
 "row.nomessengerbar.title" = "Messenger बार हटाएँ";
 "row.nopymk.title" = "“शायद आप जानते हों” छुपाएँ";
 "row.norecs.desc" = "एल्गोरिद्म द्वारा सुझाई गई पोस्ट छिपाता है।";
