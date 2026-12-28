@@ -291,17 +291,21 @@ static void fbpNotifyTakeDown(NSArray<NSString *> *stale, NSString *ours, BOOL a
 	});
 }
 
+/// What the push calls itself, or nil.
+static NSString *fbpNotifyKind(UNNotification *shown) {
+	id meta = shown.request.content.userInfo[@"pim"];
+	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
+	return [kind isKindOfClass:NSString.class] ? kind : nil;
+}
+
 // Facebook delivers its own placeholder for the same event straight from APNs:
 // pim.nt calls it a badge_update and the alert is the untranslated "You have a
 // new notification". Title-less and self-declared contentless, both, so a real
 // push is never taken for one.
 static BOOL fbpNotifyIsPlaceholder(UNNotification *shown) {
 	if ([shown.request.identifier hasPrefix:@"fbplus."]) return NO;
-	UNNotificationContent *content = shown.request.content;
-	id meta = content.userInfo[@"pim"];
-	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
-	return content.title.length == 0 && [kind isKindOfClass:NSString.class] &&
-	       [kind isEqualToString:@"badge_update"];
+	return shown.request.content.title.length == 0 &&
+	       [fbpNotifyKind(shown) isEqualToString:@"badge_update"];
 }
 
 // Ours says the same thing with the text, so once ours is delivered the
@@ -314,9 +318,10 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 			NSString *identifier = shown.request.identifier ?: @"(nil)";
 			if ([identifier hasPrefix:@"fbplus."]) continue;
 			BOOL placeholder = fbpNotifyIsPlaceholder(shown);
-			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu placeholder=%d", ours,
-			        identifier, (unsigned long)shown.request.content.title.length,
-			        (unsigned long)shown.request.content.body.length, placeholder);
+			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu nt=%@ placeholder=%d",
+			        ours, identifier, (unsigned long)shown.request.content.title.length,
+			        (unsigned long)shown.request.content.body.length,
+			        fbpNotifyKind(shown) ?: @"(none)", placeholder);
 			if (placeholder) {
 				[stale addObject:identifier];
 			}
