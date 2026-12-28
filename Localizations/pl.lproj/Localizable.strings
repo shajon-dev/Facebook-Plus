@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Wymuś najwyższą jakość";
 "row.glassnavbar.desc" = "Pokazuje własne pływające szklane przyciski Facebooka u góry aktualności, gdy pełny pasek zniknie podczas przewijania. Wymaga iOS 26 i iPhone'a bez przycisku Początek. Działa po ponownym otwarciu Facebooka.";
 "row.glassnavbar.title" = "Pasek nawigacji Liquid Glass";
+"row.glasssheets.desc" = "Rysuje arkusz komentarzy i arkusze akcji Facebooka na szkle z iOS 26 zamiast na jednolitej stronie. Arkusze, za którymi nic nie ma, pozostają jednolite, podobnie jak starsze wersje.";
+"row.glasssheets.title" = "Arkusze Liquid Glass";
 "row.glasstabbar.desc" = "Matowe szkło za paskiem na iOS 26.";
 "row.glasstabbar.title" = "Pasek zakładek Liquid Glass";
 "row.hidereelstab.desc" = "Usuwa Reels z paska.";

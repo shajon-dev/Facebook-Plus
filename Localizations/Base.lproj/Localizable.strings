@@ -389,6 +389,8 @@
 "search.placeholder" = "Search settings";
 "row.glassnavbar.desc" = "Shows Facebook's own floating glass buttons at the top of the feed once the full bar scrolls away. Needs iOS 26 and a phone without a home button. Applies after Facebook is reopened.";
 "row.glassnavbar.title" = "Liquid Glass Navigation Bar";
+"row.glasssheets.desc" = "Draws the comment sheet and Facebook's action sheets on the glass iOS 26 draws, in place of the solid page. Sheets with nothing behind them stay solid, and so do older versions.";
+"row.glasssheets.title" = "Liquid Glass Sheets";
 "row.glasstabbar.desc" = "Frosted glass behind the bar on iOS 26.";
 "row.glasstabbar.title" = "Liquid Glass Tab Bar";
 "row.hidereelstab.desc" = "Takes Reels out of the bar.";

@@ -82,6 +82,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyHideSidebarUpgrades     : @YES,
         FBPKeyHideSidebarAlsoFromMeta : @YES,
         FBPKeyGlassTabBar      : @YES,
+        FBPKeyGlassSheets      : @YES,
         // Off: an update must not take a tab away from someone who uses it.
         FBPKeyHideReelsTab     : @NO,
         FBPKeyFeedsTab         : @NO,

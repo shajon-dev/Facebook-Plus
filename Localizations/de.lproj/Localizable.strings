@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Höchste Qualität erzwingen";
 "row.glassnavbar.desc" = "Zeigt Facebooks eigene schwebende Glastasten oben im Feed, sobald die volle Leiste weggescrollt ist. Erfordert iOS 26 und ein iPhone ohne Home-Taste. Gilt nach erneutem Öffnen von Facebook.";
 "row.glassnavbar.title" = "Liquid Glass Navigationsleiste";
+"row.glasssheets.desc" = "Zeichnet das Kommentarblatt und Facebooks Aktionsblätter auf dem Glas von iOS 26 statt auf der undurchsichtigen Seite. Blätter ohne Inhalt dahinter bleiben undurchsichtig, ebenso ältere Versionen.";
+"row.glasssheets.title" = "Liquid Glass Blätter";
 "row.glasstabbar.desc" = "Mattglas hinter der Leiste auf iOS 26.";
 "row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
 "row.hidereelstab.desc" = "Entfernt Reels aus der Leiste.";

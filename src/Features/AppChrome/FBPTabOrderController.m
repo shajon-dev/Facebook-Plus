@@ -9,6 +9,7 @@
 #import "FBPTabOrder.h"
 #import "FBPPrefs.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 
 static NSString *const kCell = @"fbp.taborder.row";
 
@@ -22,7 +23,7 @@ static NSString *const kCell = @"fbp.taborder.row";
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:UITableViewCellStyleDefault
                      reuseIdentifier:reuseIdentifier])) {
-        self.backgroundColor = FBPCardColor();
+        self.backgroundColor = FBPRowColor();
         self.textLabel.font = FBPFont(16, UIFontWeightRegular);
         self.textLabel.textColor = UIColor.labelColor;
         self.showsReorderControl = YES;
@@ -50,7 +51,7 @@ static NSString *const kCell = @"fbp.taborder.row";
 
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.tintColor = FBPTintColor();
-    self.tableView.backgroundColor = FBPPanelColor();
+    FBPInstallPanel(self.tableView);
     self.tableView.separatorInset = UIEdgeInsetsMake(0, 16, 0, 0);
     // Always editing: the handles are the whole point of the screen, so there
     // is nothing for an Edit button to reveal.
@@ -66,20 +67,17 @@ static NSString *const kCell = @"fbp.taborder.row";
     [self applyNavigationChrome];
 }
 
-/// A black, opaque navigation bar with a white rounded title.
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    FBPLayoutGlassCards(self.tableView);
+}
+
 - (void)applyNavigationChrome {
     UINavigationBar *bar = self.navigationController.navigationBar;
     if (!bar) return;
     self.navigationController.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     bar.tintColor = FBPTintColor();
-    UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
-    [appearance configureWithOpaqueBackground];
-    appearance.backgroundColor = FBPPanelColor();
-    appearance.shadowColor = UIColor.clearColor;
-    appearance.titleTextAttributes = @{
-        NSForegroundColorAttributeName : FBPIconColor(),
-        NSFontAttributeName : FBPFont(17, UIFontWeightSemibold),
-    };
+    UINavigationBarAppearance *appearance = FBPNavigationAppearance(17);
     bar.standardAppearance = appearance;
     bar.scrollEdgeAppearance = appearance;
     bar.compactAppearance = appearance;

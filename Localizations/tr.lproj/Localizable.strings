@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "En Yüksek Kaliteyi Zorla";
 "row.glassnavbar.desc" = "Tam çubuk kaydırılıp gizlendiğinde akışın üstünde Facebook'un kendi yüzen cam düğmelerini gösterir. iOS 26 ve ana ekran düğmesi olmayan bir iPhone gerekir. Facebook yeniden açıldığında uygulanır.";
 "row.glassnavbar.title" = "Liquid Glass Gezinme Çubuğu";
+"row.glasssheets.desc" = "Yorum sayfasını ve Facebook'un işlem sayfalarını opak sayfa yerine iOS 26'nın çizdiği cam üzerinde gösterir. Arkasında bir şey olmayan sayfalar ve eski sürümler opak kalır.";
+"row.glasssheets.title" = "Liquid Glass Sayfalar";
 "row.glasstabbar.desc" = "iOS 26'da çubuğun arkasında buzlu cam.";
 "row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
 "row.hidereelstab.desc" = "Reels'i çubuktan kaldırır.";

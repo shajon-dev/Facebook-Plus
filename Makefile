@@ -25,6 +25,7 @@ FacebookPlus_FILES = \
 	src/Core/FBPTrace.m \
 	src/Core/FBPForce.m \
 	src/Core/FBPEntry.xm \
+	src/UI/Glass/FBPGlass.m \
 	src/UI/Alert/FBPAlert.m \
 	src/UI/Toast/FBPToastWindow.m \
 	src/UI/Toast/FBPToastView.m \
@@ -65,6 +66,7 @@ FacebookPlus_FILES = \
 	src/Features/Confirmation/FBPConfirmHooks.xm \
 	src/Features/Confirmation/FBPActionConfirm.mm \
 	src/Features/AppChrome/FBPChromeHooks.xm \
+	src/Features/AppChrome/FBPGlassSheetHooks.xm \
 	src/Features/AppChrome/FBPTabHideHooks.xm \
 	src/Features/Video/FBPVideoQualityHooks.xm \
 	src/Features/AppChrome/FBPGlassNavBar.m \
@@ -120,6 +122,7 @@ FBP_INCLUDE_DIRS = \
 	src/Core \
 	src/UI \
 	src/UI/Alert \
+	src/UI/Glass \
 	src/UI/Toast \
 	src/UI/Sheet \
 	src/Settings \

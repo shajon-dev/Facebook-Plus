@@ -6,6 +6,7 @@
 #import "FBPUpdateChecker.h"
 #import "FBPPrefs.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPSheet.h"
 
 // The .deb lives on GitHub Releases; the patched .ipa lives on Telegram. The
@@ -20,6 +21,8 @@ static const CGFloat kButtonHeight = 54.0;
 @property (nonatomic, copy) NSString *version;
 @property (nonatomic, copy) NSString *changelog;
 @property (nonatomic, strong) CAGradientLayer *backgroundGradient;
+@property (nonatomic, strong) UIScrollView *scrollView;
+@property (nonatomic, strong) UIView *bar;
 @end
 
 @implementation FBPUpdateController
@@ -56,12 +59,15 @@ static const CGFloat kButtonHeight = 54.0;
 
     UIView *bottom = [self bottomBar];
     [self.view addSubview:bottom];
+    self.scrollView = scroll;
+    self.bar = bottom;
 
     [NSLayoutConstraint activateConstraints:@[
         [scroll.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
         [scroll.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
         [scroll.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
-        [scroll.bottomAnchor constraintEqualToAnchor:bottom.topAnchor],
+        [scroll.bottomAnchor constraintEqualToAnchor:
+            FBPGlassAvailable() ? self.view.bottomAnchor : bottom.topAnchor],
 
         [content.topAnchor constraintEqualToAnchor:scroll.topAnchor constant:28],
         [content.bottomAnchor constraintEqualToAnchor:scroll.bottomAnchor constant:-24],
@@ -77,6 +83,7 @@ static const CGFloat kButtonHeight = 54.0;
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     self.backgroundGradient.frame = self.view.bounds;
+    FBPInsetUnderGlassBar(self.scrollView, self.bar);
 }
 
 #pragma mark - Background
@@ -179,12 +186,15 @@ static const CGFloat kButtonHeight = 54.0;
 
 - (UIView *)bottomBar {
     UIView *bar = [[UIView alloc] init];
-    bar.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.35];
     bar.translatesAutoresizingMaskIntoConstraints = NO;
+    // The same dark tint as the alert card, for the white text on top of it.
+    BOOL glass = FBPInstallGlass(bar, [UIColor colorWithWhite:0.10 alpha:0.30]);
+    if (!glass) bar.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.35];
 
     UIView *hairline = [[UIView alloc] init];
     hairline.backgroundColor = [UIColor.labelColor colorWithAlphaComponent:0.12];
     hairline.translatesAutoresizingMaskIntoConstraints = NO;
+    hairline.hidden = glass;   // glass draws an edge of its own
     [bar addSubview:hairline];
 
     // GitHub on top, Telegram below, then Later — all the same card-box style.

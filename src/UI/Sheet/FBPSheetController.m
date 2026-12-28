@@ -3,6 +3,7 @@
 
 #import "FBPSheet.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 
 #pragma mark - Metrics
 
@@ -32,6 +33,12 @@ static const CGFloat kMinBottomInset  = 16.0;
 
 #pragma mark - Palette
 
+/// What a card or Cancel lies on glass as: a wash of the text colour, so the
+/// material shows through and there is no second pane on top of the first.
+static UIColor *FBPSheetWash(CGFloat alpha) {
+    return [UIColor.labelColor colorWithAlphaComponent:alpha];
+}
+
 // The tweak's own screens paint from the fixed dark palette in FBPResources.
 // The sheet never has — it follows the system appearance, because it sits on a
 // systemThinMaterial backdrop over Facebook's own UI. So each colour below is a
@@ -39,6 +46,7 @@ static const CGFloat kMinBottomInset  = 16.0;
 
 /// #1C1C1E in dark, white in light. Resting fill of an action card.
 static UIColor *FBPSheetCardColor(void) {
+    if (FBPGlassAvailable()) return FBPSheetWash(0.07);
     static UIColor *color;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -54,6 +62,7 @@ static UIColor *FBPSheetCardColor(void) {
 /// Pressed fill of an action card: one visible step away from resting, in the
 /// direction that reads as "lit" in each appearance.
 static UIColor *FBPSheetCardPressedColor(void) {
+    if (FBPGlassAvailable()) return FBPSheetWash(0.16);
     static UIColor *color;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -104,6 +113,7 @@ static UIColor *FBPSheetAccentFillColor(void) {
 /// backdrop in dark and above it in light; Cancel goes the other way in each,
 /// so it is never read as one more card and never vanishes into the panel.
 static UIColor *FBPSheetCancelColor(void) {
+    if (FBPGlassAvailable()) return FBPSheetWash(0.14);
     static UIColor *color;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -117,6 +127,7 @@ static UIColor *FBPSheetCancelColor(void) {
 }
 
 static UIColor *FBPSheetCancelPressedColor(void) {
+    if (FBPGlassAvailable()) return FBPSheetWash(0.24);
     static UIColor *color;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -506,13 +517,17 @@ static UIView *FBPSheetSpacer(void) {
     [super loadView];
     self.view.backgroundColor = UIColor.clearColor;
 
-    UIVisualEffectView *backdrop = [[UIVisualEffectView alloc]
-        initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial]];
-    backdrop.frame = self.view.bounds;
-    backdrop.autoresizingMask =
-        UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-    [self.view addSubview:backdrop];
-    [self.view sendSubviewToBack:backdrop];
+    // iOS 26 draws a sheet as glass by itself, as long as the content brings no
+    // background of its own. A material here would only cover it.
+    if (!FBPGlassAvailable()) {
+        UIVisualEffectView *backdrop = [[UIVisualEffectView alloc]
+            initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial]];
+        backdrop.frame = self.view.bounds;
+        backdrop.autoresizingMask =
+            UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        [self.view addSubview:backdrop];
+        [self.view sendSubviewToBack:backdrop];
+    }
 
     _stackView = [[UIStackView alloc] init];
     _stackView.axis = UILayoutConstraintAxisVertical;

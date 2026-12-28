@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Forcer la qualité maximale";
 "row.glassnavbar.desc" = "Affiche les boutons flottants en verre de Facebook en haut du fil une fois la barre complète masquée par le défilement. Nécessite iOS 26 et un iPhone sans bouton principal. S'applique après la réouverture de Facebook.";
 "row.glassnavbar.title" = "Barre de navigation Liquid Glass";
+"row.glasssheets.desc" = "Affiche le panneau des commentaires et les menus d’actions de Facebook sur le verre dessiné par iOS 26, à la place de la page opaque. Les panneaux sans rien derrière restent opaques, tout comme les versions antérieures.";
+"row.glasssheets.title" = "Panneaux Liquid Glass";
 "row.glasstabbar.desc" = "Verre dépoli derrière la barre sur iOS 26.";
 "row.glasstabbar.title" = "Barre d'onglets Liquid Glass";
 "row.hidereelstab.desc" = "Retire Reels de la barre.";

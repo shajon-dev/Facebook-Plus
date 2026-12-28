@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Forza la qualità massima";
 "row.glassnavbar.desc" = "Mostra i pulsanti in vetro fluttuanti di Facebook in cima al feed quando la barra completa scorre via. Richiede iOS 26 e un iPhone senza tasto Home. Si applica dopo aver riaperto Facebook.";
 "row.glassnavbar.title" = "Barra di navigazione Liquid Glass";
+"row.glasssheets.desc" = "Mostra il foglio dei commenti e i menu di azioni di Facebook sul vetro disegnato da iOS 26, al posto della pagina opaca. I fogli senza nulla dietro restano opachi, così come le versioni precedenti.";
+"row.glasssheets.title" = "Fogli Liquid Glass";
 "row.glasstabbar.desc" = "Vetro smerigliato dietro la barra su iOS 26.";
 "row.glasstabbar.title" = "Barra schede Liquid Glass";
 "row.hidereelstab.desc" = "Toglie Reels dalla barra.";

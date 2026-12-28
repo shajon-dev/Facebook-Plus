@@ -9,6 +9,7 @@
 
 #import "FBPContributorsController.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPUpdateChecker.h"
 
 #import <CoreText/SFNTLayoutTypes.h>
@@ -336,7 +337,7 @@ static NSString *FBPDisplayName(NSDictionary *row) {
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:style reuseIdentifier:reuseIdentifier])) {
-        self.backgroundColor = FBPCardColor();
+        self.backgroundColor = FBPRowColor();
         UIView *selected = [[UIView alloc] init];
         selected.backgroundColor = [UIColor colorWithWhite:1 alpha:0.06];
         self.selectedBackgroundView = selected;
@@ -454,7 +455,7 @@ static NSString *FBPDisplayName(NSDictionary *row) {
 
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.tintColor = FBPTintColor();
-    self.tableView.backgroundColor = FBPPanelColor();
+    FBPInstallPanel(self.tableView);
     self.tableView.rowHeight = kRowHeight;
     self.tableView.separatorColor = [UIColor colorWithWhite:1 alpha:0.14];
     self.tableView.separatorInset = UIEdgeInsetsMake(0, kTextInset, 0, 0);
@@ -467,7 +468,14 @@ static NSString *FBPDisplayName(NSDictionary *row) {
     _message.textColor = UIColor.secondaryLabelColor;
     _message.textAlignment = NSTextAlignmentCenter;
     _message.numberOfLines = 0;
-    self.tableView.backgroundView = _message;
+    _message.translatesAutoresizingMaskIntoConstraints = NO;
+    UIView *panel = self.tableView.backgroundView;
+    [panel addSubview:_message];
+    [NSLayoutConstraint activateConstraints:@[
+        [_message.centerXAnchor constraintEqualToAnchor:panel.centerXAnchor],
+        [_message.centerYAnchor constraintEqualToAnchor:panel.centerYAnchor],
+        [_message.widthAnchor constraintLessThanOrEqualToAnchor:panel.widthAnchor],
+    ]];
 
     _refresh = [[UIRefreshControl alloc] init];
     [_refresh addTarget:self
@@ -479,6 +487,11 @@ static NSString *FBPDisplayName(NSDictionary *row) {
     _rows = FBPCachedContributors(&age);
     [self.tableView reloadData];
     if (_rows.count == 0 || age > kCacheLife) [self fetch];
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    FBPLayoutGlassCards(self.tableView);
 }
 
 #pragma mark Contents

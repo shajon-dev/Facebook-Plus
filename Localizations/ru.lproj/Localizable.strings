@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Всегда максимальное качество";
 "row.glassnavbar.desc" = "Показывает собственные плавающие стеклянные кнопки Facebook вверху ленты, когда полная панель скрыта прокруткой. Нужны iOS 26 и iPhone без кнопки «Домой». Применяется после повторного открытия Facebook.";
 "row.glassnavbar.title" = "Панель навигации Liquid Glass";
+"row.glasssheets.desc" = "Рисует панель комментариев и меню действий Facebook на стекле iOS 26 вместо сплошной страницы. Панели, за которыми ничего нет, остаются сплошными, как и в более ранних версиях.";
+"row.glasssheets.title" = "Панели Liquid Glass";
 "row.glasstabbar.desc" = "Матовое стекло за панелью на iOS 26.";
 "row.glasstabbar.title" = "Панель вкладок Liquid Glass";
 "row.hidereelstab.desc" = "Убирает Reels с панели.";

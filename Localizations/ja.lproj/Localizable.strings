@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "最高画質を強制";
 "row.glassnavbar.desc" = "通常のバーがスクロールで隠れたあと、フィード上部に Facebook 純正のフローティングガラスボタンを表示します。iOS 26 とホームボタンのない iPhone が必要です。Facebook を開き直すと適用されます。";
 "row.glassnavbar.title" = "Liquid Glass ナビゲーションバー";
+"row.glasssheets.desc" = "コメントシートとFacebookのアクションシートを、不透明なページの代わりにiOS 26が描画するガラスで表示します。背後に何もないシートと以前のバージョンは不透明のままです。";
+"row.glasssheets.title" = "Liquid Glass シート";
 "row.glasstabbar.desc" = "iOS 26 でバーの背景をすりガラスに。";
 "row.glasstabbar.title" = "Liquid Glass タブバー";
 "row.hidereelstab.desc" = "バーから Reels を外します。";

@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Paksa Kualitas Tertinggi";
 "row.glassnavbar.desc" = "Menampilkan tombol kaca mengambang milik Facebook di atas beranda setelah bilah penuh tergulir. Memerlukan iOS 26 dan iPhone tanpa tombol Utama. Berlaku setelah Facebook dibuka kembali.";
 "row.glassnavbar.title" = "Bilah Navigasi Liquid Glass";
+"row.glasssheets.desc" = "Menampilkan lembar komentar dan lembar tindakan Facebook di atas kaca yang digambar iOS 26, menggantikan halaman solid. Lembar tanpa apa pun di belakangnya tetap solid, begitu juga versi lama.";
+"row.glasssheets.title" = "Lembar Liquid Glass";
 "row.glasstabbar.desc" = "Kaca buram di belakang bilah di iOS 26.";
 "row.glasstabbar.title" = "Bilah Tab Liquid Glass";
 "row.hidereelstab.desc" = "Menghapus Reels dari bilah.";

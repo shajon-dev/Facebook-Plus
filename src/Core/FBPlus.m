@@ -141,6 +141,7 @@ NSString *const FBPKeyGlassTabBar      = @"glassTabBar";
 NSString *const FBPKeyHideReelsTab     = @"hideReelsTab";
 NSString *const FBPKeyFeedsTab         = @"feedsTab";
 NSString *const FBPKeyTabOrder         = @"tabOrder";
+NSString *const FBPKeyGlassSheets      = @"glassSheets";
 NSString *const FBPKeyGlassNavBar      = @"glassNavBar";
 NSString *const FBPKeyDisableHDR       = @"disableHDR";
 NSString *const FBPKeyFont             = @"uiFont";

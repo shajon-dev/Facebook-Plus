@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Forzar la calidad máxima";
 "row.glassnavbar.desc" = "Muestra los botones flotantes de cristal del propio Facebook en la parte superior del feed cuando la barra completa se oculta al desplazarse. Requiere iOS 26 y un iPhone sin botón de inicio. Se aplica al volver a abrir Facebook.";
 "row.glassnavbar.title" = "Barra de navegación Liquid Glass";
+"row.glasssheets.desc" = "Dibuja la hoja de comentarios y las hojas de acciones de Facebook sobre el cristal de iOS 26, en lugar de la página opaca. Las hojas sin nada detrás siguen opacas, igual que las versiones anteriores.";
+"row.glasssheets.title" = "Hojas Liquid Glass";
 "row.glasstabbar.desc" = "Vidrio esmerilado tras la barra en iOS 26.";
 "row.glasstabbar.title" = "Barra de pestañas Liquid Glass";
 "row.hidereelstab.desc" = "Quita Reels de la barra.";

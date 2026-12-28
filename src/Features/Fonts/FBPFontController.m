@@ -7,6 +7,7 @@
 #import "FBPAlert.h"
 #import "FBPPrefs.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPToast.h"
 
 // Font registry, implemented in FBPFontHooks.
@@ -37,7 +38,7 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:UITableViewCellStyleSubtitle
                      reuseIdentifier:reuseIdentifier])) {
-        self.backgroundColor = FBPCardColor();
+        self.backgroundColor = FBPRowColor();
         self.textLabel.textColor = UIColor.labelColor;
         self.detailTextLabel.textColor = UIColor.secondaryLabelColor;
         self.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -59,7 +60,7 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:UITableViewCellStyleDefault
                      reuseIdentifier:reuseIdentifier])) {
-        self.backgroundColor = FBPCardColor();
+        self.backgroundColor = FBPRowColor();
         self.selectionStyle = UITableViewCellSelectionStyleNone;
 
         UILabel *small = [[UILabel alloc] init];
@@ -132,7 +133,7 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
 
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.tintColor = FBPTintColor();
-    self.tableView.backgroundColor = FBPPanelColor();
+    FBPInstallPanel(self.tableView);
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
     [self.tableView registerClass:FBPFontCell.class forCellReuseIdentifier:kFontCell];
@@ -144,6 +145,11 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
                                                       target:self
                                                       action:@selector(addFontTapped)];
     [self applyNavigationChrome];
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    FBPLayoutGlassCards(self.tableView);
 }
 
 #pragma mark - Import
@@ -194,14 +200,7 @@ static NSString *FBPFontSampleText(void) { return @"Facebook Plus — AaBbGg 012
     self.navigationController.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     bar.tintColor = FBPTintColor();
     if (@available(iOS 13.0, *)) {
-        UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
-        [appearance configureWithOpaqueBackground];
-        appearance.backgroundColor = FBPPanelColor();
-        appearance.shadowColor = UIColor.clearColor;
-        appearance.titleTextAttributes = @{
-            NSForegroundColorAttributeName : FBPIconColor(),
-            NSFontAttributeName : FBPFont(17, UIFontWeightSemibold),
-        };
+        UINavigationBarAppearance *appearance = FBPNavigationAppearance(17);
         bar.standardAppearance = appearance;
         bar.scrollEdgeAppearance = appearance;
         bar.compactAppearance = appearance;

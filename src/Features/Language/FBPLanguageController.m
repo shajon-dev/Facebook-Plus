@@ -5,6 +5,7 @@
 
 #import "FBPLanguageController.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPPrefs.h"
 
 static NSString *const kCode = @"code";
@@ -23,7 +24,7 @@ static NSString *const kCell = @"fbp.language.row";
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:UITableViewCellStyleSubtitle
                      reuseIdentifier:reuseIdentifier])) {
-        self.backgroundColor = FBPCardColor();
+        self.backgroundColor = FBPRowColor();
         self.textLabel.font = FBPFont(16, UIFontWeightRegular);
         self.textLabel.textColor = UIColor.labelColor;   // white under the dark override
         self.detailTextLabel.font = FBPFont(12.5, UIFontWeightRegular);
@@ -79,7 +80,7 @@ static NSString *const kCell = @"fbp.language.row";
     // Fixed dark panel, matching the main settings screen.
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.tintColor = FBPTintColor();
-    self.tableView.backgroundColor = FBPPanelColor();
+    FBPInstallPanel(self.tableView);
     self.tableView.separatorInset = UIEdgeInsetsMake(0, 16, 0, 0);
 
     [self.tableView registerClass:FBPLanguageCell.class forCellReuseIdentifier:kCell];
@@ -90,6 +91,11 @@ static NSString *const kCell = @"fbp.language.row";
     [self applyNavigationChrome];
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    FBPLayoutGlassCards(self.tableView);
+}
+
 /// A black, opaque navigation bar with a white rounded title.
 - (void)applyNavigationChrome {
     UINavigationBar *bar = self.navigationController.navigationBar;
@@ -97,14 +103,7 @@ static NSString *const kCell = @"fbp.language.row";
     self.navigationController.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     bar.tintColor = FBPTintColor();
     if (@available(iOS 13.0, *)) {
-        UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
-        [appearance configureWithOpaqueBackground];
-        appearance.backgroundColor = FBPPanelColor();
-        appearance.shadowColor = UIColor.clearColor;
-        appearance.titleTextAttributes = @{
-            NSForegroundColorAttributeName : FBPIconColor(),
-            NSFontAttributeName : FBPFont(17, UIFontWeightSemibold),
-        };
+        UINavigationBarAppearance *appearance = FBPNavigationAppearance(17);
         bar.standardAppearance = appearance;
         bar.scrollEdgeAppearance = appearance;
         bar.compactAppearance = appearance;

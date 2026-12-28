@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "強制最高畫質";
 "row.glassnavbar.desc" = "完整導覽列捲動隱藏後，在動態頂端顯示 Facebook 自帶的懸浮玻璃按鈕。需要 iOS 26 和沒有主畫面按鈕的 iPhone。重新開啟 Facebook 後生效。";
 "row.glassnavbar.title" = "Liquid Glass 導覽列";
+"row.glasssheets.desc" = "將留言面板和 Facebook 的動作面板繪製在 iOS 26 的玻璃材質上，取代實色頁面。背後沒有內容的面板以及較舊的版本仍為實色。";
+"row.glasssheets.title" = "Liquid Glass 面板";
 "row.glasstabbar.desc" = "在 iOS 26 上讓列後變霧面玻璃。";
 "row.glasstabbar.title" = "Liquid Glass 標籤列";
 "row.hidereelstab.desc" = "從列中移除 Reels。";

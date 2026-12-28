@@ -2,6 +2,7 @@
 
 #import "FBPAppIconController.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPAlert.h"
 #import "FBPToast.h"
 #import "FBPUpdateChecker.h"
@@ -260,7 +261,7 @@ static UIColor *FBPTileBorder(void) { return [UIColor colorWithWhite:1.0 alpha:0
     // the host app's OLED / dark / light state.
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.tintColor = FBPTintColor();
-    self.tableView.backgroundColor = FBPPanelColor();
+    FBPInstallPanel(self.tableView);
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
     [self.tableView registerClass:FBPAppIconRowCell.class forCellReuseIdentifier:kCell];
@@ -282,14 +283,7 @@ static UIColor *FBPTileBorder(void) { return [UIColor colorWithWhite:1.0 alpha:0
     self.navigationController.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     bar.tintColor = FBPTintColor();
     if (@available(iOS 13.0, *)) {
-        UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
-        [appearance configureWithOpaqueBackground];
-        appearance.backgroundColor = FBPPanelColor();
-        appearance.shadowColor = UIColor.clearColor;
-        appearance.titleTextAttributes = @{
-            NSForegroundColorAttributeName : FBPIconColor(),
-            NSFontAttributeName : FBPFont(17, UIFontWeightSemibold),
-        };
+        UINavigationBarAppearance *appearance = FBPNavigationAppearance(17);
         bar.standardAppearance = appearance;
         bar.scrollEdgeAppearance = appearance;
         bar.compactAppearance = appearance;

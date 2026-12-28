@@ -3,6 +3,7 @@
 
 #import "FBPSheet.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPToast.h"
 #import <objc/runtime.h>
 
@@ -77,7 +78,8 @@
             ];
         }
         presentation.prefersGrabberVisible = YES;
-        presentation.preferredCornerRadius = 20.0;
+        // Glass keeps the system's radius, which follows the screen's corners.
+        if (!FBPGlassAvailable()) presentation.preferredCornerRadius = 20.0;
     } else {
         FBPDetentTransitioningDelegate *delegate =
             [[FBPDetentTransitioningDelegate alloc] init];

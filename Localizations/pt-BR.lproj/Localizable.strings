@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "Forçar qualidade máxima";
 "row.glassnavbar.desc" = "Mostra os botões flutuantes de vidro do próprio Facebook no topo do feed quando a barra completa some ao rolar. Requer iOS 26 e um iPhone sem botão de Início. Vale após reabrir o Facebook.";
 "row.glassnavbar.title" = "Barra de navegação Liquid Glass";
+"row.glasssheets.desc" = "Desenha o painel de comentários e os menus de ações do Facebook no vidro do iOS 26, no lugar da página opaca. Painéis sem nada atrás continuam opacos, assim como as versões anteriores.";
+"row.glasssheets.title" = "Painéis Liquid Glass";
 "row.glasstabbar.desc" = "Vidro fosco atrás da barra no iOS 26.";
 "row.glasstabbar.title" = "Barra de abas Liquid Glass";
 "row.hidereelstab.desc" = "Remove Reels da barra.";

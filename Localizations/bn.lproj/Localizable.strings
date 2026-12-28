@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "সর্বোচ্চ মান বাধ্যতামূলক";
 "row.glassnavbar.desc" = "পুরো বারটি স্ক্রল করে সরে গেলে ফিডের উপরে Facebook-এর নিজস্ব ভাসমান কাচের বোতাম দেখায়। iOS 26 এবং হোম বোতাম ছাড়া iPhone প্রয়োজন। Facebook আবার খুললে কার্যকর হয়।";
 "row.glassnavbar.title" = "Liquid Glass নেভিগেশন বার";
+"row.glasssheets.desc" = "মন্তব্যের শিট ও Facebook-এর অ্যাকশন শিটগুলো অস্বচ্ছ পৃষ্ঠার বদলে iOS 26-এর আঁকা কাচের ওপর দেখায়। যে শিটের পেছনে কিছু নেই সেগুলো এবং পুরোনো সংস্করণ অস্বচ্ছই থাকে।";
+"row.glasssheets.title" = "Liquid Glass শিট";
 "row.glasstabbar.desc" = "iOS 26-এ বারের পেছনে কাচ।";
 "row.glasstabbar.title" = "Liquid Glass ট্যাব বার";
 "row.hidereelstab.desc" = "বার থেকে Reels সরায়।";

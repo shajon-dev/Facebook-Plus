@@ -4,6 +4,7 @@
 #import "FBPDownloadManagerController.h"
 #import "FBPDownloadStore.h"
 #import "FBPResources.h"
+#import "FBPGlass.h"
 #import "FBPAlert.h"
 #import "FBPSheet.h"
 #import "FBPToast.h"
@@ -149,7 +150,7 @@ static void FBPDownloadLoadAssetThumbnail(NSString *assetIdentifier,
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
               reuseIdentifier:(NSString *)reuseIdentifier {
     if ((self = [super initWithStyle:style reuseIdentifier:reuseIdentifier])) {
-        self.backgroundColor = FBPCardColor();
+        self.backgroundColor = FBPRowColor();
         self.selectionStyle = UITableViewCellSelectionStyleNone;
 
         _thumbView = [[UIImageView alloc] init];
@@ -289,10 +290,7 @@ static void FBPDownloadLoadAssetThumbnail(NSString *assetIdentifier,
     // Fixed dark panel, matching the rest of the tweak's own screens.
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     self.view.tintColor = FBPTintColor();
-    self.tableView.backgroundColor = FBPPanelColor();
-    UIView *panel = [[UIView alloc] init];
-    panel.backgroundColor = FBPPanelColor();
-    self.tableView.backgroundView = panel;
+    FBPInstallPanel(self.tableView);
     self.tableView.separatorInset = UIEdgeInsetsMake(0, kInset, 0, 0);
     self.tableView.separatorColor = [UIColor colorWithWhite:1 alpha:0.08];
     self.tableView.rowHeight = kRowHeight;
@@ -318,6 +316,11 @@ static void FBPDownloadLoadAssetThumbnail(NSString *assetIdentifier,
                                              object:nil];
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    FBPLayoutGlassCards(self.tableView);
+}
+
 - (void)dealloc {
     [NSNotificationCenter.defaultCenter removeObserver:self];
 }
@@ -330,14 +333,7 @@ static void FBPDownloadLoadAssetThumbnail(NSString *assetIdentifier,
     self.navigationController.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     bar.tintColor = FBPTintColor();
 
-    UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
-    [appearance configureWithOpaqueBackground];
-    appearance.backgroundColor = FBPPanelColor();
-    appearance.shadowColor = UIColor.clearColor;
-    appearance.titleTextAttributes = @{
-        NSForegroundColorAttributeName : FBPIconColor(),
-        NSFontAttributeName : FBPFont(17, UIFontWeightSemibold),
-    };
+    UINavigationBarAppearance *appearance = FBPNavigationAppearance(17);
     bar.standardAppearance = appearance;
     bar.scrollEdgeAppearance = appearance;
     bar.compactAppearance = appearance;

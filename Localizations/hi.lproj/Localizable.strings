@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "अधिकतम गुणवत्ता लागू करें";
 "row.glassnavbar.desc" = "पूरा बार स्क्रॉल होकर हटने पर फ़ीड के ऊपर Facebook के अपने तैरते काँच के बटन दिखाता है। iOS 26 और बिना होम बटन वाला iPhone चाहिए। Facebook दोबारा खोलने पर लागू होता है।";
 "row.glassnavbar.title" = "Liquid Glass नेविगेशन बार";
+"row.glasssheets.desc" = "कमेंट शीट और Facebook की ऐक्शन शीट को ठोस पेज की जगह iOS 26 के बनाए काँच पर दिखाता है। जिन शीट के पीछे कुछ नहीं है वे और पुराने वर्शन ठोस ही रहते हैं।";
+"row.glasssheets.title" = "Liquid Glass शीट";
 "row.glasstabbar.desc" = "iOS 26 पर बार के पीछे फ्रॉस्टेड ग्लास।";
 "row.glasstabbar.title" = "Liquid Glass टैब बार";
 "row.hidereelstab.desc" = "बार से Reels हटाता है।";

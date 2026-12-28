@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "强制最高画质";
 "row.glassnavbar.desc" = "完整导航栏滚动隐藏后，在动态顶部显示 Facebook 自带的悬浮玻璃按钮。需要 iOS 26 和没有主屏幕按钮的 iPhone。重新打开 Facebook 后生效。";
 "row.glassnavbar.title" = "Liquid Glass 导航栏";
+"row.glasssheets.desc" = "将评论面板和 Facebook 的操作面板绘制在 iOS 26 的玻璃材质上，取代实色页面。背后没有内容的面板以及更早的版本仍为实色。";
+"row.glasssheets.title" = "Liquid Glass 面板";
 "row.glasstabbar.desc" = "在 iOS 26 上让栏后变磨砂玻璃。";
 "row.glasstabbar.title" = "Liquid Glass 标签栏";
 "row.hidereelstab.desc" = "从栏中移除 Reels。";

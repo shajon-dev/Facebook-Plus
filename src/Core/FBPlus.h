@@ -103,6 +103,7 @@ extern NSString *const FBPKeyGlassTabBar;       // Liquid glass behind the float
 extern NSString *const FBPKeyHideReelsTab;      // Take the Reels / Video tab out of the tab bar
 extern NSString *const FBPKeyFeedsTab;          // A Feeds button on the tab bar
 extern NSString *const FBPKeyTabOrder;          // Bookmark ids, leftmost first; empty is Facebook's order
+extern NSString *const FBPKeyGlassSheets;       // Liquid glass behind Facebook's comment and action sheets (iOS 26+)
 extern NSString *const FBPKeyGlassNavBar;       // Facebook's own floating glass navigation bar on the feed (iOS 26+)
 extern NSString *const FBPKeyDisableHDR;        // Force SDR rendering (clamp HDR photos and video)
 extern NSString *const FBPKeyFont;              // Chosen UI font family ("" / unset = original)

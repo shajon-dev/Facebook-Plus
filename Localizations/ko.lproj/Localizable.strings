@@ -276,6 +276,8 @@
 "row.forcemaxquality.title" = "최고 화질 강제";
 "row.glassnavbar.desc" = "전체 바가 스크롤되어 사라지면 피드 상단에 Facebook의 플로팅 유리 버튼을 표시합니다. iOS 26과 홈 버튼이 없는 iPhone이 필요합니다. Facebook을 다시 열면 적용됩니다.";
 "row.glassnavbar.title" = "Liquid Glass 내비게이션 바";
+"row.glasssheets.desc" = "댓글 시트와 Facebook의 작업 시트를 불투명한 페이지 대신 iOS 26이 그리는 유리로 표시합니다. 뒤에 아무것도 없는 시트와 이전 버전은 불투명하게 유지됩니다.";
+"row.glasssheets.title" = "Liquid Glass 시트";
 "row.glasstabbar.desc" = "iOS 26에서 바 뒤를 간유리로.";
 "row.glasstabbar.title" = "Liquid Glass 탭 바";
 "row.hidereelstab.desc" = "바에서 Reels를 뺍니다.";
