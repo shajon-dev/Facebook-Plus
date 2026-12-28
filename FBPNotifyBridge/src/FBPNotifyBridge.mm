@@ -213,6 +213,19 @@ static BOOL gFBPPostedOwnNotification = NO;
 	           [[userInfo.allKeys sortedArrayUsingSelector:@selector(compare:)]
 	               componentsJoinedByString:@","] ?: @"(none)");
 
+	// ep is the content under HPKE, ki the key it was sealed with, pim.nt the
+	// event's own name. Together they say whether a type ever arrives both ways:
+	// a key this install lacks, or a choice the server makes per type.
+	id meta = userInfo[@"pim"];
+	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
+	id sealed = userInfo[@"ki"];
+	FBPDiagLog(@"NSE push kind: nt=%@ ep=%d ki=%@",
+	           [kind isKindOfClass:NSString.class] ? kind : @"(none)",
+	           userInfo[@"ep"] != nil,
+	           [sealed isKindOfClass:NSString.class]
+	               ? [NSString stringWithFormat:@"%lu chars", (unsigned long)((NSString *)sealed).length]
+	               : (sealed ? @"(not a string)" : @"(none)"));
+
 	NSDate *start = NSDate.date;
 	[self fbp_didReceiveNotificationRequest:request
 	                    withContentHandler:^(id finalContent) {

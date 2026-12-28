@@ -530,10 +530,8 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
                  pnids:(id)pnids {
 	FBPTraceFire("notif.FBPushNotifClientSyncQueryBuilder.builderWithCount");
 
-	// The cursor is Unix seconds, and the page reaches BACKWARDS from it: the
-	// pushes observed all carried a pnid newer than the cursor the query used,
-	// and all returned empty-but-successful. So the cursor is moved past now,
-	// for our own run only.
+	// The cursor is Unix seconds and the page reaches BACKWARDS from it, so for
+	// our own run only it is moved past now.
 	id effectiveCursor = cursor;
 	if (gOurSyncInFlight && cursor) {
 		NSTimeInterval ahead = NSDate.date.timeIntervalSince1970 + 60;
@@ -544,15 +542,26 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 		}
 	}
 
-	// One line: an NSArray description spans lines and a line-based log filter
-	// loses everything after the bracket. The count, not the hundreds of pnids.
+	// The count, not the hundreds of pnids: an array description spans lines.
 	NSUInteger pnidCount =
 		[pnids isKindOfClass:NSArray.class] ? ((NSArray *)pnids).count : 0;
 
-	FBPDiag(@"notify", @"client-sync query: count=%@ cursor=%@%@ pnids=%lu ours=%d", count ?: @"(nil)",
-	        cursor ?: @"(nil)",
+	// Every answer has been "0 push(es)" and a cursor past now did not change it,
+	// so the suspect is the device asked about: re-signing changes the vendor.
+	// The shape only: a device identifier is the user's, and logs go public.
+	NSString *device = @"(not a string)";
+	if (!deviceId) {
+		device = @"(nil)";
+	} else if ([deviceId isKindOfClass:NSString.class]) {
+		NSUInteger length = ((NSString *)deviceId).length;
+		device = length ? [NSString stringWithFormat:@"%lu chars", (unsigned long)length]
+		                : @"(empty)";
+	}
+
+	FBPDiag(@"notify", @"client-sync query: count=%@ cursor=%@%@ pnids=%lu deviceId=%@ ours=%d",
+	        count ?: @"(nil)", cursor ?: @"(nil)",
 	        effectiveCursor == cursor ? @"" : [NSString stringWithFormat:@" -> %@", effectiveCursor],
-	        (unsigned long)pnidCount, gOurSyncInFlight);
+	        (unsigned long)pnidCount, device, gOurSyncInFlight);
 
 	return %orig(count, effectiveCursor, deviceId, extraData, pnids);
 }
