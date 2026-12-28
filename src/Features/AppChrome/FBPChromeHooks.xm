@@ -98,8 +98,101 @@ static void FBPAttachSettingsGesture(UIView *view) {
 // costs nothing. The selection pill behind it is Facebook's own, built when a
 // flag of theirs is set, so it is asked for rather than drawn here.
 static const NSInteger kFBPTabBarGlassTag = 0x46424C47;
+static const NSInteger kFBPTabBarLensTag  = 0x46424C4C;
+/// How near the two panes have to be before they melt into one shape.
+static const CGFloat kFBPTabBarGlassSpacing = 12;
 static const void *kFBPSavedBarFill   = &kFBPSavedBarFill;
 static const void *kFBPSavedBarBorder = &kFBPSavedBarBorder;
+static const void *kFBPSavedSelectionAlpha = &kFBPSavedSelectionAlpha;
+
+/// Facebook's own selection capsule, which the lens takes the place of and
+/// takes its frame from, so the lens follows Facebook's own move and timing
+/// rather than a second animation of ours. Measured on device: it is a plain
+/// subview of the bar, one item wide, held in an ivar of the bar's own. A bar
+/// that stops carrying one keeps its capsule and gets no lens.
+static UIView *FBPTabBarSelection(UIView *bar) {
+    id found = nil;
+    @try {
+        found = [bar valueForKey:@"selectionIndicator"];
+    } @catch (__unused NSException *exception) {
+        return nil;
+    }
+    UIView *capsule = [found isKindOfClass:UIView.class] ? found : nil;
+    return capsule.superview == bar ? capsule : nil;
+}
+
+/// How long Facebook takes to move its own capsule, so the lens travels with
+/// it rather than on a guess. Its own default where the bar does not say.
+static NSTimeInterval FBPTabBarSelectionDuration(UIView *bar) {
+    SEL asked = NSSelectorFromString(@"selectionIndicatorAnimationDuration");
+    if (![bar respondsToSelector:asked]) return 0.25;
+    double given = ((double (*)(id, SEL))objc_msgSend)(bar, asked);
+    return (given > 0 && given < 2) ? given : 0.25;
+}
+
+/// Glass takes its shape from the corner configuration and ignores
+/// layer.cornerRadius, so a glass view shaped the old way stays a rectangle.
+static void FBPShapeAsCapsule(UIView *view) {
+    Class corners = NSClassFromString(@"UICornerConfiguration");
+    SEL capsule = NSSelectorFromString(@"capsuleConfiguration");
+    SEL shape = NSSelectorFromString(@"setCornerConfiguration:");
+    if (!corners || ![corners respondsToSelector:capsule] ||
+        ![view respondsToSelector:shape]) {
+        view.layer.cornerRadius = CGRectGetHeight(view.bounds) / 2;
+        return;
+    }
+    id configuration = ((id (*)(id, SEL))objc_msgSend)(corners, capsule);
+    ((void (*)(id, SEL, id))objc_msgSend)(view, shape, configuration);
+}
+
+/// The second pane: a lens where Facebook's flat capsule was, inside the same
+/// container as the bar's own, so the two pull at each other as it moves.
+static void FBPApplyTabBarLens(UIView *bar, UIVisualEffectView *glass) {
+    UIView *selection = FBPTabBarSelection(bar);
+    if (!selection) return;
+
+    UIVisualEffectView *lens =
+        (UIVisualEffectView *)[glass.contentView viewWithTag:kFBPTabBarLensTag];
+    if (!lens) {
+        UIVisualEffect *pane = FBPGlassLensEffect();
+        if (!pane) return;
+        lens = [[UIVisualEffectView alloc] initWithEffect:pane];
+        lens.tag = kFBPTabBarLensTag;
+        lens.userInteractionEnabled = NO;
+        [glass.contentView addSubview:lens];
+    }
+
+    // Saved per capsule, not once: Facebook builds a new one when it rebuilds
+    // the bar, and the old one's saved value would not put that one back.
+    if (!objc_getAssociatedObject(selection, kFBPSavedSelectionAlpha)) {
+        objc_setAssociatedObject(selection, kFBPSavedSelectionAlpha, @(selection.alpha),
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+
+    // Facebook's own capsule gives the frame, so the lens is where the
+    // selection already is and moves on Facebook's timing rather than ours.
+    selection.alpha = 0;
+    CGRect want = [glass.contentView convertRect:selection.bounds fromView:selection];
+    if (CGRectEqualToRect(lens.frame, want)) return;
+
+    // Glass that is flexible stretches while its shape is being animated, and
+    // not at all when the shape is simply put somewhere else. Laying out once
+    // per pass was therefore a lens that arrived without travelling. It is
+    // animated across now, over the time Facebook gives its own capsule, which
+    // is hidden anyway, so the two cannot be seen disagreeing.
+    if (CGRectIsEmpty(lens.frame)) {
+        lens.frame = want;
+        FBPShapeAsCapsule(lens);
+        return;
+    }
+    [UIView animateWithDuration:FBPTabBarSelectionDuration(bar)
+                          delay:0
+                        options:UIViewAnimationOptionBeginFromCurrentState
+                     animations:^{
+        lens.frame = want;
+        FBPShapeAsCapsule(lens);
+    } completion:nil];
+}
 
 static void FBPApplyTabBarGlass(UIView *bar) {
     UIView *capsule = bar.superview;
@@ -114,6 +207,13 @@ static void FBPApplyTabBarGlass(UIView *bar) {
         NSNumber *border = objc_getAssociatedObject(capsule, kFBPSavedBarBorder);
         capsule.backgroundColor = (fill == NSNull.null) ? nil : fill;
         capsule.layer.borderWidth = border.doubleValue;
+        UIView *selection = FBPTabBarSelection(bar);
+        NSNumber *shown = objc_getAssociatedObject(selection, kFBPSavedSelectionAlpha);
+        if (shown) {
+            selection.alpha = shown.doubleValue;
+            objc_setAssociatedObject(selection, kFBPSavedSelectionAlpha, nil,
+                                     OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
         objc_setAssociatedObject(capsule, kFBPSavedBarFill, nil,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(capsule, kFBPSavedBarBorder, nil,
@@ -132,31 +232,45 @@ static void FBPApplyTabBarGlass(UIView *bar) {
     }
 
     if (!glass) {
-        UIVisualEffect *effect = [[glassClass alloc] init];
-        if (![effect isKindOfClass:UIVisualEffect.class]) return;
-        // The lensing that answers a touch is what makes the material liquid
-        // rather than a frosted pane, and a plain UIGlassEffect is born without
-        // it. Facebook's own capsules ask for it, so this one must too.
-        SEL interactive = NSSelectorFromString(@"setInteractive:");
-        if ([effect respondsToSelector:interactive]) {
-            ((void (*)(id, SEL, BOOL))objc_msgSend)(effect, interactive, YES);
-        }
+        // The container is what the two panes merge inside; on its own, glass
+        // only frosts. Spacing is the distance at which they melt together, and
+        // without one they stack instead, which leaves the lens sampling glass
+        // and drawing nothing.
+        UIVisualEffect *container = FBPGlassContainerEffect(kFBPTabBarGlassSpacing);
+        UIVisualEffect *pane = FBPGlassEffect(nil, YES);
+        if (!container || !pane) return;
+
         objc_setAssociatedObject(capsule, kFBPSavedBarFill,
                                  capsule.backgroundColor ?: (id)NSNull.null,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(capsule, kFBPSavedBarBorder,
                                  @(capsule.layer.borderWidth),
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        glass = [[UIVisualEffectView alloc] initWithEffect:effect];
+
+        glass = [[UIVisualEffectView alloc] initWithEffect:container];
         glass.tag = kFBPTabBarGlassTag;
         glass.userInteractionEnabled = NO;
         glass.autoresizingMask =
             UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+
+        // The bar's own pane, the full width of the capsule. It is a child of
+        // the container rather than the container itself, so the lens has
+        // something to merge with.
+        UIVisualEffectView *sheet = [[UIVisualEffectView alloc] initWithEffect:pane];
+        sheet.autoresizingMask =
+            UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        [glass.contentView addSubview:sheet];
+
         [capsule insertSubview:glass atIndex:0];
     }
     glass.frame = capsule.bounds;
+    UIView *sheet = glass.contentView.subviews.firstObject;
+    sheet.frame = glass.contentView.bounds;
+    FBPShapeAsCapsule(sheet);
     capsule.backgroundColor = UIColor.clearColor;
     capsule.layer.borderWidth = 0.0;
+
+    FBPApplyTabBarLens(bar, glass);
 }
 
 // iOS 26+ liquid-glass tab bars. The classic FBTabBarContainerView /
