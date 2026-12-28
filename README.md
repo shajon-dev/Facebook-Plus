@@ -65,7 +65,7 @@
     <tr><td>Do Not Refresh On Return: coming back serves the feed you left rather than fetching a new one. Pull to refresh still does</td></tr>
     <tr><td nowrap rowspan="2">🧭 <b>Links</b></td><td>Open external links in your default browser</td></tr>
     <tr><td>"Open in Facebook" Safari extension: reopens facebook.com links in the app, at the exact destination</td></tr>
-    <tr><td nowrap rowspan="4">📬 <b>Notifications</b></td><td>⭐ <b>Real notification text on a sideloaded build.</b> Likes, comments, tags and mentions arrive with their own sentence — <i>"James Ballard mentioned you in a comment."</i> — instead of <i>"You have a new notification"</i>, with the app in use, in the background, or closed. Facebook's servers send a sideloaded build no text to show, so the sentence is read from what the app has already fetched and the banner is posted by the tweak itself</td></tr>
+    <tr><td nowrap rowspan="4">📬 <b>Notifications</b></td><td>⭐ <b>Real notification text on a sideloaded build.</b> Likes, comments, tags and mentions arrive with their own sentence — <i>"James Ballard mentioned you in a comment."</i> — instead of <i>"You have a new notification"</i>, with the person's name and picture, and a tap opens the post. It works with the app in the background or closed; what arrives while you are using the app is shown once you put it down. Facebook's servers send a sideloaded build no text to show, so the sentence is read from what the app has already fetched and the banner is posted by the tweak itself</td></tr>
     <tr><td>Newest first: order each group by when it arrived, reading the date off the row rather than assuming where Facebook keeps it</td></tr>
     <tr><td>Full list: show every notification, with no "See previous" row to unfold</td></tr>
     <tr><td>A page that checks why notifications arrive generic on a sideloaded build, with an exportable JSON report</td></tr>
@@ -243,8 +243,9 @@ This writes a per-machine `.clangd` (with your theos path and SDK baked in) and 
 Facebook sends a sideloaded build a bare badge or a generic
 *"You have a new notification"* for a like or a comment, and no client can change
 what it sends. The tweak reads the text Facebook has already fetched and posts
-the banner itself, so the real sentence arrives anyway — with the app in use, in
-the background, or closed.
+the banner itself, so the real sentence arrives anyway, with the app in the
+background or closed. What arrives while you are using the app is shown once you
+put it down, unless you have already seen it in the notifications list.
 
 Messenger messages and calls are a different path: those carry their text in the
 push, and whether the extension can read them depends on your signing

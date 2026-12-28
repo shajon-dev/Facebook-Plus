@@ -114,6 +114,13 @@ contentless. No text is matched, so no translation of the placeholder is
 needed, and a Messenger push, which carries a title and a different `nt`, can
 never be mistaken for one.
 
+A delivery of ours does not follow every placeholder, though: its banner may
+have gone out first, off the refresh an earlier push asked for; it may have been
+read on another device; or its row may not be in the list yet. `fbpNotifySettle`
+looks two seconds after each load. If a placeholder is still standing the list is
+asked once more, for a late row, and after that a placeholder comes down only if
+it arrived within fifteen seconds of an event already announced or read.
+
 There is no earlier place to do this. Suppressing a push before it is shown
 needs `com.apple.developer.usernotifications.filtering`, which no certificate
 available to this project grants, and
@@ -746,11 +753,11 @@ being fixed one at a time rather than in one sweep.
 
 | | What happens | Where it is |
 |---|---|---|
-| **Mark all as read is slow** | On the notifications page the rows do not turn read at once; they do a while later. Whether the page hooks cause it is **untested** — the one capture that could have said was taken with both toggles on. The index-based row update was suspected and cleared: `_handleConsistencyUpdateForNotification:sourceStatus:` searches for the index and compares it against `NSNotFound`, so reordering the backing array does not corrupt it. | `FBPNotifListSort.xm`, `FBPNotifListOrder.xm` |
-| **Nothing is posted while the app is in use** | Deliberate, but it means a notification that arrives while the user is in the app is held until some later load rather than shown when they put the phone down. | `fbpNotifyPost` |
+| **Nothing is posted while the app is in use** | Deliberate. A push that arrives then is remembered, and the list is asked again when the app is put down, so the banner comes a moment after. What was already seen in the notifications list stays quiet, and anything older than fifteen minutes by then is not announced. | `fbpReadListWhenPutDown`, `fbpNotifyPost` |
 | **The end of a burst can be up to 20 seconds late** | The refresh is asked for at most once every 20 seconds, since every ask is a network round trip. A push that lands inside that window is covered by one more ask at the end of it, with the process held awake until then. If iOS suspends the process anyway, that ask runs the next time it wakes. The held ask has not been measured on a device. | `fbpAskAgainAfter` |
-| **A wake with no rows in hand asks for nothing** | The first guard. It leans on Facebook refreshing by itself on a cold launch, which it does, but a wake that is neither cold nor holding rows posts nothing. | same |
-| **The banner has no title** | The whole sentence is the body, so iOS draws the app name as the header. It reads like Facebook's own, but a title would read better. | same |
+| **A wake with no list yet is up to 6 seconds late** | With no rows or no session in hand, Facebook is given six seconds to load the list by itself, which it does on a cold launch. If it has not asked by then the tweak does. Not measured on a device. | `fbpLookAgainLater` |
+| **"You have a new notification" can still stand** | When the push brings no row at all: the list is asked twice and the placeholder is then left, since it is all there is. The same when iOS does not wake the app, which is what Low Power Mode, Background App Refresh being off, or closing the app from the app switcher do. | `fbpNotifySettle` |
+| **A banner can come without its title, picture or link** | The title is the first name Facebook sets in bold in the sentence, the picture is the one its row shows, and the tap follows the link its row follows. A sentence that names nobody has no title, a picture that takes over three seconds is left out rather than holding the banner back, and a tap with no link opens the app. All three were read out of the 591 binary, and worked on a sideloaded 591.0.0 on 27 December 2026. | `fbpNotifyName`, `fbpNotifyPicture`, `fbpNotifyLink` |
 | **None of it is tested on a jailbroken install** | The redirect layer stands down there and the device has been off the network for every build since this work started, so the whole chain is unmeasured on original entitlements. | — |
 | **The registration diff was never run** | Still the only test that would explain Facebook's own behaviour rather than work around it. Not what the user's experience waits on any more. | [The one test left](#the-one-test-left-and-it-is-not-a-code-change) |
 
@@ -770,8 +777,3 @@ being fixed one at a time rather than in one sweep.
 - The Rust payload parser's use of `aps.mutable-content` disappears into outlined
   helpers, so it is read but not proven to be logging-only.
 - Server-side allowlisting is invisible from any binary and always will be.
-
-## Cosmetic
-
-The notification carries no image, and its tap opens the app rather than the
-post.

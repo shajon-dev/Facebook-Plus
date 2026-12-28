@@ -17,6 +17,7 @@
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
+#import "FBPNotifyList.h"
 #import <dlfcn.h>
 
 #import "FBPTrace.h"
@@ -102,22 +103,28 @@ static NSInteger gRefreshReason = 0;
 static NSUInteger gRefreshLoadSize = 0;
 static BOOL gRefreshRecorded = NO;
 static BOOL gRefreshAskable = NO;
+// When the list was last asked for a refresh, by Facebook or by us.
+static NSTimeInterval gRefreshSeenAt = 0;
 
 // What Facebook asked for on 2026-12-12 at 03:14, used until it asks again in
-// this process: the zero load size is its own, and the load that followed it
-// answered with eleven rows. Facebook only refreshes when the app is handled,
-// so a session spent in the background records nothing and waiting for a
-// recording there is waiting forever.
+// this process. Facebook only refreshes when the app is handled, so a session
+// spent in the background records nothing and waiting for one waits forever.
 static const NSInteger kRefreshReasonSeen = 1;
 static const NSUInteger kRefreshLoadSizeSeen = 0;
 
-// Both of Facebook's own refresh entry points land here. The public one is a
-// dispatch_async wrapper around the worker, and the 02:56 capture showed that
-// nothing Facebook does reaches the wrapper, so the worker is what has to be
-// watched.
+// The flag, unlike the reason, is ours to choose, and it is the one that
+// decides whether the answer may come from rows already held: the dispatched
+// block at 0x1af1f38 in FBSharedFramework invalidates -_inMemoryRowCacheTokens
+// only when the reason is 6, 7 or 8 or this is YES. See the bridge README.
+static const BOOL kRefreshClearsCache = YES;
+
+// Both of Facebook's own refresh entry points land here; the public one is a
+// dispatch_async wrapper that nothing Facebook does reaches, so the worker is
+// what has to be watched.
 static void fbpRecordRefreshArguments(NSInteger reason, NSUInteger loadSize, NSString *where) {
 	gRefreshReason = reason;
 	gRefreshLoadSize = loadSize;
+	gRefreshSeenAt = NSDate.timeIntervalSinceReferenceDate;
 	if (gRefreshRecorded) return;
 	gRefreshRecorded = YES;
 	FBPDiag(@"notify", @"list refresh seen at %@: reason=%ld loadSize=%lu", where, (long)reason,
@@ -127,10 +134,27 @@ static void fbpRecordRefreshArguments(NSInteger reason, NSUInteger loadSize, NSS
 // The least time between two asks. Under the half minute or so iOS lets a woken
 // process run, so an ask put off to the end of it still happens.
 static const NSTimeInterval kRefreshSpacing = 20;
-// How long the process is then held for the answer, a network round trip.
-static const NSTimeInterval kRefreshAnswerTime = 5;
+// How long the process is then held for the answer, a network round trip, and
+// for what is posted and taken down after it.
+static const NSTimeInterval kRefreshAnswerTime = 8;
+// How long a process woken without a list waits for Facebook to load one.
+static const NSTimeInterval kEmptyListWait = 6;
 
 static void fbpReadNotificationList(NSString *when);
+
+void fbpStayAwake(NSTimeInterval seconds) {
+	UIApplication *app = UIApplication.sharedApplication;
+	__block UIBackgroundTaskIdentifier task = UIBackgroundTaskInvalid;
+	void (^release)(void) = ^{
+		if (task == UIBackgroundTaskInvalid) return;
+		UIBackgroundTaskIdentifier held = task;
+		task = UIBackgroundTaskInvalid;
+		[app endBackgroundTask:held];
+	};
+	task = [app beginBackgroundTaskWithName:@"FBPlusNotificationTail" expirationHandler:release];
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(seconds * NSEC_PER_SEC)),
+	               dispatch_get_main_queue(), release);
+}
 
 /// One more ask when the spacing allows it, on behalf of every push that landed
 /// inside it: without it the end of a burst waits for the next push or for the
@@ -141,24 +165,13 @@ static void fbpAskAgainAfter(NSTimeInterval wait) {
 	if (pending) return;
 	pending = YES;
 
-	UIApplication *app = UIApplication.sharedApplication;
-	__block UIBackgroundTaskIdentifier task = UIBackgroundTaskInvalid;
-	void (^release)(void) = ^{
-		if (task == UIBackgroundTaskInvalid) return;
-		UIBackgroundTaskIdentifier held = task;
-		task = UIBackgroundTaskInvalid;
-		[app endBackgroundTask:held];
-	};
-	task = [app beginBackgroundTaskWithName:@"FBPlusNotificationTail" expirationHandler:release];
+	fbpStayAwake(wait + 1);
 	FBPDiag(@"notify", @"list refresh: asking again in %.0fs", wait);
 
 	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(wait * NSEC_PER_SEC)),
 	               dispatch_get_main_queue(), ^{
 		pending = NO;
 		fbpReadNotificationList(@"for the pushes held off");
-		dispatch_after(
-			dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kRefreshAnswerTime * NSEC_PER_SEC)),
-			dispatch_get_main_queue(), release);
 	});
 }
 
@@ -166,9 +179,11 @@ static void fbpAskAgainAfter(NSTimeInterval wait) {
 ///
 /// A refresh of our own invention was tried before and emptied the user's list,
 /// so none is invented here: with no arguments recorded, nothing is asked. It
-/// is guarded by rows already being in hand, so a list this empties cannot be
-/// emptied twice, by a spacing between asks, since pushes arrive in bursts, and
-/// by never clearing the cache. FBPNotifyBridge's README has the measurements.
+/// is guarded by a spacing between asks, since pushes arrive in bursts, and by
+/// never clearing the cache. FBPNotifyBridge's README has the measurements.
+///
+/// The process is held for the answer here: nothing else does it, since the
+/// client sync lets go of its own hold as soon as its own, shorter, trip ends.
 static void fbpAskNotificationListToRefresh(id loader) {
 	if (!gRefreshAskable) return;
 
@@ -189,34 +204,69 @@ static void fbpAskNotificationListToRefresh(id loader) {
 	}
 
 	lastAsk = now;
+	fbpStayAwake(kRefreshAnswerTime);
 	NSInteger reason = gRefreshRecorded ? gRefreshReason : kRefreshReasonSeen;
 	NSUInteger loadSize = gRefreshRecorded ? gRefreshLoadSize : kRefreshLoadSizeSeen;
-	FBPDiag(@"notify", @"list refresh: asking with reason=%ld loadSize=%lu (%@)", (long)reason,
-	        (unsigned long)loadSize, gRefreshRecorded ? @"recorded this launch" : @"last seen");
+	FBPDiag(@"notify", @"list refresh: asking with reason=%ld loadSize=%lu clearCache=%d (%@)",
+	        (long)reason, (unsigned long)loadSize,
+	        kRefreshClearsCache, gRefreshRecorded ? @"recorded this launch" : @"last seen");
 	((void (*)(id, SEL, NSInteger, NSUInteger, BOOL))objc_msgSend)(observable, refresh, reason,
-	                                                               loadSize, NO);
+	                                                               loadSize,
+	                                                               kRefreshClearsCache);
+}
+
+// A push arrived with the app in front, where nothing is posted for it.
+static BOOL gPushWhileInFront = NO;
+
+static void fbpReadList(NSString *when, BOOL secondLook);
+
+/// Facebook fills an empty list by itself soon after a cold launch, so it is
+/// given the time to. If it has not even asked by then, nothing else will.
+static void fbpLookAgainLater(void) {
+	static BOOL pending = NO;
+	if (pending) return;
+	pending = YES;
+
+	// A few seconds back: on a cold launch its refresh can be on its way already.
+	NSTimeInterval since = NSDate.timeIntervalSinceReferenceDate - 5;
+	fbpStayAwake(kEmptyListWait + 1);
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kEmptyListWait * NSEC_PER_SEC)),
+	               dispatch_get_main_queue(), ^{
+		pending = NO;
+		if (gRefreshSeenAt > since) {
+			FBPDiag(@"notify", @"list read: refreshed meanwhile, nothing to ask");
+			return;
+		}
+		fbpReadList(@"on a second look", YES);
+	});
+}
+
+static void fbpReadNotificationList(NSString *when) {
+	fbpReadList(when, NO);
 }
 
 /// Reads what the notifications list holds when a push wakes the app, and asks
-/// for a refresh when there is something to lose if the answer comes back
-/// empty.
+/// for a refresh.
 ///
-/// The count is what the ask turns on: a process woken while it was already
-/// alive holds the rows it had and no new ones, and no refresh of Facebook's
-/// own follows the push, so nothing is posted until the app is next opened.
-/// That is the gap this read closes, through fbpAskNotificationListToRefresh.
-static void fbpReadNotificationList(NSString *when) {
+/// A process woken while it was already alive holds the rows it had and no new
+/// ones, and no refresh of Facebook's own follows the push, so without the ask
+/// nothing is posted until the app is next opened. With no rows or no session
+/// yet it looks a second time, and by then there is nothing an ask could empty.
+static void fbpReadList(NSString *when, BOOL secondLook) {
 	// Background only, and Inactive counts as in front: a cold launch is
 	// Inactive, not Active.
 	UIApplicationState state = UIApplication.sharedApplication.applicationState;
 	if (state != UIApplicationStateBackground) {
-		FBPDiag(@"notify", @"list read: app is not in the background (state=%ld)", (long)state);
+		gPushWhileInFront = YES;
+		FBPDiag(@"notify", @"list read: app is not in the background (state=%ld), left for when "
+		                   @"it is", (long)state);
 		return;
 	}
 
 	id session = gSession;
 	if (!fbpSessionIsUsable(session)) {
 		FBPDiag(@"notify", @"list read: no usable session yet");
+		if (!secondLook) fbpLookAgainLater();
 		return;
 	}
 
@@ -243,10 +293,42 @@ static void fbpReadNotificationList(NSString *when) {
 		NSUInteger held = [rows isKindOfClass:NSArray.class] ? rows.count : 0;
 		FBPDiag(@"notify", @"list read: %lu row(s) in hand %@",
 		        (unsigned long)held, when);
-		if (held > 0) fbpAskNotificationListToRefresh(loader);
+		if (held > 0 || secondLook) {
+			fbpAskNotificationListToRefresh(loader);
+		} else {
+			fbpLookAgainLater();
+		}
 	} @catch (NSException *exception) {
 		FBPDiagFail(@"notify", @"list read: threw %@", exception.name);
 	}
+}
+
+// Whether the last push has had its second ask.
+static BOOL gAskedOnceMore = NO;
+
+BOOL fbpAskListOnceMore(void) {
+	if (gAskedOnceMore) return NO;
+	gAskedOnceMore = YES;
+	fbpReadNotificationList(@"for a placeholder still standing");
+	return YES;
+}
+
+/// Does for those pushes, once the app is put down, what a push in the background
+/// gets at once. The flag outlives the ask until the answer has had its time, so
+/// coming straight back to the app leaves it standing for the next time.
+static void fbpReadListWhenPutDown(void) {
+	if (!gPushWhileInFront || !FBPEnabled(FBPKeyNotifClientSync)) return;
+
+	fbpStayAwake(kRefreshAnswerTime);
+	fbpReadNotificationList(@"as the app was put down");
+	// A second short of that hold: suspended first, the flag would never clear.
+	dispatch_after(
+		dispatch_time(DISPATCH_TIME_NOW, (int64_t)((kRefreshAnswerTime - 1) * NSEC_PER_SEC)),
+		dispatch_get_main_queue(), ^{
+		if (UIApplication.sharedApplication.applicationState == UIApplicationStateBackground) {
+			gPushWhileInFront = NO;
+		}
+	});
 }
 
 // A push-woken process is suspended within seconds and the sync is a network
@@ -299,13 +381,13 @@ static FBPClientSyncListener *gListener;
 
 static void fbpRunClientSync(id observer, NSString *pnid) {
 	FBPDiag(@"notify", @"client sync: driven by us (pnid %@)", pnid ?: @"(none)");
-	// Read only. Asking the list to reload here emptied it; see above.
-	fbpReadNotificationList(@"when the push arrived");
-
 	if (!FBPEnabled(FBPKeyNotifClientSync)) {
 		FBPDiag(@"notify", @"client sync: disabled in settings");
 		return;
 	}
+
+	gAskedOnceMore = NO;
+	fbpReadNotificationList(@"when the push arrived");
 
 	Class networkerClass = objc_getClass("FBPushNotifClientSyncGraphQLNetworker");
 	Class managerClass = objc_getClass("FBPushNotifClientSyncManager");
@@ -685,6 +767,13 @@ static NSString *fbpDescribeResult(id value) {
 	}
 	FBPDiag(@"notify", @"client sync: hook installed");
 	%init(FBPClientSync);
+	[NSNotificationCenter.defaultCenter
+	    addObserverForName:UIApplicationDidEnterBackgroundNotification
+	                object:nil
+	                 queue:nil
+	            usingBlock:^(__unused NSNotification *note) {
+		fbpReadListWhenPutDown();
+	}];
 
 	// Only where Facebook still declares it: see the group's own comment.
 	SEL request =

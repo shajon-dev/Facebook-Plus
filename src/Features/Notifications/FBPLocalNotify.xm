@@ -28,12 +28,17 @@
 // A post is not a banner: in the foreground the app's own delegate decides, so
 // FBPLocalNotifyPresent answers for ours rather than letting Facebook's silence it.
 //
-// It never posts while the app is foreground-active, never posts the same
-// notification twice (identifiers are claimed in a bounded persisted set, and
-// -addNotificationRequest:withCompletionHandler: is hooked so an identifier
-// Facebook posts itself is claimed too), and never requests authorization,
-// which cannot be answered from a background wake. It shares the
-// notifClientSync preference because the two halves are one promise.
+// The list carries more than the sentence: the names Facebook sets in bold, a
+// picture and the link a tap follows. The banner takes its title, its image and
+// its tap from those, each optional, so a rename costs only that one.
+//
+// It never posts while the app is foreground-active: FBPNotifClientSync asks the
+// list again once the app is put down, and what was seen meanwhile stays quiet.
+// It never posts the same notification twice (identifiers are claimed in a
+// bounded persisted set, and -addNotificationRequest:withCompletionHandler: is
+// hooked so an identifier Facebook posts itself is claimed too), and never
+// requests authorization, which cannot be answered from a background wake. It
+// shares the notifClientSync preference because the two halves are one promise.
 //
 // Logging goes through FBPDiag(@"notify", …), compiled into the release build,
 // because this feature's failure mode is "nothing happened" — which an absent
@@ -47,6 +52,7 @@
 
 #import "FBPlus.h"
 #import "FBPPrefs.h"
+#import "FBPNotifyList.h"
 #import <dlfcn.h>
 
 #import "FBPTrace.h"
@@ -145,6 +151,26 @@ static BOOL fbpNotifyClaim(NSString *identifier) {
 		}
 		[store setObject:[updated copy] forKey:kFBPNotifyPostedKey];
 		return YES;
+	}
+}
+
+static BOOL fbpNotifyIsClaimed(NSString *identifier) {
+	@synchronized (fbpNotifyLock()) {
+		NSUserDefaults *store = [[NSUserDefaults alloc] initWithSuiteName:kFBPNotifySuite];
+		id stored = [store objectForKey:kFBPNotifyPostedKey];
+		return [stored isKindOfClass:NSArray.class] && [stored containsObject:identifier];
+	}
+}
+
+// For a post iOS refused: nothing was shown, so a later load may try again.
+static void fbpNotifyUnclaim(NSString *identifier) {
+	@synchronized (fbpNotifyLock()) {
+		NSUserDefaults *store = [[NSUserDefaults alloc] initWithSuiteName:kFBPNotifySuite];
+		id stored = [store objectForKey:kFBPNotifyPostedKey];
+		if (![stored isKindOfClass:NSArray.class]) return;
+		NSMutableArray *left = [stored mutableCopy];
+		[left removeObject:identifier];
+		[store setObject:[left copy] forKey:kFBPNotifyPostedKey];
 	}
 }
 
@@ -267,9 +293,19 @@ static void fbpNotifyTakeDown(NSArray<NSString *> *stale, NSString *ours, BOOL a
 
 // Facebook delivers its own placeholder for the same event straight from APNs:
 // pim.nt calls it a badge_update and the alert is the untranslated "You have a
-// new notification". Ours says the same thing with the text, so once ours is
-// delivered the placeholder is a duplicate and comes down. Title-less and
-// self-declared contentless, both, so a real push is never taken for one.
+// new notification". Title-less and self-declared contentless, both, so a real
+// push is never taken for one.
+static BOOL fbpNotifyIsPlaceholder(UNNotification *shown) {
+	if ([shown.request.identifier hasPrefix:@"fbplus."]) return NO;
+	UNNotificationContent *content = shown.request.content;
+	id meta = content.userInfo[@"pim"];
+	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
+	return content.title.length == 0 && [kind isKindOfClass:NSString.class] &&
+	       [kind isEqualToString:@"badge_update"];
+}
+
+// Ours says the same thing with the text, so once ours is delivered the
+// placeholder is a duplicate and comes down.
 static void fbpNotifyClearPlaceholder(NSString *ours) {
 	[UNUserNotificationCenter.currentNotificationCenter
 	    getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *delivered) {
@@ -277,15 +313,10 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 		for (UNNotification *shown in delivered) {
 			NSString *identifier = shown.request.identifier ?: @"(nil)";
 			if ([identifier hasPrefix:@"fbplus."]) continue;
-			UNNotificationContent *content = shown.request.content;
-			id meta = content.userInfo[@"pim"];
-			id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
-			BOOL placeholder = content.title.length == 0 &&
-			                   [kind isKindOfClass:NSString.class] &&
-			                   [kind isEqualToString:@"badge_update"];
-			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu nt=%@ placeholder=%d",
-			        ours, identifier, (unsigned long)content.title.length,
-			        (unsigned long)content.body.length, kind ?: @"(none)", placeholder);
+			BOOL placeholder = fbpNotifyIsPlaceholder(shown);
+			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu placeholder=%d", ours,
+			        identifier, (unsigned long)shown.request.content.title.length,
+			        (unsigned long)shown.request.content.body.length, placeholder);
 			if (placeholder) {
 				[stale addObject:identifier];
 			}
@@ -296,9 +327,149 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 	}];
 }
 
+// Fifteen minutes covers a delayed background wake without announcing history.
+static const NSTimeInterval kFBPNotifyWindow = 15 * 60;
+
+// How far a placeholder's arrival may be from the time Facebook gives its event.
+static const NSTimeInterval kFBPNotifySameEvent = 15;
+
+/// A placeholder comes down with a delivery of ours, so one that no delivery
+/// follows would stand for good. That happens when its banner went out first,
+/// when it was read elsewhere, or when its row was not in the list yet. The
+/// three look alike from here, so the list is asked once more for the last of
+/// them, and only then is the placeholder of an event already dealt with taken
+/// down. One that matches nothing stays: it is all the user has.
+static void fbpNotifySettle(NSDictionary<NSString *, NSDate *> *unread,
+                            NSArray<NSDate *> *read) {
+	// Late enough for our own deliveries to have done their sweep.
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)),
+	               dispatch_get_main_queue(), ^{
+		if (UIApplication.sharedApplication.applicationState == UIApplicationStateActive) return;
+
+		NSMutableArray<NSDate *> *dealtWith = [read mutableCopy];
+		for (NSString *identifier in unread) {
+			if (fbpNotifyIsClaimed(identifier)) [dealtWith addObject:unread[identifier]];
+		}
+		[UNUserNotificationCenter.currentNotificationCenter
+		    getDeliveredNotificationsWithCompletionHandler:^(NSArray<UNNotification *> *delivered) {
+			NSUInteger standing = 0;
+			NSMutableArray<NSString *> *stale = [NSMutableArray array];
+			for (UNNotification *shown in delivered) {
+				NSString *identifier = shown.request.identifier;
+				if (!identifier || !fbpNotifyIsPlaceholder(shown)) continue;
+				if ([NSDate.date timeIntervalSinceDate:shown.date] > kFBPNotifyWindow) continue;
+				standing++;
+				for (NSDate *sent in dealtWith) {
+					if (fabs([shown.date timeIntervalSinceDate:sent]) > kFBPNotifySameEvent) continue;
+					[stale addObject:identifier];
+					break;
+				}
+			}
+			if (standing == 0) return;
+			dispatch_async(dispatch_get_main_queue(), ^{
+				BOOL asking = fbpAskListOnceMore();
+				FBPDiag(@"notify", @"placeholder: %lu standing, %lu already dealt with%@",
+				        (unsigned long)standing, (unsigned long)stale.count,
+				        asking ? @", asking the list once more first" : @"");
+				if (!asking && stale.count > 0) fbpNotifyTakeDown(stale, @"nothing", NO);
+			});
+		}];
+	});
+}
+
+// Where our banner keeps the link its tap opens.
+static NSString *const kFBPNotifyLinkKey = @"fbplus.link";
+
+// How long a banner waits for its picture before it goes out without one.
+static const NSTimeInterval kFBPNotifyPictureWait = 3;
+
+/// iOS attaches a local file and nothing else, and only of a few formats, so
+/// what came down is written out as a PNG. Readable while the phone is locked,
+/// which is when most banners are posted.
+static UNNotificationAttachment *fbpNotifyAttachment(NSData *data) {
+	UIImage *image = data.length > 0 ? [UIImage imageWithData:data] : nil;
+	NSData *png = image ? UIImagePNGRepresentation(image) : nil;
+	if (!png) return nil;
+
+	NSString *name = [NSString stringWithFormat:@"fbplus-%@.png", NSUUID.UUID.UUIDString];
+	NSURL *file = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:name]];
+	if (![png writeToURL:file
+	             options:NSDataWritingFileProtectionCompleteUntilFirstUserAuthentication
+	               error:NULL]) {
+		return nil;
+	}
+	UNNotificationAttachment *attachment =
+		[UNNotificationAttachment attachmentWithIdentifier:@"picture" URL:file options:nil error:NULL];
+	if (!attachment) [NSFileManager.defaultManager removeItemAtURL:file error:NULL];
+	return attachment;
+}
+
+/// Calls `done` once, on the main queue: with the picture, or with nil when it
+/// failed or is taking too long.
+static void fbpNotifyFetchPicture(NSURL *picture, void (^done)(UNNotificationAttachment *)) {
+	__block BOOL answered = NO;
+	void (^answer)(UNNotificationAttachment *) = ^(UNNotificationAttachment *attachment) {
+		if (answered) return;
+		answered = YES;
+		done(attachment);
+	};
+
+	NSURLSessionDataTask *task = [NSURLSession.sharedSession
+	      dataTaskWithURL:picture
+	    completionHandler:^(NSData *data, __unused NSURLResponse *response, NSError *error) {
+		UNNotificationAttachment *attachment = error ? nil : fbpNotifyAttachment(data);
+		dispatch_async(dispatch_get_main_queue(), ^{ answer(attachment); });
+	}];
+	[task resume];
+
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kFBPNotifyPictureWait * NSEC_PER_SEC)),
+	               dispatch_get_main_queue(), ^{
+		if (answered) return;
+		[task cancel];
+		answer(nil);
+	});
+}
+
+/// Claims the identifier and hands the banner to iOS. Main queue.
+static void fbpNotifyDeliver(NSString *identifier, UNMutableNotificationContent *content,
+                             NSString *source) {
+	if (!fbpNotifyClaim(identifier)) {
+		FBPDiag(@"notify", @"%@: id=%@ already shown, skipping", source, identifier);
+		return;
+	}
+
+	// nil trigger delivers immediately. The prefix only keeps the
+	// identifier distinct; the claim above is what stops a duplicate.
+	UNNotificationRequest *request =
+		[UNNotificationRequest requestWithIdentifier:[@"fbplus." stringByAppendingString:identifier]
+		                                    content:content
+		                                    trigger:nil];
+
+	FBPDiag(@"notify", @"%@: posting id=%@ title=%lu body=%lu picture=%lu link=%d", source, identifier,
+	        (unsigned long)content.title.length, (unsigned long)content.body.length,
+	        (unsigned long)content.attachments.count, content.userInfo[kFBPNotifyLinkKey] != nil);
+
+	[UNUserNotificationCenter.currentNotificationCenter
+	    addNotificationRequest:request
+	     withCompletionHandler:^(NSError *error) {
+		if (error) {
+			fbpNotifyUnclaim(identifier);
+			FBPDiagFail(@"notify", @"%@: post of id=%@ failed — %@", source, identifier,
+			            error.localizedDescription ?: error);
+		} else {
+			FBPDiag(@"notify", @"%@: delivered id=%@", source, identifier);
+			fbpNotifyClearPlaceholder(identifier);
+		}
+	}];
+}
+
 // Main queue: -applicationState is a main-thread read, and the hooks that lead
 // here run on Facebook's own queues.
-static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body, NSString *source) {
+//
+// `seen` only silences what was held back while the app was in use: that one was
+// seen by the user in the list, so putting the phone down must not announce it.
+static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body, NSURL *picture,
+                          NSString *link, BOOL seen, NSString *source) {
 	dispatch_async(dispatch_get_main_queue(), ^{
 		UIApplication *application = UIApplication.sharedApplication;
 		if (!application) {
@@ -306,15 +477,23 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 			return;
 		}
 
+		// Main queue only. In memory is enough: a new process held nothing back.
+		static NSMutableOrderedSet<NSString *> *heldBack;
+		if (!heldBack) heldBack = [NSMutableOrderedSet orderedSet];
+
 		UIApplicationState state = application.applicationState;
 		if (state == UIApplicationStateActive) {
+			[heldBack addObject:identifier];
+			if (heldBack.count > kFBPNotifyPostedLimit) [heldBack removeObjectAtIndex:0];
 			FBPDiag(@"notify", @"%@: app active (state=%ld), skipping id=%@", source, (long)state,
 			        identifier);
 			return;
 		}
 
-		if (!fbpNotifyClaim(identifier)) {
-			FBPDiag(@"notify", @"%@: id=%@ already shown, skipping", source, identifier);
+		if (seen && [heldBack containsObject:identifier]) {
+			fbpNotifyClaim(identifier);
+			FBPDiag(@"notify", @"%@: id=%@ seen while the app was in use, skipping", source,
+			        identifier);
 			return;
 		}
 
@@ -324,28 +503,28 @@ static void fbpNotifyPost(NSString *identifier, NSString *title, NSString *body,
 		}
 		content.body = body;
 		content.sound = UNNotificationSound.defaultSound;
+		if (link.length > 0) {
+			content.userInfo = @{kFBPNotifyLinkKey : link};
+		}
 
-		// nil trigger delivers immediately. The prefix only keeps the
-		// identifier distinct; the claim above is what stops a duplicate.
-		UNNotificationRequest *request =
-			[UNNotificationRequest requestWithIdentifier:[@"fbplus." stringByAppendingString:identifier]
-			                                    content:content
-			                                    trigger:nil];
+		if (!picture || fbpNotifyIsClaimed(identifier)) {
+			fbpNotifyDeliver(identifier, content, source);
+			return;
+		}
 
-		FBPDiag(@"notify", @"%@: posting id=%@ state=%ld title=%lu body=%lu", source, identifier,
-		        (long)state, (unsigned long)title.length, (unsigned long)body.length);
-
-		[UNUserNotificationCenter.currentNotificationCenter
-		    addNotificationRequest:request
-		     withCompletionHandler:^(NSError *error) {
-			if (error) {
-				FBPDiagFail(@"notify", @"%@: post of id=%@ failed — %@", source, identifier,
-				            error.localizedDescription ?: error);
-			} else {
-				FBPDiag(@"notify", @"%@: delivered id=%@", source, identifier);
-				fbpNotifyClearPlaceholder(identifier);
-			}
-		}];
+		// Claimed only once it is posted: a process that dies waiting for a
+		// picture must not leave the notification marked as shown. Main queue only.
+		static NSMutableSet<NSString *> *waiting;
+		if (!waiting) waiting = [NSMutableSet set];
+		if ([waiting containsObject:identifier]) return;
+		[waiting addObject:identifier];
+		fbpStayAwake(kFBPNotifyPictureWait + 1);
+		fbpNotifyFetchPicture(picture, ^(UNNotificationAttachment *attachment) {
+			[waiting removeObject:identifier];
+			if (attachment) content.attachments = @[ attachment ];
+			// Even if the app was opened meanwhile: it was due before that.
+			fbpNotifyDeliver(identifier, content, source);
+		});
 	});
 }
 
@@ -407,7 +586,7 @@ static void fbpNotifyConsider(id object, NSString *source, NSString *detail) {
 		        (unsigned long)title.length, bodyKey ?: @"-", (unsigned long)body.length);
 		FBPDiagLog(@"local notify: title=%@ body=%@", title ?: @"(none)", body);
 
-		fbpNotifyPost(identifier, title, body, source);
+		fbpNotifyPost(identifier, title, body, nil, nil, NO, source);
 	} @catch (NSException *exception) {
 		FBPDiagFail(@"notify", @"%@: probe of %@ threw %@ — %@", source, className, exception.name,
 		            exception.reason ?: @"(no reason)");
@@ -569,17 +748,98 @@ static NSString *fbpNotifyNotificationText(id notification) {
 	return fbpNotifyFirstText(title, keys, NULL);
 }
 
+/// Facebook counts code points where NSString counts UTF-16 units, so a sentence
+/// with an emoji in it would be cut in the wrong place.
+static NSRange fbpNotifyCodePointRange(NSString *text, NSUInteger offset, NSUInteger length) {
+	NSUInteger start = NSNotFound;
+	for (NSUInteger point = 0, unit = 0; unit <= text.length; point++) {
+		if (point == offset) start = unit;
+		if (start != NSNotFound && point - offset == length) return NSMakeRange(start, unit - start);
+		BOOL pair = unit + 1 < text.length && ([text characterAtIndex:unit] & 0xFC00) == 0xD800;
+		unit += pair ? 2 : 1;
+	}
+	return NSMakeRange(NSNotFound, 0);
+}
+
+/// Who it is about: the first name Facebook sets in bold in that sentence.
+static NSString *fbpNotifyName(id notification, NSString *sentence) {
+	id ranges = fbpNotifySend(fbpNotifySend(notification, @selector(title)), @selector(ranges));
+	if (![ranges isKindOfClass:NSArray.class]) return nil;
+
+	NSRange first = NSMakeRange(NSNotFound, 0);
+	for (id range in ranges) {
+		@try {
+			NSNumber *offset = [range valueForKey:@"offset"];
+			NSNumber *length = [range valueForKey:@"length"];
+			if (![offset isKindOfClass:NSNumber.class] || ![length isKindOfClass:NSNumber.class]) continue;
+			NSRange found = fbpNotifyCodePointRange(sentence, offset.unsignedIntegerValue,
+			                                        length.unsignedIntegerValue);
+			if (found.length > 0 && found.location < first.location) first = found;
+		} @catch (NSException *exception) {
+		}
+	}
+	return first.length > 0 ? [sentence substringWithRange:first] : nil;
+}
+
+/// The picture the row shows, else the first of the people in it.
+static NSURL *fbpNotifyPicture(id notification) {
+	NSMutableArray *images = [NSMutableArray array];
+	id image = fbpNotifySend(notification, @selector(notifImage74));
+	if (image) [images addObject:image];
+	id people = fbpNotifySend(notification, @selector(notifActorImages74));
+	if ([people isKindOfClass:NSArray.class]) [images addObjectsFromArray:people];
+
+	for (id candidate in images) {
+		id uri = fbpNotifySend(candidate, @selector(uri));
+		NSURL *url = [uri isKindOfClass:NSString.class] ? [NSURL URLWithString:uri] : nil;
+		if ([url.scheme.lowercaseString isEqualToString:@"https"]) return url;
+	}
+	return nil;
+}
+
+/// Where Facebook's own tap on the row leads, as a link.
+static NSString *fbpNotifyLink(id notification) {
+	id endpoint = fbpNotifySend(fbpNotifySend(notification, @selector(navigationEndpoint)),
+	                            @selector(asFBNotificationsNavigationEndpointFragment));
+	id link = fbpNotifySend(endpoint, @selector(universalURLString));
+	if ([link isKindOfClass:NSString.class] && [link length] > 0) return link;
+	link = fbpNotifySend(endpoint, @selector(fallbackURLString));
+	return [link isKindOfClass:NSString.class] && [link length] > 0 ? link : nil;
+}
+
+/// Opens it the way a link from outside arrives, so FBPLinkBridge sends a web
+/// address to its exact page and an fb:// one goes to Facebook as it is.
+static BOOL fbpNotifyOpen(id link) {
+	NSURL *url = [link isKindOfClass:NSString.class] ? [NSURL URLWithString:link] : nil;
+	UIApplication *application = UIApplication.sharedApplication;
+	id<UIApplicationDelegate> delegate = application.delegate;
+	if (!url || ![delegate respondsToSelector:@selector(application:openURL:options:)]) return NO;
+	return [delegate application:application openURL:url options:@{}];
+}
+
+/// The state's name in capitals, or nil when the notification does not say.
+static NSString *fbpNotifySeenState(id notification) {
+	id state = fbpNotifySend(notification, @selector(seenState));
+	if (!state) return nil;
+	NSString *name = [state isKindOfClass:NSString.class] ? state : [state description];
+	return name.uppercaseString;
+}
+
 /// Has the user already read this one?
 ///
 /// The states seen on device are UNSEEN_AND_UNREAD, SEEN_BUT_UNREAD and
 /// SEEN_AND_READ, so "seen" is not the test — a notification can be seen in
 /// the list and still unread. Unread is what deserves a banner.
 static BOOL fbpNotifyIsUnread(id notification) {
-	id state = fbpNotifySend(notification, @selector(seenState));
+	NSString *state = fbpNotifySeenState(notification);
 	if (!state) return YES;
-	NSString *name = [state isKindOfClass:NSString.class] ? state : [state description];
-	NSString *upper = name.uppercaseString;
-	return [upper containsString:@"UNREAD"] || [upper containsString:@"UNSEEN"];
+	return [state containsString:@"UNREAD"] || [state containsString:@"UNSEEN"];
+}
+
+/// Has the list been opened over this one, read or not?
+static BOOL fbpNotifyIsSeen(id notification) {
+	NSString *state = fbpNotifySeenState(notification);
+	return state && ![state containsString:@"UNSEEN"];
 }
 
 /// Posts whatever a list load brought in that is worth showing.
@@ -672,10 +932,10 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		return;
 	}
 
-	// Fifteen minutes covers a delayed background wake without announcing history.
 	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
-	const NSTimeInterval window = 15 * 60;
 	NSUInteger considered = 0;
+	NSMutableDictionary<NSString *, NSDate *> *unread = [NSMutableDictionary dictionary];
+	NSMutableArray<NSDate *> *read = [NSMutableArray array];
 
 	// Why each row was passed over, counted: every test below returns in
 	// silence, so "none worth showing" read the same whether the page was
@@ -687,10 +947,13 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		if (!notification) { unreadable++; continue; }
 
 		id sent = fbpNotifySend(notification, @selector(notifSentTime));
-		if ([sent isKindOfClass:NSDate.class]) {
-			if ((now - [sent timeIntervalSince1970]) > window) { stale++; continue; }
+		BOOL dated = [sent isKindOfClass:NSDate.class];
+		if (dated && now - [sent timeIntervalSince1970] > kFBPNotifyWindow) { stale++; continue; }
+		if (!fbpNotifyIsUnread(notification)) {
+			alreadyRead++;
+			if (dated) [read addObject:sent];
+			continue;
 		}
-		if (!fbpNotifyIsUnread(notification)) { alreadyRead++; continue; }
 
 		NSString *sentence = fbpNotifyNotificationText(notification);
 		if (!sentence.length) { textless++; continue; }
@@ -702,8 +965,13 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		}
 
 		considered++;
-		fbpNotifyPost(identifier, nil, sentence, source);
+		if (dated) unread[identifier] = sent;
+		fbpNotifyPost(identifier, fbpNotifyName(notification, sentence), sentence,
+		              fbpNotifyPicture(notification), fbpNotifyLink(notification),
+		              fbpNotifyIsSeen(notification), source);
 	}
+
+	fbpNotifySettle(unread, read);
 
 	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing "
 	                   @"(unreadable %lu, older than the window %lu, already read %lu, "
@@ -783,6 +1051,34 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 
 %end  // group FBPLocalNotifyPresent
 
+%group FBPLocalNotifyTap
+
+// Facebook finds a destination in its own push payload, which ours has none of,
+// so a tap on ours only opened the app.
+%hook FBUNUserNotificationCenterDelegate
+
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center
+    didReceiveNotificationResponse:(UNNotificationResponse *)response
+             withCompletionHandler:(void (^)(void))completionHandler {
+	UNNotificationRequest *request = response.notification.request;
+	if ([request.identifier hasPrefix:@"fbplus."] &&
+	    [response.actionIdentifier isEqualToString:UNNotificationDefaultActionIdentifier]) {
+		id link = request.content.userInfo[kFBPNotifyLinkKey];
+		BOOL opened = fbpNotifyOpen(link);
+		FBPDiag(@"notify", @"tap on our own id=%@ link=%d opened=%d", request.identifier, link != nil,
+		        opened);
+		if (opened) {
+			if (completionHandler) completionHandler();
+			return;
+		}
+	}
+	%orig;
+}
+
+%end
+
+%end  // group FBPLocalNotifyTap
+
 %ctor {
 	// Verify class and selector before installing, and keep each group
 	// independent: the store hook must not be held back by a class that moved.
@@ -842,6 +1138,18 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 		                       @"posted while the app is in the foreground stays hidden");
 	}
 
+	BOOL tapHooked = NO;
+	if (presenter && class_getInstanceMethod(
+	                     presenter,
+	                     @selector(userNotificationCenter:
+	                                   didReceiveNotificationResponse:withCompletionHandler:))) {
+		%init(FBPLocalNotifyTap);
+		tapHooked = YES;
+	} else {
+		FBPDiagFail(@"notify", @"no FBUNUserNotificationCenterDelegate didReceive — a tap on our "
+		                       @"banner only opens the app");
+	}
+
 	Class center = objc_getClass("UNUserNotificationCenter");
 	if (center &&
 	    class_getInstanceMethod(center,
@@ -859,9 +1167,9 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 	// entitlement mode decides what the notification path even is.
 	NSString *summary =
 		[NSString stringWithFormat:
-		             @"installed: store=%d list=%d sync=%d claim=%d present=%d, enabled=%d, "
+		             @"installed: store=%d list=%d sync=%d claim=%d present=%d tap=%d, enabled=%d, "
 		             @"entitlements=%s, process=%@",
-		             storeHooked, listHooked, syncHooked, claimHooked, presentHooked,
+		             storeHooked, listHooked, syncHooked, claimHooked, presentHooked, tapHooked,
 		             FBPEnabled(FBPKeyNotifClientSync),
 		             fbpProcessHasOriginalEntitlements() ? "ORIGINAL (redirects off)"
 		                                                 : "re-signed (redirects on)",
