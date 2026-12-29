@@ -65,9 +65,9 @@ live are in README.md.
 - **Verify on a device before claiming a fix works**, and say plainly when
   something was not verified.
 - Install with `python3 build.py --rootless --debug`, naming the phone with
-  `-u <udid>`. Add `--both` only when `.env` has both kinds of device set, a
-  jailbroken one on `SSH_HOST` and a sideloaded one on `SIDELOAD_UUID`. It
-  installs to both at once, so it is no use where only one is set up.
+  `-u <udid>`. Use `--both` instead, and without `-u`, where `.env` sets up both
+  kinds of device, a jailbroken one on `SSH_HOST` and a sideloaded one on
+  `SIDELOAD_UUID`: it installs to both at once and takes its devices from there.
 - Never name a scratch file after a standard library module. A file such as
   `inspect.py` next to a script is imported in place of the real module, and
   what breaks is whatever imports it next, with nothing pointing back here.

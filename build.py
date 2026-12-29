@@ -1272,8 +1272,8 @@ class FacebookPlus:
         print("                Given ALONE it skips the build and installs the existing")
         print("                packages/ IPA. Multiple devices: asks which one.")
         print("  --both        One build, both phones: the jailbroken one over SSH and")
-        print("                the sideloaded one over USB. -u picks the sideloaded device;")
-        print("                the rest comes from .env. Implies --install.")
+        print("                the sideloaded one over USB, both named by .env, so it")
+        print("                takes no -u. Implies --install.")
         print("  --ssh         With --install: dpkg the rootless .deb onto a jailbroken")
         print("                device over SSH instead of sideloading the IPA.")
         print("  --host IP     SSH to this device directly over the network (skips iproxy)")
@@ -1401,9 +1401,14 @@ class FacebookPlus:
                 return 1
             index += 1
 
+        # --both is already both phones, so a device named here could only pick
+        # one of the two and would read as the opposite of what it does.
+        if install_both and device_sel:
+            Log.error("--both installs to both phones from .env; drop -u/--udid.")
+            return 1
+
         # One build, both phones: the jailbroken one over SSH and the sideloaded
-        # one over USB. Each side keeps its own device from .env, and -u selects
-        # the sideloaded one, since the SSH side is reached by host.
+        # one over USB, each from .env.
         usb_udid = device_sel
         if install_both:
             use_ssh = True
