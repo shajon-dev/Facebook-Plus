@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Schrift konnte nicht importiert werden.";
 
 
+"footer.taborder" = "Ausgeblendete Tabs stehen auch in der Liste, damit die Reihenfolge erhalten bleibt.";
 "media.error.audioOpen" = "Der Ton konnte nicht zum Lesen geöffnet werden.";
 "media.error.cancelled" = "Das Zusammenfügen wurde abgebrochen.";
 "media.error.empty" = "Die heruntergeladene Datei enthält keine Medien.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Alle Einstellungen zurücksetzen";
 "row.suspend.desc" = "Facebook erzwungen schließen; zum Anwenden erneut öffnen.";
 "row.suspend.title" = "App beenden";
+"row.taborder.desc" = "Ziehe die Schaltflächen in die Reihenfolge, die du möchtest.";
+"row.taborder.empty" = "Öffne Facebook einmal, damit die Tableiste gelesen werden kann, und komm dann zurück.";
+"row.taborder.reset" = "Zurücksetzen";
+"row.taborder.title" = "Reihenfolge der Tableiste";
 "row.welcome.title" = "Willkommensbildschirm anzeigen";
 
 

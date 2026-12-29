@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Não foi possível importar a fonte.";
 
 
+"footer.taborder" = "As abas ocultas também aparecem, então a ordem continua se você mostrá-las de novo.";
 "media.error.audioOpen" = "Não foi possível abrir o áudio para leitura.";
 "media.error.cancelled" = "A junção foi cancelada.";
 "media.error.empty" = "O arquivo baixado não contém mídia.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Redefinir todas as configurações";
 "row.suspend.desc" = "Força o fechamento do Facebook; reabra para aplicar as alterações.";
 "row.suspend.title" = "Fechar o app";
+"row.taborder.desc" = "Arraste os botões para a ordem que você quiser.";
+"row.taborder.empty" = "Abra o Facebook uma vez para a barra poder ser lida e volte aqui.";
+"row.taborder.reset" = "Redefinir";
+"row.taborder.title" = "Ordem da barra de abas";
 "row.welcome.title" = "Mostrar tela de boas-vindas";
 
 

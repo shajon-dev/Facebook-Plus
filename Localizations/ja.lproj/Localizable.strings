@@ -121,6 +121,7 @@
 "fonts.importFailed" = "フォントを読み込めませんでした。";
 
 
+"footer.taborder" = "非表示のタブも一覧に出るので、再表示しても順番は保たれます。";
 "media.error.audioOpen" = "音声を読み込み用に開けませんでした。";
 "media.error.cancelled" = "結合をキャンセルしました。";
 "media.error.empty" = "ダウンロードしたファイルにメディアが含まれていません。";
@@ -360,6 +361,10 @@
 "row.reset.title" = "すべての設定をリセット";
 "row.suspend.desc" = "Facebook を強制終了します。変更を適用するには開き直してください。";
 "row.suspend.title" = "アプリを終了";
+"row.taborder.desc" = "ボタンをドラッグして好きな順番に並べ替えます。";
+"row.taborder.empty" = "タブバーを読み取るために Facebook を一度開いてから戻ってください。";
+"row.taborder.reset" = "リセット";
+"row.taborder.title" = "タブバーの並び順";
 "row.welcome.title" = "ようこそ画面を表示";
 
 

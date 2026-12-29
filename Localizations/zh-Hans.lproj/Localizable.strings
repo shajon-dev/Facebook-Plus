@@ -121,6 +121,7 @@
 "fonts.importFailed" = "无法导入字体。";
 
 
+"footer.taborder" = "隐藏的标签也会列出，重新显示时顺序仍然保留。";
 "media.error.audioOpen" = "无法打开音频进行读取。";
 "media.error.cancelled" = "已取消合并。";
 "media.error.empty" = "下载的文件不包含媒体内容。";
@@ -360,6 +361,10 @@
 "row.reset.title" = "重置所有设置";
 "row.suspend.desc" = "强制关闭 Facebook；重新打开以应用更改。";
 "row.suspend.title" = "关闭应用";
+"row.taborder.desc" = "拖动按钮，排成你想要的顺序。";
+"row.taborder.empty" = "先打开一次 Facebook 以便读取标签栏，然后回到这里。";
+"row.taborder.reset" = "重置";
+"row.taborder.title" = "标签栏顺序";
 "row.welcome.title" = "显示欢迎界面";
 
 

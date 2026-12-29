@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Yazı tipi içe aktarılamadı.";
 
 
+"footer.taborder" = "Gizli sekmeler de listede, böylece tekrar gösterirsen sıra korunur.";
 "media.error.audioOpen" = "Ses okuma için açılamadı.";
 "media.error.cancelled" = "Birleştirme iptal edildi.";
 "media.error.empty" = "İndirilen dosyada medya yok.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Tüm Ayarları Sıfırla";
 "row.suspend.desc" = "Facebook’u zorla kapatır; değişiklikleri uygulamak için yeniden açın.";
 "row.suspend.title" = "Uygulamayı Kapat";
+"row.taborder.desc" = "Düğmeleri istediğin sıraya sürükle.";
+"row.taborder.empty" = "Sekme çubuğu okunabilsin diye Facebook'u bir kez aç, sonra buraya dön.";
+"row.taborder.reset" = "Sıfırla";
+"row.taborder.title" = "Sekme Çubuğu Sırası";
 "row.welcome.title" = "Karşılama Ekranını Göster";
 
 

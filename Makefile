@@ -67,6 +67,7 @@ FacebookPlus_FILES = \
 	src/Features/AppChrome/FBPTabHideHooks.xm \
 	src/Features/Video/FBPVideoQualityHooks.xm \
 	src/Features/AppChrome/FBPGlassNavBar.m \
+	src/Features/AppChrome/FBPTabOrderController.m \
 	src/Features/OLED/FBPOLEDHooks.xm \
 	src/Features/HDR/FBPHDRHooks.xm \
 	src/Features/FacebookPlus/FBPPlusHooks.xm \

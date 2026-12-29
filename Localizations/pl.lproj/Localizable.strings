@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Nie udało się zaimportować czcionki.";
 
 
+"footer.taborder" = "Ukryte karty też są na liście, więc kolejność zostaje, gdy je pokażesz.";
 "media.error.audioOpen" = "Nie udało się otworzyć dźwięku do odczytu.";
 "media.error.cancelled" = "Łączenie zostało anulowane.";
 "media.error.empty" = "Pobrany plik nie zawiera multimediów.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Zresetuj wszystkie ustawienia";
 "row.suspend.desc" = "Wymusza zamknięcie Facebooka; otwórz go ponownie, aby zastosować zmiany.";
 "row.suspend.title" = "Zamknij aplikację";
+"row.taborder.desc" = "Przeciągnij przyciski w kolejność, jakiej chcesz.";
+"row.taborder.empty" = "Otwórz Facebooka raz, aby pasek dało się odczytać, i wróć tutaj.";
+"row.taborder.reset" = "Przywróć";
+"row.taborder.title" = "Kolejność paska kart";
 "row.welcome.title" = "Pokaż ekran powitalny";
 
 

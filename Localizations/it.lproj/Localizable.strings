@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Impossibile importare il carattere.";
 
 
+"footer.taborder" = "Anche le schede nascoste sono in elenco, così l'ordine resta se le mostri di nuovo.";
 "media.error.audioOpen" = "Impossibile aprire l’audio per la lettura.";
 "media.error.cancelled" = "L’unione è stata annullata.";
 "media.error.empty" = "Il file scaricato non contiene contenuti multimediali.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Ripristina tutte le impostazioni";
 "row.suspend.desc" = "Forza la chiusura di Facebook; riaprilo per applicare le modifiche.";
 "row.suspend.title" = "Chiudi l’app";
+"row.taborder.desc" = "Trascina i pulsanti nell'ordine che preferisci.";
+"row.taborder.empty" = "Apri Facebook una volta per leggere la barra, poi torna qui.";
+"row.taborder.reset" = "Ripristina";
+"row.taborder.title" = "Ordine della barra schede";
 "row.welcome.title" = "Mostra la schermata di benvenuto";
 
 

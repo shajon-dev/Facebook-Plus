@@ -121,6 +121,7 @@
 "fonts.importFailed" = "No se pudo importar la fuente.";
 
 
+"footer.taborder" = "Las pestañas ocultas también aparecen, así el orden se mantiene si vuelves a mostrarlas.";
 "media.error.audioOpen" = "No se pudo abrir el audio para leerlo.";
 "media.error.cancelled" = "Se canceló la combinación.";
 "media.error.empty" = "El archivo descargado no contiene medios.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Restablecer todos los ajustes";
 "row.suspend.desc" = "Fuerza el cierre de Facebook; vuelve a abrirlo para aplicar los cambios.";
 "row.suspend.title" = "Cerrar la app";
+"row.taborder.desc" = "Arrastra los botones al orden que quieras en la barra.";
+"row.taborder.empty" = "Abre Facebook una vez para poder leer la barra y vuelve aquí.";
+"row.taborder.reset" = "Restablecer";
+"row.taborder.title" = "Orden de la barra de pestañas";
 "row.welcome.title" = "Mostrar pantalla de bienvenida";
 
 

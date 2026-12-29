@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Gagal mengimpor font.";
 
 
+"footer.taborder" = "Tab yang disembunyikan ikut terdaftar, jadi urutannya tetap jika ditampilkan lagi.";
 "media.error.audioOpen" = "Audio tidak dapat dibuka untuk dibaca.";
 "media.error.cancelled" = "Penggabungan dibatalkan.";
 "media.error.empty" = "File yang diunduh tidak berisi media.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Setel Ulang Semua Pengaturan";
 "row.suspend.desc" = "Menutup paksa Facebook; buka lagi untuk menerapkan perubahan.";
 "row.suspend.title" = "Tutup Paksa Aplikasi";
+"row.taborder.desc" = "Seret tombol ke urutan yang kamu mau.";
+"row.taborder.empty" = "Buka Facebook sekali agar bilah tab bisa dibaca, lalu kembali ke sini.";
+"row.taborder.reset" = "Atur Ulang";
+"row.taborder.title" = "Urutan Bilah Tab";
 "row.welcome.title" = "Tampilkan Layar Selamat Datang";
 
 

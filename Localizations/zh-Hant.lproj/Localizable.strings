@@ -121,6 +121,7 @@
 "fonts.importFailed" = "無法匯入字型。";
 
 
+"footer.taborder" = "隱藏的分頁也會列出，重新顯示時順序仍會保留。";
 "media.error.audioOpen" = "無法開啟音訊進行讀取。";
 "media.error.cancelled" = "已取消合併。";
 "media.error.empty" = "下載的檔案不含媒體內容。";
@@ -360,6 +361,10 @@
 "row.reset.title" = "重設所有設定";
 "row.suspend.desc" = "強制關閉 Facebook；重新開啟以套用變更。";
 "row.suspend.title" = "關閉 App";
+"row.taborder.desc" = "拖曳按鈕，排成你想要的順序。";
+"row.taborder.empty" = "先開啟一次 Facebook 以便讀取分頁列，然後回到這裡。";
+"row.taborder.reset" = "重設";
+"row.taborder.title" = "分頁列順序";
 "row.welcome.title" = "顯示歡迎畫面";
 
 

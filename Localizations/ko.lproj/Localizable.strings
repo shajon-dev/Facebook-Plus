@@ -121,6 +121,7 @@
 "fonts.importFailed" = "글꼴을 가져오지 못했습니다.";
 
 
+"footer.taborder" = "숨긴 탭도 목록에 있어 다시 표시해도 순서가 유지됩니다.";
 "media.error.audioOpen" = "오디오를 읽기 위해 열 수 없습니다.";
 "media.error.cancelled" = "병합이 취소되었습니다.";
 "media.error.empty" = "다운로드한 파일에 미디어가 없습니다.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "모든 설정 초기화";
 "row.suspend.desc" = "Facebook을 강제 종료합니다. 변경 사항을 적용하려면 다시 염니다.";
 "row.suspend.title" = "앱 종료";
+"row.taborder.desc" = "버튼을 끌어 원하는 순서로 배치하세요.";
+"row.taborder.empty" = "탭 바를 읽을 수 있도록 Facebook을 한 번 연 뒤 다시 오세요.";
+"row.taborder.reset" = "초기화";
+"row.taborder.title" = "탭 바 순서";
 "row.welcome.title" = "시작 화면 표시";
 
 

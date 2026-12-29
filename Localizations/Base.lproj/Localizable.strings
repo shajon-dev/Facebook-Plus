@@ -133,6 +133,7 @@
 "fonts.importFailed" = "Couldn’t import the font.";
 
 
+"footer.taborder" = "Hidden tabs are listed too, so the order keeps if you show one again.";
 "media.error.audioOpen" = "The audio couldn’t be opened for reading.";
 "media.error.cancelled" = "Merging was cancelled.";
 "media.error.empty" = "The downloaded file contains no media.";
@@ -266,6 +267,10 @@
 "row.notifyexport.title" = "Export Report";
 "row.nowatchhistory.desc" = "Stops reporting which Reels you watched. Reels you have seen may come back.";
 "row.nowatchhistory.title" = "Do Not Send Watch History";
+"row.taborder.desc" = "Drag the buttons into the order you want them along the bar.";
+"row.taborder.empty" = "Open Facebook once so the tab bar can be read, then come back.";
+"row.taborder.reset" = "Reset";
+"row.taborder.title" = "Tab Bar Order";
 "toast.notifyExportFailed" = "Could not write the report";
 "reels.pip.a11y" = "Picture in Picture";
 "reels.pip.noVideo" = "Start the Reel playing, then tap again.";

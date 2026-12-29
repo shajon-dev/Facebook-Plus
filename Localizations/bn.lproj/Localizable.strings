@@ -121,6 +121,7 @@
 "fonts.importFailed" = "ফন্ট ইম্পোর্ট করা যায়নি।";
 
 
+"footer.taborder" = "লুকানো ট্যাবও তালিকায় থাকে, তাই আবার দেখালে ক্রমটা থেকে যায়।";
 "media.error.audioOpen" = "পড়ার জন্য অডিও খোলা যায়নি।";
 "media.error.cancelled" = "জোড়া লাগানো বাতিল করা হয়েছে।";
 "media.error.empty" = "ডাউনলোড করা ফাইলে কোনো মিডিয়া নেই।";
@@ -360,6 +361,10 @@
 "row.reset.title" = "সব সেটিং রিসেট করুন";
 "row.suspend.desc" = "Facebook জোর করে বন্ধ করে; পরিবর্তন প্রয়োগ করতে আবার খুলুন।";
 "row.suspend.title" = "অ্যাপ বন্ধ করুন";
+"row.taborder.desc" = "বোতামগুলো টেনে আপনার পছন্দের ক্রমে সাজান।";
+"row.taborder.empty" = "একবার ফেসবুক খুলুন যাতে ট্যাব বারটা পড়া যায়, তারপর ফিরে আসুন।";
+"row.taborder.reset" = "আগের মতো";
+"row.taborder.title" = "ট্যাব বারের ক্রম";
 "row.welcome.title" = "স্বাগত স্ক্রিন দেখান";
 
 

@@ -121,6 +121,7 @@
 "fonts.importFailed" = "تعذّر استيراد الخط.";
 
 
+"footer.taborder" = "تظهر التبويبات المخفية أيضًا، فيبقى الترتيب إذا أظهرتها من جديد.";
 "media.error.audioOpen" = "تعذّر فتح الصوت للقراءة.";
 "media.error.cancelled" = "أُلغي الدمج.";
 "media.error.empty" = "لا يحتوي الملف الذي تم تنزيله على وسائط.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "إعادة تعيين كل الإعدادات";
 "row.suspend.desc" = "أغلق Facebook إجبارياً؛ أعد فتحه لتطبيق التغييرات.";
 "row.suspend.title" = "تعليق التطبيق";
+"row.taborder.desc" = "اسحب الأزرار إلى الترتيب الذي تريده على الشريط.";
+"row.taborder.empty" = "افتح فيسبوك مرة واحدة ليُقرأ شريط التبويبات، ثم عد إلى هنا.";
+"row.taborder.reset" = "إعادة تعيين";
+"row.taborder.title" = "ترتيب شريط التبويبات";
 "row.welcome.title" = "عرض شاشة الترحيب";
 
 

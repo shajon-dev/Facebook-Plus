@@ -121,6 +121,7 @@
 "fonts.importFailed" = "Không thể nhập phông chữ.";
 
 
+"footer.taborder" = "Các thẻ đang ẩn cũng có trong danh sách, nên thứ tự vẫn giữ nếu bạn hiện lại.";
 "media.error.audioOpen" = "Không thể mở âm thanh để đọc.";
 "media.error.cancelled" = "Đã hủy ghép tệp.";
 "media.error.empty" = "Tệp đã tải xuống không chứa nội dung đa phương tiện.";
@@ -360,6 +361,10 @@
 "row.reset.title" = "Đặt lại tất cả cài đặt";
 "row.suspend.desc" = "Buộc đóng Facebook; mở lại để áp dụng thay đổi.";
 "row.suspend.title" = "Thoát ứng dụng";
+"row.taborder.desc" = "Kéo các nút vào thứ tự bạn muốn.";
+"row.taborder.empty" = "Mở Facebook một lần để đọc được thanh thẻ, rồi quay lại đây.";
+"row.taborder.reset" = "Đặt lại";
+"row.taborder.title" = "Thứ tự thanh thẻ";
 "row.welcome.title" = "Hiển thị màn hình chào mừng";
 
 

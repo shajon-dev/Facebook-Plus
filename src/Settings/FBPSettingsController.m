@@ -16,6 +16,7 @@
 #import "FBPSheet.h"
 #import "FBPToast.h"
 #import "FBPAppIconController.h"
+#import "FBPTabOrderController.h"
 #import "FBPDownloadManagerController.h"
 #import "FBPDownloadStore.h"
 #import "FBPFontController.h"
@@ -77,6 +78,7 @@ static NSString *const kSecFooter = @"footer";
 static NSString *const kActionClearCache  = @"clearCache";
 static NSString *const kActionCacheSchedule = @"cacheSchedule";
 static NSString *const kActionAppIcon     = @"appIcon";
+static NSString *const kActionTabOrder    = @"tabOrder";
 static NSString *const kActionFonts       = @"fonts";
 static NSString *const kActionWelcome     = @"welcome";
 static NSString *const kActionReset       = @"reset";
@@ -666,6 +668,7 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
                            row[kRowCategory] != nil ||
                            isPicker ||
                            [row[kRowKey] isEqualToString:kActionAppIcon] ||
+                           [row[kRowKey] isEqualToString:kActionTabOrder] ||
                            [row[kRowKey] isEqualToString:kActionFonts] ||
                            [row[kRowKey] isEqualToString:kActionLanguage] ||
                            [row[kRowKey] isEqualToString:kActionDownloads] ||
@@ -1105,6 +1108,7 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
             ]),
             FBPSection(FBPL(@"footer.hidetabs"), @[
                 FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
+                FBPActionRow(kActionTabOrder, FBPL(@"row.taborder.title"), FBPL(@"row.taborder.desc"), @"arrow.up.arrow.down", NO),
             ]),
             FBPSection(nil, @[
                 FBPActionRow(kActionAppIcon, FBPL(@"row.appicon.title"), FBPL(@"row.appicon.desc"), @"app.badge.fill", NO),
@@ -1303,6 +1307,9 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
         [self clearCache];
     } else if ([action isEqualToString:kActionAppIcon]) {
         [self.navigationController pushViewController:[[FBPAppIconController alloc] init] animated:YES];
+    } else if ([action isEqualToString:kActionTabOrder]) {
+        [self.navigationController pushViewController:[[FBPTabOrderController alloc] init]
+                                             animated:YES];
     } else if ([action isEqualToString:kActionFonts]) {
         [self.navigationController pushViewController:[[FBPFontController alloc] init] animated:YES];
     } else if ([action isEqualToString:kActionLanguage]) {
