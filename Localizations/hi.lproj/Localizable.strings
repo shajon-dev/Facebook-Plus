@@ -51,6 +51,8 @@
 "confirm.share.message" = "अभी शेयर करें?";
 "confirm.share.title" = "शेयर की पुष्टि करें";
 "confirm.share.verb" = "शेयर";
+"contributors.commit" = "1 कमिट";
+"contributors.commits" = "%ld कमिट";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "इस वीडियो को Photos के लिए बदला नहीं जा सका।\n%@";
 "download.convert.unsupported" = "यह iPhone इस क्वालिटी को नहीं बदल सकता। कोई दूसरी चुनें।";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "ऊपर का सब कुछ एक JSON फ़ाइल में लिखा जाता है, entitlement key सहित, ताकि बग रिपोर्ट में विवरण के बजाय असली रीडिंग जाए।";
 "footer.plusmode" = "डायरेक्ट सीधे सुविधाओं को लागू करता है।\nट्रायल ऐप में एक सक्रिय परीक्षण का अनुकरण करता है।";
 "info.bundleID" = "बंडल आइडेंटिफ़ायर";
+"info.contributors" = "योगदानकर्ता सूची";
 "info.developer" = "डेवलपर";
 "info.deviceName" = "डिवाइस";
 "info.fbPlusVersion" = "Facebook Plus संस्करण";

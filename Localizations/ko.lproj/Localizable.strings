@@ -51,6 +51,8 @@
 "confirm.share.message" = "지금 공유할까요?";
 "confirm.share.title" = "공유 확인";
 "confirm.share.verb" = "공유";
+"contributors.commit" = "커밋 1회";
+"contributors.commits" = "커밋 %ld회";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "이 동영상을 사진 앱용으로 변환할 수 없습니다.\n%@";
 "download.convert.unsupported" = "이 iPhone은 이 화질을 변환할 수 없습니다. 다른 화질을 선택하세요.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "위의 모든 내용을 entitlement 키까지 포함해 JSON 파일로 기록합니다. 버그 신고에 설명 대신 실제 판독값을 그대로 담을 수 있습니다.";
 "footer.plusmode" = "다이렉트는 기능을 즉시 강제로 활성화합니다.\n체험판은 앱에서 활성 체험판 상태를 시뮬레이션합니다.";
 "info.bundleID" = "번들 식별자";
+"info.contributors" = "기여자 목록";
 "info.developer" = "개발자";
 "info.deviceName" = "기기";
 "info.fbPlusVersion" = "Facebook Plus 버전";

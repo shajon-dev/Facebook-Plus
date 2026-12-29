@@ -51,6 +51,8 @@
 "confirm.share.message" = "Bagikan sekarang?";
 "confirm.share.title" = "Konfirmasi bagikan";
 "confirm.share.verb" = "Bagikan";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Tidak bisa mengonversi video ini untuk Foto.\n%@";
 "download.convert.unsupported" = "iPhone ini tidak bisa mengonversi kualitas ini. Coba yang lain.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "Menulis semua di atas ke berkas JSON, termasuk kunci entitlement, agar laporan bug membawa hasil bacaannya sendiri, bukan penjelasannya.";
 "footer.plusmode" = "Langsung mengaktifkan fitur secara langsung.\nUji Coba membuat aplikasi mensimulasikan uji coba aktif.";
 "info.bundleID" = "Pengenal Bundel";
+"info.contributors" = "Daftar Kontributor";
 "info.developer" = "Pengembang";
 "info.deviceName" = "Perangkat";
 "info.fbPlusVersion" = "Versi Facebook Plus";

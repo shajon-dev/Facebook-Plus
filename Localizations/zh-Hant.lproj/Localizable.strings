@@ -51,6 +51,8 @@
 "confirm.share.message" = "要現在分享嗎？";
 "confirm.share.title" = "確認分享";
 "confirm.share.verb" = "分享";
+"contributors.commit" = "1 次提交";
+"contributors.commits" = "%ld 次提交";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "無法將此影片轉換為「照片」可儲存的格式。\n%@";
 "download.convert.unsupported" = "此 iPhone 無法轉換此畫質，請選擇其他畫質。";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "把上面的一切連同 entitlement 鍵一併寫入 JSON 檔，讓錯誤回報帶上讀數本身，而不是對讀數的描述。";
 "footer.plusmode" = "直接掛鉤會直接強制開啟功能。\n試用模式會讓應用程式模擬處於有效試用期。";
 "info.bundleID" = "Bundle 識別碼";
+"info.contributors" = "貢獻者列表";
 "info.developer" = "開發者";
 "info.deviceName" = "裝置";
 "info.fbPlusVersion" = "Facebook Plus 版本";

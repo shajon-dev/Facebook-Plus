@@ -51,6 +51,8 @@
 "confirm.share.message" = "Şimdi paylaşılsın mı?";
 "confirm.share.title" = "Paylaşımı onayla";
 "confirm.share.verb" = "Paylaş";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Bu video Fotoğraflar için dönüştürülemedi.\n%@";
 "download.convert.unsupported" = "Bu iPhone bu kaliteyi dönüştüremiyor. Başka birini deneyin.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "Yukarıdakilerin tamamını, entitlement anahtarları dahil, bir JSON dosyasına yazar; böylece hata bildirimi okumaların kendisini taşır, tarifini değil.";
 "footer.plusmode" = "Doğrudan modu özellikleri anında zorlayarak açar.\nDeneme modu uygulamada aktif bir deneme süresi simüle eder.";
 "info.bundleID" = "Paket Tanımlayıcısı";
+"info.contributors" = "Katkıda Bulunanlar";
 "info.developer" = "Geliştirici";
 "info.deviceName" = "Cihaz";
 "info.fbPlusVersion" = "Facebook Plus Sürümü";

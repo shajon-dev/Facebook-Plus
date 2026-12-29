@@ -51,6 +51,8 @@
 "confirm.share.message" = "Condividere ora?";
 "confirm.share.title" = "Conferma condivisione";
 "confirm.share.verb" = "Condividi";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Non è stato possibile convertire questo video per Foto.\n%@";
 "download.convert.unsupported" = "Questo iPhone non può convertire questa qualità. Provane un’altra.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "Scrive tutto quanto sopra in un file JSON, chiavi di entitlement comprese, così una segnalazione porta le letture invece di una loro descrizione.";
 "footer.plusmode" = "Diretto forza l'attivazione immediata delle funzioni.\nProva fa simulare all'app un periodo di prova attivo.";
 "info.bundleID" = "Identificativo del bundle";
+"info.contributors" = "Elenco dei contributori";
 "info.developer" = "Sviluppatore";
 "info.deviceName" = "Dispositivo";
 "info.fbPlusVersion" = "Versione di Facebook Plus";

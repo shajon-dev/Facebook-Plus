@@ -59,6 +59,8 @@
 "confirm.share.message" = "Share this now?";
 "confirm.share.title" = "Confirm share";
 "confirm.share.verb" = "Share";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commits";
 
 
 "download.appName" = "Facebook Plus";
@@ -155,7 +157,8 @@
 
 "footer.notifyexport" = "Writes everything above to a JSON file, entitlement keys and all, so a bug report can carry the readings rather than a description of them.";
 "info.bundleID" = "Bundle Identifier";
-"info.developer" = "Developer Name";
+"info.contributors" = "Contributor List";
+"info.developer" = "Developer";
 "info.deviceName" = "Device";
 "info.fbPlusVersion" = "Facebook Plus Version";
 "info.fbVersion" = "Facebook Version";

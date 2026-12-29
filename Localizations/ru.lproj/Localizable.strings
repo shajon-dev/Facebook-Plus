@@ -51,6 +51,8 @@
 "confirm.share.message" = "Поделиться сейчас?";
 "confirm.share.title" = "Подтвердить отправку";
 "confirm.share.verb" = "Поделиться";
+"contributors.commit" = "1 коммит";
+"contributors.commits" = "%ld коммитов";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Не удалось сконвертировать видео для Фото.\n%@";
 "download.convert.unsupported" = "Этот iPhone не может преобразовать это качество. Выберите другое.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "Записывает всё перечисленное выше в файл JSON вместе с ключами entitlement, чтобы отчёт об ошибке нёс сами показания, а не их описание.";
 "footer.plusmode" = "Прямой режим принудительно включает функции.\nПробный период имитирует активную подписку в приложении.";
 "info.bundleID" = "Идентификатор пакета";
+"info.contributors" = "Список участников";
 "info.developer" = "Разработчик";
 "info.deviceName" = "Устройство";
 "info.fbPlusVersion" = "Версия Facebook Plus";

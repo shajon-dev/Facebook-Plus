@@ -51,6 +51,8 @@
 "confirm.share.message" = "Chia sẻ ngay bây giờ?";
 "confirm.share.title" = "Xác nhận chia sẻ";
 "confirm.share.verb" = "Chia sẻ";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Không thể chuyển đổi video này cho Ảnh.\n%@";
 "download.convert.unsupported" = "iPhone này không chuyển đổi được chất lượng này. Hãy chọn mức khác.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "Ghi toàn bộ nội dung ở trên ra một tệp JSON, kể cả các khóa entitlement, để báo cáo lỗi mang theo chính các số đọc được thay vì lời mô tả.";
 "footer.plusmode" = "Trực tiếp kích hoạt tính năng ngay lập tức.\nDùng thử mô phỏng thời gian dùng thử đang hoạt động trong ứng dụng.";
 "info.bundleID" = "Mã định danh gói";
+"info.contributors" = "Danh sách người đóng góp";
 "info.developer" = "Nhà phát triển";
 "info.deviceName" = "Thiết bị";
 "info.fbPlusVersion" = "Phiên bản Facebook Plus";
