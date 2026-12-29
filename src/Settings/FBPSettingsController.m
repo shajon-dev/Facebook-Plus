@@ -660,6 +660,10 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
             valueLabel.font = FBPFont(15, UIFontWeightRegular);
             valueLabel.textColor = UIColor.secondaryLabelColor;
             valueLabel.text = value;
+            // The stack is pinned to both sides of its container, so a label
+            // in it is stretched rather than hugged. Left as it comes, the
+            // words sat against the title with the gap after them.
+            valueLabel.textAlignment = NSTextAlignmentRight;
             [pieces addObject:valueLabel];
         }
         // The unlock-method row opens an action sheet, so it gets the up/down
@@ -1487,14 +1491,32 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
 
 // Re-reads the live category (FBPCategories rebuilds each call, so dynamic row
 // values like the recorded-line count are recomputed) and reloads the table.
-- (void)reloadCurrentCategory {
-    NSString *icon = _category[kRowIcon];
-    for (NSDictionary *category in FBPCategories()) {
-        if ([category[kRowIcon] isEqualToString:icon]) {
-            _category = category;
-            _sections = category[kRowCategory];
-            break;
+/// The page this screen is showing, found again in a freshly built tree so its
+/// rows carry the values they have now. Pages inside pages are searched too:
+/// the tab bar's is a row inside Appearance, and looking only at the top level
+/// left it redrawing the dictionary it was built with, so a choice was saved
+/// and never shown.
+static NSDictionary *FBPCategoryWithIcon(NSArray<NSDictionary *> *categories, NSString *icon) {
+    for (NSDictionary *category in categories) {
+        if ([category[kRowIcon] isEqualToString:icon]) return category;
+
+        NSMutableArray<NSDictionary *> *inside = [NSMutableArray array];
+        for (NSDictionary *section in category[kRowCategory]) {
+            for (NSDictionary *row in section[kSecRows]) {
+                if (row[kRowCategory]) [inside addObject:row];
+            }
         }
+        NSDictionary *found = FBPCategoryWithIcon(inside, icon);
+        if (found) return found;
+    }
+    return nil;
+}
+
+- (void)reloadCurrentCategory {
+    NSDictionary *fresh = FBPCategoryWithIcon(FBPCategories(), _category[kRowIcon]);
+    if (fresh) {
+        _category = fresh;
+        _sections = fresh[kRowCategory];
     }
     [self.tableView reloadData];
 }
