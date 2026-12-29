@@ -177,6 +177,42 @@
 
 %end // FBPReelsAffiliatePause
 
+#pragma mark - Reels "Shop this reel" card
+
+// Not an affiliate link: Facebook matches products to what is in the video, on
+// any Reel, and asks none of the gates above. Long-pressing the card offers to
+// hide it, and both layouts of the Reel read that choice before building any
+// form of it, so YES is a state Facebook already draws, with no gap left behind.
+%group FBPReelsShopCard
+
+%hook FBVideoFeedShoppableVideoCustomization
+
+- (BOOL)shouldHideShoppableVideoCTA {
+    BOOL hidden = %orig;
+    if (hidden || !FBPEnabled(FBPKeyNoCommentProductBanner)) return hidden;
+    FBPTraceFire("reels.ShoppableVideo.feedLayout.suppressed");
+    return YES;
+}
+
+%end
+
+%end // FBPReelsShopCard
+
+%group FBPReelsShopCardOverlay
+
+%hook FBShortsOverlayLegacyMetadataPropsValues
+
+- (BOOL)shouldHideShoppableCTAForLongPressFeedback {
+    BOOL hidden = %orig;
+    if (hidden || !FBPEnabled(FBPKeyNoCommentProductBanner)) return hidden;
+    FBPTraceFire("reels.ShoppableVideo.overlay.suppressed");
+    return YES;
+}
+
+%end
+
+%end // FBPReelsShopCardOverlay
+
 #pragma mark - Page video post affiliate / product banner (Issue #13)
 
 // Video posts on Pages marked "Commission eligible" show a product banner under
@@ -492,6 +528,23 @@ void FBPInitCommentHooks(void) {
         FBPLogOnce(@"reels: affiliate pause card gate installed");
     } else {
         FBPLogOnce(@"reels: affiliate pause selectors not found — pause card not hidden");
+    }
+
+    // One gate per layout, so a rename in one leaves the other covered.
+    Class shopFeed = objc_getClass("FBVideoFeedShoppableVideoCustomization");
+    if ([shopFeed instancesRespondToSelector:@selector(shouldHideShoppableVideoCTA)]) {
+        FBP_ONCE(gReelsShopCard) { %init(FBPReelsShopCard); }
+        FBPLogOnce(@"reels: shop card gate installed (feed layout)");
+    } else {
+        FBPLogOnce(@"reels: shouldHideShoppableVideoCTA not found — shop card not hidden (feed layout)");
+    }
+
+    Class shopOverlay = objc_getClass("FBShortsOverlayLegacyMetadataPropsValues");
+    if ([shopOverlay instancesRespondToSelector:@selector(shouldHideShoppableCTAForLongPressFeedback)]) {
+        FBP_ONCE(gReelsShopCardOverlay) { %init(FBPReelsShopCardOverlay); }
+        FBPLogOnce(@"reels: shop card gate installed (overlay)");
+    } else {
+        FBPLogOnce(@"reels: shouldHideShoppableCTAForLongPressFeedback not found — shop card not hidden (overlay)");
     }
 
     // Video post affiliate/product banner layout collapse (Issue #13).
