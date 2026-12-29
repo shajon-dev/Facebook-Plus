@@ -16,6 +16,7 @@
 #import "FBPSheet.h"
 #import "FBPToast.h"
 #import "FBPAppIconController.h"
+#import "FBPContributorsController.h"
 #import "FBPTabOrder.h"
 #import "FBPTabOrderController.h"
 #import "FBPDownloadManagerController.h"
@@ -85,6 +86,7 @@ static NSString *const kActionFonts       = @"fonts";
 static NSString *const kActionWelcome     = @"welcome";
 static NSString *const kActionReset       = @"reset";
 static NSString *const kActionSuspend     = @"suspend";
+static NSString *const kActionContributors = @"contributors";
 static NSString *const kActionLanguage    = @"language";
 static NSString *const kActionCheckUpdate = @"checkUpdate";
 static NSString *const kActionDownloads   = @"downloads";
@@ -1747,9 +1749,10 @@ static NSDictionary *FBPCategoryWithIcon(NSArray<NSDictionary *> *categories, NS
         // One about card: who made it, where to reach it, and the versions and
         // device a bug report needs.
         @[
-            FBPInfoRow(FBPL(@"info.developer"), @"S. SHAJON", @"people", nil),
+            FBPInfoRow(FBPL(@"info.developer"), @"S. SHAJON", @"person", nil),
             FBPInfoRow(FBPL(@"info.github"), [FBPUpdateChecker activeGitHubOwner], @"github",
                        [FBPUpdateChecker githubRepoURL]),
+            FBPActionRow(kActionContributors, FBPL(@"info.contributors"), nil, @"people", NO),
             FBPInfoRow(FBPL(@"info.telegram"), @"@ReFacebookPlus", @"telegram", kTelegramURL),
             FBPInfoRow(FBPL(@"info.fbPlusVersion"), plusVersion, @"logo", nil),
             FBPInfoRow(FBPL(@"info.fbVersion"), fbVersion, @"facebook", nil),
@@ -1798,6 +1801,11 @@ static NSDictionary *FBPCategoryWithIcon(NSArray<NSDictionary *> *categories, NS
     }
     if ([row[kRowKey] isEqualToString:kActionSuspend]) {
         [self suspendApp];
+        return;
+    }
+    if ([row[kRowKey] isEqualToString:kActionContributors]) {
+        [self.navigationController pushViewController:[[FBPContributorsController alloc] init]
+                                             animated:YES];
         return;
     }
     NSString *link = row[kRowLink];

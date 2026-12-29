@@ -51,6 +51,8 @@
 "confirm.share.message" = "今すぐシェアしますか？";
 "confirm.share.title" = "シェアの確認";
 "confirm.share.verb" = "シェア";
+"contributors.commit" = "1 コミット";
+"contributors.commits" = "%ld コミット";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "この動画を「写真」用に変換できませんでした。\n%@";
 "download.convert.unsupported" = "この iPhone ではこの画質を変換できません。別の画質を選んでください。";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "上記のすべてを entitlement キーごと JSON ファイルに書き出します。バグ報告に説明ではなく実際の読み取り結果をそのまま添えられます。";
 "footer.plusmode" = "ダイレクトは機能を直接強制有効化します。\nトライアルはアプリ内で無料トライアル状態を模擬します。";
 "info.bundleID" = "バンドル識別子";
+"info.contributors" = "コントリビューター一覧";
 "info.developer" = "開発者";
 "info.deviceName" = "デバイス";
 "info.fbPlusVersion" = "Facebook Plus のバージョン";

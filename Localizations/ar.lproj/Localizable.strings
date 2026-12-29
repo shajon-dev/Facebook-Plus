@@ -51,6 +51,8 @@
 "confirm.share.message" = "المشاركة الآن؟";
 "confirm.share.title" = "تأكيد المشاركة";
 "confirm.share.verb" = "مشاركة";
+"contributors.commit" = "كوميت واحد";
+"contributors.commits" = "%ld كوميت";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "تعذّر تحويل هذا الفيديو ليُحفظ في الصور.\n%@";
 "download.convert.unsupported" = "لا يستطيع هذا الـ iPhone تحويل هذه الجودة. جرّب جودة أخرى.";
@@ -139,6 +141,7 @@
 "footer.notifyexport" = "يكتب كل ما سبق في ملف JSON، بما في ذلك مفاتيح entitlement، كي يحمل تقرير الخلل القراءات نفسها بدلاً من وصفها.";
 "footer.plusmode" = "الوضع المباشر يفرض تفعيل الميزات فوراً.\nوضع التجربة يحاكي وجود فترة تجريبية نشطة.";
 "info.bundleID" = "معرّف الحزمة";
+"info.contributors" = "قائمة المساهمين";
 "info.developer" = "المطوّر";
 "info.deviceName" = "الجهاز";
 "info.fbPlusVersion" = "إصدار Facebook Plus";
