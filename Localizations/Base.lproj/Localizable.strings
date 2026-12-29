@@ -33,6 +33,8 @@
 "cat.stories.title" = "Stories";
 
 
+"cat.tabbar.summary" = "Buttons, order and what opens first";
+"cat.tabbar.title" = "Tab Bar";
 "common.unknown" = "Unknown";
 "common.cancel" = "Cancel";
 "common.confirm" = "Confirm";
@@ -147,7 +149,6 @@
 
 
 "footer.confirm" = "A prompt appears before the action goes through. Cancel stops it.";
-"footer.hidetabs" = "Facebook’s own tab bar settings apply too. A tab hidden there stays hidden, even with its switch off here.";
 "footer.metaplus" = "Preview only. Server-side features will not work.";
 "footer.plusmode" = "Direct forces the features on outright.\nTrial makes the app simulate an active trial.";
 
@@ -243,14 +244,12 @@
 "notifydiag.summary.ok" = "Everything the rich notification path needs is in place on this build.";
 "notifydiag.summary.separator" = ", ";
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
-"row.feedstab.desc" = "Adds a button to the tab bar that opens the Feeds page, newest posts first.";
+"row.feedstab.desc" = "A button that opens the Feeds page.";
 "row.feedstab.title" = "Feeds Tab";
 "row.forcemaxquality.desc" = "Plays every video at the highest quality it has.";
 "row.forcemaxquality.title" = "Force Maximum Quality";
 "row.keepfeedposition.desc" = "Returns you to where you were in the feed instead of the top.";
 "row.keepfeedposition.title" = "Keep Your Place";
-"row.startupfeeds.desc" = "Opens the app on the Feeds page from the menu, newest posts first. Go back for the usual Home feed.";
-"row.startupfeeds.title" = "Start on Feeds";
 "row.noailabels.desc" = "Removes posts and Reels Facebook detected as made with AI, and ones the creator labelled as AI. The whole post goes, not just the badge.";
 "row.noailabels.title" = "Hide AI Posts";
 "row.noautorefresh.desc" = "Comes back to the feed you left instead of fetching a new one. Pull down when you want new posts.";
@@ -269,7 +268,10 @@
 "row.notifyexport.title" = "Export Report";
 "row.nowatchhistory.desc" = "Stops reporting which Reels you watched. Reels you have seen may come back.";
 "row.nowatchhistory.title" = "Do Not Send Watch History";
-"row.taborder.desc" = "Drag the buttons into the order you want them along the bar.";
+"row.startuptab.default" = "Facebook's choice";
+"row.startuptab.desc" = "The tab the app opens on.";
+"row.startuptab.title" = "Open On";
+"row.taborder.desc" = "Drag the buttons into any order.";
 "row.taborder.empty" = "Open Facebook once so the tab bar can be read, then come back.";
 "row.taborder.reset" = "Reset";
 "row.taborder.title" = "Tab Bar Order";
@@ -384,9 +386,9 @@
 "search.placeholder" = "Search settings";
 "row.glassnavbar.desc" = "Shows Facebook's own floating glass buttons at the top of the feed once the full bar scrolls away. Needs iOS 26 and a phone without a home button. Applies after Facebook is reopened.";
 "row.glassnavbar.title" = "Liquid Glass Navigation Bar";
-"row.glasstabbar.desc" = "Replaces the solid pill behind the tab bar with the frosted glass iOS 26 draws. Older versions keep the solid bar.";
+"row.glasstabbar.desc" = "Frosted glass behind the bar on iOS 26.";
 "row.glasstabbar.title" = "Liquid Glass Tab Bar";
-"row.hidereelstab.desc" = "Takes Reels, called Video on some versions, out of the tab bar. Links to Reels still open.";
+"row.hidereelstab.desc" = "Takes Reels out of the bar.";
 "row.hidereelstab.title" = "Hide Reels Tab";
 "row.oleddividers.desc" = "Keeps the faint lines between posts in OLED mode. Turn off for a fully black feed.";
 "row.oleddividers.title" = "Show Post Dividers";

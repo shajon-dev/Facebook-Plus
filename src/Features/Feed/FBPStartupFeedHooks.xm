@@ -1,12 +1,15 @@
-// Opens Facebook's own Feeds page, newest posts first, over Home at launch.
+// Opens the app on the tab that was chosen rather than on Facebook's own.
 //
-// It is the page behind menu > Feeds, and it is Facebook's own menu handler that
-// makes it, so this gets whatever that menu row would have got. Home stays
-// underneath, so going back or tapping the Home tab leads to the usual feed.
+// Feeds is one of the choices and is not a tab of Facebook's: it is the page
+// behind menu > Feeds, made by Facebook's own menu handler, so this gets
+// whatever that menu row would have got. Home stays underneath it, so going
+// back or tapping the Home tab leads to the usual feed. Every other choice is
+// a real tab, switched to the way a tap on it switches.
 
 #import "FBPlus.h"
 #import "FBPFeedsPage.h"
 #import "FBPPrefs.h"
+#import "FBPTabOrder.h"
 #import "FBPTrace.h"
 
 #import <UIKit/UIKit.h>
@@ -29,6 +32,11 @@ static const NSTimeInterval kStackWait = 0.2;
 - (id)session;
 - (NSString *)selectedTabID;
 - (UIViewController *)contentViewController;
+// Facebook's own way from a bookmark id to the button, and from the button to
+// the switch a tap would make.
+- (id)tabBarItemForBookmarkID:(NSString *)bookmarkID;
+- (void)tabBar:(id)bar didSelectItem:(id)item;
+- (void)setSelectedItem:(id)item;
 @end
 
 /// The app was opened to show something in particular, which goes first.
@@ -132,6 +140,43 @@ BOOL FBPOpenFeedsPage(id tabBarController) {
     }
 }
 
+/// Switches to a tab of Facebook's own, through Facebook's own two steps: the
+/// bookmark id names the button, and the delegate call is what a tap on it
+/// does. Retried like the Feeds page, since the bar is built a beat after the
+/// screen appears.
+static void FBPSelectStartupTab(__weak UIViewController *weakRoot, NSString *wanted,
+                                NSInteger triesLeft) {
+    UIViewController *root = weakRoot;
+    if (!root || gLaunchedForSomething) return;
+
+    @try {
+        id controller = [root valueForKey:@"_tabBarViewController"];
+        id item = [controller respondsToSelector:@selector(tabBarItemForBookmarkID:)]
+                      ? [(FBPFeedsPageProbe *)controller tabBarItemForBookmarkID:wanted] : nil;
+        id bar = [controller respondsToSelector:@selector(hostedTabBar)]
+                     ? [controller valueForKey:@"hostedTabBar"] : nil;
+        if (!item || !bar) {
+            if (triesLeft <= 0) return;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(kStackWait * NSEC_PER_SEC)),
+                           dispatch_get_main_queue(), ^{
+                FBPSelectStartupTab(weakRoot, wanted, triesLeft - 1);
+            });
+            return;
+        }
+        // The pill as well as the page: the delegate call switches what is
+        // shown, and the bar is told separately which button is lit.
+        if ([bar respondsToSelector:@selector(setSelectedItem:)]) {
+            [(FBPFeedsPageProbe *)bar setSelectedItem:item];
+        }
+        if ([controller respondsToSelector:@selector(tabBar:didSelectItem:)]) {
+            [(FBPFeedsPageProbe *)controller tabBar:bar didSelectItem:item];
+        }
+        FBPLog(@"startup tab: opened %@", wanted);
+    } @catch (NSException *exception) {
+        FBPLog(@"startup tab: %@", exception.name);
+    }
+}
+
 %group FBPStartupFeed
 
 %hook FBTabBarAndContentViewController
@@ -144,10 +189,17 @@ BOOL FBPOpenFeedsPage(id tabBarController) {
     static BOOL seen = NO;
     if (seen) return;
     seen = YES;
-    if (!FBPEnabled(FBPKeyStartupFeeds)) return;
+    NSString *wanted = [FBPPrefs.shared stringForKey:FBPKeyStartupTab];
+    if (wanted.length == 0) return;
 
     __weak UIViewController *weakRoot = (UIViewController *)self;
-    dispatch_async(dispatch_get_main_queue(), ^{ FBPOpenFeeds(weakRoot, kStackTries); });
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if ([wanted isEqualToString:FBPFeedsTabIdentifier]) {
+            FBPOpenFeeds(weakRoot, kStackTries);
+        } else {
+            FBPSelectStartupTab(weakRoot, wanted, kStackTries);
+        }
+    });
 }
 
 %end

@@ -16,6 +16,7 @@
 #import "FBPSheet.h"
 #import "FBPToast.h"
 #import "FBPAppIconController.h"
+#import "FBPTabOrder.h"
 #import "FBPTabOrderController.h"
 #import "FBPDownloadManagerController.h"
 #import "FBPDownloadStore.h"
@@ -79,6 +80,7 @@ static NSString *const kActionClearCache  = @"clearCache";
 static NSString *const kActionCacheSchedule = @"cacheSchedule";
 static NSString *const kActionAppIcon     = @"appIcon";
 static NSString *const kActionTabOrder    = @"tabOrder";
+static NSString *const kActionStartupTab  = @"startupTab";
 static NSString *const kActionFonts       = @"fonts";
 static NSString *const kActionWelcome     = @"welcome";
 static NSString *const kActionReset       = @"reset";
@@ -663,7 +665,8 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
         // The unlock-method row opens an action sheet, so it gets the up/down
         // menu glyph rather than the push chevron the other rows use.
         BOOL isPicker = [row[kRowKey] isEqualToString:kActionPlusMode] ||
-                        [row[kRowKey] isEqualToString:kActionCacheSchedule];
+                        [row[kRowKey] isEqualToString:kActionCacheSchedule] ||
+                        [row[kRowKey] isEqualToString:kActionStartupTab];
         BOOL showChevron = [type isEqualToString:kTypeCategory] ||
                            row[kRowCategory] != nil ||
                            isPicker ||
@@ -978,6 +981,29 @@ static NSDictionary *FBPPlusModeRow(void) {
     return row;
 }
 
+/// Which tab the app opens on, shown as the row's trailing value. The names
+/// come from the bar itself, so a tab chosen before Facebook renamed it still
+/// reads as whatever it is called now; an id the bar no longer offers reads as
+/// Facebook's own, which is what will actually happen.
+static NSDictionary *FBPStartupTabRow(void) {
+    NSMutableDictionary *row =
+        [FBPActionRow(kActionStartupTab, FBPL(@"row.startuptab.title"),
+                      FBPL(@"row.startuptab.desc"), @"arrow.up.forward.app", NO) mutableCopy];
+
+    NSString *chosen = [FBPPrefs.shared stringForKey:FBPKeyStartupTab];
+    row[kRowValue] = FBPL(@"row.startuptab.default");
+    if ([chosen isEqualToString:FBPFeedsTabIdentifier]) {
+        row[kRowValue] = FBPL(@"tab.feeds");
+    } else {
+        for (NSDictionary *tab in FBPTabBarSeenTabs()) {
+            if ([chosen isEqualToString:tab[FBPTabIdentifierKey]]) {
+                row[kRowValue] = tab[FBPTabNameKey];
+            }
+        }
+    }
+    return row;
+}
+
 // The automatic-sweep schedule. Shows the chosen setting as its trailing value;
 // tapping it opens an action sheet (see presentCacheSchedulePicker).
 static NSDictionary *FBPCacheScheduleRow(void) {
@@ -1029,7 +1055,6 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyNoSuggestedPages, FBPL(@"row.nosuggestedpages.title"), nil, @"group"),
                 FBPSwitchRow(FBPKeyNoSurveys, FBPL(@"row.nosurveys.title"), FBPL(@"row.nosurveys.desc"), @"magic"),
                 FBPSwitchRow(FBPKeyNoAILabels, FBPL(@"row.noailabels.title"), FBPL(@"row.noailabels.desc"), @"magic"),
-                FBPSwitchRow(FBPKeyStartupFeeds, FBPL(@"row.startupfeeds.title"), FBPL(@"row.startupfeeds.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyKeepFeedPosition, FBPL(@"row.keepfeedposition.title"), FBPL(@"row.keepfeedposition.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyNoAutoRefresh, FBPL(@"row.noautorefresh.title"), FBPL(@"row.noautorefresh.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyNoSeenPosts, FBPL(@"row.noseenposts.title"), FBPL(@"row.noseenposts.desc"), @"eye"),
@@ -1102,14 +1127,24 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyOLEDDividers, FBPL(@"row.oleddividers.title"), FBPL(@"row.oleddividers.desc"), @"rectangle.split.1x2"),
             ]),
             FBPSection(nil, @[
-                FBPSwitchRow(FBPKeyGlassTabBar, FBPL(@"row.glasstabbar.title"), FBPL(@"row.glasstabbar.desc"), @"circle.hexagongrid"),
                 FBPSwitchRow(FBPKeyGlassNavBar, FBPL(@"row.glassnavbar.title"), FBPL(@"row.glassnavbar.desc"), @"menubar.rectangle"),
                 FBPSwitchRow(FBPKeyDisableHDR, FBPL(@"row.disablehdr.title"), FBPL(@"row.disablehdr.desc"), @"sun.max"),
             ]),
-            FBPSection(FBPL(@"footer.hidetabs"), @[
-                FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
-                FBPSwitchRow(FBPKeyFeedsTab, FBPL(@"row.feedstab.title"), FBPL(@"row.feedstab.desc"), @"newspaper"),
-                FBPActionRow(kActionTabOrder, FBPL(@"row.taborder.title"), FBPL(@"row.taborder.desc"), @"arrow.up.arrow.down", NO),
+            FBPSection(nil, @[
+                @{ kRowTitle : FBPL(@"cat.tabbar.title"), kRowDesc : FBPL(@"cat.tabbar.summary"),
+                   kRowIcon : @"square.grid.2x2", kRowCategory : @[
+                    FBPSection(nil, @[
+                        FBPSwitchRow(FBPKeyGlassTabBar, FBPL(@"row.glasstabbar.title"), FBPL(@"row.glasstabbar.desc"), @"circle.hexagongrid"),
+                    ]),
+                    FBPSection(nil, @[
+                        FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
+                        FBPSwitchRow(FBPKeyFeedsTab, FBPL(@"row.feedstab.title"), FBPL(@"row.feedstab.desc"), @"newspaper"),
+                    ]),
+                    FBPSection(nil, @[
+                        FBPActionRow(kActionTabOrder, FBPL(@"row.taborder.title"), FBPL(@"row.taborder.desc"), @"arrow.up.arrow.down", NO),
+                        FBPStartupTabRow(),
+                    ]),
+                ]},
             ]),
             FBPSection(nil, @[
                 FBPActionRow(kActionAppIcon, FBPL(@"row.appicon.title"), FBPL(@"row.appicon.desc"), @"app.badge.fill", NO),
@@ -1342,7 +1377,47 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
         [self presentPlusModePicker];
     } else if ([action isEqualToString:kActionCacheSchedule]) {
         [self presentCacheSchedulePicker];
+    } else if ([action isEqualToString:kActionStartupTab]) {
+        [self presentStartupTabPicker];
     }
+}
+
+// Action sheet to pick which tab the app opens on. The choices are the buttons
+// the bar last built, so they are the ones this account actually has, named the
+// way Facebook names them, plus ours where it is switched on.
+- (void)presentStartupTabPicker {
+    UIAlertController *sheet = [UIAlertController
+        alertControllerWithTitle:FBPL(@"row.startuptab.title")
+                         message:nil
+                  preferredStyle:UIAlertControllerStyleActionSheet];
+    FBPCenterAlertText(sheet);
+
+    void (^choose)(NSString *) = ^(NSString *value) {
+        [FBPPrefs.shared setString:value forKey:FBPKeyStartupTab];
+        [FBPPrefs.shared commit];
+        [self reloadCurrentCategory];
+    };
+
+    NSMutableArray<NSArray<NSString *> *> *choices =
+        [NSMutableArray arrayWithObject:@[ @"", FBPL(@"row.startuptab.default") ]];
+    for (NSDictionary *tab in FBPTabBarSeenTabs()) {
+        [choices addObject:@[ tab[FBPTabIdentifierKey], tab[FBPTabNameKey] ]];
+    }
+    if (FBPEnabled(FBPKeyFeedsTab)) {
+        [choices addObject:@[ FBPFeedsTabIdentifier, FBPL(@"tab.feeds") ]];
+    }
+
+    for (NSArray<NSString *> *choice in choices) {
+        NSString *value = choice.firstObject;
+        [sheet addAction:[UIAlertAction actionWithTitle:choice.lastObject
+                                                  style:UIAlertActionStyleDefault
+                                                handler:^(UIAlertAction *a) { choose(value); }]];
+    }
+    [sheet addAction:[UIAlertAction actionWithTitle:FBPL(@"common.cancel")
+                                              style:UIAlertActionStyleCancel handler:nil]];
+    sheet.view.tintColor = UIColor.systemBlueColor;
+    FBPAnchorSheet(sheet, _sheetAnchor, self);
+    [self presentViewController:sheet animated:YES completion:nil];
 }
 
 // Action sheet to pick how often the caches are swept automatically.

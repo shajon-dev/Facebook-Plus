@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Yan Menü";
 "cat.stories.summary" = "Şeridi gizle, gizlice izle";
 "cat.stories.title" = "Hikâyeler";
+"cat.tabbar.summary" = "Düğmeler, sıra ve ilk açılan";
+"cat.tabbar.title" = "Sekme Çubuğu";
 "common.cancel" = "İptal";
 "common.confirm" = "Onayla";
 "common.error" = "Bir şeyler ters gitti";
@@ -133,7 +135,6 @@
 "media.error.unreadable" = "İndirilen dosya okunamadı.";
 "media.error.write" = "Çıktı dosyası yazılamadı.";
 "footer.confirm" = "İşlem gerçekleşmeden önce bir onay çıkar. İptal onu durdurur.";
-"footer.hidetabs" = "Facebook’un kendi sekme çubuğu ayarları da geçerlidir. Orada gizlenen bir sekme, buradaki anahtarı kapalı olsa bile gizli kalır.";
 "footer.metaplus" = "Yalnızca önizleme. Sunucu taraflı özellikler çalışmayacaktır.";
 "footer.notifyexport" = "Yukarıdakilerin tamamını, entitlement anahtarları dahil, bir JSON dosyasına yazar; böylece hata bildirimi okumaların kendisini taşır, tarifini değil.";
 "footer.plusmode" = "Doğrudan modu özellikleri anında zorlayarak açar.\nDeneme modu uygulamada aktif bir deneme süresi simüle eder.";
@@ -264,7 +265,7 @@
 "row.downloadstories.title" = "Hikayeleri İndir";
 "row.feedlike.desc" = "Akış gönderilerinde ve Reels'ta beğeni göndermeden önce onay ister.";
 "row.feedlike.title" = "Beğenileri Onayla";
-"row.feedstab.desc" = "Sekme çubuğuna, en yeni gönderiler önce gelen Akışlar sayfasını açan bir düğme ekler.";
+"row.feedstab.desc" = "Akışlar sayfasını açan bir düğme.";
 "row.feedstab.title" = "Akışlar Sekmesi";
 "row.fonts.desc" = "Uygulamanın metin yazı tipini değiştirir.";
 "row.fonts.title" = "Yazı Tipi";
@@ -272,16 +273,14 @@
 "row.forcemaxquality.title" = "En Yüksek Kaliteyi Zorla";
 "row.glassnavbar.desc" = "Tam çubuk kaydırılıp gizlendiğinde akışın üstünde Facebook'un kendi yüzen cam düğmelerini gösterir. iOS 26 ve ana ekran düğmesi olmayan bir iPhone gerekir. Facebook yeniden açıldığında uygulanır.";
 "row.glassnavbar.title" = "Liquid Glass Gezinme Çubuğu";
-"row.glasstabbar.desc" = "Sekme çubuğunun arkasındaki opak kapsülü, iOS 26'nın çizdiği buzlu camla değiştirir. Daha eski sürümlerde opak çubuk kalır.";
+"row.glasstabbar.desc" = "iOS 26'da çubuğun arkasında buzlu cam.";
 "row.glasstabbar.title" = "Liquid Glass Sekme Çubuğu";
-"row.hidereelstab.desc" = "Bazı sürümlerde Video adıyla geçen Reels'i sekme çubuğundan kaldırır. Reels bağlantıları açılmaya devam eder.";
+"row.hidereelstab.desc" = "Reels'i çubuktan kaldırır.";
 "row.hidereelstab.title" = "Reels Sekmesini Gizle";
 "row.hidesidebaralsometa.title" = "“Meta'dan Diğer Ürünler”i Gizle";
 "row.hidesidebarupgrades.title" = "Yükseltmeleri Gizle";
 "row.keepfeedposition.desc" = "Akışta en üste değil, kaldığın yere döndürür.";
 "row.keepfeedposition.title" = "Yerini koru";
-"row.startupfeeds.desc" = "Uygulamayı menüdeki Akışlar sayfasında, en yeni gönderiler önce gelecek şekilde açar. Normal ana sayfa akışı için geri dönün.";
-"row.startupfeeds.title" = "Akışlar ile Başla";
 "row.language.title" = "Dil";
 "row.linksinsafari.desc" = "Harici bağlantıları uygulama içi tarayıcı yerine varsayılan tarayıcında açar.";
 "row.linksinsafari.title" = "Bağlantıları Safari'de aç";
@@ -361,6 +360,9 @@
 "row.reelspip.desc" = "Reels'te Pencere İçinde Pencere düğmesi gösterir, böylece video yüzen bir pencerede oynamaya devam eder.";
 "row.reelspip.title" = "Pencere İçinde Pencereyi Aç";
 "row.reset.title" = "Tüm Ayarları Sıfırla";
+"row.startuptab.default" = "Facebook'un seçimi";
+"row.startuptab.desc" = "Uygulamanın açılacağı sekme.";
+"row.startuptab.title" = "Şurada Aç";
 "row.suspend.desc" = "Facebook’u zorla kapatır; değişiklikleri uygulamak için yeniden açın.";
 "row.suspend.title" = "Uygulamayı Kapat";
 "row.taborder.desc" = "Düğmeleri istediğin sıraya sürükle.";
