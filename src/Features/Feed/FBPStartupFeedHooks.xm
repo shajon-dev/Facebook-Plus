@@ -36,7 +36,10 @@ static const NSTimeInterval kStackWait = 0.2;
 // the switch a tap would make.
 - (id)tabBarItemForBookmarkID:(NSString *)bookmarkID;
 - (void)tabBar:(id)bar didSelectItem:(id)item;
+- (NSArray *)items;
+- (id)selectedItem;
 - (void)setSelectedItem:(id)item;
+- (NSString *)identifier;
 @end
 
 /// The app was opened to show something in particular, which goes first.
@@ -89,6 +92,72 @@ static UIViewController *FBPMakeFeedsPage(id session) {
     return [made isKindOfClass:UIViewController.class] ? made : nil;
 }
 
+/// The Feeds page that is up, the bar it was opened from and the button that
+/// was lit before it.
+static __weak UIViewController *gFeedsPage;
+static __weak id gFeedsBar;
+static __weak id gTabBeforeFeeds;
+
+static id FBPHostedTabBar(id tabBarController) {
+    if (![tabBarController respondsToSelector:@selector(hostedTabBar)]) return nil;
+    @try {
+        return [tabBarController valueForKey:@"hostedTabBar"];
+    } @catch (__unused NSException *exception) {
+        return nil;
+    }
+}
+
+static NSString *FBPItemIdentifier(id item) {
+    return [item respondsToSelector:@selector(identifier)]
+               ? [(FBPFeedsPageProbe *)item identifier] : nil;
+}
+
+/// Lights the Feeds button for as long as its page is up. Facebook refuses to
+/// select a section it has never heard of, and a refused selection never moves
+/// the pill, so the bar is told which button is lit the way the startup choice
+/// tells it: that is what the pill follows.
+static void FBPLightFeedsTab(id tabBarController, UIViewController *page) {
+    gFeedsPage = page;
+    id bar = FBPHostedTabBar(tabBarController);
+    id feeds = nil;
+    for (id item in [(FBPFeedsPageProbe *)bar items]) {
+        if ([FBPFeedsTabIdentifier isEqualToString:FBPItemIdentifier(item)]) {
+            feeds = item;
+            break;
+        }
+    }
+    if (!feeds || ![bar respondsToSelector:@selector(setSelectedItem:)]) return;
+    gFeedsBar = bar;
+    gTabBeforeFeeds = [(FBPFeedsPageProbe *)bar selectedItem];
+    [(FBPFeedsPageProbe *)bar setSelectedItem:feeds];
+}
+
+/// Puts the pill back where it was, unless a tab has been chosen in the
+/// meantime: then the bar is already showing Facebook's own selection.
+static void FBPUnlightFeedsTab(void) {
+    id bar = gFeedsBar;
+    id back = gTabBeforeFeeds;
+    gFeedsBar = nil;
+    gTabBeforeFeeds = nil;
+    if (!bar || !back) return;
+    id lit = [(FBPFeedsPageProbe *)bar selectedItem];
+    if (![FBPFeedsTabIdentifier isEqualToString:FBPItemIdentifier(lit)]) return;
+    [(FBPFeedsPageProbe *)bar setSelectedItem:back];
+}
+
+/// Whether the page is still in a navigation stack. Walked upwards because
+/// Facebook may wrap a pushed page in a controller of its own, and it is the
+/// wrapper that leaves the stack; its own stack is not a UINavigationController,
+/// so it is known by what it answers to.
+static BOOL FBPFeedsPageIsUp(UIViewController *page) {
+    for (UIViewController *above = page; above; above = above.parentViewController) {
+        UIViewController *parent = above.parentViewController;
+        if ([parent respondsToSelector:@selector(pushViewController:animated:)] &&
+            [parent respondsToSelector:@selector(viewControllers)]) return YES;
+    }
+    return NO;
+}
+
 /// Puts the page over Home, unless anything else has been opened in the meantime.
 static void FBPOpenFeeds(__weak UIViewController *weakRoot, NSInteger triesLeft) {
     UIViewController *root = weakRoot;
@@ -110,7 +179,10 @@ static void FBPOpenFeeds(__weak UIViewController *weakRoot, NSInteger triesLeft)
         if (pages.count > 1 || root.presentedViewController) return;
 
         UIViewController *feeds = FBPMakeFeedsPage([tabBar session]);
-        if (feeds) [(UINavigationController *)stack pushViewController:feeds animated:NO];
+        if (feeds) {
+            [(UINavigationController *)stack pushViewController:feeds animated:NO];
+            FBPLightFeedsTab(tabBar, feeds);
+        }
         FBPLog(@"startup feed: %@", feeds ? @"opened" : @"could not be made");
     } @catch (NSException *exception) {
         FBPLog(@"startup feed: %@", exception.name);
@@ -133,6 +205,7 @@ BOOL FBPOpenFeedsPage(id tabBarController) {
         if (!stack) return NO;
 
         [(UINavigationController *)stack pushViewController:feeds animated:YES];
+        FBPLightFeedsTab(tabBarController, feeds);
         return YES;
     } @catch (NSException *exception) {
         FBPLog(@"feeds tab: %@", exception.name);
@@ -200,6 +273,18 @@ static void FBPSelectStartupTab(__weak UIViewController *weakRoot, NSString *wan
             FBPSelectStartupTab(weakRoot, wanted, kStackTries);
         }
     });
+}
+
+%end
+
+%hook FBNewNavigationController
+
+- (void)didShowViewController:(UIViewController *)shown animated:(BOOL)animated {
+    %orig;
+    UIViewController *page = gFeedsPage;
+    if (!page || FBPFeedsPageIsUp(page)) return;
+    gFeedsPage = nil;
+    FBPUnlightFeedsTab();
 }
 
 %end
