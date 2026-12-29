@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Stories डाउनलोड करें";
 "row.feedlike.desc" = "फ़ीड पोस्ट और Reels पर लाइक भेजने से पहले पुष्टि माँगें।";
 "row.feedlike.title" = "लाइक की पुष्टि करें";
+"row.feedstab.desc" = "टैब बार में एक बटन जोड़ता है जो फ़ीड्स पेज खोलता है, नई पोस्ट पहले।";
+"row.feedstab.title" = "फ़ीड्स टैब";
 "row.fonts.desc" = "ऐप के टेक्स्ट का फ़ॉन्ट बदलें।";
 "row.fonts.title" = "फ़ॉन्ट";
 "row.forcemaxquality.desc" = "हर वीडियो को उसकी उच्चतम गुणवत्ता में चलाता है।";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Photos में जोड़ने के लिए Facebook Plus को अनुमति चाहिए। इसे Settings में चालू करें।";
 "search.empty" = "इससे कुछ मेल नहीं खाता।";
 "search.placeholder" = "सेटिंग खोजें";
+"tab.feeds" = "फ़ीड्स";
 "toast.cacheCleared" = "कैश साफ़ हो गया";
 "toast.logCleared" = "लॉग साफ़ कर दिए गए।";
 "toast.logEmpty" = "अभी तक कोई लॉग दर्ज नहीं हुआ।";

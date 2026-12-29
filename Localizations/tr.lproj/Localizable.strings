@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Hikayeleri İndir";
 "row.feedlike.desc" = "Akış gönderilerinde ve Reels'ta beğeni göndermeden önce onay ister.";
 "row.feedlike.title" = "Beğenileri Onayla";
+"row.feedstab.desc" = "Sekme çubuğuna, en yeni gönderiler önce gelen Akışlar sayfasını açan bir düğme ekler.";
+"row.feedstab.title" = "Akışlar Sekmesi";
 "row.fonts.desc" = "Uygulamanın metin yazı tipini değiştirir.";
 "row.fonts.title" = "Yazı Tipi";
 "row.forcemaxquality.desc" = "Her videoyu sahip olduğu en yüksek kalitede oynatır.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus’ın Fotoğraflar’a ekleme izni gerekiyor. Ayarlar’dan açın.";
 "search.empty" = "Eşleşen bir şey yok.";
 "search.placeholder" = "Ayarlarda ara";
+"tab.feeds" = "Akışlar";
 "toast.cacheCleared" = "Önbellek temizlendi";
 "toast.logCleared" = "Günlükler temizlendi.";
 "toast.logEmpty" = "Henüz kayıtlı günlük yok.";

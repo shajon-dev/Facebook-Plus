@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Stories herunterladen";
 "row.feedlike.desc" = "Vor dem Senden von „Gefällt mir“ bei Beiträgen und Reels nachfragen.";
 "row.feedlike.title" = "„Gefällt mir“ bestätigen";
+"row.feedstab.desc" = "Fügt der Tableiste eine Schaltfläche hinzu, die die Feeds-Seite öffnet, neueste Beiträge zuerst.";
+"row.feedstab.title" = "Feeds-Tab";
 "row.fonts.desc" = "Ändert die Textschrift der App.";
 "row.fonts.title" = "Schrift";
 "row.forcemaxquality.desc" = "Spielt jedes Video in der höchsten Qualität ab, die es hat.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus braucht die Erlaubnis, zu Fotos hinzuzufügen. Aktiviere sie in den Einstellungen.";
 "search.empty" = "Dazu passt nichts.";
 "search.placeholder" = "Einstellungen durchsuchen";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Cache geleert";
 "toast.logCleared" = "Protokolle gelöscht.";
 "toast.logEmpty" = "Noch keine Protokolle vorhanden.";

@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Tải Story";
 "row.feedlike.desc" = "Yêu cầu xác nhận trước khi gửi lượt thích trên bảng tin và Reels.";
 "row.feedlike.title" = "Xác nhận lượt thích";
+"row.feedstab.desc" = "Thêm vào thanh thẻ một nút mở trang Bảng tin, bài mới nhất trước.";
+"row.feedstab.title" = "Thẻ Bảng tin";
 "row.fonts.desc" = "Đổi phông chữ văn bản của ứng dụng.";
 "row.fonts.title" = "Phông chữ";
 "row.forcemaxquality.desc" = "Phát mọi video ở chất lượng cao nhất mà nó có.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus cần quyền để thêm vào Ảnh. Hãy bật trong Cài đặt.";
 "search.empty" = "Không có gì khớp.";
 "search.placeholder" = "Tìm trong cài đặt";
+"tab.feeds" = "Bảng tin";
 "toast.cacheCleared" = "Đã xóa bộ nhớ đệm";
 "toast.logCleared" = "Đã xóa nhật ký.";
 "toast.logEmpty" = "Chưa có nhật ký nào được ghi.";

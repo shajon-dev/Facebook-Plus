@@ -243,6 +243,8 @@
 "notifydiag.summary.ok" = "Everything the rich notification path needs is in place on this build.";
 "notifydiag.summary.separator" = ", ";
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
+"row.feedstab.desc" = "Adds a button to the tab bar that opens the Feeds page, newest posts first.";
+"row.feedstab.title" = "Feeds Tab";
 "row.forcemaxquality.desc" = "Plays every video at the highest quality it has.";
 "row.forcemaxquality.title" = "Force Maximum Quality";
 "row.keepfeedposition.desc" = "Returns you to where you were in the feed instead of the top.";
@@ -271,6 +273,7 @@
 "row.taborder.empty" = "Open Facebook once so the tab bar can be read, then come back.";
 "row.taborder.reset" = "Reset";
 "row.taborder.title" = "Tab Bar Order";
+"tab.feeds" = "Feeds";
 "toast.notifyExportFailed" = "Could not write the report";
 "reels.pip.a11y" = "Picture in Picture";
 "reels.pip.noVideo" = "Start the Reel playing, then tap again.";

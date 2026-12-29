@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Скачивать истории";
 "row.feedlike.desc" = "Спрашивать перед отправкой отметки “Нравится” в ленте и Reels.";
 "row.feedlike.title" = "Подтверждение отметки “Нравится”";
+"row.feedstab.desc" = "Добавляет на панель кнопку, которая открывает страницу «Ленты», новые записи сверху.";
+"row.feedstab.title" = "Вкладка «Ленты»";
 "row.fonts.desc" = "Меняет шрифт текста приложения.";
 "row.fonts.title" = "Шрифт";
 "row.forcemaxquality.desc" = "Воспроизводит каждое видео в самом высоком качестве, которое у него есть.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus требуется доступ к приложению Фото. Включите его в Настройках.";
 "search.empty" = "Ничего не найдено.";
 "search.placeholder" = "Поиск в настройках";
+"tab.feeds" = "Ленты";
 "toast.cacheCleared" = "Кэш очищен";
 "toast.logCleared" = "Журналы очищены.";
 "toast.logEmpty" = "Журнал пуст.";

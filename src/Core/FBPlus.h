@@ -101,6 +101,7 @@ extern NSString *const FBPKeyHideSidebarUpgrades;     // Hide the "Upgrades" row
 extern NSString *const FBPKeyHideSidebarAlsoFromMeta; // Hide the "Also from Meta" row in the left menu
 extern NSString *const FBPKeyGlassTabBar;       // Liquid glass behind the floating tab bar (iOS 26+)
 extern NSString *const FBPKeyHideReelsTab;      // Take the Reels / Video tab out of the tab bar
+extern NSString *const FBPKeyFeedsTab;          // A Feeds button on the tab bar
 extern NSString *const FBPKeyTabOrder;          // Bookmark ids, leftmost first; empty is Facebook's order
 extern NSString *const FBPKeyGlassNavBar;       // Facebook's own floating glass navigation bar on the feed (iOS 26+)
 extern NSString *const FBPKeyDisableHDR;        // Force SDR rendering (clamp HDR photos and video)

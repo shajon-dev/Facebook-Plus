@@ -7,6 +7,7 @@
 
 #import "FBPTabOrderController.h"
 #import "FBPTabOrder.h"
+#import "FBPPrefs.h"
 #import "FBPResources.h"
 
 static NSString *const kCell = @"fbp.taborder.row";
@@ -88,6 +89,12 @@ static NSString *const kCell = @"fbp.taborder.row";
 /// not name goes last, which is where the bar itself puts it.
 - (NSArray<NSDictionary<NSString *, NSString *> *> *)orderedTabs {
     NSMutableArray *left = [FBPTabBarSeenTabs() mutableCopy];
+    // Ours is not one of Facebook's, so the bar never reports it, but it moves
+    // like the rest and belongs in the same list.
+    if (FBPEnabled(FBPKeyFeedsTab)) {
+        [left addObject:@{ FBPTabIdentifierKey : FBPFeedsTabIdentifier,
+                           FBPTabNameKey : FBPL(@"tab.feeds") }];
+    }
     NSMutableArray *sorted = [NSMutableArray arrayWithCapacity:left.count];
     for (NSString *identifier in FBPTabBarOrder()) {
         for (NSDictionary *tab in left) {

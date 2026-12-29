@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Télécharger les stories";
 "row.feedlike.desc" = "Demande confirmation avant d'envoyer un j'aime sur les publications et les Reels.";
 "row.feedlike.title" = "Confirmer les J’aime";
+"row.feedstab.desc" = "Ajoute à la barre un bouton qui ouvre la page Fils, les publications les plus récentes d'abord.";
+"row.feedstab.title" = "Onglet Fils";
 "row.fonts.desc" = "Change la police du texte de l’app.";
 "row.fonts.title" = "Police";
 "row.forcemaxquality.desc" = "Lit chaque vidéo à la plus haute qualité dont elle dispose.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus a besoin de l’autorisation d’ajouter à Photos. Activez-la dans Réglages.";
 "search.empty" = "Aucun résultat.";
 "search.placeholder" = "Rechercher dans les réglages";
+"tab.feeds" = "Fils";
 "toast.cacheCleared" = "Cache vidé";
 "toast.logCleared" = "Journaux effacés.";
 "toast.logEmpty" = "Aucun journal enregistré.";

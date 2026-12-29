@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Descargar historias";
 "row.feedlike.desc" = "Pide confirmación antes de dar me gusta en publicaciones y Reels.";
 "row.feedlike.title" = "Confirmar Me gusta";
+"row.feedstab.desc" = "Añade a la barra un botón que abre la página Feeds, con las publicaciones más recientes primero.";
+"row.feedstab.title" = "Pestaña Feeds";
 "row.fonts.desc" = "Cambia la fuente del texto de la app.";
 "row.fonts.title" = "Fuente";
 "row.forcemaxquality.desc" = "Reproduce cada vídeo con la mayor calidad que tenga.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus necesita permiso para añadir a Fotos. Actívalo en Ajustes.";
 "search.empty" = "No hay nada que coincida.";
 "search.placeholder" = "Buscar en los ajustes";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Caché vaciada";
 "toast.logCleared" = "Registros borrados.";
 "toast.logEmpty" = "No hay registros disponibles.";

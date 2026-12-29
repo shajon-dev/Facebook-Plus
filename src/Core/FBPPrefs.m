@@ -84,6 +84,7 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyGlassTabBar      : @YES,
         // Off: an update must not take a tab away from someone who uses it.
         FBPKeyHideReelsTab     : @NO,
+        FBPKeyFeedsTab         : @NO,
         FBPKeyTabOrder         : @"",
         // Off: a bar Facebook has not finished rolling out, so it is asked for.
         FBPKeyGlassNavBar      : @NO,

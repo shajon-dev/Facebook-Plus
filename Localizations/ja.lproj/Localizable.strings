@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "ストーリーズをダウンロード";
 "row.feedlike.desc" = "フィード投稿やリールで「いいね！」を送信する前に確認します。";
 "row.feedlike.title" = "「いいね！」を確認";
+"row.feedstab.desc" = "新しい投稿から並ぶフィードページを開くボタンをタブバーに追加します。";
+"row.feedstab.title" = "フィードタブ";
 "row.fonts.desc" = "アプリの文字フォントを変更します。";
 "row.fonts.title" = "フォント";
 "row.forcemaxquality.desc" = "すべての動画を、その動画が持つ最高の画質で再生します。";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "「写真」に追加するには Facebook Plus の許可が必要です。「設定」でオンにしてください。";
 "search.empty" = "一致するものはありません。";
 "search.placeholder" = "設定を検索";
+"tab.feeds" = "フィード";
 "toast.cacheCleared" = "キャッシュを消去しました";
 "toast.logCleared" = "ログを消去しました。";
 "toast.logEmpty" = "記録されたログはありません。";

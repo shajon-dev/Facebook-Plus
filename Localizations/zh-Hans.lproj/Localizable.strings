@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "下载快拍";
 "row.feedlike.desc" = "在对动态帖子和 Reels 点赞前进行确认。";
 "row.feedlike.title" = "确认点赞";
+"row.feedstab.desc" = "在标签栏添加一个按钮，打开动态页面，最新的帖子在前。";
+"row.feedstab.title" = "动态标签";
 "row.fonts.desc" = "更改应用的文字字体。";
 "row.fonts.title" = "字体";
 "row.forcemaxquality.desc" = "以每个视频所能提供的最高画质播放。";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus 需要权限才能添加到“照片”。请在“设置”中开启。";
 "search.empty" = "没有匹配的结果。";
 "search.placeholder" = "搜索设置";
+"tab.feeds" = "动态";
 "toast.cacheCleared" = "缓存已清理";
 "toast.logCleared" = "日志已清除。";
 "toast.logEmpty" = "暂无记录的日志。";

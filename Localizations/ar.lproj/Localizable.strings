@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "تنزيل القصص";
 "row.feedlike.desc" = "طلب التأكيد قبل إرسال أي إعجاب على المنشورات والمقاطع.";
 "row.feedlike.title" = "تأكيد الإعجاب";
+"row.feedstab.desc" = "يضيف زرًا إلى شريط التبويبات يفتح صفحة الأخبار، الأحدث أولًا.";
+"row.feedstab.title" = "تبويب الأخبار";
 "row.fonts.desc" = "تغيير خط نص التطبيق.";
 "row.fonts.title" = "الخط";
 "row.forcemaxquality.desc" = "يشغّل كل فيديو بأعلى جودة متوفرة له.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "يحتاج Facebook Plus إلى إذن للإضافة إلى الصور. فعّله من الإعدادات.";
 "search.empty" = "لا يوجد ما يطابق ذلك.";
 "search.placeholder" = "البحث في الإعدادات";
+"tab.feeds" = "الأخبار";
 "toast.cacheCleared" = "تم مسح ذاكرة التخزين";
 "toast.logCleared" = "تم مسح السجلات.";
 "toast.logEmpty" = "لا توجد سجلات مسجلة بعد.";

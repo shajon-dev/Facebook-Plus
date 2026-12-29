@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Unduh Stories";
 "row.feedlike.desc" = "Minta konfirmasi sebelum menyukai postingan beranda atau Reels.";
 "row.feedlike.title" = "Konfirmasi Suka";
+"row.feedstab.desc" = "Menambah tombol di bilah tab yang membuka halaman Feeds, postingan terbaru dulu.";
+"row.feedstab.title" = "Tab Feeds";
 "row.fonts.desc" = "Ubah font teks aplikasi.";
 "row.fonts.title" = "Jenis Huruf";
 "row.forcemaxquality.desc" = "Memutar setiap video pada kualitas tertinggi yang dimilikinya.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus perlu izin untuk menambah ke Foto. Aktifkan di Pengaturan.";
 "search.empty" = "Tidak ada yang cocok.";
 "search.placeholder" = "Cari pengaturan";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Cache dibersihkan";
 "toast.logCleared" = "Log berhasil dihapus.";
 "toast.logEmpty" = "Belum ada log yang tercatat.";

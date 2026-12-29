@@ -7,7 +7,9 @@
 // and notifications look a section up there, so a hidden one still opens.
 
 #import "FBPlus.h"
+#import "FBPFeedsPage.h"
 #import "FBPPrefs.h"
+#import "FBPResources.h"
 #import "FBPTabOrder.h"
 #import "FBPTrace.h"
 
@@ -22,14 +24,25 @@ static NSString *const kReelsTab = @"2392950137";
 @interface FBPTabItemProbe : NSObject
 - (NSString *)bookmarkID;
 - (NSString *)displayName;
+// FBTabBarItem, which is what the bar itself holds: the identifier is the same
+// bookmark id the menu item carries, read off the live bar.
+- (NSString *)identifier;
+- (void)setIdentifier:(NSString *)identifier;
+- (void)setDisableBadgeNumber:(BOOL)disable;
+- (void)setDisableSwipeActivation:(BOOL)disable;
+- (instancetype)initWithTitle:(NSString *)title imageProvider:(UIImage *(^)(void))provider;
 @end
 
 static __weak id gTabBarController = nil;
 static NSSet<NSString *> *gAppliedHidden = nil;
 static NSArray<NSString *> *gAppliedOrder = nil;
+static BOOL gAppliedFeeds = NO;
 
 NSString *const FBPTabIdentifierKey = @"id";
 NSString *const FBPTabNameKey = @"name";
+/// Ours, and shaped so Facebook can never mint the same one: its own are the
+/// server's numbers for a section.
+NSString *const FBPFeedsTabIdentifier = @"fbplus.feeds";
 
 static NSArray<NSDictionary<NSString *, NSString *> *> *gSeenTabs = nil;
 
@@ -104,6 +117,69 @@ static NSSet<NSString *> *FBPHiddenTabs(void) {
     return hidden;
 }
 
+/// Our own button, built the way the bar builds its own: a title and a block
+/// that hands back the picture. Read off the running class, the block takes
+/// nothing and returns the image, which FBTabBarItem then tints for the theme,
+/// so a template image is what it wants.
+///
+/// One for the process: the bar is handed the same object every time it is
+/// rebuilt, so nothing accumulates and the item keeps its state.
+static id FBPFeedsTabItem(void) {
+    static id item = nil;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        Class itemClass = objc_getClass("FBTabBarItem");
+        if (![itemClass instancesRespondToSelector:@selector(initWithTitle:imageProvider:)]) return;
+
+        UIImage *(^picture)(void) = ^UIImage *{
+            UIImage *drawn = [UIImage systemImageNamed:@"newspaper"];
+            return [drawn imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        };
+        id made = [[(FBPTabItemProbe *)[itemClass alloc] initWithTitle:FBPL(@"tab.feeds")
+                                                         imageProvider:picture] self];
+        if (![made respondsToSelector:@selector(setIdentifier:)]) return;
+        [(FBPTabItemProbe *)made setIdentifier:FBPFeedsTabIdentifier];
+        // Nothing counts here and the page is pushed rather than switched to,
+        // so neither a badge nor a swipe has anything to act on.
+        if ([made respondsToSelector:@selector(setDisableBadgeNumber:)]) {
+            [(FBPTabItemProbe *)made setDisableBadgeNumber:YES];
+        }
+        if ([made respondsToSelector:@selector(setDisableSwipeActivation:)]) {
+            [(FBPTabItemProbe *)made setDisableSwipeActivation:YES];
+        }
+        item = made;
+    });
+    return item;
+}
+
+/// What the bar is given: Facebook's own buttons, ours where the switch is on,
+/// and all of them in the order that was asked for. Done here rather than on
+/// the menu items because ours is not one, and this is the one list that holds
+/// both.
+static NSArray *FBPBarItems(NSArray *items) {
+    if (![items isKindOfClass:NSArray.class]) return items;
+
+    NSMutableArray *all = [items mutableCopy];
+    id feeds = FBPEnabled(FBPKeyFeedsTab) ? FBPFeedsTabItem() : nil;
+    if (feeds && ![all containsObject:feeds]) [all addObject:feeds];
+
+    NSArray<NSString *> *order = FBPTabBarOrder();
+    if (order.count == 0) return all;
+
+    NSMutableArray *sorted = [NSMutableArray arrayWithCapacity:all.count];
+    for (NSString *identifier in order) {
+        for (id item in all) {
+            if (![item respondsToSelector:@selector(identifier)]) continue;
+            if (![identifier isEqualToString:[(FBPTabItemProbe *)item identifier]]) continue;
+            [sorted addObject:item];
+            [all removeObject:item];
+            break;
+        }
+    }
+    [sorted addObjectsFromArray:all];
+    return sorted;
+}
+
 %group FBPTabHide
 
 %hook FBTabBarViewController
@@ -114,6 +190,7 @@ static NSSet<NSString *> *FBPHiddenTabs(void) {
     NSSet<NSString *> *hidden = FBPHiddenTabs();
     gAppliedHidden = hidden;
     gAppliedOrder = FBPTabBarOrder();
+    gAppliedFeeds = FBPEnabled(FBPKeyFeedsTab);
     if (![items isKindOfClass:NSArray.class]) return %orig;
 
     // Remembered before anything is taken away, so the order screen offers a
@@ -130,6 +207,31 @@ static NSSet<NSString *> *FBPHiddenTabs(void) {
     %orig(kept.count ? kept : items);
 }
 
+- (BOOL)tabBar:(id)bar shouldSelectItem:(id)item {
+    FBPTraceFire("chrome.FBTabBarViewController.shouldSelectItem");
+    NSString *identifier = [item respondsToSelector:@selector(identifier)]
+                               ? [(FBPTabItemProbe *)item identifier] : nil;
+    if (![FBPFeedsTabIdentifier isEqualToString:identifier]) return %orig;
+
+    // Refused rather than selected: the page is pushed over whichever tab is
+    // showing, the way the menu's own Feeds row opens it, so Facebook is never
+    // asked to switch to a section it has never heard of.
+    FBPOpenFeedsPage(self);
+    return NO;
+}
+
+%end
+
+%hook FBFloatingTabBar
+
+- (void)setItems:(NSArray *)items {
+    %orig(FBPBarItems(items));
+}
+
+- (void)setItems:(NSArray *)items animated:(BOOL)animated {
+    %orig(FBPBarItems(items), animated);
+}
+
 %end
 
 %end // FBPTabHide
@@ -138,7 +240,8 @@ static NSSet<NSString *> *FBPHiddenTabs(void) {
 static void FBPApplyHiddenTabs(void) {
     id controller = gTabBarController;
     BOOL same = [gAppliedHidden isEqualToSet:FBPHiddenTabs()] &&
-                [gAppliedOrder isEqualToArray:FBPTabBarOrder()];
+                [gAppliedOrder isEqualToArray:FBPTabBarOrder()] &&
+                gAppliedFeeds == FBPEnabled(FBPKeyFeedsTab);
     if (!controller || same) return;
 
     // Facebook's implementation takes the manager and never reads it.

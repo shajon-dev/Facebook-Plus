@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "Pobieraj relacje";
 "row.feedlike.desc" = "Pytaj przed wysłaniem polubienia pod postami i rolkami.";
 "row.feedlike.title" = "Potwierdzaj polubienia";
+"row.feedstab.desc" = "Dodaje na pasku przycisk otwierający stronę Aktualności, od najnowszych postów.";
+"row.feedstab.title" = "Karta Aktualności";
 "row.fonts.desc" = "Zmienia czcionkę tekstu aplikacji.";
 "row.fonts.title" = "Czcionka";
 "row.forcemaxquality.desc" = "Odtwarza każdy film w najwyższej jakości, jaką ma.";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus potrzebuje zgody na dodawanie do Zdjęć. Włącz ją w Ustawieniach.";
 "search.empty" = "Nic nie pasuje.";
 "search.placeholder" = "Szukaj w ustawieniach";
+"tab.feeds" = "Aktualności";
 "toast.cacheCleared" = "Pamięć podręczna została wyczyszczona";
 "toast.logCleared" = "Dzienniki wyczyszczone.";
 "toast.logEmpty" = "Brak zarejestrowanych dzienników.";

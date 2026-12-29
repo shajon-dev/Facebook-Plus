@@ -10,6 +10,7 @@ extern "C" {
 
 extern NSString *const FBPTabIdentifierKey;
 extern NSString *const FBPTabNameKey;
+extern NSString *const FBPFeedsTabIdentifier;
 
 /// The tabs the bar last built, in Facebook's own order, each the bookmark id
 /// and the name Facebook gives it. Empty until the bar has been built once.

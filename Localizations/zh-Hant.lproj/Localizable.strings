@@ -264,6 +264,8 @@
 "row.downloadstories.title" = "下載限時動態";
 "row.feedlike.desc" = "在為動態貼文和 Reels 按讚前要求確認。";
 "row.feedlike.title" = "確認按讚";
+"row.feedstab.desc" = "在分頁列加入一個按鈕，開啟動態頁面，最新貼文在前。";
+"row.feedstab.title" = "動態分頁";
 "row.fonts.desc" = "更改 App 的文字字型。";
 "row.fonts.title" = "字型";
 "row.forcemaxquality.desc" = "以每部影片所能提供的最高畫質播放。";
@@ -375,6 +377,7 @@
 "save.photos.denied" = "Facebook Plus 需要權限才能加入「照片」。請在「設定」中開啟。";
 "search.empty" = "沒有符合的結果。";
 "search.placeholder" = "搜尋設定";
+"tab.feeds" = "動態";
 "toast.cacheCleared" = "已清除快取";
 "toast.logCleared" = "記錄已清除。";
 "toast.logEmpty" = "尚未有任何記錄。";
