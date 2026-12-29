@@ -1386,11 +1386,12 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
 // the bar last built, so they are the ones this account actually has, named the
 // way Facebook names them, plus ours where it is switched on.
 - (void)presentStartupTabPicker {
+    // No heading: the row it rises from already says what is being chosen, and
+    // a title over a list of tab names only repeats it.
     UIAlertController *sheet = [UIAlertController
-        alertControllerWithTitle:FBPL(@"row.startuptab.title")
+        alertControllerWithTitle:nil
                          message:nil
                   preferredStyle:UIAlertControllerStyleActionSheet];
-    FBPCenterAlertText(sheet);
 
     void (^choose)(NSString *) = ^(NSString *value) {
         [FBPPrefs.shared setString:value forKey:FBPKeyStartupTab];
