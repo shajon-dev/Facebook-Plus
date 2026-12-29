@@ -221,6 +221,58 @@ UIVisualEffect *FBPGlassEffect(UIColor *tint, BOOL interactive) {
     return effect;
 }
 
+/// Its one knob is the merge distance, and it is the whole of the effect: a
+/// glass view inside this one bends what is behind its neighbour as it nears,
+/// which a glass view on its own never does however interactive it is.
+UIVisualEffect *FBPGlassContainerEffect(CGFloat spacing) {
+    Class container = NSClassFromString(@"UIGlassContainerEffect");
+    if (!container) return nil;
+
+    id effect = [[container alloc] init];
+    if (![effect isKindOfClass:UIVisualEffect.class]) return nil;
+
+    // Read off the running class: -setSpacing: takes a double, so the cast has
+    // to say so or the value arrives in the wrong register.
+    SEL setSpacing = NSSelectorFromString(@"setSpacing:");
+    if (spacing > 0 && [effect respondsToSelector:setSpacing]) {
+        ((void (*)(id, SEL, double))objc_msgSend)(effect, setSpacing, (double)spacing);
+    }
+    return effect;
+}
+
+/// A lens rather than a pane. A plain UIGlassEffect frosts and nothing more,
+/// however interactive it is; the bending of what is behind, and the squish as
+/// the shape moves, live on the glass object the effect is made from. Read off
+/// the running class and tried on the device, where a lens made this way grew
+/// a rim and a bulge the plain one never had.
+///
+/// Every step of it is private, so each one falls back to the plain glass
+/// rather than to nothing.
+UIVisualEffect *FBPGlassLensEffect(void) {
+    Class effectClass = NSClassFromString(@"UIGlassEffect");
+    Class glassClass = NSClassFromString(@"_UIViewGlass");
+    SEL fromGlass = NSSelectorFromString(@"effectWithGlass:");
+    SEL lensing = NSSelectorFromString(@"setContentLensing:");
+    SEL squish = NSSelectorFromString(@"setFlexible:");
+
+    id glass = [[glassClass alloc] init];
+    if (!effectClass || ![effectClass respondsToSelector:fromGlass] ||
+        ![glass respondsToSelector:lensing] || ![glass respondsToSelector:squish]) {
+        return FBPGlassEffect(nil, YES);
+    }
+    ((void (*)(id, SEL, BOOL))objc_msgSend)(glass, lensing, YES);
+    ((void (*)(id, SEL, BOOL))objc_msgSend)(glass, squish, YES);
+
+    id effect = ((id (*)(id, SEL, id))objc_msgSend)(effectClass, fromGlass, glass);
+    if (![effect isKindOfClass:UIVisualEffect.class]) return FBPGlassEffect(nil, YES);
+
+    SEL interactive = NSSelectorFromString(@"setInteractive:");
+    if ([effect respondsToSelector:interactive]) {
+        ((void (*)(id, SEL, BOOL))objc_msgSend)(effect, interactive, YES);
+    }
+    return effect;
+}
+
 /// Facebook's own brand face, which is what "facebook plus" is drawn in.
 ///
 /// Asked for inside the font scope: the size is chosen by the caller to fit

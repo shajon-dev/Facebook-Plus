@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Menu lateral";
 "cat.stories.summary" = "Ocultar a barra, ver em modo privado";
 "cat.stories.title" = "Stories";
+"cat.tabbar.summary" = "Botões, ordem e o que abre primeiro";
+"cat.tabbar.title" = "Barra de abas";
 "common.cancel" = "Cancelar";
 "common.confirm" = "Confirmar";
 "common.error" = "Algo deu errado";
@@ -121,6 +123,7 @@
 "fonts.importFailed" = "Não foi possível importar a fonte.";
 
 
+"footer.taborder" = "As abas ocultas também aparecem, então a ordem continua se você mostrá-las de novo.";
 "media.error.audioOpen" = "Não foi possível abrir o áudio para leitura.";
 "media.error.cancelled" = "A junção foi cancelada.";
 "media.error.empty" = "O arquivo baixado não contém mídia.";
@@ -132,7 +135,6 @@
 "media.error.unreadable" = "Não foi possível ler o arquivo baixado.";
 "media.error.write" = "Não foi possível gravar o arquivo de saída.";
 "footer.confirm" = "Uma confirmação aparece antes de a ação acontecer. Cancelar a interrompe.";
-"footer.hidetabs" = "As configurações da barra de abas do próprio Facebook também valem. Uma aba oculta lá continua oculta, mesmo com a chave desligada aqui.";
 "footer.metaplus" = "Apenas prévia. Recursos que dependem do servidor não funcionarão.";
 "footer.notifyexport" = "Grava tudo acima em um arquivo JSON, chaves de entitlement inclusive, para que um relatório de bug leve as leituras em vez de uma descrição delas.";
 "footer.plusmode" = "Direto força a ativação imediata dos recursos.\nTeste simula um período de testes ativo no app.";
@@ -263,22 +265,22 @@
 "row.downloadstories.title" = "Baixar Stories";
 "row.feedlike.desc" = "Pede confirmação antes de curtir publicações e Reels.";
 "row.feedlike.title" = "Confirmar curtidas";
+"row.feedstab.desc" = "Um botão que abre a página Feeds.";
+"row.feedstab.title" = "Aba Feeds";
 "row.fonts.desc" = "Muda a fonte do texto do app.";
 "row.fonts.title" = "Fonte";
 "row.forcemaxquality.desc" = "Reproduz cada vídeo na maior qualidade que ele tem.";
 "row.forcemaxquality.title" = "Forçar qualidade máxima";
 "row.glassnavbar.desc" = "Mostra os botões flutuantes de vidro do próprio Facebook no topo do feed quando a barra completa some ao rolar. Requer iOS 26 e um iPhone sem botão de Início. Vale após reabrir o Facebook.";
 "row.glassnavbar.title" = "Barra de navegação Liquid Glass";
-"row.glasstabbar.desc" = "Substitui a cápsula opaca atrás da barra de abas pelo vidro fosco que o iOS 26 desenha. Versões mais antigas mantêm a barra opaca.";
+"row.glasstabbar.desc" = "Vidro fosco atrás da barra no iOS 26.";
 "row.glasstabbar.title" = "Barra de abas Liquid Glass";
-"row.hidereelstab.desc" = "Tira a aba Reels, chamada Vídeo em algumas versões, da barra de abas. Links para reels ainda abrem.";
+"row.hidereelstab.desc" = "Remove Reels da barra.";
 "row.hidereelstab.title" = "Ocultar aba Reels";
 "row.hidesidebaralsometa.title" = "Ocultar “Também da Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar atualizações";
 "row.keepfeedposition.desc" = "Devolve você ao ponto onde estava no feed em vez do topo.";
 "row.keepfeedposition.title" = "Manter seu lugar";
-"row.startupfeeds.desc" = "Abre o app na página Feeds do menu, com as publicações mais recentes primeiro. Volte para ver o feed inicial de sempre.";
-"row.startupfeeds.title" = "Começar em Feeds";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre links externos no seu navegador padrão em vez do navegador interno.";
 "row.linksinsafari.title" = "Abrir links no Safari";
@@ -358,8 +360,15 @@
 "row.reelspip.desc" = "Mostra um botão de Picture in Picture nos Reels, para o vídeo continuar em uma janela flutuante.";
 "row.reelspip.title" = "Ativar Picture in Picture";
 "row.reset.title" = "Redefinir todas as configurações";
+"row.startuptab.default" = "Escolha do Facebook";
+"row.startuptab.desc" = "A aba em que o app abre.";
+"row.startuptab.title" = "Abrir em";
 "row.suspend.desc" = "Força o fechamento do Facebook; reabra para aplicar as alterações.";
 "row.suspend.title" = "Fechar o app";
+"row.taborder.desc" = "Arraste os botões em qualquer ordem.";
+"row.taborder.empty" = "Abra o Facebook uma vez para a barra poder ser lida e volte aqui.";
+"row.taborder.reset" = "Redefinir";
+"row.taborder.title" = "Ordem da barra de abas";
 "row.welcome.title" = "Mostrar tela de boas-vindas";
 
 
@@ -370,6 +379,7 @@
 "save.photos.denied" = "O Facebook Plus precisa de permissão para adicionar às Fotos. Ative nos Ajustes.";
 "search.empty" = "Nada corresponde a isso.";
 "search.placeholder" = "Buscar nos ajustes";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Cache limpo";
 "toast.logCleared" = "Registros limpos.";
 "toast.logEmpty" = "Nenhum registro gravado ainda.";

@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "القائمة الجانبية";
 "cat.stories.summary" = "إخفاء الشريط، ومشاهدة بخصوصية";
 "cat.stories.title" = "القصص";
+"cat.tabbar.summary" = "الأزرار وترتيبها وما يُفتح أولًا";
+"cat.tabbar.title" = "شريط التبويبات";
 "common.cancel" = "إلغاء";
 "common.confirm" = "تأكيد";
 "common.error" = "حدث خطأ ما";
@@ -121,6 +123,7 @@
 "fonts.importFailed" = "تعذّر استيراد الخط.";
 
 
+"footer.taborder" = "تظهر التبويبات المخفية أيضًا، فيبقى الترتيب إذا أظهرتها من جديد.";
 "media.error.audioOpen" = "تعذّر فتح الصوت للقراءة.";
 "media.error.cancelled" = "أُلغي الدمج.";
 "media.error.empty" = "لا يحتوي الملف الذي تم تنزيله على وسائط.";
@@ -132,7 +135,6 @@
 "media.error.unreadable" = "تعذّرت قراءة الملف الذي تم تنزيله.";
 "media.error.write" = "تعذّرت كتابة ملف الإخراج.";
 "footer.confirm" = "تظهر رسالة تأكيد قبل تنفيذ الإجراء، ويمكنك الإلغاء لإيقافه.";
-"footer.hidetabs" = "تسري أيضًا إعدادات شريط التبويب الخاصة بفيسبوك. التبويب المخفي هناك يبقى مخفيًا حتى لو كان مفتاحه هنا متوقفًا.";
 "footer.metaplus" = "للمعاينة فقط. لن تعمل الميزات التي تتطلب خوادم فيسبوك.";
 "footer.notifyexport" = "يكتب كل ما سبق في ملف JSON، بما في ذلك مفاتيح entitlement، كي يحمل تقرير الخلل القراءات نفسها بدلاً من وصفها.";
 "footer.plusmode" = "الوضع المباشر يفرض تفعيل الميزات فوراً.\nوضع التجربة يحاكي وجود فترة تجريبية نشطة.";
@@ -263,22 +265,22 @@
 "row.downloadstories.title" = "تنزيل القصص";
 "row.feedlike.desc" = "طلب التأكيد قبل إرسال أي إعجاب على المنشورات والمقاطع.";
 "row.feedlike.title" = "تأكيد الإعجاب";
+"row.feedstab.desc" = "زر يفتح صفحة الأخبار.";
+"row.feedstab.title" = "تبويب الأخبار";
 "row.fonts.desc" = "تغيير خط نص التطبيق.";
 "row.fonts.title" = "الخط";
 "row.forcemaxquality.desc" = "يشغّل كل فيديو بأعلى جودة متوفرة له.";
 "row.forcemaxquality.title" = "فرض أعلى جودة";
 "row.glassnavbar.desc" = "يعرض أزرار فيسبوك الزجاجية العائمة أعلى الموجز بعد اختفاء الشريط الكامل عند التمرير. يتطلب iOS 26 وهاتف iPhone بلا زر رئيسي. يُطبَّق بعد إعادة فتح فيسبوك.";
 "row.glassnavbar.title" = "شريط التنقل بالزجاج السائل";
-"row.glasstabbar.desc" = "يستبدل الكبسولة الصلبة خلف شريط التبويب بالزجاج المصنفر الذي يرسمه iOS 26. الإصدارات الأقدم تُبقي الشريط الصلب.";
+"row.glasstabbar.desc" = "زجاج مصنفر خلف الشريط على iOS 26.";
 "row.glasstabbar.title" = "شريط التبويب بالزجاج السائل";
-"row.hidereelstab.desc" = "يزيل Reels، المسمى «فيديو» في بعض الإصدارات، من شريط التبويب. تظل روابط Reels تُفتح.";
+"row.hidereelstab.desc" = "يزيل تبويب Reels من الشريط.";
 "row.hidereelstab.title" = "إخفاء تبويب Reels";
 "row.hidesidebaralsometa.title" = "إخفاء “أيضاً من Meta”";
 "row.hidesidebarupgrades.title" = "إخفاء الترقيات";
 "row.keepfeedposition.desc" = "يعيدك إلى موضعك في آخر الأخبار بدلاً من أعلاها.";
 "row.keepfeedposition.title" = "الاحتفاظ بموضعك";
-"row.startupfeeds.desc" = "يفتح التطبيق على صفحة الموجزات من القائمة، والأحدث أولاً. ارجع للوصول إلى موجز الصفحة الرئيسية المعتاد.";
-"row.startupfeeds.title" = "البدء بصفحة الموجزات";
 "row.language.title" = "اللغة";
 "row.linksinsafari.desc" = "يفتح الروابط الخارجية في متصفحك الافتراضي بدلاً من المتصفح المدمج.";
 "row.linksinsafari.title" = "فتح الروابط في Safari";
@@ -358,8 +360,15 @@
 "row.reelspip.desc" = "يعرض زر صورة داخل صورة على Reels، كي يستمر المقطع في نافذة عائمة.";
 "row.reelspip.title" = "فعّل صورة داخل صورة";
 "row.reset.title" = "إعادة تعيين كل الإعدادات";
+"row.startuptab.default" = "اختيار فيسبوك";
+"row.startuptab.desc" = "التبويب الذي يفتح عليه التطبيق.";
+"row.startuptab.title" = "يفتح على";
 "row.suspend.desc" = "أغلق Facebook إجبارياً؛ أعد فتحه لتطبيق التغييرات.";
 "row.suspend.title" = "تعليق التطبيق";
+"row.taborder.desc" = "اسحب الأزرار إلى أي ترتيب.";
+"row.taborder.empty" = "افتح فيسبوك مرة واحدة ليُقرأ شريط التبويبات، ثم عد إلى هنا.";
+"row.taborder.reset" = "إعادة تعيين";
+"row.taborder.title" = "ترتيب شريط التبويبات";
 "row.welcome.title" = "عرض شاشة الترحيب";
 
 
@@ -370,6 +379,7 @@
 "save.photos.denied" = "يحتاج Facebook Plus إلى إذن للإضافة إلى الصور. فعّله من الإعدادات.";
 "search.empty" = "لا يوجد ما يطابق ذلك.";
 "search.placeholder" = "البحث في الإعدادات";
+"tab.feeds" = "الأخبار";
 "toast.cacheCleared" = "تم مسح ذاكرة التخزين";
 "toast.logCleared" = "تم مسح السجلات.";
 "toast.logEmpty" = "لا توجد سجلات مسجلة بعد.";

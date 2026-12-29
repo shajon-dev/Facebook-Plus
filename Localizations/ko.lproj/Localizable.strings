@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "사이드 메뉴";
 "cat.stories.summary" = "트레이 숨기기, 익명으로 보기";
 "cat.stories.title" = "스토리";
+"cat.tabbar.summary" = "버튼, 순서, 처음 열릴 화면";
+"cat.tabbar.title" = "탭 바";
 "common.cancel" = "취소";
 "common.confirm" = "확인";
 "common.error" = "문제가 발생했습니다";
@@ -121,6 +123,7 @@
 "fonts.importFailed" = "글꼴을 가져오지 못했습니다.";
 
 
+"footer.taborder" = "숨긴 탭도 목록에 있어 다시 표시해도 순서가 유지됩니다.";
 "media.error.audioOpen" = "오디오를 읽기 위해 열 수 없습니다.";
 "media.error.cancelled" = "병합이 취소되었습니다.";
 "media.error.empty" = "다운로드한 파일에 미디어가 없습니다.";
@@ -132,7 +135,6 @@
 "media.error.unreadable" = "다운로드한 파일을 읽을 수 없습니다.";
 "media.error.write" = "출력 파일을 쓸 수 없습니다.";
 "footer.confirm" = "동작이 실행되기 전에 확인 창이 표시됩니다. 취소하면 중단됩니다.";
-"footer.hidetabs" = "Facebook 자체 탭 바 설정도 함께 적용됩니다. 그곳에서 숨긴 탭은 여기 스위치가 꺼져 있어도 계속 숨겨집니다.";
 "footer.metaplus" = "미리보기 전용입니다. 서버 측 기능은 작동하지 않습니다.";
 "footer.notifyexport" = "위의 모든 내용을 entitlement 키까지 포함해 JSON 파일로 기록합니다. 버그 신고에 설명 대신 실제 판독값을 그대로 담을 수 있습니다.";
 "footer.plusmode" = "다이렉트는 기능을 즉시 강제로 활성화합니다.\n체험판은 앱에서 활성 체험판 상태를 시뮬레이션합니다.";
@@ -263,22 +265,22 @@
 "row.downloadstories.title" = "스토리 다운로드";
 "row.feedlike.desc" = "피드 게시물 및 릴스에 좋아요를 누르기 전에 확인합니다.";
 "row.feedlike.title" = "좋아요 확인";
+"row.feedstab.desc" = "피드 페이지를 여는 버튼.";
+"row.feedstab.title" = "피드 탭";
 "row.fonts.desc" = "앱의 텍스트 글꼴을 바꿉니다.";
 "row.fonts.title" = "글꼴";
 "row.forcemaxquality.desc" = "모든 동영상을 그 동영상이 가진 최고 화질로 재생합니다.";
 "row.forcemaxquality.title" = "최고 화질 강제";
 "row.glassnavbar.desc" = "전체 바가 스크롤되어 사라지면 피드 상단에 Facebook의 플로팅 유리 버튼을 표시합니다. iOS 26과 홈 버튼이 없는 iPhone이 필요합니다. Facebook을 다시 열면 적용됩니다.";
 "row.glassnavbar.title" = "Liquid Glass 내비게이션 바";
-"row.glasstabbar.desc" = "탭 바 뒤의 불투명한 알약 모양을 iOS 26이 그리는 서리 유리로 바꿉니다. 이전 버전에서는 불투명한 바가 그대로 유지됩니다.";
+"row.glasstabbar.desc" = "iOS 26에서 바 뒤를 간유리로.";
 "row.glasstabbar.title" = "Liquid Glass 탭 바";
-"row.hidereelstab.desc" = "탭 바에서 릴스(일부 버전에서는 동영상)를 뺍니다. 릴스 링크는 계속 열립니다.";
+"row.hidereelstab.desc" = "바에서 Reels를 뺍니다.";
 "row.hidereelstab.title" = "릴스 탭 숨기기";
 "row.hidesidebaralsometa.title" = "“Meta의 기타 제품” 숨기기";
 "row.hidesidebarupgrades.title" = "업그레이드 숨기기";
 "row.keepfeedposition.desc" = "피드 맨 위가 아니라 보던 위치로 되돌립니다.";
 "row.keepfeedposition.title" = "위치 유지";
-"row.startupfeeds.desc" = "메뉴의 피드 페이지에서 최신 게시물부터 보이도록 앱을 엽니다. 뒤로 가면 평소의 홈 피드가 나옵니다.";
-"row.startupfeeds.title" = "피드 페이지로 시작";
 "row.language.title" = "언어";
 "row.linksinsafari.desc" = "외부 링크를 인앱 브라우저 대신 기본 브라우저에서 엽니다.";
 "row.linksinsafari.title" = "링크를 Safari에서 열기";
@@ -358,8 +360,15 @@
 "row.reelspip.desc" = "릴스에 화면 속 화면 버튼을 표시해 동영상이 떠 있는 창에서 계속 재생되게 합니다.";
 "row.reelspip.title" = "화면 속 화면 켜기";
 "row.reset.title" = "모든 설정 초기화";
+"row.startuptab.default" = "Facebook의 선택";
+"row.startuptab.desc" = "앱이 열릴 탭.";
+"row.startuptab.title" = "시작 화면";
 "row.suspend.desc" = "Facebook을 강제 종료합니다. 변경 사항을 적용하려면 다시 염니다.";
 "row.suspend.title" = "앱 종료";
+"row.taborder.desc" = "버튼을 원하는 순서로 끌기.";
+"row.taborder.empty" = "탭 바를 읽을 수 있도록 Facebook을 한 번 연 뒤 다시 오세요.";
+"row.taborder.reset" = "초기화";
+"row.taborder.title" = "탭 바 순서";
 "row.welcome.title" = "시작 화면 표시";
 
 
@@ -370,6 +379,7 @@
 "save.photos.denied" = "사진에 추가하려면 Facebook Plus 권한이 필요합니다. 설정에서 켜 주세요.";
 "search.empty" = "일치하는 항목이 없습니다.";
 "search.placeholder" = "설정 검색";
+"tab.feeds" = "피드";
 "toast.cacheCleared" = "캐시를 지웠습니다";
 "toast.logCleared" = "로그가 삭제되었습니다.";
 "toast.logEmpty" = "기록된 로그가 없습니다.";

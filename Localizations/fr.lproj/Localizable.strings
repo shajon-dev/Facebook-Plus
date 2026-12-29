@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Menu latéral";
 "cat.stories.summary" = "Masquer le bandeau, regarder en privé";
 "cat.stories.title" = "Stories";
+"cat.tabbar.summary" = "Boutons, ordre et ce qui s'ouvre en premier";
+"cat.tabbar.title" = "Barre d'onglets";
 "common.cancel" = "Annuler";
 "common.confirm" = "Confirmer";
 "common.error" = "Une erreur s’est produite";
@@ -121,6 +123,7 @@
 "fonts.importFailed" = "Impossible d’importer la police.";
 
 
+"footer.taborder" = "Les onglets masqués sont aussi listés, pour que l'ordre tienne si vous les réaffichez.";
 "media.error.audioOpen" = "Impossible d’ouvrir l’audio pour le lire.";
 "media.error.cancelled" = "La fusion a été annulée.";
 "media.error.empty" = "Le fichier téléchargé ne contient aucun média.";
@@ -132,7 +135,6 @@
 "media.error.unreadable" = "Impossible de lire le fichier téléchargé.";
 "media.error.write" = "Impossible d’écrire le fichier de sortie.";
 "footer.confirm" = "Une demande apparaît avant que l’action ne s’exécute. Annuler l’arrête.";
-"footer.hidetabs" = "Les réglages de la barre d’onglets de Facebook s’appliquent aussi. Un onglet masqué là-bas reste masqué, même si son interrupteur est désactivé ici.";
 "footer.metaplus" = "Aperçu uniquement. Les fonctionnalités dépendant des serveurs ne fonctionneront pas.";
 "footer.notifyexport" = "Écrit tout ce qui précède dans un fichier JSON, clés d'entitlement comprises, pour qu'un rapport de bug porte les relevés eux-mêmes plutôt qu'une description.";
 "footer.plusmode" = "Direct active directement les fonctionnalités.\nEssai simule une période d'essai active dans l'application.";
@@ -263,22 +265,22 @@
 "row.downloadstories.title" = "Télécharger les stories";
 "row.feedlike.desc" = "Demande confirmation avant d'envoyer un j'aime sur les publications et les Reels.";
 "row.feedlike.title" = "Confirmer les J’aime";
+"row.feedstab.desc" = "Un bouton qui ouvre la page Fils.";
+"row.feedstab.title" = "Onglet Fils";
 "row.fonts.desc" = "Change la police du texte de l’app.";
 "row.fonts.title" = "Police";
 "row.forcemaxquality.desc" = "Lit chaque vidéo à la plus haute qualité dont elle dispose.";
 "row.forcemaxquality.title" = "Forcer la qualité maximale";
 "row.glassnavbar.desc" = "Affiche les boutons flottants en verre de Facebook en haut du fil une fois la barre complète masquée par le défilement. Nécessite iOS 26 et un iPhone sans bouton principal. S'applique après la réouverture de Facebook.";
 "row.glassnavbar.title" = "Barre de navigation Liquid Glass";
-"row.glasstabbar.desc" = "Remplace la capsule opaque derrière la barre d'onglets par le verre dépoli dessiné par iOS 26. Les versions plus anciennes conservent la barre opaque.";
+"row.glasstabbar.desc" = "Verre dépoli derrière la barre sur iOS 26.";
 "row.glasstabbar.title" = "Barre d'onglets Liquid Glass";
-"row.hidereelstab.desc" = "Retire Reels, appelé Vidéo sur certaines versions, de la barre d’onglets. Les liens vers des Reels s’ouvrent toujours.";
+"row.hidereelstab.desc" = "Retire Reels de la barre.";
 "row.hidereelstab.title" = "Masquer l’onglet Reels";
 "row.hidesidebaralsometa.title" = "Masquer “Autres produits Meta”";
 "row.hidesidebarupgrades.title" = "Masquer les mises à niveau";
 "row.keepfeedposition.desc" = "Vous ramène où vous étiez dans le fil plutôt qu’en haut.";
 "row.keepfeedposition.title" = "Garder votre position";
-"row.startupfeeds.desc" = "Ouvre l’app sur la page Fils du menu, publications récentes en premier. Revenez en arrière pour le fil d’accueil habituel.";
-"row.startupfeeds.title" = "Démarrer sur Fils";
 "row.language.title" = "Langue";
 "row.linksinsafari.desc" = "Ouvre les liens externes dans votre navigateur par défaut plutôt que dans le navigateur intégré.";
 "row.linksinsafari.title" = "Ouvrir les liens dans Safari";
@@ -358,8 +360,15 @@
 "row.reelspip.desc" = "Affiche un bouton image dans l'image sur les Reels, pour que la vidéo continue dans une fenêtre flottante.";
 "row.reelspip.title" = "Activer l'image dans l'image";
 "row.reset.title" = "Réinitialiser tous les réglages";
+"row.startuptab.default" = "Choix de Facebook";
+"row.startuptab.desc" = "L'onglet sur lequel l'app s'ouvre.";
+"row.startuptab.title" = "Ouvrir sur";
 "row.suspend.desc" = "Force la fermeture de Facebook ; rouvre-le pour appliquer les changements.";
 "row.suspend.title" = "Fermer l’app";
+"row.taborder.desc" = "Faites glisser les boutons dans l'ordre voulu.";
+"row.taborder.empty" = "Ouvrez Facebook une fois pour que la barre puisse être lue, puis revenez.";
+"row.taborder.reset" = "Réinitialiser";
+"row.taborder.title" = "Ordre de la barre d'onglets";
 "row.welcome.title" = "Afficher l’écran d’accueil";
 
 
@@ -370,6 +379,7 @@
 "save.photos.denied" = "Facebook Plus a besoin de l’autorisation d’ajouter à Photos. Activez-la dans Réglages.";
 "search.empty" = "Aucun résultat.";
 "search.placeholder" = "Rechercher dans les réglages";
+"tab.feeds" = "Fils";
 "toast.cacheCleared" = "Cache vidé";
 "toast.logCleared" = "Journaux effacés.";
 "toast.logEmpty" = "Aucun journal enregistré.";

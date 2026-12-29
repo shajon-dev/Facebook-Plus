@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Menú lateral";
 "cat.stories.summary" = "Ocultar la fila, ver en privado";
 "cat.stories.title" = "Historias";
+"cat.tabbar.summary" = "Botones, orden y qué se abre primero";
+"cat.tabbar.title" = "Barra de pestañas";
 "common.cancel" = "Cancelar";
 "common.confirm" = "Confirmar";
 "common.error" = "Algo salió mal";
@@ -121,6 +123,7 @@
 "fonts.importFailed" = "No se pudo importar la fuente.";
 
 
+"footer.taborder" = "Las pestañas ocultas también aparecen, así el orden se mantiene si vuelves a mostrarlas.";
 "media.error.audioOpen" = "No se pudo abrir el audio para leerlo.";
 "media.error.cancelled" = "Se canceló la combinación.";
 "media.error.empty" = "El archivo descargado no contiene medios.";
@@ -132,7 +135,6 @@
 "media.error.unreadable" = "No se pudo leer el archivo descargado.";
 "media.error.write" = "No se pudo escribir el archivo de salida.";
 "footer.confirm" = "Aparece una confirmación antes de que la acción se realice. Cancelar la detiene.";
-"footer.hidetabs" = "También se aplican los ajustes de la barra de pestañas de Facebook. Una pestaña oculta allí sigue oculta, aunque su interruptor esté desactivado aquí.";
 "footer.metaplus" = "Solo vista previa. Las funciones del lado del servidor no estarán disponibles.";
 "footer.notifyexport" = "Escribe todo lo anterior en un archivo JSON, claves de entitlement incluidas, para que un informe de error lleve las lecturas en lugar de una descripción de ellas.";
 "footer.plusmode" = "Directo fuerza la activación de las funciones.\nPrueba simula un periodo de prueba activo en la app.";
@@ -263,22 +265,22 @@
 "row.downloadstories.title" = "Descargar historias";
 "row.feedlike.desc" = "Pide confirmación antes de dar me gusta en publicaciones y Reels.";
 "row.feedlike.title" = "Confirmar Me gusta";
+"row.feedstab.desc" = "Un botón que abre la página Feeds.";
+"row.feedstab.title" = "Pestaña Feeds";
 "row.fonts.desc" = "Cambia la fuente del texto de la app.";
 "row.fonts.title" = "Fuente";
 "row.forcemaxquality.desc" = "Reproduce cada vídeo con la mayor calidad que tenga.";
 "row.forcemaxquality.title" = "Forzar la calidad máxima";
 "row.glassnavbar.desc" = "Muestra los botones flotantes de cristal del propio Facebook en la parte superior del feed cuando la barra completa se oculta al desplazarse. Requiere iOS 26 y un iPhone sin botón de inicio. Se aplica al volver a abrir Facebook.";
 "row.glassnavbar.title" = "Barra de navegación Liquid Glass";
-"row.glasstabbar.desc" = "Sustituye la cápsula opaca detrás de la barra de pestañas por el cristal esmerilado que dibuja iOS 26. Las versiones anteriores mantienen la barra opaca.";
+"row.glasstabbar.desc" = "Vidrio esmerilado tras la barra en iOS 26.";
 "row.glasstabbar.title" = "Barra de pestañas Liquid Glass";
-"row.hidereelstab.desc" = "Quita Reels, llamada Video en algunas versiones, de la barra de pestañas. Los enlaces a reels se siguen abriendo.";
+"row.hidereelstab.desc" = "Quita Reels de la barra.";
 "row.hidereelstab.title" = "Ocultar pestaña Reels";
 "row.hidesidebaralsometa.title" = "Ocultar “También de Meta”";
 "row.hidesidebarupgrades.title" = "Ocultar mejoras";
 "row.keepfeedposition.desc" = "Te devuelve a donde estabas en el feed en lugar de al principio.";
 "row.keepfeedposition.title" = "Mantener tu posición";
-"row.startupfeeds.desc" = "Abre la app en la página Feeds del menú, con lo más reciente primero. Vuelve atrás para ver el feed de inicio habitual.";
-"row.startupfeeds.title" = "Empezar en Feeds";
 "row.language.title" = "Idioma";
 "row.linksinsafari.desc" = "Abre los enlaces externos en tu navegador predeterminado en vez del navegador integrado.";
 "row.linksinsafari.title" = "Abrir enlaces en Safari";
@@ -358,8 +360,15 @@
 "row.reelspip.desc" = "Muestra un botón de imagen en imagen en los Reels, para que el vídeo siga reproduciéndose en una ventana flotante.";
 "row.reelspip.title" = "Activar imagen en imagen";
 "row.reset.title" = "Restablecer todos los ajustes";
+"row.startuptab.default" = "Elección de Facebook";
+"row.startuptab.desc" = "La pestaña en la que se abre la app.";
+"row.startuptab.title" = "Abrir en";
 "row.suspend.desc" = "Fuerza el cierre de Facebook; vuelve a abrirlo para aplicar los cambios.";
 "row.suspend.title" = "Cerrar la app";
+"row.taborder.desc" = "Arrastra los botones en cualquier orden.";
+"row.taborder.empty" = "Abre Facebook una vez para poder leer la barra y vuelve aquí.";
+"row.taborder.reset" = "Restablecer";
+"row.taborder.title" = "Orden de la barra de pestañas";
 "row.welcome.title" = "Mostrar pantalla de bienvenida";
 
 
@@ -370,6 +379,7 @@
 "save.photos.denied" = "Facebook Plus necesita permiso para añadir a Fotos. Actívalo en Ajustes.";
 "search.empty" = "No hay nada que coincida.";
 "search.placeholder" = "Buscar en los ajustes";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Caché vaciada";
 "toast.logCleared" = "Registros borrados.";
 "toast.logEmpty" = "No hay registros disponibles.";

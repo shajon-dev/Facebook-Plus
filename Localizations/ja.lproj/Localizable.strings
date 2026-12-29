@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "サイドメニュー";
 "cat.stories.summary" = "トレイを非表示、匿名で視聴";
 "cat.stories.title" = "ストーリーズ";
+"cat.tabbar.summary" = "ボタン、並び順、最初に開く画面";
+"cat.tabbar.title" = "タブバー";
 "common.cancel" = "キャンセル";
 "common.confirm" = "確認";
 "common.error" = "問題が発生しました";
@@ -121,6 +123,7 @@
 "fonts.importFailed" = "フォントを読み込めませんでした。";
 
 
+"footer.taborder" = "非表示のタブも一覧に出るので、再表示しても順番は保たれます。";
 "media.error.audioOpen" = "音声を読み込み用に開けませんでした。";
 "media.error.cancelled" = "結合をキャンセルしました。";
 "media.error.empty" = "ダウンロードしたファイルにメディアが含まれていません。";
@@ -132,7 +135,6 @@
 "media.error.unreadable" = "ダウンロードしたファイルを読み込めませんでした。";
 "media.error.write" = "出力ファイルに書き込めませんでした。";
 "footer.confirm" = "操作が実行される前に確認が表示されます。キャンセルで中止できます。";
-"footer.hidetabs" = "Facebook 側のタブバー設定も適用されます。そちらで非表示にしたタブは、ここのスイッチがオフでも表示されません。";
 "footer.metaplus" = "プレビュー専用です。サーバー側で処理される機能は動作しません。";
 "footer.notifyexport" = "上記のすべてを entitlement キーごと JSON ファイルに書き出します。バグ報告に説明ではなく実際の読み取り結果をそのまま添えられます。";
 "footer.plusmode" = "ダイレクトは機能を直接強制有効化します。\nトライアルはアプリ内で無料トライアル状態を模擬します。";
@@ -263,22 +265,22 @@
 "row.downloadstories.title" = "ストーリーズをダウンロード";
 "row.feedlike.desc" = "フィード投稿やリールで「いいね！」を送信する前に確認します。";
 "row.feedlike.title" = "「いいね！」を確認";
+"row.feedstab.desc" = "フィードページを開くボタン。";
+"row.feedstab.title" = "フィードタブ";
 "row.fonts.desc" = "アプリの文字フォントを変更します。";
 "row.fonts.title" = "フォント";
 "row.forcemaxquality.desc" = "すべての動画を、その動画が持つ最高の画質で再生します。";
 "row.forcemaxquality.title" = "最高画質を強制";
 "row.glassnavbar.desc" = "通常のバーがスクロールで隠れたあと、フィード上部に Facebook 純正のフローティングガラスボタンを表示します。iOS 26 とホームボタンのない iPhone が必要です。Facebook を開き直すと適用されます。";
 "row.glassnavbar.title" = "Liquid Glass ナビゲーションバー";
-"row.glasstabbar.desc" = "タブバー背後の不透明なピルを、iOS 26 が描く曇りガラスに置き換えます。それ以前のバージョンでは不透明なバーのままです。";
+"row.glasstabbar.desc" = "iOS 26 でバーの背景をすりガラスに。";
 "row.glasstabbar.title" = "Liquid Glass タブバー";
-"row.hidereelstab.desc" = "タブバーからリール（バージョンによっては「動画」）を外します。リールへのリンクは引き続き開けます。";
+"row.hidereelstab.desc" = "バーから Reels を外します。";
 "row.hidereelstab.title" = "リールタブを隠す";
 "row.hidesidebaralsometa.title" = "「Metaのその他の製品」を非表示";
 "row.hidesidebarupgrades.title" = "アップグレードを非表示";
 "row.keepfeedposition.desc" = "フィードの先頭ではなく、見ていた位置に戻します。";
 "row.keepfeedposition.title" = "位置を保つ";
-"row.startupfeeds.desc" = "メニューの「フィード」ページを新しい投稿順で開いて起動します。戻ると通常のホームフィードになります。";
-"row.startupfeeds.title" = "「フィード」から始める";
 "row.language.title" = "言語";
 "row.linksinsafari.desc" = "外部リンクをアプリ内ブラウザではなく既定のブラウザで開きます。";
 "row.linksinsafari.title" = "リンクを Safari で開く";
@@ -358,8 +360,15 @@
 "row.reelspip.desc" = "リールにピクチャ・イン・ピクチャのボタンを表示し、動画がフローティングウインドウで再生され続けるようにします。";
 "row.reelspip.title" = "ピクチャ・イン・ピクチャを有効にする";
 "row.reset.title" = "すべての設定をリセット";
+"row.startuptab.default" = "Facebook にまかせる";
+"row.startuptab.desc" = "アプリが開くタブ。";
+"row.startuptab.title" = "起動時に開く";
 "row.suspend.desc" = "Facebook を強制終了します。変更を適用するには開き直してください。";
 "row.suspend.title" = "アプリを終了";
+"row.taborder.desc" = "ボタンを好きな順番に並べ替え。";
+"row.taborder.empty" = "タブバーを読み取るために Facebook を一度開いてから戻ってください。";
+"row.taborder.reset" = "リセット";
+"row.taborder.title" = "タブバーの並び順";
 "row.welcome.title" = "ようこそ画面を表示";
 
 
@@ -370,6 +379,7 @@
 "save.photos.denied" = "「写真」に追加するには Facebook Plus の許可が必要です。「設定」でオンにしてください。";
 "search.empty" = "一致するものはありません。";
 "search.placeholder" = "設定を検索";
+"tab.feeds" = "フィード";
 "toast.cacheCleared" = "キャッシュを消去しました";
 "toast.logCleared" = "ログを消去しました。";
 "toast.logEmpty" = "記録されたログはありません。";
