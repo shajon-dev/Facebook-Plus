@@ -358,11 +358,11 @@
 "row.plusmode.direct" = "Bezpośredni hook";
 "row.plusmode.title" = "Metoda odblokowania";
 "row.plusmode.trial" = "Wersja próbna";
-"row.reelscinema.desc" = "Ukrywa pasek kart podczas oglądania Rolek i powiększa film o dodatkowr miejsce.";
+"row.reelscinema.desc" = "Ukrywa pasek kart podczas oglądania Rolek i powiększa film na zwolnione miejsce.";
 "row.reelscinema.title" = "Rolki na pełnym ekranie";
 "row.reelshideseekbar.desc" = "Trzyma pasek postępu w Rolkach poza ekranem razem z paskiem, który go przywraca.";
 "row.reelshideseekbar.title" = "Ukryj pasek postępu";
-"row.reelspip.desc" = "Pokazuje przycisk obrazu w obrazie przy Rolkach odtwarzać w pływającym oknie.";
+"row.reelspip.desc" = "Pokazuje przycisk obrazu w obrazie przy Rolkach, żeby film grał dalej w pływającym oknie.";
 "row.reelspip.title" = "Włącz obraz w obrazie";
 "row.reset.title" = "Zresetuj wszystkie ustawienia";
 "row.startuptab.default" = "Wybór Facebooka";
