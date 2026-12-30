@@ -1188,6 +1188,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyAutoClearCache, FBPL(@"row.autoclear.title"), nil, @"arrow.triangle.2.circlepath"),
                 FBPCacheScheduleRow(),
                 FBPActionRow(kActionClearCache, FBPL(@"row.clearcache.title"), nil, @"trash.fill", NO),
+                FBPSwitchRow(FBPKeyNoOSUpdateNag, FBPL(@"row.noosupdatenag.title"),
+                             FBPL(@"row.noosupdatenag.desc"), @"exclamationmark.triangle.fill"),
                 FBPActionRow(kActionCheckUpdate, FBPL(@"row.checkupdate.title"), FBPL(@"row.checkupdate.desc"), @"arrow.down.circle", NO),
             ]),
             FBPSection(nil, @[

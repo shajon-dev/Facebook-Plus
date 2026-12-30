@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "Remover barra superior de stories";
 "row.nomessengerbar.desc" = "Oculta a barra \"Abre no Messenger\" abaixo das publicações com fotos das Páginas.";
 "row.nomessengerbar.title" = "Remover barra do Messenger";
+"row.noosupdatenag.desc" = "Oculta a tela que pede para atualizar o seu iPhone.";
+"row.noosupdatenag.title" = "Remover alerta de atualização";
 "row.nopymk.title" = "Ocultar “Pessoas que talvez você conheça”";
 "row.norecs.desc" = "Oculta as publicações sugeridas pelo algoritmo.";
 "row.norecs.title" = "Remover recomendações";

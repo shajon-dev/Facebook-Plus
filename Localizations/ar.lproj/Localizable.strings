@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "إزالة شريط القصص العلوي";
 "row.nomessengerbar.desc" = "يخفي شريط «يفتح في Messenger» أسفل منشورات الصور من الصفحات.";
 "row.nomessengerbar.title" = "إزالة شريط Messenger";
+"row.noosupdatenag.desc" = "يخفي شاشة فيسبوك التي تطلب تحديث iPhone.";
+"row.noosupdatenag.title" = "إزالة تنبيه تحديث iPhone";
 "row.nopymk.title" = "إزالة “أشخاص قد تعرفهم”";
 "row.norecs.desc" = "يُخفي المنشورات المقترحة بواسطة الخوارزمية.";
 "row.norecs.title" = "إزالة التوصيات";
