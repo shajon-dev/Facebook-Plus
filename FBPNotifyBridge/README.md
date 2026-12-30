@@ -160,6 +160,63 @@ So the earlier conclusion in this file — that Facebook's delivery is generic
 because the extension never gets a session — is wrong twice over. The extension
 gets its session, and for one of the two shapes that is enough.
 
+### What the binaries say about the sealed shape
+
+Read on 2026-12-31, out of the extension's own binary and `FBSharedFramework`
+591.0.0. It confirms the mechanism behind the capture above and closes the
+question the probes were built to ask.
+
+The extension opens the sealed shape itself, with Apple's CryptoKit: it calls
+`HPKE.Recipient.init(privateKey:ciphersuite:info:encapsulatedKey:)` and
+`HPKE.Recipient.open(_:)` in process, over
+DHKEM(Curve25519)/HKDF-SHA256/AES-GCM-256. Its payload model names the two
+fields `encryptedPayload` and `keyId`; on the wire they arrive as `ep` and `ki`,
+which is what the capture shows. The private half is a Curve25519 key in a
+generic-password store the app writes and the extension reads, chosen by key id.
+The public half is registered with four fields and no more: `hpke_pubkey`,
+`key_id`, `algorithm`, `request_id`.
+
+**App Attest is not in that path.** It is a separate module with its own
+keychain access group, its own network client and its own enrollment mutation,
+and the "latest key id" the app caches belongs to DeviceCheck, a different id
+from the push key's. Nothing in the registration input carries an attestation,
+an assertion or a receipt.
+
+So the explanation that a re-signed build lacks a key is **dead**. It does not
+lack one: the capture above opened a sealed push in 0.48 s with nothing fetched.
+What is left to establish is narrower, and only a capture can do it — whether
+one event can arrive in both shapes, or whether the server picks a shape per
+event type and the contentless ones never had content to send.
+
+Two caveats, stated plainly. The decryption and registration were read
+statically, by a delegated pass, and spot-checked here; the keychain service,
+account and access-group literals were **not** recovered, because the query
+dictionaries are built through outlined Swift helpers. And no part of it was
+re-checked on a device today.
+
+### Why the client-sync answer is empty, settled
+
+`+[FBNotificationsPageConnectionExtraData fieldsMetadataWithOutLength:]`
+(`FBSharedFramework` `0x00931010`) writes `0x16` into its out length and returns
+a table at `0x814fd08`: twenty-two fields, one of which is
+`lastPnidDirectlyAdded`, referenced from `0x814fdb8` inside that table. So the
+page query **can** name a pnid, through `-setPropertyValue:forKey:` on
+`FBGraphQLInput`, and the earlier note here that splicing a pnid in changes
+nothing was wrong about the reason.
+
+It would still not fill the answer. The rows this account has are
+`FBMemNotifPageNotificationRow` and `FBMemNotifPageNativeTemplateRow`; the only
+push row class in either binary is `FBMemXFBNotifPagePushRow`, and
+`-asFBNotifPagePushRow` answers nil for the two it has. The rows are dropped
+before the completion this project wraps is reached, which is why every answer
+has been `0 push(es)` while the fetch reports success.
+
+The cursor is **not** Unix seconds. `+getStoredPageCursor` (`0x100b3a600`) and
+`+updateStoredPageCursor:` (`0x100b3a408`) both key off one pointer and pass the
+value through untouched, and nothing was found that gives it a format. The code
+that moved it past now is removed; it rested on that reading and changed nothing
+when it ran.
+
 ### Reading a capture of the two shapes
 
 `pim.nt` cannot sort them. Every contentless push captured so far calls itself

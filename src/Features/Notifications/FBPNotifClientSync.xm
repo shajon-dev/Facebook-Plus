@@ -47,12 +47,14 @@
 // rate limiter sits behind it.
 static id gInFlightManager;
 
-// FBPushNotifClientSyncQueryBuilder is a *page* query, carrying pnids the
-// client has already seen, so splicing the push's own pnid in changes nothing;
-// the pnid-targeted query lives only in the service extension, the process iOS
-// will not start for a contentless push. `count` is an OBJECT, not an
-// NSInteger: the builder retains its first declared argument. All five are
-// register arguments, so forwarding them is safe either way.
+// FBPushNotifClientSyncQueryBuilder is a *page* query and its `pnids` argument
+// is the list the client has already seen. The pnid of the push in hand does
+// have a place of its own: FBNotificationsPageConnectionExtraData carries
+// lastPnidDirectlyAdded, one of the 22 fields its own
+// +fieldsMetadataWithOutLength: returns. Setting it would not help yet, since
+// the answer's rows are dropped before the completion below is reached.
+// `count` is an OBJECT, not an NSInteger: the builder retains its first
+// declared argument.
 
 // YES while the sync WE started is in flight, so the query hook below never
 // alters a fetch Facebook made for its own reasons.
@@ -530,26 +532,13 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
                  pnids:(id)pnids {
 	FBPTraceFire("notif.FBPushNotifClientSyncQueryBuilder.builderWithCount");
 
-	// The cursor is Unix seconds and the page reaches BACKWARDS from it, so for
-	// our own run only it is moved past now.
-	id effectiveCursor = cursor;
-	if (gOurSyncInFlight && cursor) {
-		NSTimeInterval ahead = NSDate.date.timeIntervalSince1970 + 60;
-		if ([cursor isKindOfClass:NSString.class]) {
-			effectiveCursor = [NSString stringWithFormat:@"%.0f", ahead];
-		} else if ([cursor isKindOfClass:NSNumber.class]) {
-			effectiveCursor = @((long long)ahead);
-		}
-	}
-
 	// The count, not the hundreds of pnids: an array description spans lines.
 	NSUInteger pnidCount =
 		[pnids isKindOfClass:NSArray.class] ? ((NSArray *)pnids).count : 0;
 
-	// Every answer has been "0 push(es)" and a cursor past now did not change it,
-	// so the suspect is the device asked about: re-signing changes the vendor.
-	// A length cannot tell one UUID from another, so it is compared with the
-	// vendor's here. Never printed: it is the user's, and logs go public.
+	// A length cannot tell one UUID from another, so the device asked about is
+	// compared with the vendor's here. Never printed: it is the user's, and
+	// logs go public.
 	NSString *device = @"(not a string)";
 	if (!deviceId) {
 		device = @"(nil)";
@@ -563,12 +552,11 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 		                : @"(empty)";
 	}
 
-	FBPDiag(@"notify", @"client-sync query: count=%@ cursor=%@%@ pnids=%lu deviceId=%@ ours=%d",
+	FBPDiag(@"notify", @"client-sync query: count=%@ cursor=%@ pnids=%lu deviceId=%@ ours=%d",
 	        count ?: @"(nil)", cursor ?: @"(nil)",
-	        effectiveCursor == cursor ? @"" : [NSString stringWithFormat:@" -> %@", effectiveCursor],
 	        (unsigned long)pnidCount, device, gOurSyncInFlight);
 
-	return %orig(count, effectiveCursor, deviceId, extraData, pnids);
+	return %orig;
 }
 
 %end
