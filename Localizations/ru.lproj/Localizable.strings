@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Боковое меню";
 "cat.stories.summary" = "Скрыть ленту, смотреть анонимно";
 "cat.stories.title" = "Истории";
+"cat.tabbar.summary" = "Кнопки, порядок и что открывается первым";
+"cat.tabbar.title" = "Панель вкладок";
 "common.cancel" = "Отмена";
 "common.confirm" = "Подтвердить";
 "common.error" = "Что-то пошло не так";
@@ -49,6 +51,8 @@
 "confirm.share.message" = "Поделиться сейчас?";
 "confirm.share.title" = "Подтвердить отправку";
 "confirm.share.verb" = "Поделиться";
+"contributors.commit" = "1 коммит";
+"contributors.commits" = "%ld коммитов";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Не удалось сконвертировать видео для Фото.\n%@";
 "download.convert.unsupported" = "Этот iPhone не может преобразовать это качество. Выберите другое.";
@@ -121,6 +125,7 @@
 "fonts.importFailed" = "Не удалось импортировать шрифт.";
 
 
+"footer.taborder" = "Скрытые вкладки тоже в списке, поэтому порядок сохранится, если показать их снова.";
 "media.error.audioOpen" = "Не удалось открыть звук для чтения.";
 "media.error.cancelled" = "Объединение отменено.";
 "media.error.empty" = "В скачанном файле нет медиаданных.";
@@ -132,11 +137,11 @@
 "media.error.unreadable" = "Не удалось прочитать скачанный файл.";
 "media.error.write" = "Не удалось записать выходной файл.";
 "footer.confirm" = "Перед выполнением действия появляется подтверждение. Отмена остановит его.";
-"footer.hidetabs" = "Настройки панели вкладок самого Facebook тоже действуют. Скрытая там вкладка останется скрытой, даже если здесь переключатель выключен.";
 "footer.metaplus" = "Только предпросмотр. Функции, требующие связи с сервером, работать не будут.";
 "footer.notifyexport" = "Записывает всё перечисленное выше в файл JSON вместе с ключами entitlement, чтобы отчёт об ошибке нёс сами показания, а не их описание.";
 "footer.plusmode" = "Прямой режим принудительно включает функции.\nПробный период имитирует активную подписку в приложении.";
 "info.bundleID" = "Идентификатор пакета";
+"info.contributors" = "Список участников";
 "info.developer" = "Разработчик";
 "info.deviceName" = "Устройство";
 "info.fbPlusVersion" = "Версия Facebook Plus";
@@ -263,22 +268,22 @@
 "row.downloadstories.title" = "Скачивать истории";
 "row.feedlike.desc" = "Спрашивать перед отправкой отметки “Нравится” в ленте и Reels.";
 "row.feedlike.title" = "Подтверждение отметки “Нравится”";
+"row.feedstab.desc" = "Кнопка, открывающая «Ленты».";
+"row.feedstab.title" = "Вкладка «Ленты»";
 "row.fonts.desc" = "Меняет шрифт текста приложения.";
 "row.fonts.title" = "Шрифт";
 "row.forcemaxquality.desc" = "Воспроизводит каждое видео в самом высоком качестве, которое у него есть.";
 "row.forcemaxquality.title" = "Всегда максимальное качество";
 "row.glassnavbar.desc" = "Показывает собственные плавающие стеклянные кнопки Facebook вверху ленты, когда полная панель скрыта прокруткой. Нужны iOS 26 и iPhone без кнопки «Домой». Применяется после повторного открытия Facebook.";
 "row.glassnavbar.title" = "Панель навигации Liquid Glass";
-"row.glasstabbar.desc" = "Заменяет непрозрачную капсулу за панелью вкладок матовым стеклом, которое рисует iOS 26. В более старых версиях панель остаётся непрозрачной.";
+"row.glasstabbar.desc" = "Матовое стекло за панелью на iOS 26.";
 "row.glasstabbar.title" = "Панель вкладок Liquid Glass";
-"row.hidereelstab.desc" = "Убирает Reels (в некоторых версиях «Видео») с панели вкладок. Ссылки на Reels по-прежнему открываются.";
+"row.hidereelstab.desc" = "Убирает Reels с панели.";
 "row.hidereelstab.title" = "Скрыть вкладку Reels";
 "row.hidesidebaralsometa.title" = "Скрыть “Другие продукты Meta”";
 "row.hidesidebarupgrades.title" = "Скрыть обновления";
 "row.keepfeedposition.desc" = "Возвращает вас туда, где вы остановились, а не наверх ленты.";
 "row.keepfeedposition.title" = "Сохранять место";
-"row.startupfeeds.desc" = "Открывает приложение на странице «Ленты» из меню, сначала новые публикации. Назад — к обычной главной ленте.";
-"row.startupfeeds.title" = "Начинать с «Лент»";
 "row.language.title" = "Язык";
 "row.linksinsafari.desc" = "Открывает внешние ссылки в браузере по умолчанию вместо встроенного.";
 "row.linksinsafari.title" = "Открывать ссылки в Safari";
@@ -308,8 +313,10 @@
 "row.nogroups.title" = "Убрать предложения групп";
 "row.nomainstories.desc" = "Скрывает главную панель историй в самом верху ленты.";
 "row.nomainstories.title" = "Убрать верхнюю панель историй";
-"row.nomessengerbar.desc" = "Скрывает панель «Откроется в Messenger» под публикациями с фото от Страниц.";
+"row.nomessengerbar.desc" = "Скрывает всё, что открывает Messenger из публикации: панель под фото и альбомами, карточку сообщения в комментариях и кнопки у ссылок и репостов.";
 "row.nomessengerbar.title" = "Убрать панель Messenger";
+"row.noosupdatenag.desc" = "Скрывает экран с просьбой обновить iPhone.";
+"row.noosupdatenag.title" = "Убрать уведомление об обновлении";
 "row.nopymk.title" = "Скрыть “Вы можете их знать”";
 "row.norecs.desc" = "Скрывает посты, предложенные алгоритмом.";
 "row.norecs.title" = "Убрать рекомендации";
@@ -358,8 +365,15 @@
 "row.reelspip.desc" = "Показывает кнопку «Картинка в картинке» в Reels, чтобы видео продолжало играть в плавающем окне.";
 "row.reelspip.title" = "Включить «Картинку в картинке»";
 "row.reset.title" = "Сбросить все настройки";
+"row.startuptab.default" = "Выбор Facebook";
+"row.startuptab.desc" = "Вкладка, с которой открывается приложение.";
+"row.startuptab.title" = "Открывать на";
 "row.suspend.desc" = "Принудительно закрывает Facebook; откройте снова, чтобы применить изменения.";
 "row.suspend.title" = "Закрыть приложение";
+"row.taborder.desc" = "Перетащите кнопки в любом порядке.";
+"row.taborder.empty" = "Откройте Facebook один раз, чтобы панель можно было прочитать, затем вернитесь.";
+"row.taborder.reset" = "Сбросить";
+"row.taborder.title" = "Порядок панели вкладок";
 "row.welcome.title" = "Показать экран приветствия";
 
 
@@ -370,6 +384,7 @@
 "save.photos.denied" = "Facebook Plus требуется доступ к приложению Фото. Включите его в Настройках.";
 "search.empty" = "Ничего не найдено.";
 "search.placeholder" = "Поиск в настройках";
+"tab.feeds" = "Ленты";
 "toast.cacheCleared" = "Кэш очищен";
 "toast.logCleared" = "Журналы очищены.";
 "toast.logEmpty" = "Журнал пуст.";

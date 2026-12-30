@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Menu bên";
 "cat.stories.summary" = "Ẩn thanh tin, xem ẩn danh";
 "cat.stories.title" = "Tin";
+"cat.tabbar.summary" = "Nút, thứ tự và thẻ mở đầu tiên";
+"cat.tabbar.title" = "Thanh thẻ";
 "common.cancel" = "Hủy";
 "common.confirm" = "Xác nhận";
 "common.error" = "Đã xảy ra lỗi";
@@ -49,6 +51,8 @@
 "confirm.share.message" = "Chia sẻ ngay bây giờ?";
 "confirm.share.title" = "Xác nhận chia sẻ";
 "confirm.share.verb" = "Chia sẻ";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Không thể chuyển đổi video này cho Ảnh.\n%@";
 "download.convert.unsupported" = "iPhone này không chuyển đổi được chất lượng này. Hãy chọn mức khác.";
@@ -121,6 +125,7 @@
 "fonts.importFailed" = "Không thể nhập phông chữ.";
 
 
+"footer.taborder" = "Các thẻ đang ẩn cũng có trong danh sách, nên thứ tự vẫn giữ nếu bạn hiện lại.";
 "media.error.audioOpen" = "Không thể mở âm thanh để đọc.";
 "media.error.cancelled" = "Đã hủy ghép tệp.";
 "media.error.empty" = "Tệp đã tải xuống không chứa nội dung đa phương tiện.";
@@ -132,11 +137,11 @@
 "media.error.unreadable" = "Không thể đọc tệp đã tải xuống.";
 "media.error.write" = "Không thể ghi tệp đầu ra.";
 "footer.confirm" = "Một lời nhắc xuất hiện trước khi thao tác diễn ra. Hủy sẽ dừng lại.";
-"footer.hidetabs" = "Cài đặt thanh tab của chính Facebook cũng có hiệu lực. Tab đã ẩn ở đó vẫn bị ẩn, kể cả khi công tắc ở đây đang tắt.";
 "footer.metaplus" = "Chỉ xem trước. Các tính năng phía máy chủ sẽ không hoạt động.";
 "footer.notifyexport" = "Ghi toàn bộ nội dung ở trên ra một tệp JSON, kể cả các khóa entitlement, để báo cáo lỗi mang theo chính các số đọc được thay vì lời mô tả.";
 "footer.plusmode" = "Trực tiếp kích hoạt tính năng ngay lập tức.\nDùng thử mô phỏng thời gian dùng thử đang hoạt động trong ứng dụng.";
 "info.bundleID" = "Mã định danh gói";
+"info.contributors" = "Danh sách người đóng góp";
 "info.developer" = "Nhà phát triển";
 "info.deviceName" = "Thiết bị";
 "info.fbPlusVersion" = "Phiên bản Facebook Plus";
@@ -263,22 +268,22 @@
 "row.downloadstories.title" = "Tải Story";
 "row.feedlike.desc" = "Yêu cầu xác nhận trước khi gửi lượt thích trên bảng tin và Reels.";
 "row.feedlike.title" = "Xác nhận lượt thích";
+"row.feedstab.desc" = "Nút mở trang Bảng tin.";
+"row.feedstab.title" = "Thẻ Bảng tin";
 "row.fonts.desc" = "Đổi phông chữ văn bản của ứng dụng.";
 "row.fonts.title" = "Phông chữ";
 "row.forcemaxquality.desc" = "Phát mọi video ở chất lượng cao nhất mà nó có.";
 "row.forcemaxquality.title" = "Buộc chất lượng cao nhất";
 "row.glassnavbar.desc" = "Hiện các nút kính nổi của chính Facebook ở đầu bảng feed khi thanh đầy đủ đã cuộn khuất. Cần iOS 26 và iPhone không có nút Home. Áp dụng sau khi mở lại Facebook.";
 "row.glassnavbar.title" = "Thanh điều hướng Liquid Glass";
-"row.glasstabbar.desc" = "Thay viên thuốc đặc phía sau thanh tab bằng lớp kính mờ mà iOS 26 vẽ. Các phiên bản cũ hơn vẫn giữ thanh đặc.";
+"row.glasstabbar.desc" = "Kính mờ sau thanh trên iOS 26.";
 "row.glasstabbar.title" = "Thanh tab Liquid Glass";
-"row.hidereelstab.desc" = "Bỏ Reels, có phiên bản gọi là Video, khỏi thanh tab. Liên kết đến reel vẫn mở được.";
+"row.hidereelstab.desc" = "Bỏ Reels khỏi thanh.";
 "row.hidereelstab.title" = "Ẩn tab Reels";
 "row.hidesidebaralsometa.title" = "Ẩn “Sản phẩm khác từ Meta”";
 "row.hidesidebarupgrades.title" = "Ẩn nâng cấp";
 "row.keepfeedposition.desc" = "Đưa bạn về chỗ đang xem trong bảng tin thay vì lên đầu.";
 "row.keepfeedposition.title" = "Giữ nguyên vị trí";
-"row.startupfeeds.desc" = "Mở ứng dụng ở trang Bảng feed trong menu, bài mới nhất trước. Quay lại để xem bảng tin Trang chủ như thường.";
-"row.startupfeeds.title" = "Bắt đầu ở Bảng feed";
 "row.language.title" = "Ngôn ngữ";
 "row.linksinsafari.desc" = "Mở liên kết ngoài trong trình duyệt mặc định thay vì trình duyệt trong ứng dụng.";
 "row.linksinsafari.title" = "Mở liên kết trong Safari";
@@ -308,8 +313,10 @@
 "row.nogroups.title" = "Xóa đề xuất nhóm";
 "row.nomainstories.desc" = "Ẩn thanh tin chính ở đầu bảng tin.";
 "row.nomainstories.title" = "Xóa thanh tin đầu bảng tin";
-"row.nomessengerbar.desc" = "Ẩn thanh \"Mở trong Messenger\" bên dưới bài viết có ảnh của Trang.";
+"row.nomessengerbar.desc" = "Ẩn những gì mở Messenger từ bài viết: thanh bên dưới ảnh và album, thẻ tin nhắn trong bình luận, và các nút trên liên kết và bài chia sẻ.";
 "row.nomessengerbar.title" = "Xóa thanh Messenger";
+"row.noosupdatenag.desc" = "Ẩn màn hình yêu cầu cập nhật iPhone của bạn.";
+"row.noosupdatenag.title" = "Ẩn cảnh báo cập nhật iPhone";
 "row.nopymk.title" = "Ẩn “Những người bạn có thể biết”";
 "row.norecs.desc" = "Ẩn các bài viết được đề xuất theo thuật toán.";
 "row.norecs.title" = "Xóa đề xuất";
@@ -358,8 +365,15 @@
 "row.reelspip.desc" = "Hiện nút Hình trong hình trên Reels, để video tiếp tục chạy trong một cửa sổ nổi.";
 "row.reelspip.title" = "Bật Hình trong hình";
 "row.reset.title" = "Đặt lại tất cả cài đặt";
+"row.startuptab.default" = "Lựa chọn của Facebook";
+"row.startuptab.desc" = "Thẻ mà ứng dụng mở.";
+"row.startuptab.title" = "Mở ở";
 "row.suspend.desc" = "Buộc đóng Facebook; mở lại để áp dụng thay đổi.";
 "row.suspend.title" = "Thoát ứng dụng";
+"row.taborder.desc" = "Kéo các nút theo thứ tự bất kỳ.";
+"row.taborder.empty" = "Mở Facebook một lần để đọc được thanh thẻ, rồi quay lại đây.";
+"row.taborder.reset" = "Đặt lại";
+"row.taborder.title" = "Thứ tự thanh thẻ";
 "row.welcome.title" = "Hiển thị màn hình chào mừng";
 
 
@@ -370,6 +384,7 @@
 "save.photos.denied" = "Facebook Plus cần quyền để thêm vào Ảnh. Hãy bật trong Cài đặt.";
 "search.empty" = "Không có gì khớp.";
 "search.placeholder" = "Tìm trong cài đặt";
+"tab.feeds" = "Bảng tin";
 "toast.cacheCleared" = "Đã xóa bộ nhớ đệm";
 "toast.logCleared" = "Đã xóa nhật ký.";
 "toast.logEmpty" = "Chưa có nhật ký nào được ghi.";

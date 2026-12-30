@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Menu laterale";
 "cat.stories.summary" = "Nascondi la barra, guarda in privato";
 "cat.stories.title" = "Storie";
+"cat.tabbar.summary" = "Pulsanti, ordine e cosa si apre per primo";
+"cat.tabbar.title" = "Barra schede";
 "common.cancel" = "Annulla";
 "common.confirm" = "Conferma";
 "common.error" = "Qualcosa è andato storto";
@@ -49,6 +51,8 @@
 "confirm.share.message" = "Condividere ora?";
 "confirm.share.title" = "Conferma condivisione";
 "confirm.share.verb" = "Condividi";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Non è stato possibile convertire questo video per Foto.\n%@";
 "download.convert.unsupported" = "Questo iPhone non può convertire questa qualità. Provane un’altra.";
@@ -121,6 +125,7 @@
 "fonts.importFailed" = "Impossibile importare il carattere.";
 
 
+"footer.taborder" = "Anche le schede nascoste sono in elenco, così l'ordine resta se le mostri di nuovo.";
 "media.error.audioOpen" = "Impossibile aprire l’audio per la lettura.";
 "media.error.cancelled" = "L’unione è stata annullata.";
 "media.error.empty" = "Il file scaricato non contiene contenuti multimediali.";
@@ -132,11 +137,11 @@
 "media.error.unreadable" = "Impossibile leggere il file scaricato.";
 "media.error.write" = "Impossibile scrivere il file di output.";
 "footer.confirm" = "Prima dell’azione compare una richiesta di conferma. Annulla la interrompe.";
-"footer.hidetabs" = "Valgono anche le impostazioni della barra delle schede di Facebook. Una scheda nascosta lì resta nascosta, anche se qui il suo interruttore è disattivato.";
 "footer.metaplus" = "Solo anteprima. Le funzionalità lato server non funzioneranno.";
 "footer.notifyexport" = "Scrive tutto quanto sopra in un file JSON, chiavi di entitlement comprese, così una segnalazione porta le letture invece di una loro descrizione.";
 "footer.plusmode" = "Diretto forza l'attivazione immediata delle funzioni.\nProva fa simulare all'app un periodo di prova attivo.";
 "info.bundleID" = "Identificativo del bundle";
+"info.contributors" = "Elenco dei contributori";
 "info.developer" = "Sviluppatore";
 "info.deviceName" = "Dispositivo";
 "info.fbPlusVersion" = "Versione di Facebook Plus";
@@ -263,22 +268,22 @@
 "row.downloadstories.title" = "Scarica le storie";
 "row.feedlike.desc" = "Chiede conferma prima di inviare un mi piace su post e Reel.";
 "row.feedlike.title" = "Conferma i Mi piace";
+"row.feedstab.desc" = "Un pulsante che apre la pagina Feed.";
+"row.feedstab.title" = "Scheda Feed";
 "row.fonts.desc" = "Cambia il carattere del testo dell’app.";
 "row.fonts.title" = "Carattere";
 "row.forcemaxquality.desc" = "Riproduce ogni video alla qualità più alta che ha.";
 "row.forcemaxquality.title" = "Forza la qualità massima";
 "row.glassnavbar.desc" = "Mostra i pulsanti in vetro fluttuanti di Facebook in cima al feed quando la barra completa scorre via. Richiede iOS 26 e un iPhone senza tasto Home. Si applica dopo aver riaperto Facebook.";
 "row.glassnavbar.title" = "Barra di navigazione Liquid Glass";
-"row.glasstabbar.desc" = "Sostituisce la capsula opaca dietro la barra delle schede con il vetro satinato disegnato da iOS 26. Le versioni precedenti mantengono la barra opaca.";
+"row.glasstabbar.desc" = "Vetro smerigliato dietro la barra su iOS 26.";
 "row.glasstabbar.title" = "Barra schede Liquid Glass";
-"row.hidereelstab.desc" = "Toglie Reels, chiamata Video in alcune versioni, dalla barra delle schede. I link ai reel si aprono ancora.";
+"row.hidereelstab.desc" = "Toglie Reels dalla barra.";
 "row.hidereelstab.title" = "Nascondi scheda Reels";
 "row.hidesidebaralsometa.title" = "Nascondi “Altro da Meta”";
 "row.hidesidebarupgrades.title" = "Nascondi aggiornamenti";
 "row.keepfeedposition.desc" = "Ti riporta dov’eri nel feed invece che in cima.";
 "row.keepfeedposition.title" = "Mantieni il punto";
-"row.startupfeeds.desc" = "Apre l’app sulla pagina Feed del menu, con i post più recenti in alto. Torna indietro per il solito feed della Home.";
-"row.startupfeeds.title" = "Inizia da Feed";
 "row.language.title" = "Lingua";
 "row.linksinsafari.desc" = "Apre i link esterni nel browser predefinito invece che nel browser interno.";
 "row.linksinsafari.title" = "Apri i link in Safari";
@@ -308,8 +313,10 @@
 "row.nogroups.title" = "Rimuovi i suggerimenti di gruppi";
 "row.nomainstories.desc" = "Nasconde la barra principale delle storie nella parte superiore del feed.";
 "row.nomainstories.title" = "Rimuovi la barra superiore delle storie";
-"row.nomessengerbar.desc" = "Nasconde la barra \"Si apre in Messenger\" sotto i post con foto delle Pagine.";
+"row.nomessengerbar.desc" = "Nasconde ciò che apre Messenger da un post: la barra sotto foto e album, la scheda messaggio nei commenti e i pulsanti su link e condivisioni.";
 "row.nomessengerbar.title" = "Rimuovi barra Messenger";
+"row.noosupdatenag.desc" = "Nasconde la schermata che chiede di aggiornare l'iPhone.";
+"row.noosupdatenag.title" = "Rimuovi l'avviso di aggiornamento";
 "row.nopymk.title" = "Nascondi “Persone che potresti conoscere”";
 "row.norecs.desc" = "Nasconde i post suggeriti dall’algoritmo.";
 "row.norecs.title" = "Rimuovi i consigliati";
@@ -358,8 +365,15 @@
 "row.reelspip.desc" = "Mostra un pulsante Picture in Picture sui Reels, così il video continua in una finestra flottante.";
 "row.reelspip.title" = "Attiva Picture in Picture";
 "row.reset.title" = "Ripristina tutte le impostazioni";
+"row.startuptab.default" = "Scelta di Facebook";
+"row.startuptab.desc" = "La scheda su cui si apre l'app.";
+"row.startuptab.title" = "Apri su";
 "row.suspend.desc" = "Forza la chiusura di Facebook; riaprilo per applicare le modifiche.";
 "row.suspend.title" = "Chiudi l’app";
+"row.taborder.desc" = "Trascina i pulsanti in qualsiasi ordine.";
+"row.taborder.empty" = "Apri Facebook una volta per leggere la barra, poi torna qui.";
+"row.taborder.reset" = "Ripristina";
+"row.taborder.title" = "Ordine della barra schede";
 "row.welcome.title" = "Mostra la schermata di benvenuto";
 
 
@@ -370,6 +384,7 @@
 "save.photos.denied" = "Facebook Plus ha bisogno del permesso per aggiungere a Foto. Attivalo in Impostazioni.";
 "search.empty" = "Nessun risultato.";
 "search.placeholder" = "Cerca nelle impostazioni";
+"tab.feeds" = "Feed";
 "toast.cacheCleared" = "Cache svuotata";
 "toast.logCleared" = "Registri cancellati.";
 "toast.logEmpty" = "Nessun registro presente.";

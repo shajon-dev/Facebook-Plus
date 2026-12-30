@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Seitenmenü";
 "cat.stories.summary" = "Leiste ausblenden, privat ansehen";
 "cat.stories.title" = "Storys";
+"cat.tabbar.summary" = "Schaltflächen, Reihenfolge und was zuerst öffnet";
+"cat.tabbar.title" = "Tableiste";
 "common.cancel" = "Abbrechen";
 "common.confirm" = "Bestätigen";
 "common.error" = "Etwas ist schiefgelaufen";
@@ -49,6 +51,8 @@
 "confirm.share.message" = "Jetzt teilen?";
 "confirm.share.title" = "Teilen bestätigen";
 "confirm.share.verb" = "Teilen";
+"contributors.commit" = "1 Commit";
+"contributors.commits" = "%ld Commits";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Dieses Video konnte nicht für Fotos konvertiert werden.\n%@";
 "download.convert.unsupported" = "Dieses iPhone kann diese Qualität nicht konvertieren. Wähle eine andere.";
@@ -121,6 +125,7 @@
 "fonts.importFailed" = "Schrift konnte nicht importiert werden.";
 
 
+"footer.taborder" = "Ausgeblendete Tabs stehen auch in der Liste, damit die Reihenfolge erhalten bleibt.";
 "media.error.audioOpen" = "Der Ton konnte nicht zum Lesen geöffnet werden.";
 "media.error.cancelled" = "Das Zusammenfügen wurde abgebrochen.";
 "media.error.empty" = "Die heruntergeladene Datei enthält keine Medien.";
@@ -132,11 +137,11 @@
 "media.error.unreadable" = "Die heruntergeladene Datei konnte nicht gelesen werden.";
 "media.error.write" = "Die Ausgabedatei konnte nicht geschrieben werden.";
 "footer.confirm" = "Vor der Aktion erscheint eine Nachfrage. Mit „Abbrechen“ wird sie gestoppt.";
-"footer.hidetabs" = "Die Tab-Leisten-Einstellungen von Facebook gelten ebenfalls. Ein dort ausgeblendeter Tab bleibt ausgeblendet, auch wenn sein Schalter hier aus ist.";
 "footer.metaplus" = "Nur Vorschau. Serverbasierte Funktionen funktionieren nicht.";
 "footer.notifyexport" = "Schreibt alles oben Stehende in eine JSON-Datei, Entitlement-Schlüssel inbegriffen, damit ein Fehlerbericht die Messwerte selbst enthält statt einer Beschreibung davon.";
 "footer.plusmode" = "Direkt erzwingt die Funktionen sofort.\nTestphase simuliert eine aktive Testphase in der App.";
 "info.bundleID" = "Bundle-Kennung";
+"info.contributors" = "Mitwirkende";
 "info.developer" = "Entwickler";
 "info.deviceName" = "Gerät";
 "info.fbPlusVersion" = "Facebook-Plus-Version";
@@ -263,22 +268,22 @@
 "row.downloadstories.title" = "Stories herunterladen";
 "row.feedlike.desc" = "Vor dem Senden von „Gefällt mir“ bei Beiträgen und Reels nachfragen.";
 "row.feedlike.title" = "„Gefällt mir“ bestätigen";
+"row.feedstab.desc" = "Eine Schaltfläche für die Feeds-Seite.";
+"row.feedstab.title" = "Feeds-Tab";
 "row.fonts.desc" = "Ändert die Textschrift der App.";
 "row.fonts.title" = "Schrift";
 "row.forcemaxquality.desc" = "Spielt jedes Video in der höchsten Qualität ab, die es hat.";
 "row.forcemaxquality.title" = "Höchste Qualität erzwingen";
 "row.glassnavbar.desc" = "Zeigt Facebooks eigene schwebende Glastasten oben im Feed, sobald die volle Leiste weggescrollt ist. Erfordert iOS 26 und ein iPhone ohne Home-Taste. Gilt nach erneutem Öffnen von Facebook.";
 "row.glassnavbar.title" = "Liquid Glass Navigationsleiste";
-"row.glasstabbar.desc" = "Ersetzt die undurchsichtige Kapsel hinter der Tab-Leiste durch das matte Glas von iOS 26. Ältere Versionen behalten die undurchsichtige Leiste.";
+"row.glasstabbar.desc" = "Mattglas hinter der Leiste auf iOS 26.";
 "row.glasstabbar.title" = "Liquid Glass Tab-Leiste";
-"row.hidereelstab.desc" = "Entfernt Reels, in manchen Versionen „Video“, aus der Tab-Leiste. Links zu Reels öffnen sich weiterhin.";
+"row.hidereelstab.desc" = "Entfernt Reels aus der Leiste.";
 "row.hidereelstab.title" = "Reels-Tab ausblenden";
 "row.hidesidebaralsometa.title" = "„Auch von Meta“ ausblenden";
 "row.hidesidebarupgrades.title" = "Upgrades ausblenden";
 "row.keepfeedposition.desc" = "Bringt dich zurück an deine Stelle im Feed statt nach oben.";
 "row.keepfeedposition.title" = "Position behalten";
-"row.startupfeeds.desc" = "Öffnet die App auf der Seite „Feeds“ aus dem Menü, neueste Beiträge zuerst. Zurück führt zum gewohnten Startseiten-Feed.";
-"row.startupfeeds.title" = "Mit „Feeds“ starten";
 "row.language.title" = "Sprache";
 "row.linksinsafari.desc" = "Öffnet externe Links im Standardbrowser statt im In-App-Browser.";
 "row.linksinsafari.title" = "Links in Safari öffnen";
@@ -308,8 +313,10 @@
 "row.nogroups.title" = "Gruppenvorschläge entfernen";
 "row.nomainstories.desc" = "Blendet die Haupt-Story-Leiste ganz oben im Feed aus.";
 "row.nomainstories.title" = "Oberen Story-Bereich entfernen";
-"row.nomessengerbar.desc" = "Blendet die Leiste „Wird in Messenger geöffnet“ unter Fotobeiträgen von Seiten aus.";
+"row.nomessengerbar.desc" = "Blendet aus, was Messenger aus einem Beitrag öffnet: die Leiste unter Fotos und Alben, die Nachrichtenkarte in Kommentaren und die Tasten an Links und geteilten Beiträgen.";
 "row.nomessengerbar.title" = "Messenger-Leiste entfernen";
+"row.noosupdatenag.desc" = "Blendet den Hinweis aus, der zum iPhone-Update auffordert.";
+"row.noosupdatenag.title" = "iPhone-Update-Hinweis entfernen";
 "row.nopymk.title" = "„Personen, die du vielleicht kennst“ entfernen";
 "row.norecs.desc" = "Blendet algorithmisch vorgeschlagene Beiträge aus.";
 "row.norecs.title" = "Empfehlungen entfernen";
@@ -358,8 +365,15 @@
 "row.reelspip.desc" = "Zeigt bei Reels eine Bild-im-Bild-Taste, damit das Video in einem schwebenden Fenster weiterläuft.";
 "row.reelspip.title" = "Bild im Bild aktivieren";
 "row.reset.title" = "Alle Einstellungen zurücksetzen";
+"row.startuptab.default" = "Facebooks Wahl";
+"row.startuptab.desc" = "Der Tab, mit dem die App startet.";
+"row.startuptab.title" = "Öffnen mit";
 "row.suspend.desc" = "Facebook erzwungen schließen; zum Anwenden erneut öffnen.";
 "row.suspend.title" = "App beenden";
+"row.taborder.desc" = "Schaltflächen beliebig anordnen.";
+"row.taborder.empty" = "Öffne Facebook einmal, damit die Tableiste gelesen werden kann, und komm dann zurück.";
+"row.taborder.reset" = "Zurücksetzen";
+"row.taborder.title" = "Reihenfolge der Tableiste";
 "row.welcome.title" = "Willkommensbildschirm anzeigen";
 
 
@@ -370,6 +384,7 @@
 "save.photos.denied" = "Facebook Plus braucht die Erlaubnis, zu Fotos hinzuzufügen. Aktiviere sie in den Einstellungen.";
 "search.empty" = "Dazu passt nichts.";
 "search.placeholder" = "Einstellungen durchsuchen";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Cache geleert";
 "toast.logCleared" = "Protokolle gelöscht.";
 "toast.logEmpty" = "Noch keine Protokolle vorhanden.";

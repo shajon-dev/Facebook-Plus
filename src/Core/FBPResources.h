@@ -37,6 +37,10 @@ extern UIFont *FBPWordmarkFont(CGFloat size);
 extern UIVisualEffect *_Nullable FBPGlassEffect(UIColor *_Nullable tint,
                                                 BOOL interactive);
 
+/// Two pieces of glass inside this one merge; 0 spacing keeps UIKit's own.
+extern UIVisualEffect *_Nullable FBPGlassContainerEffect(CGFloat spacing);
+extern UIVisualEffect *_Nullable FBPGlassLensEffect(void);
+
 /// Centres an alert's title and message, which iOS 26 lays out leading-aligned.
 extern void FBPCenterAlertText(UIAlertController *alert);
 

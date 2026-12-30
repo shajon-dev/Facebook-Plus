@@ -16,6 +16,9 @@
 #import "FBPSheet.h"
 #import "FBPToast.h"
 #import "FBPAppIconController.h"
+#import "FBPContributorsController.h"
+#import "FBPTabOrder.h"
+#import "FBPTabOrderController.h"
 #import "FBPDownloadManagerController.h"
 #import "FBPDownloadStore.h"
 #import "FBPFontController.h"
@@ -77,10 +80,13 @@ static NSString *const kSecFooter = @"footer";
 static NSString *const kActionClearCache  = @"clearCache";
 static NSString *const kActionCacheSchedule = @"cacheSchedule";
 static NSString *const kActionAppIcon     = @"appIcon";
+static NSString *const kActionTabOrder    = @"tabOrder";
+static NSString *const kActionStartupTab  = @"startupTab";
 static NSString *const kActionFonts       = @"fonts";
 static NSString *const kActionWelcome     = @"welcome";
 static NSString *const kActionReset       = @"reset";
 static NSString *const kActionSuspend     = @"suspend";
+static NSString *const kActionContributors = @"contributors";
 static NSString *const kActionLanguage    = @"language";
 static NSString *const kActionCheckUpdate = @"checkUpdate";
 static NSString *const kActionDownloads   = @"downloads";
@@ -656,16 +662,22 @@ static CGFloat FBPTitleFontSize(NSString *text, CGFloat availableWidth) {
             valueLabel.font = FBPFont(15, UIFontWeightRegular);
             valueLabel.textColor = UIColor.secondaryLabelColor;
             valueLabel.text = value;
+            // The stack is pinned to both sides of its container, so a label
+            // in it is stretched rather than hugged. Left as it comes, the
+            // words sat against the title with the gap after them.
+            valueLabel.textAlignment = NSTextAlignmentRight;
             [pieces addObject:valueLabel];
         }
         // The unlock-method row opens an action sheet, so it gets the up/down
         // menu glyph rather than the push chevron the other rows use.
         BOOL isPicker = [row[kRowKey] isEqualToString:kActionPlusMode] ||
-                        [row[kRowKey] isEqualToString:kActionCacheSchedule];
+                        [row[kRowKey] isEqualToString:kActionCacheSchedule] ||
+                        [row[kRowKey] isEqualToString:kActionStartupTab];
         BOOL showChevron = [type isEqualToString:kTypeCategory] ||
                            row[kRowCategory] != nil ||
                            isPicker ||
                            [row[kRowKey] isEqualToString:kActionAppIcon] ||
+                           [row[kRowKey] isEqualToString:kActionTabOrder] ||
                            [row[kRowKey] isEqualToString:kActionFonts] ||
                            [row[kRowKey] isEqualToString:kActionLanguage] ||
                            [row[kRowKey] isEqualToString:kActionDownloads] ||
@@ -975,6 +987,29 @@ static NSDictionary *FBPPlusModeRow(void) {
     return row;
 }
 
+/// Which tab the app opens on, shown as the row's trailing value. The names
+/// come from the bar itself, so a tab chosen before Facebook renamed it still
+/// reads as whatever it is called now; an id the bar no longer offers reads as
+/// Facebook's own, which is what will actually happen.
+static NSDictionary *FBPStartupTabRow(void) {
+    NSMutableDictionary *row =
+        [FBPActionRow(kActionStartupTab, FBPL(@"row.startuptab.title"),
+                      FBPL(@"row.startuptab.desc"), @"arrow.up.forward.app", NO) mutableCopy];
+
+    NSString *chosen = [FBPPrefs.shared stringForKey:FBPKeyStartupTab];
+    row[kRowValue] = FBPL(@"row.startuptab.default");
+    if ([chosen isEqualToString:FBPFeedsTabIdentifier]) {
+        row[kRowValue] = FBPL(@"tab.feeds");
+    } else {
+        for (NSDictionary *tab in FBPTabBarSeenTabs()) {
+            if ([chosen isEqualToString:tab[FBPTabIdentifierKey]]) {
+                row[kRowValue] = tab[FBPTabNameKey];
+            }
+        }
+    }
+    return row;
+}
+
 // The automatic-sweep schedule. Shows the chosen setting as its trailing value;
 // tapping it opens an action sheet (see presentCacheSchedulePicker).
 static NSDictionary *FBPCacheScheduleRow(void) {
@@ -1026,7 +1061,6 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyNoSuggestedPages, FBPL(@"row.nosuggestedpages.title"), nil, @"group"),
                 FBPSwitchRow(FBPKeyNoSurveys, FBPL(@"row.nosurveys.title"), FBPL(@"row.nosurveys.desc"), @"magic"),
                 FBPSwitchRow(FBPKeyNoAILabels, FBPL(@"row.noailabels.title"), FBPL(@"row.noailabels.desc"), @"magic"),
-                FBPSwitchRow(FBPKeyStartupFeeds, FBPL(@"row.startupfeeds.title"), FBPL(@"row.startupfeeds.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyKeepFeedPosition, FBPL(@"row.keepfeedposition.title"), FBPL(@"row.keepfeedposition.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyNoAutoRefresh, FBPL(@"row.noautorefresh.title"), FBPL(@"row.noautorefresh.desc"), @"eye"),
                 FBPSwitchRow(FBPKeyNoSeenPosts, FBPL(@"row.noseenposts.title"), FBPL(@"row.noseenposts.desc"), @"eye"),
@@ -1099,12 +1133,24 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyOLEDDividers, FBPL(@"row.oleddividers.title"), FBPL(@"row.oleddividers.desc"), @"rectangle.split.1x2"),
             ]),
             FBPSection(nil, @[
-                FBPSwitchRow(FBPKeyGlassTabBar, FBPL(@"row.glasstabbar.title"), FBPL(@"row.glasstabbar.desc"), @"circle.hexagongrid"),
                 FBPSwitchRow(FBPKeyGlassNavBar, FBPL(@"row.glassnavbar.title"), FBPL(@"row.glassnavbar.desc"), @"menubar.rectangle"),
                 FBPSwitchRow(FBPKeyDisableHDR, FBPL(@"row.disablehdr.title"), FBPL(@"row.disablehdr.desc"), @"sun.max"),
             ]),
-            FBPSection(FBPL(@"footer.hidetabs"), @[
-                FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
+            FBPSection(nil, @[
+                @{ kRowTitle : FBPL(@"cat.tabbar.title"), kRowDesc : FBPL(@"cat.tabbar.summary"),
+                   kRowIcon : @"square.grid.2x2", kRowCategory : @[
+                    FBPSection(nil, @[
+                        FBPSwitchRow(FBPKeyGlassTabBar, FBPL(@"row.glasstabbar.title"), FBPL(@"row.glasstabbar.desc"), @"circle.hexagongrid"),
+                    ]),
+                    FBPSection(nil, @[
+                        FBPSwitchRow(FBPKeyHideReelsTab, FBPL(@"row.hidereelstab.title"), FBPL(@"row.hidereelstab.desc"), @"reels"),
+                        FBPSwitchRow(FBPKeyFeedsTab, FBPL(@"row.feedstab.title"), FBPL(@"row.feedstab.desc"), @"newspaper"),
+                    ]),
+                    FBPSection(nil, @[
+                        FBPActionRow(kActionTabOrder, FBPL(@"row.taborder.title"), FBPL(@"row.taborder.desc"), @"arrow.up.arrow.down", NO),
+                        FBPStartupTabRow(),
+                    ]),
+                ]},
             ]),
             FBPSection(nil, @[
                 FBPActionRow(kActionAppIcon, FBPL(@"row.appicon.title"), FBPL(@"row.appicon.desc"), @"app.badge.fill", NO),
@@ -1142,6 +1188,8 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                 FBPSwitchRow(FBPKeyAutoClearCache, FBPL(@"row.autoclear.title"), nil, @"arrow.triangle.2.circlepath"),
                 FBPCacheScheduleRow(),
                 FBPActionRow(kActionClearCache, FBPL(@"row.clearcache.title"), nil, @"trash.fill", NO),
+                FBPSwitchRow(FBPKeyNoOSUpdateNag, FBPL(@"row.noosupdatenag.title"),
+                             FBPL(@"row.noosupdatenag.desc"), @"exclamationmark.triangle.fill"),
                 FBPActionRow(kActionCheckUpdate, FBPL(@"row.checkupdate.title"), FBPL(@"row.checkupdate.desc"), @"arrow.down.circle", NO),
             ]),
             FBPSection(nil, @[
@@ -1303,6 +1351,9 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
         [self clearCache];
     } else if ([action isEqualToString:kActionAppIcon]) {
         [self.navigationController pushViewController:[[FBPAppIconController alloc] init] animated:YES];
+    } else if ([action isEqualToString:kActionTabOrder]) {
+        [self.navigationController pushViewController:[[FBPTabOrderController alloc] init]
+                                             animated:YES];
     } else if ([action isEqualToString:kActionFonts]) {
         [self.navigationController pushViewController:[[FBPFontController alloc] init] animated:YES];
     } else if ([action isEqualToString:kActionLanguage]) {
@@ -1334,7 +1385,48 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
         [self presentPlusModePicker];
     } else if ([action isEqualToString:kActionCacheSchedule]) {
         [self presentCacheSchedulePicker];
+    } else if ([action isEqualToString:kActionStartupTab]) {
+        [self presentStartupTabPicker];
     }
+}
+
+// Action sheet to pick which tab the app opens on. The choices are the buttons
+// the bar last built, so they are the ones this account actually has, named the
+// way Facebook names them, plus ours where it is switched on.
+- (void)presentStartupTabPicker {
+    // No heading: the row it rises from already says what is being chosen, and
+    // a title over a list of tab names only repeats it.
+    UIAlertController *sheet = [UIAlertController
+        alertControllerWithTitle:nil
+                         message:nil
+                  preferredStyle:UIAlertControllerStyleActionSheet];
+
+    void (^choose)(NSString *) = ^(NSString *value) {
+        [FBPPrefs.shared setString:value forKey:FBPKeyStartupTab];
+        [FBPPrefs.shared commit];
+        [self reloadCurrentCategory];
+    };
+
+    NSMutableArray<NSArray<NSString *> *> *choices =
+        [NSMutableArray arrayWithObject:@[ @"", FBPL(@"row.startuptab.default") ]];
+    for (NSDictionary *tab in FBPTabBarSeenTabs()) {
+        [choices addObject:@[ tab[FBPTabIdentifierKey], tab[FBPTabNameKey] ]];
+    }
+    if (FBPEnabled(FBPKeyFeedsTab)) {
+        [choices addObject:@[ FBPFeedsTabIdentifier, FBPL(@"tab.feeds") ]];
+    }
+
+    for (NSArray<NSString *> *choice in choices) {
+        NSString *value = choice.firstObject;
+        [sheet addAction:[UIAlertAction actionWithTitle:choice.lastObject
+                                                  style:UIAlertActionStyleDefault
+                                                handler:^(UIAlertAction *a) { choose(value); }]];
+    }
+    [sheet addAction:[UIAlertAction actionWithTitle:FBPL(@"common.cancel")
+                                              style:UIAlertActionStyleCancel handler:nil]];
+    sheet.view.tintColor = UIColor.systemBlueColor;
+    FBPAnchorSheet(sheet, _sheetAnchor, self);
+    [self presentViewController:sheet animated:YES completion:nil];
 }
 
 // Action sheet to pick how often the caches are swept automatically.
@@ -1403,14 +1495,32 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
 
 // Re-reads the live category (FBPCategories rebuilds each call, so dynamic row
 // values like the recorded-line count are recomputed) and reloads the table.
-- (void)reloadCurrentCategory {
-    NSString *icon = _category[kRowIcon];
-    for (NSDictionary *category in FBPCategories()) {
-        if ([category[kRowIcon] isEqualToString:icon]) {
-            _category = category;
-            _sections = category[kRowCategory];
-            break;
+/// The page this screen is showing, found again in a freshly built tree so its
+/// rows carry the values they have now. Pages inside pages are searched too:
+/// the tab bar's is a row inside Appearance, and looking only at the top level
+/// left it redrawing the dictionary it was built with, so a choice was saved
+/// and never shown.
+static NSDictionary *FBPCategoryWithIcon(NSArray<NSDictionary *> *categories, NSString *icon) {
+    for (NSDictionary *category in categories) {
+        if ([category[kRowIcon] isEqualToString:icon]) return category;
+
+        NSMutableArray<NSDictionary *> *inside = [NSMutableArray array];
+        for (NSDictionary *section in category[kRowCategory]) {
+            for (NSDictionary *row in section[kSecRows]) {
+                if (row[kRowCategory]) [inside addObject:row];
+            }
         }
+        NSDictionary *found = FBPCategoryWithIcon(inside, icon);
+        if (found) return found;
+    }
+    return nil;
+}
+
+- (void)reloadCurrentCategory {
+    NSDictionary *fresh = FBPCategoryWithIcon(FBPCategories(), _category[kRowIcon]);
+    if (fresh) {
+        _category = fresh;
+        _sections = fresh[kRowCategory];
     }
     [self.tableView reloadData];
 }
@@ -1641,9 +1751,10 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
         // One about card: who made it, where to reach it, and the versions and
         // device a bug report needs.
         @[
-            FBPInfoRow(FBPL(@"info.developer"), @"S. SHAJON", @"people", nil),
+            FBPInfoRow(FBPL(@"info.developer"), @"S. SHAJON", @"person", nil),
             FBPInfoRow(FBPL(@"info.github"), [FBPUpdateChecker activeGitHubOwner], @"github",
                        [FBPUpdateChecker githubRepoURL]),
+            FBPActionRow(kActionContributors, FBPL(@"info.contributors"), nil, @"people", NO),
             FBPInfoRow(FBPL(@"info.telegram"), @"@ReFacebookPlus", @"telegram", kTelegramURL),
             FBPInfoRow(FBPL(@"info.fbPlusVersion"), plusVersion, @"logo", nil),
             FBPInfoRow(FBPL(@"info.fbVersion"), fbVersion, @"facebook", nil),
@@ -1692,6 +1803,11 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
     }
     if ([row[kRowKey] isEqualToString:kActionSuspend]) {
         [self suspendApp];
+        return;
+    }
+    if ([row[kRowKey] isEqualToString:kActionContributors]) {
+        [self.navigationController pushViewController:[[FBPContributorsController alloc] init]
+                                             animated:YES];
         return;
     }
     NSString *link = row[kRowLink];

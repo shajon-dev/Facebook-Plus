@@ -75,7 +75,6 @@ draft/
 .temp/
 .agent/
 .claude/
-AGENT.md
 preview/
 # ---------------------------------------------------------------------------
 # Local device/build config

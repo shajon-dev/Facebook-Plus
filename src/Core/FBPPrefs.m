@@ -45,13 +45,14 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyNoSurveys        : @YES,
         FBPKeyNoAILabels       : @YES,
         FBPKeyKeepFeedPosition : @YES,
-        FBPKeyStartupFeeds     : @NO,
+        FBPKeyStartupTab       : @"",
         // On at the owner's choice. Facebook's seen store is capped, so older
         // posts come back; a run cap keeps an all-seen page from rendering empty.
         FBPKeyNoSeenPosts      : @YES,
         FBPKeyNoAutoRefresh    : @YES,
         FBPKeyNoTelemetry      : @YES,
         FBPKeyNoWatchHistory   : @YES,
+        FBPKeyNoOSUpdateNag    : @YES,
         FBPKeyNoCommentProductBanner : @YES,
         FBPKeyNoCommentEmojiBar : @YES,
         FBPKeyNoMessengerBar   : @YES,
@@ -84,6 +85,8 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyGlassTabBar      : @YES,
         // Off: an update must not take a tab away from someone who uses it.
         FBPKeyHideReelsTab     : @NO,
+        FBPKeyFeedsTab         : @NO,
+        FBPKeyTabOrder         : @"",
         // Off: a bar Facebook has not finished rolling out, so it is asked for.
         FBPKeyGlassNavBar      : @NO,
         // On: Facebook drives the display's EDR headroom for an HDR reel, so

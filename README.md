@@ -26,40 +26,43 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td nowrap rowspan="7">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
+    <tr><td nowrap rowspan="5">🎨 <b>Appearance</b></td><td>OLED dark mode (true black) that follows your iOS Light / Dark setting, with an option to hide post dividers for a fully black feed</td></tr>
     <tr><td>Disable HDR: force SDR rendering across all EDR paths, tone-mapping video layers to SDR and disabling HDR image views. On by default, because Facebook drives the display's EDR headroom for an HDR reel, so leaving and re-entering the app swings the brightness back and forth</td></tr>
     <tr><td>Alternate app icons</td></tr>
     <tr><td>Custom fonts from a bundled or imported <code>.ttf</code>/<code>.otf</code>, and an adjustable text size for any font, Facebook's own included</td></tr>
-    <tr><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill (older versions keep the solid bar)</td></tr>
-    <tr><td>Hide the Reels tab from the tab bar; links into Reels still open</td></tr>
     <tr><td>Liquid Glass navigation bar (off by default): Facebook's own floating glass buttons at the top of the feed once the full bar has scrolled away, on iOS 26 and phones without a home button</td></tr>
+    <tr><td nowrap rowspan="5">🧭 <b>Tab Bar</b></td><td>Liquid Glass tab bar: the frosted material iOS 26 draws, in place of the solid pill, with the lit pill drawn as a lens that stretches between buttons (older versions keep the solid bar)</td></tr>
+    <tr><td>Hide the Reels tab from the tab bar; links into Reels still open</td></tr>
+    <tr><td>Reorder the buttons by dragging them into the order you want; the order is kept and applies to every tab Facebook offers</td></tr>
+    <tr><td>Feeds button in the bar (off by default): Facebook's own Feeds page, newest posts first, one tap away, with the pill moving to it like any other tab</td></tr>
+    <tr><td>Open On: choose which tab the app opens on, Feeds included, instead of always landing on Home</td></tr>
     <tr><td nowrap rowspan="2">🔊 <b>Audio</b></td><td>Keep Other Apps' Audio: passive feed videos stay muted so music or a podcast keeps playing, while a deliberate tap on a video, Reel or Story takes the sound</td></tr>
     <tr><td>A Reel carries on playing when you pull down Control Center or the notification panel, instead of stopping the moment the app is no longer in front, and without Facebook taking over the Dynamic Island as the now-playing app</td></tr>
     <tr><td nowrap>🧹 <b>Cache</b></td><td>Scheduled automatic cache cleanup (every 12h, 24h, or off) running safely at startup without breaking feed pagination or deleting user sessions</td></tr>
     <tr><td nowrap>📞 <b>Calls</b></td><td>Silently block incoming VoIP and Messenger calls</td></tr>
     <tr><td nowrap rowspan="2">✅ <b>Confirmations</b></td><td>Opt-in prompts that catch accidental taps, with Cancel to stop the action</td></tr>
     <tr><td>Covers Like, Comment, Share, Post, Friend request and Follow / Join</td></tr>
-    <tr><td nowrap rowspan="3">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports, written as each line happens: kept across launches, cleared every 12 hours and again at a ceiling of 10,000 lines</td></tr>
+    <tr><td nowrap rowspan="4">🩺 <b>Diagnostics</b></td><td>Exportable in-app activity log for bug reports, written as each line happens: kept across launches, cleared every 12 hours and again at a ceiling of 10,000 lines</td></tr>
     <tr><td>Every build records, release as well as debug, and the Logs screen decides what: a log is most needed where a rebuild is least possible. The extensions write to the same file and each line names the one it came from</td></tr>
     <tr><td>About card with Facebook Plus and Facebook versions, the host app's bundle identifier, and the system and device — the identifier read from the running bundle, so a re-signed or rebranded build says so</td></tr>
+    <tr><td>Contributor list: everyone who has landed a commit, with their name, picture and count, read from GitHub's public answers through a cached, token-free mirror and kept for six hours, so the page opens on what is already there</td></tr>
     <tr><td nowrap rowspan="5">⬇️ <b>Downloads</b></td><td>Choose a quality before saving: every rung the video actually offers, not just HD/SD</td></tr>
     <tr><td>Lossless merge of Facebook's separate video and audio streams</td></tr>
     <tr><td>AV1 and VP9 qualities re-encoded on-device so Photos accepts them (no shipped FFmpeg)</td></tr>
     <tr><td>Save with add-only Photos access, without full-library permission (iOS 17+)</td></tr>
     <tr><td>Download manager with progress, cancel and retry</td></tr>
     <tr><td nowrap>👑 <b>Facebook Plus</b></td><td>Preview Meta's paid subscriber features without subscribing (including the Story diamond/heart reaction); Direct or Trial unlock, off by default with a warning</td></tr>
-    <tr><td nowrap rowspan="15">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
+    <tr><td nowrap rowspan="14">📰 <b>Feed</b></td><td>Remove ads &amp; sponsored posts across feed, video, Stories and Marketplace, and the pre-roll, mid-roll and pod breaks inside a video, which never reach a feed model at all. Also drops the ad posing as a comment that opens Messenger when tapped, and the extra one it adds to the comment count</td></tr>
     <tr><td>Hide "People you may know", Group and Page suggestions, including the ones Marketplace puts between its listings</td></tr>
     <tr><td>Hide Reels in the feed, Top Stories tray, Threads promo</td></tr>
     <tr><td>Remove the Stories row that rides inside the feed, which is a separate unit from the tray pinned at the top</td></tr>
     <tr><td>Remove survey prompts ("Are you interested in this post?"), in the feed, in the modernized Reels viewer, and the Reels card Facebook files under show more / show less rather than under surveys</td></tr>
     <tr><td>Remove the affiliate / product banner: under a video post, in the comment sheet and on the Reel itself</td></tr>
     <tr><td>Hide the quick reaction strip above the comment box, with no empty gap left behind</td></tr>
-    <tr><td>Remove the "Opens in Messenger / Send message" bar a Page can hang under a photo post or an album</td></tr>
+    <tr><td>Remove what opens Messenger from a post: the "Send message" bar under photos and albums, the message card inside comments, and the buttons on links and shares</td></tr>
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td>Remove Recommendations: drops a suggested post on the flag Facebook's own "hide suggested posts" setting drops it on, rather than on bucket tokens the app has renamed before</td></tr>
     <tr><td>Hide AI Posts: the whole post goes, not the badge on it — both what Facebook detected as AI and what the creator disclosed, in the feed and in Reels</td></tr>
-    <tr><td>Start on Feeds: open the app on Facebook's own Feeds page, newest posts first, with Home one step back (off by default)</td></tr>
     <tr><td>Keep Your Place: come back to the feed where you left it instead of the top</td></tr>
     <tr><td>Hide Posts You Have Seen: a post scrolled past does not come back later in the same session. Only the session counts, so the first page after a cold start always renders in full</td></tr>
     <tr><td>Do Not Refresh On Return: coming back serves the feed you left rather than fetching a new one. Pull to refresh still does</td></tr>
@@ -90,7 +93,8 @@
     <tr><td>Ghost Mode: watch without being seen</td></tr>
     <tr><td>Disable auto-advance and hide Story suggestions</td></tr>
     <tr><td>Save Stories, video or photo, to Photos</td></tr>
-    <tr><td nowrap>🔔 <b>Updates</b></td><td>In-app update checker with changelog and one-tap download</td></tr>
+    <tr><td nowrap rowspan="2">🔔 <b>Updates</b></td><td>In-app update checker with changelog and one-tap download</td></tr>
+    <tr><td>Remove iPhone Update Alert: the screen asking you to update iOS, blocking at login and dismissible in the app, is refused where Facebook decides whether this phone is eligible for it, and taken away where it is drawn. The screen is server drawn, so it is matched by the name it gives itself rather than by its wording</td></tr>
   </tbody>
 </table>
 

@@ -56,14 +56,15 @@ extern NSString *const FBPKeyNoSuggestedPages;  // Remove "suggested pages for y
 extern NSString *const FBPKeyNoSurveys;         // Remove "are you interested in this post?" surveys
 extern NSString *const FBPKeyNoAILabels;        // Hide the "made with AI" badge
 extern NSString *const FBPKeyKeepFeedPosition;  // Come back to the feed where you left it
-extern NSString *const FBPKeyStartupFeeds;      // Open the Feeds page, newest first, at launch
+extern NSString *const FBPKeyStartupTab;        // Bookmark id of the tab to open on; empty is Facebook's own
 extern NSString *const FBPKeyNoSeenPosts;       // Keep posts already scrolled past out of the feed
 extern NSString *const FBPKeyNoAutoRefresh;     // Serve the feed that was left, not a fresh one
 extern NSString *const FBPKeyNoTelemetry;       // Hold back the background ad and usage reports
 extern NSString *const FBPKeyNoWatchHistory;    // Stop reporting which Reels were watched
+extern NSString *const FBPKeyNoOSUpdateNag;     // Remove Facebook's "Update your iPhone" screen
 extern NSString *const FBPKeyNoCommentProductBanner; // Remove the affiliate/product link banner in the comment sheet
 extern NSString *const FBPKeyNoCommentEmojiBar; // Remove the quick reaction emoji bar above the comment composer
-extern NSString *const FBPKeyNoMessengerBar;    // Remove the "Opens in Messenger" bar under a Page's photo post
+extern NSString *const FBPKeyNoMessengerBar;    // Remove the bars, cards and links that open Messenger from a post or its comments
 extern NSString *const FBPKeyAllComments;       // Open a post's comments on All comments rather than Most relevant
 extern NSString *const FBPKeyNoReelsRecommended; // Remove the "Recommended" mid-card interstitial in Reels
 extern NSString *const FBPKeyNoReelsSearchBar;  // Remove the search suggestion bar under a reel's description
@@ -101,6 +102,8 @@ extern NSString *const FBPKeyHideSidebarUpgrades;     // Hide the "Upgrades" row
 extern NSString *const FBPKeyHideSidebarAlsoFromMeta; // Hide the "Also from Meta" row in the left menu
 extern NSString *const FBPKeyGlassTabBar;       // Liquid glass behind the floating tab bar (iOS 26+)
 extern NSString *const FBPKeyHideReelsTab;      // Take the Reels / Video tab out of the tab bar
+extern NSString *const FBPKeyFeedsTab;          // A Feeds button on the tab bar
+extern NSString *const FBPKeyTabOrder;          // Bookmark ids, leftmost first; empty is Facebook's order
 extern NSString *const FBPKeyGlassNavBar;       // Facebook's own floating glass navigation bar on the feed (iOS 26+)
 extern NSString *const FBPKeyDisableHDR;        // Force SDR rendering (clamp HDR photos and video)
 extern NSString *const FBPKeyFont;              // Chosen UI font family ("" / unset = original)
@@ -181,6 +184,7 @@ void FBPSetFontScopeActive(BOOL active);
 /// in FBPFeedHooks, so that model stays hooked exactly once.
 #ifdef __cplusplus
 extern "C" BOOL FBPModelIsBlockedAd(id model);
+extern "C" BOOL FBPModelIsMessengerLink(id model);   // FBPFeedMessengerBarHooks.xm
 #else
 extern BOOL FBPModelIsBlockedAd(id model);
 #endif

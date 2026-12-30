@@ -27,6 +27,8 @@
 "cat.sidebar.title" = "Menu Samping";
 "cat.stories.summary" = "Sembunyikan baris, tonton diam-diam";
 "cat.stories.title" = "Cerita";
+"cat.tabbar.summary" = "Tombol, urutan, dan yang dibuka duluan";
+"cat.tabbar.title" = "Bilah Tab";
 "common.cancel" = "Batal";
 "common.confirm" = "Konfirmasi";
 "common.error" = "Terjadi kesalahan";
@@ -49,6 +51,8 @@
 "confirm.share.message" = "Bagikan sekarang?";
 "confirm.share.title" = "Konfirmasi bagikan";
 "confirm.share.verb" = "Bagikan";
+"contributors.commit" = "1 commit";
+"contributors.commits" = "%ld commit";
 "download.appName" = "Facebook Plus";
 "download.convert.failed" = "Tidak bisa mengonversi video ini untuk Foto.\n%@";
 "download.convert.unsupported" = "iPhone ini tidak bisa mengonversi kualitas ini. Coba yang lain.";
@@ -121,6 +125,7 @@
 "fonts.importFailed" = "Gagal mengimpor font.";
 
 
+"footer.taborder" = "Tab yang disembunyikan ikut terdaftar, jadi urutannya tetap jika ditampilkan lagi.";
 "media.error.audioOpen" = "Audio tidak dapat dibuka untuk dibaca.";
 "media.error.cancelled" = "Penggabungan dibatalkan.";
 "media.error.empty" = "File yang diunduh tidak berisi media.";
@@ -132,11 +137,11 @@
 "media.error.unreadable" = "File yang diunduh tidak dapat dibaca.";
 "media.error.write" = "File keluaran tidak dapat ditulis.";
 "footer.confirm" = "Konfirmasi muncul sebelum tindakan dijalankan. Batal menghentikannya.";
-"footer.hidetabs" = "Pengaturan bilah tab milik Facebook juga berlaku. Tab yang disembunyikan di sana tetap tersembunyi, meski sakelarnya di sini mati.";
 "footer.metaplus" = "Hanya pratinjau. Fitur sisi server tidak akan berfungsi.";
 "footer.notifyexport" = "Menulis semua di atas ke berkas JSON, termasuk kunci entitlement, agar laporan bug membawa hasil bacaannya sendiri, bukan penjelasannya.";
 "footer.plusmode" = "Langsung mengaktifkan fitur secara langsung.\nUji Coba membuat aplikasi mensimulasikan uji coba aktif.";
 "info.bundleID" = "Pengenal Bundel";
+"info.contributors" = "Daftar Kontributor";
 "info.developer" = "Pengembang";
 "info.deviceName" = "Perangkat";
 "info.fbPlusVersion" = "Versi Facebook Plus";
@@ -263,22 +268,22 @@
 "row.downloadstories.title" = "Unduh Stories";
 "row.feedlike.desc" = "Minta konfirmasi sebelum menyukai postingan beranda atau Reels.";
 "row.feedlike.title" = "Konfirmasi Suka";
+"row.feedstab.desc" = "Tombol yang membuka halaman Feeds.";
+"row.feedstab.title" = "Tab Feeds";
 "row.fonts.desc" = "Ubah font teks aplikasi.";
 "row.fonts.title" = "Jenis Huruf";
 "row.forcemaxquality.desc" = "Memutar setiap video pada kualitas tertinggi yang dimilikinya.";
 "row.forcemaxquality.title" = "Paksa Kualitas Tertinggi";
 "row.glassnavbar.desc" = "Menampilkan tombol kaca mengambang milik Facebook di atas beranda setelah bilah penuh tergulir. Memerlukan iOS 26 dan iPhone tanpa tombol Utama. Berlaku setelah Facebook dibuka kembali.";
 "row.glassnavbar.title" = "Bilah Navigasi Liquid Glass";
-"row.glasstabbar.desc" = "Mengganti pil pekat di belakang bilah tab dengan kaca beku yang digambar iOS 26. Versi lama tetap memakai bilah pekat.";
+"row.glasstabbar.desc" = "Kaca buram di belakang bilah di iOS 26.";
 "row.glasstabbar.title" = "Bilah Tab Liquid Glass";
-"row.hidereelstab.desc" = "Menghapus Reels, bernama Video di beberapa versi, dari bilah tab. Tautan ke reel tetap bisa dibuka.";
+"row.hidereelstab.desc" = "Menghapus Reels dari bilah.";
 "row.hidereelstab.title" = "Sembunyikan Tab Reels";
 "row.hidesidebaralsometa.title" = "Sembunyikan “Juga dari Meta”";
 "row.hidesidebarupgrades.title" = "Sembunyikan Peningkatan";
 "row.keepfeedposition.desc" = "Mengembalikan kamu ke posisi semula di beranda, bukan ke atas.";
 "row.keepfeedposition.title" = "Pertahankan Posisi";
-"row.startupfeeds.desc" = "Membuka aplikasi di halaman Feed dari menu, postingan terbaru lebih dulu. Kembali untuk melihat feed Beranda biasa.";
-"row.startupfeeds.title" = "Mulai dari Feed";
 "row.language.title" = "Bahasa";
 "row.linksinsafari.desc" = "Membuka tautan eksternal di browser default alih-alih browser dalam aplikasi.";
 "row.linksinsafari.title" = "Buka Tautan di Safari";
@@ -308,8 +313,10 @@
 "row.nogroups.title" = "Hapus Saran Grup";
 "row.nomainstories.desc" = "Menyembunyikan bilah Story utama di bagian paling atas feed.";
 "row.nomainstories.title" = "Hapus Bilah Story Atas";
-"row.nomessengerbar.desc" = "Menyembunyikan bilah \"Terbuka di Messenger\" di bawah postingan foto dari Halaman.";
+"row.nomessengerbar.desc" = "Menyembunyikan apa pun yang membuka Messenger dari postingan: bilah di bawah foto dan album, kartu pesan di komentar, serta tombol pada tautan dan kiriman yang dibagikan.";
 "row.nomessengerbar.title" = "Hapus Bilah Messenger";
+"row.noosupdatenag.desc" = "Menyembunyikan layar yang meminta memperbarui iPhone Anda.";
+"row.noosupdatenag.title" = "Hapus Peringatan Pembaruan";
 "row.nopymk.title" = "Sembunyikan “Orang yang Mungkin Anda Kenal”";
 "row.norecs.desc" = "Menyembunyikan postingan yang disarankan algoritma.";
 "row.norecs.title" = "Hapus Rekomendasi";
@@ -358,8 +365,15 @@
 "row.reelspip.desc" = "Menampilkan tombol Picture in Picture di Reels, agar videonya terus berjalan di jendela mengambang.";
 "row.reelspip.title" = "Aktifkan Picture In Picture";
 "row.reset.title" = "Setel Ulang Semua Pengaturan";
+"row.startuptab.default" = "Pilihan Facebook";
+"row.startuptab.desc" = "Tab tempat aplikasi dibuka.";
+"row.startuptab.title" = "Buka Di";
 "row.suspend.desc" = "Menutup paksa Facebook; buka lagi untuk menerapkan perubahan.";
 "row.suspend.title" = "Tutup Paksa Aplikasi";
+"row.taborder.desc" = "Seret tombol ke urutan mana pun.";
+"row.taborder.empty" = "Buka Facebook sekali agar bilah tab bisa dibaca, lalu kembali ke sini.";
+"row.taborder.reset" = "Atur Ulang";
+"row.taborder.title" = "Urutan Bilah Tab";
 "row.welcome.title" = "Tampilkan Layar Selamat Datang";
 
 
@@ -370,6 +384,7 @@
 "save.photos.denied" = "Facebook Plus perlu izin untuk menambah ke Foto. Aktifkan di Pengaturan.";
 "search.empty" = "Tidak ada yang cocok.";
 "search.placeholder" = "Cari pengaturan";
+"tab.feeds" = "Feeds";
 "toast.cacheCleared" = "Cache dibersihkan";
 "toast.logCleared" = "Log berhasil dihapus.";
 "toast.logEmpty" = "Belum ada log yang tercatat.";
