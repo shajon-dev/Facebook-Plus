@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "Hapus Bilah Story Atas";
 "row.nomessengerbar.desc" = "Menyembunyikan bilah \"Terbuka di Messenger\" di bawah postingan foto dari Halaman.";
 "row.nomessengerbar.title" = "Hapus Bilah Messenger";
+"row.noosupdatenag.desc" = "Menyembunyikan layar yang meminta memperbarui iPhone Anda.";
+"row.noosupdatenag.title" = "Hapus Peringatan Pembaruan";
 "row.nopymk.title" = "Sembunyikan “Orang yang Mungkin Anda Kenal”";
 "row.norecs.desc" = "Menyembunyikan postingan yang disarankan algoritma.";
 "row.norecs.title" = "Hapus Rekomendasi";

@@ -61,6 +61,7 @@ extern NSString *const FBPKeyNoSeenPosts;       // Keep posts already scrolled p
 extern NSString *const FBPKeyNoAutoRefresh;     // Serve the feed that was left, not a fresh one
 extern NSString *const FBPKeyNoTelemetry;       // Hold back the background ad and usage reports
 extern NSString *const FBPKeyNoWatchHistory;    // Stop reporting which Reels were watched
+extern NSString *const FBPKeyNoOSUpdateNag;     // Remove Facebook's "Update your iPhone" screen
 extern NSString *const FBPKeyNoCommentProductBanner; // Remove the affiliate/product link banner in the comment sheet
 extern NSString *const FBPKeyNoCommentEmojiBar; // Remove the quick reaction emoji bar above the comment composer
 extern NSString *const FBPKeyNoMessengerBar;    // Remove the "Opens in Messenger" bar under a Page's photo post

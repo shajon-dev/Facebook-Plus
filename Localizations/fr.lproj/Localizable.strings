@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "Supprimer le bandeau supérieur de stories";
 "row.nomessengerbar.desc" = "Masque la barre « S’ouvre dans Messenger » sous les publications photo des Pages.";
 "row.nomessengerbar.title" = "Supprimer la barre Messenger";
+"row.noosupdatenag.desc" = "Masque l'écran qui demande de mettre à jour votre iPhone.";
+"row.noosupdatenag.title" = "Masquer l'alerte de mise à jour";
 "row.nopymk.title" = "Masquer “Vous connaissez peut-être”";
 "row.norecs.desc" = "Masque les publications suggérées par l’algorithme.";
 "row.norecs.title" = "Supprimer les recommandations";

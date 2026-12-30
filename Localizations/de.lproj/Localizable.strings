@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "Oberen Story-Bereich entfernen";
 "row.nomessengerbar.desc" = "Blendet die Leiste „Wird in Messenger geöffnet“ unter Fotobeiträgen von Seiten aus.";
 "row.nomessengerbar.title" = "Messenger-Leiste entfernen";
+"row.noosupdatenag.desc" = "Blendet den Hinweis aus, der zum iPhone-Update auffordert.";
+"row.noosupdatenag.title" = "iPhone-Update-Hinweis entfernen";
 "row.nopymk.title" = "„Personen, die du vielleicht kennst“ entfernen";
 "row.norecs.desc" = "Blendet algorithmisch vorgeschlagene Beiträge aus.";
 "row.norecs.title" = "Empfehlungen entfernen";

@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "Üst Hikâye Şeridini Kaldır";
 "row.nomessengerbar.desc" = "Sayfaların fotoğraflı gönderilerinin altındaki \"Messenger'da açılır\" çubuğunu gizler.";
 "row.nomessengerbar.title" = "Messenger Çubuğunu Kaldır";
+"row.noosupdatenag.desc" = "iPhone'u güncellemeni isteyen ekranı gizler.";
+"row.noosupdatenag.title" = "iPhone Güncelleme Uyarısını Kaldır";
 "row.nopymk.title" = "“Tanıyor Olabileceğin Kişiler”i Kaldır";
 "row.norecs.desc" = "Algoritmanın önerdiği gönderileri gizler.";
 "row.norecs.title" = "Önerileri Kaldır";

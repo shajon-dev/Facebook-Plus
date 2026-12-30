@@ -315,6 +315,8 @@
 "row.nomainstories.title" = "移除頂端限時動態列";
 "row.nomessengerbar.desc" = "隱藏粉絲專頁相片貼文下方的「在 Messenger 中開啟」列。";
 "row.nomessengerbar.title" = "移除 Messenger 列";
+"row.noosupdatenag.desc" = "隱藏要求更新 iPhone 的頁面。";
+"row.noosupdatenag.title" = "移除 iPhone 更新提示";
 "row.nopymk.title" = "移除「你可能認識的人」";
 "row.norecs.desc" = "隱藏演算法推薦的貼文。";
 "row.norecs.title" = "移除推薦貼文";
