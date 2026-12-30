@@ -240,8 +240,9 @@ static NSString *fbpKeysOf(id part) {
 		NSString *finalTitle = [finalContent valueForKey:@"title"] ?: @"";
 		NSString *finalBody  = [finalContent valueForKey:@"body"] ?: @"";
 
-		// Unchanged with sealed content is ours to look at: most likely its key
-		// is not here. Without any, the push had nothing in it to open.
+		// Sealed and still unchanged is the one case worth looking at. It is
+		// not the ordinary one: a re-signed build opens the sealed shape, so
+		// nothing says a key is missing. Without any, there was nothing to open.
 		BOOL changed = ![finalBody isEqualToString:incomingBody] ||
 		               ![finalTitle isEqualToString:incomingTitle];
 		FBPDiagLog(@"NSE RESULT for %@ after %.2fs: %@ — title '%@' body '%@'",

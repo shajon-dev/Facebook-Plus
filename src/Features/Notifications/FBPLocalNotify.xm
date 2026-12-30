@@ -1,15 +1,15 @@
 // Post the banner ourselves, out of text Facebook has already fetched.
 //
-// A like, comment, tag or friend request arrives as a contentless push: badge,
-// sound, no alert and no mutable-content. iOS will not present it and will not
-// start the notification service extension for it, so FBPNotifyBridge never
-// runs (see FBPNotifyBridge/README.md); it wakes the app in the background
-// instead, where FBPNotifClientSync.xm runs Facebook's own client sync.
+// A like, comment, tag or friend request arrives in one of two shapes. One
+// carries its content sealed, and Facebook's own extension opens it, so nothing
+// here is needed. The other carries routing and nothing to open, and that is
+// the one this file exists for: iOS wakes the app in the background, where
+// FBPNotifClientSync.xm runs Facebook's own client sync.
 //
-// That sync reports SUCCEEDED and posts nothing: -evaluatePush: is never
-// reached, because the app-side query is a *page* query whose pnids array reads
-// as "these I already have", and the pnid-targeted query exists only inside the
-// extension binary.
+// That sync reports SUCCEEDED and posts nothing. -evaluatePush: is never
+// reached because the answer's rows are dropped before it: they are page rows,
+// and the mapper casts each to a push row, which they are not. See
+// FBPNotifyBridge/README.md for what was read out of the binaries.
 //
 // So the text is watched for instead. The chokepoint is Facebook's own store,
 // -[FBNotificationsSQLiteManager saveObject:toTable:]: every path that persists
