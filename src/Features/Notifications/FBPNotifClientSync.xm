@@ -47,12 +47,14 @@
 // rate limiter sits behind it.
 static id gInFlightManager;
 
-// FBPushNotifClientSyncQueryBuilder is a *page* query, carrying pnids the
-// client has already seen, so splicing the push's own pnid in changes nothing;
-// the pnid-targeted query lives only in the service extension, the process iOS
-// will not start for a contentless push. `count` is an OBJECT, not an
-// NSInteger: the builder retains its first declared argument. All five are
-// register arguments, so forwarding them is safe either way.
+// FBPushNotifClientSyncQueryBuilder is a *page* query and its `pnids` argument
+// is the list the client has already seen. The pnid of the push in hand does
+// have a place of its own: FBNotificationsPageConnectionExtraData carries
+// lastPnidDirectlyAdded, one of the 22 fields its own
+// +fieldsMetadataWithOutLength: returns. Setting it would not help yet, since
+// the answer's rows are dropped before the completion below is reached.
+// `count` is an OBJECT, not an NSInteger: the builder retains its first
+// declared argument.
 
 // YES while the sync WE started is in flight, so the query hook below never
 // alters a fetch Facebook made for its own reasons.
@@ -530,31 +532,31 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
                  pnids:(id)pnids {
 	FBPTraceFire("notif.FBPushNotifClientSyncQueryBuilder.builderWithCount");
 
-	// The cursor is Unix seconds, and the page reaches BACKWARDS from it: the
-	// pushes observed all carried a pnid newer than the cursor the query used,
-	// and all returned empty-but-successful. So the cursor is moved past now,
-	// for our own run only.
-	id effectiveCursor = cursor;
-	if (gOurSyncInFlight && cursor) {
-		NSTimeInterval ahead = NSDate.date.timeIntervalSince1970 + 60;
-		if ([cursor isKindOfClass:NSString.class]) {
-			effectiveCursor = [NSString stringWithFormat:@"%.0f", ahead];
-		} else if ([cursor isKindOfClass:NSNumber.class]) {
-			effectiveCursor = @((long long)ahead);
-		}
-	}
-
-	// One line: an NSArray description spans lines and a line-based log filter
-	// loses everything after the bracket. The count, not the hundreds of pnids.
+	// The count, not the hundreds of pnids: an array description spans lines.
 	NSUInteger pnidCount =
 		[pnids isKindOfClass:NSArray.class] ? ((NSArray *)pnids).count : 0;
 
-	FBPDiag(@"notify", @"client-sync query: count=%@ cursor=%@%@ pnids=%lu ours=%d", count ?: @"(nil)",
-	        cursor ?: @"(nil)",
-	        effectiveCursor == cursor ? @"" : [NSString stringWithFormat:@" -> %@", effectiveCursor],
-	        (unsigned long)pnidCount, gOurSyncInFlight);
+	// A length cannot tell one UUID from another, so the device asked about is
+	// compared with the vendor's here. Never printed: it is the user's, and
+	// logs go public.
+	NSString *device = @"(not a string)";
+	if (!deviceId) {
+		device = @"(nil)";
+	} else if ([deviceId isKindOfClass:NSString.class]) {
+		NSUInteger length = ((NSString *)deviceId).length;
+		NSString *vendor = UIDevice.currentDevice.identifierForVendor.UUIDString;
+		NSString *match = !vendor ? @"unknown"
+		                  : [vendor caseInsensitiveCompare:deviceId] == NSOrderedSame ? @"yes" : @"no";
+		device = length ? [NSString stringWithFormat:@"%lu chars, vendor's=%@",
+		                                             (unsigned long)length, match]
+		                : @"(empty)";
+	}
 
-	return %orig(count, effectiveCursor, deviceId, extraData, pnids);
+	FBPDiag(@"notify", @"client-sync query: count=%@ cursor=%@ pnids=%lu deviceId=%@ ours=%d",
+	        count ?: @"(nil)", cursor ?: @"(nil)",
+	        (unsigned long)pnidCount, device, gOurSyncInFlight);
+
+	return %orig;
 }
 
 %end

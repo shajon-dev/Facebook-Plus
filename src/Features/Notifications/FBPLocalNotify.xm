@@ -291,17 +291,21 @@ static void fbpNotifyTakeDown(NSArray<NSString *> *stale, NSString *ours, BOOL a
 	});
 }
 
+/// What the push calls itself, or nil.
+static NSString *fbpNotifyKind(UNNotification *shown) {
+	id meta = shown.request.content.userInfo[@"pim"];
+	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
+	return [kind isKindOfClass:NSString.class] ? kind : nil;
+}
+
 // Facebook delivers its own placeholder for the same event straight from APNs:
 // pim.nt calls it a badge_update and the alert is the untranslated "You have a
 // new notification". Title-less and self-declared contentless, both, so a real
 // push is never taken for one.
 static BOOL fbpNotifyIsPlaceholder(UNNotification *shown) {
 	if ([shown.request.identifier hasPrefix:@"fbplus."]) return NO;
-	UNNotificationContent *content = shown.request.content;
-	id meta = content.userInfo[@"pim"];
-	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
-	return content.title.length == 0 && [kind isKindOfClass:NSString.class] &&
-	       [kind isEqualToString:@"badge_update"];
+	return shown.request.content.title.length == 0 &&
+	       [fbpNotifyKind(shown) isEqualToString:@"badge_update"];
 }
 
 // Ours says the same thing with the text, so once ours is delivered the
@@ -314,9 +318,10 @@ static void fbpNotifyClearPlaceholder(NSString *ours) {
 			NSString *identifier = shown.request.identifier ?: @"(nil)";
 			if ([identifier hasPrefix:@"fbplus."]) continue;
 			BOOL placeholder = fbpNotifyIsPlaceholder(shown);
-			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu placeholder=%d", ours,
-			        identifier, (unsigned long)shown.request.content.title.length,
-			        (unsigned long)shown.request.content.body.length, placeholder);
+			FBPDiag(@"notify", @"beside ours (%@): id=%@ title=%lu body=%lu nt=%@ placeholder=%d",
+			        ours, identifier, (unsigned long)shown.request.content.title.length,
+			        (unsigned long)shown.request.content.body.length,
+			        fbpNotifyKind(shown) ?: @"(none)", placeholder);
 			if (placeholder) {
 				[stale addObject:identifier];
 			}
@@ -942,12 +947,18 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 	// quiet or nothing on it could be read at all.
 	NSUInteger unreadable = 0, stale = 0, alreadyRead = 0, textless = 0;
 
+	// The freshest row in hand, which is what says whether an ask of ours reached
+	// the network: a push has just landed, so seconds mean it did and hours mean
+	// the answer came out of the rows already held.
+	NSTimeInterval newest = 0;
+
 	for (id row in rows) {
 		id notification = fbpNotifyNotificationForRow(row);
 		if (!notification) { unreadable++; continue; }
 
 		id sent = fbpNotifySend(notification, @selector(notifSentTime));
 		BOOL dated = [sent isKindOfClass:NSDate.class];
+		if (dated && [sent timeIntervalSince1970] > newest) newest = [sent timeIntervalSince1970];
 		if (dated && now - [sent timeIntervalSince1970] > kFBPNotifyWindow) { stale++; continue; }
 		if (!fbpNotifyIsUnread(notification)) {
 			alreadyRead++;
@@ -973,10 +984,11 @@ static void fbpNotifyConsiderRowsRetrying(id syncManager, NSString *source, BOOL
 
 	fbpNotifySettle(unread, read);
 
-	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing "
+	FBPDiag(@"notify", @"list: %@ · %lu row(s), %lu worth showing, newest %@ old "
 	                   @"(unreadable %lu, older than the window %lu, already read %lu, "
 	                   @"no text %lu)",
 	        source, (unsigned long)rows.count, (unsigned long)considered,
+	        newest > 0 ? [NSString stringWithFormat:@"%.0fs", now - newest] : @"(undated)",
 	        (unsigned long)unreadable, (unsigned long)stale,
 	        (unsigned long)alreadyRead, (unsigned long)textless);
 }
