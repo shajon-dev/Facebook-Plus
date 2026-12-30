@@ -428,8 +428,29 @@ extern "C" void FBPLayoutTrampoline(void);
 
 /// The sort the picker lists as "All comments", beside RANKED_FILTERED_INTENT_V1
 /// ("Most relevant") and REVERSE_CHRONOLOGICAL_UNFILTERED_INTENT_V1 ("Newest").
-/// A stream nobody sorted by hand carries no sort at all, hence "Most relevant".
 static NSString *const kFBPAllCommentsIntent = @"CHRONOLOGICAL_UNFILTERED_INTENT_V1";
+
+/// The sort a stream opens on is read off this emitter, which the toolbox holds
+/// and which is built once for the process, not once per stream: read on a
+/// device, the same instance served two posts and each toolbox held it. So an
+/// -init hook reaches it only when it is built after the hook is installed,
+/// which it is not. Its accessors are objc_direct, absent from the method table
+/// and unswizzlable, so the ivar is the only way in.
+static NSString *const kFBPOrderingEmitterIvar = @"_selectedRenderingIntent";
+
+static id fbpCommentOrderingEmitter(id toolbox) {
+    Ivar slot = toolbox ? class_getInstanceVariable([toolbox class],
+                                                    "_selectedOrderingEmitter")
+                        : NULL;
+    return slot ? object_getIvar(toolbox, slot) : nil;
+}
+
+static void fbpCommentSetOrdering(id emitter, NSString *intent) {
+    Ivar slot = emitter ? class_getInstanceVariable([emitter class],
+                                                    kFBPOrderingEmitterIvar.UTF8String)
+                        : NULL;
+    if (slot) object_setIvar(emitter, slot, intent);
+}
 
 /// _FBCommentsQueryOptions opens with two BOOLs and then selectedRenderingIntent,
 /// so this prefix fixes that field's offset however many fields Facebook appends
@@ -451,33 +472,25 @@ static const ptrdiff_t kFBPSelectedIntentOffset = 8;
            focusedCommentID:(id)focusedCommentID
        focusedReplyAncestry:(id)focusedReplyAncestry
                queryOptions:(void *)queryOptions {
-    // Only where the stream carries no sort of its own: one the reader chose
-    // from the sheet arrives here already filled in and has to stand.
-    if (queryOptions && FBPEnabled(FBPKeyAllComments)) {
-        void **intent = (void **)((char *)queryOptions + kFBPSelectedIntentOffset);
-        if (!*intent) {
-            // __bridge, not a transfer: the constant string outlives every stream.
+    // The sort the reader last picked by hand is deliberately not consulted:
+    // the emitter outlives the stream, so a pick on one post would switch this
+    // off for every post opened after it. A pick made in the stream below still
+    // stands, through the sheet's own setter, which runs later and announces.
+    if (FBPEnabled(FBPKeyAllComments)) {
+        // Written before %orig because %orig is what reads it: it takes the
+        // sort off the emitter, keeps it, and skips the fetch where it is empty.
+        fbpCommentSetOrdering(fbpCommentOrderingEmitter(toolbox), kFBPAllCommentsIntent);
+        if (queryOptions) {
+            void **intent = (void **)((char *)queryOptions + kFBPSelectedIntentOffset);
+            // __bridge, not a transfer: the constant string outlives every
+            // stream. A sort already here is overwritten rather than released,
+            // which costs one string where Facebook sent one of the two that
+            // are not constants.
             *intent = (__bridge void *)kFBPAllCommentsIntent;
-            FBPTraceFire("comments.queryOptions.allComments");
         }
+        FBPTraceFire("comments.queryOptions.allComments");
     }
     return %orig;
-}
-
-%end
-
-/// The sheet's own tick and the label above the comments read the emitter, not
-/// the query, so without this the comments come back unfiltered while the
-/// button still reads "Most relevant".
-%hook FBCommentSelectedOrderingEmitter
-
-- (instancetype)init {
-    id emitter = %orig;
-    if (emitter && FBPEnabled(FBPKeyAllComments)) {
-        Ivar selected = class_getInstanceVariable([emitter class], "_selectedRenderingIntent");
-        if (selected) object_setIvar(emitter, selected, (id)kFBPAllCommentsIntent);
-    }
-    return emitter;
 }
 
 %end
