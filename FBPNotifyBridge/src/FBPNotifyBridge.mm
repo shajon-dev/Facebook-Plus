@@ -197,6 +197,13 @@ static BOOL gFBPPostedOwnNotification = NO;
 - (void)fbp_serviceExtensionTimeWillExpire;
 @end
 
+// The names in a nested part of the payload, never what they hold.
+static NSString *fbpKeysOf(id part) {
+	if (![part isKindOfClass:NSDictionary.class]) return @"(none)";
+	NSArray *names = [[(NSDictionary *)part allKeys] valueForKey:@"description"];
+	return [[names sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@","];
+}
+
 @implementation FBPDiagNotificationService
 
 - (void)fbp_didReceiveNotificationRequest:(id)request withContentHandler:(void (^)(id))contentHandler {
@@ -213,18 +220,19 @@ static BOOL gFBPPostedOwnNotification = NO;
 	           [[userInfo.allKeys sortedArrayUsingSelector:@selector(compare:)]
 	               componentsJoinedByString:@","] ?: @"(none)");
 
-	// ep is the content under HPKE, ki the key it was sealed with, pim.nt the
-	// event's own name. Together they say whether a type ever arrives both ways:
-	// a key this install lacks, or a choice the server makes per type.
+	// ep is the content under HPKE, ki the key it was sealed with. pim.nt is not
+	// the event's name on a contentless push, which calls itself badge_update
+	// whatever happened, so the key names are here to show if anything else is.
 	id meta = userInfo[@"pim"];
 	id kind = [meta isKindOfClass:NSDictionary.class] ? meta[@"nt"] : nil;
 	id sealed = userInfo[@"ki"];
-	FBPDiagLog(@"NSE push kind: nt=%@ ep=%d ki=%@",
-	           [kind isKindOfClass:NSString.class] ? kind : @"(none)",
-	           userInfo[@"ep"] != nil,
+	BOOL hasSealed = userInfo[@"ep"] != nil;
+	FBPDiagLog(@"NSE push kind: request=%@ nt=%@ ep=%d ki=%@ pim=[%@] p=[%@]", identifier,
+	           [kind isKindOfClass:NSString.class] ? kind : @"(none)", hasSealed,
 	           [sealed isKindOfClass:NSString.class]
 	               ? [NSString stringWithFormat:@"%lu chars", (unsigned long)((NSString *)sealed).length]
-	               : (sealed ? @"(not a string)" : @"(none)"));
+	               : (sealed ? @"(not a string)" : @"(none)"),
+	           fbpKeysOf(meta), fbpKeysOf(userInfo[@"p"]));
 
 	NSDate *start = NSDate.date;
 	[self fbp_didReceiveNotificationRequest:request
@@ -232,12 +240,15 @@ static BOOL gFBPPostedOwnNotification = NO;
 		NSString *finalTitle = [finalContent valueForKey:@"title"] ?: @"";
 		NSString *finalBody  = [finalContent valueForKey:@"body"] ?: @"";
 
-		// An unchanged body means the extension ran and lost: a session problem.
+		// Unchanged with sealed content is ours to look at: most likely its key
+		// is not here. Without any, the push had nothing in it to open.
 		BOOL changed = ![finalBody isEqualToString:incomingBody] ||
 		               ![finalTitle isEqualToString:incomingTitle];
 		FBPDiagLog(@"NSE RESULT for %@ after %.2fs: %@ — title '%@' body '%@'",
 		           identifier, -start.timeIntervalSinceNow,
-		           changed ? @"CONTENT REPLACED" : @"UNCHANGED (expansion failed)",
+		           changed ? @"CONTENT REPLACED"
+		                   : hasSealed ? @"UNCHANGED (sealed content not opened)"
+		                               : @"UNCHANGED (no sealed content)",
 		           finalTitle, finalBody);
 		if (contentHandler) contentHandler(finalContent);
 	}];

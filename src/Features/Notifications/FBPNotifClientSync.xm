@@ -548,13 +548,18 @@ static BOOL fbpIsBadgeUpdatePush(NSDictionary *userInfo) {
 
 	// Every answer has been "0 push(es)" and a cursor past now did not change it,
 	// so the suspect is the device asked about: re-signing changes the vendor.
-	// The shape only: a device identifier is the user's, and logs go public.
+	// A length cannot tell one UUID from another, so it is compared with the
+	// vendor's here. Never printed: it is the user's, and logs go public.
 	NSString *device = @"(not a string)";
 	if (!deviceId) {
 		device = @"(nil)";
 	} else if ([deviceId isKindOfClass:NSString.class]) {
 		NSUInteger length = ((NSString *)deviceId).length;
-		device = length ? [NSString stringWithFormat:@"%lu chars", (unsigned long)length]
+		NSString *vendor = UIDevice.currentDevice.identifierForVendor.UUIDString;
+		NSString *match = !vendor ? @"unknown"
+		                  : [vendor caseInsensitiveCompare:deviceId] == NSOrderedSame ? @"yes" : @"no";
+		device = length ? [NSString stringWithFormat:@"%lu chars, vendor's=%@",
+		                                             (unsigned long)length, match]
 		                : @"(empty)";
 	}
 
