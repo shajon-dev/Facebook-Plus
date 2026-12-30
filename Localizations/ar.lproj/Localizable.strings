@@ -313,7 +313,7 @@
 "row.nogroups.title" = "إزالة اقتراحات المجموعات";
 "row.nomainstories.desc" = "إخفاء شريط القصص الأفقي الرئيسي في أعلى الموجز.";
 "row.nomainstories.title" = "إزالة شريط القصص العلوي";
-"row.nomessengerbar.desc" = "يخفي شريط «يفتح في Messenger» أسفل منشورات الصور من الصفحات.";
+"row.nomessengerbar.desc" = "يخفي ما يفتح Messenger من المنشور: الشريط أسفل الصور والألبومات، وبطاقة الرسالة في التعليقات، والأزرار على الروابط والمشاركات.";
 "row.nomessengerbar.title" = "إزالة شريط Messenger";
 "row.noosupdatenag.desc" = "يخفي شاشة فيسبوك التي تطلب تحديث iPhone.";
 "row.noosupdatenag.title" = "إزالة تنبيه تحديث iPhone";

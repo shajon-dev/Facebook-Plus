@@ -59,7 +59,7 @@
     <tr><td>Remove survey prompts ("Are you interested in this post?"), in the feed, in the modernized Reels viewer, and the Reels card Facebook files under show more / show less rather than under surveys</td></tr>
     <tr><td>Remove the affiliate / product banner: under a video post, in the comment sheet and on the Reel itself</td></tr>
     <tr><td>Hide the quick reaction strip above the comment box, with no empty gap left behind</td></tr>
-    <tr><td>Remove the "Opens in Messenger / Send message" bar a Page can hang under a photo post or an album</td></tr>
+    <tr><td>Remove what opens Messenger from a post: the "Send message" bar under photos and albums, the message card inside comments, and the buttons on links and shares</td></tr>
     <tr><td>Open a post's comments on All comments rather than Most relevant, so the ones Facebook filters out are there too</td></tr>
     <tr><td>Remove Recommendations: drops a suggested post on the flag Facebook's own "hide suggested posts" setting drops it on, rather than on bucket tokens the app has renamed before</td></tr>
     <tr><td>Hide AI Posts: the whole post goes, not the badge on it — both what Facebook detected as AI and what the creator disclosed, in the feed and in Reels</td></tr>

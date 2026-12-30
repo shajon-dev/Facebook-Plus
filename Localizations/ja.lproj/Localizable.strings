@@ -313,7 +313,7 @@
 "row.nogroups.title" = "グループの提案を削除";
 "row.nomainstories.desc" = "フィードの最上部にあるメインのストーリーズバーを非表示にします。";
 "row.nomainstories.title" = "上部ストーリーズバーを削除";
-"row.nomessengerbar.desc" = "ページの写真投稿の下に表示される「Messengerで開く」バーを非表示にします。";
+"row.nomessengerbar.desc" = "投稿からMessengerを開くものを非表示にします。写真とアルバムの下のバー、コメント内のメッセージカード、リンクやシェアのボタンが対象です。";
 "row.nomessengerbar.title" = "Messengerバーを削除";
 "row.noosupdatenag.desc" = "iPhone の更新を求める画面を隠します。";
 "row.noosupdatenag.title" = "iPhone 更新の警告を消す";

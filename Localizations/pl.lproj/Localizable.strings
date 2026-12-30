@@ -313,7 +313,7 @@
 "row.nogroups.title" = "Usuń sugestie grup";
 "row.nomainstories.desc" = "Ukrywa główny pasek relacji na samej górze aktualności.";
 "row.nomainstories.title" = "Usuń górny pasek relacji";
-"row.nomessengerbar.desc" = "Ukrywa pasek „Otwiera się w Messengerze” pod postami ze zdjęciami ze stron.";
+"row.nomessengerbar.desc" = "Ukrywa to, co otwiera Messengera z posta: pasek pod zdjęciami i albumami, kartę wiadomości w komentarzach oraz przyciski przy linkach i udostępnieniach.";
 "row.nomessengerbar.title" = "Usuń pasek Messengera";
 "row.noosupdatenag.desc" = "Ukrywa ekran z prośbą o aktualizację iPhone'a.";
 "row.noosupdatenag.title" = "Usuń alert o aktualizacji";

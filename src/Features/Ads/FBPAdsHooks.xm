@@ -59,13 +59,16 @@ static BOOL FBPIsCommentCTA(id model) {
 BOOL FBPModelIsBlockedAd(id model) {
     if (!model) return NO;
 
+    // Both an ad and a Messenger prompt, so either switch removes it.
+    if (FBPIsCommentCTA(model) &&
+        (FBPEnabled(FBPKeyNoAds) || FBPEnabled(FBPKeyNoMessengerBar))) {
+        FBPTraceFire("ads.commentCTA.dropped");
+        return YES;
+    }
+
     // "SPONSORED" category token, and any unit carrying sponsoredData (a paid
     // unit even when its category token says otherwise).
     if (FBPEnabled(FBPKeyNoAds)) {
-        if (FBPIsCommentCTA(model)) {
-            FBPTraceFire("ads.commentCTA.dropped");
-            return YES;
-        }
         if ([model respondsToSelector:@selector(category)]) {
             NSString *category = [model category];
             if ([category isKindOfClass:NSString.class] &&

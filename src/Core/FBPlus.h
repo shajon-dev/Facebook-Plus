@@ -64,7 +64,7 @@ extern NSString *const FBPKeyNoWatchHistory;    // Stop reporting which Reels we
 extern NSString *const FBPKeyNoOSUpdateNag;     // Remove Facebook's "Update your iPhone" screen
 extern NSString *const FBPKeyNoCommentProductBanner; // Remove the affiliate/product link banner in the comment sheet
 extern NSString *const FBPKeyNoCommentEmojiBar; // Remove the quick reaction emoji bar above the comment composer
-extern NSString *const FBPKeyNoMessengerBar;    // Remove the "Opens in Messenger" bar under a Page's photo post
+extern NSString *const FBPKeyNoMessengerBar;    // Remove the bars, cards and links that open Messenger from a post or its comments
 extern NSString *const FBPKeyAllComments;       // Open a post's comments on All comments rather than Most relevant
 extern NSString *const FBPKeyNoReelsRecommended; // Remove the "Recommended" mid-card interstitial in Reels
 extern NSString *const FBPKeyNoReelsSearchBar;  // Remove the search suggestion bar under a reel's description
@@ -184,6 +184,7 @@ void FBPSetFontScopeActive(BOOL active);
 /// in FBPFeedHooks, so that model stays hooked exactly once.
 #ifdef __cplusplus
 extern "C" BOOL FBPModelIsBlockedAd(id model);
+extern "C" BOOL FBPModelIsMessengerLink(id model);   // FBPFeedMessengerBarHooks.xm
 #else
 extern BOOL FBPModelIsBlockedAd(id model);
 #endif

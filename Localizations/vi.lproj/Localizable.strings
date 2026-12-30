@@ -313,7 +313,7 @@
 "row.nogroups.title" = "Xóa đề xuất nhóm";
 "row.nomainstories.desc" = "Ẩn thanh tin chính ở đầu bảng tin.";
 "row.nomainstories.title" = "Xóa thanh tin đầu bảng tin";
-"row.nomessengerbar.desc" = "Ẩn thanh \"Mở trong Messenger\" bên dưới bài viết có ảnh của Trang.";
+"row.nomessengerbar.desc" = "Ẩn những gì mở Messenger từ bài viết: thanh bên dưới ảnh và album, thẻ tin nhắn trong bình luận, và các nút trên liên kết và bài chia sẻ.";
 "row.nomessengerbar.title" = "Xóa thanh Messenger";
 "row.noosupdatenag.desc" = "Ẩn màn hình yêu cầu cập nhật iPhone của bạn.";
 "row.noosupdatenag.title" = "Ẩn cảnh báo cập nhật iPhone";

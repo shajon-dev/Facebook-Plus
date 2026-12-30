@@ -313,7 +313,7 @@
 "row.nogroups.title" = "Grup Önerilerini Kaldır";
 "row.nomainstories.desc" = "Akışın en üstündeki ana hikâye çubuğunu gizler.";
 "row.nomainstories.title" = "Üst Hikâye Şeridini Kaldır";
-"row.nomessengerbar.desc" = "Sayfaların fotoğraflı gönderilerinin altındaki \"Messenger'da açılır\" çubuğunu gizler.";
+"row.nomessengerbar.desc" = "Bir gönderiden Messenger'ı açan öğeleri gizler: fotoğraf ve albümlerin altındaki çubuk, yorumlardaki mesaj kartı, bağlantı ve paylaşımlardaki düğmeler.";
 "row.nomessengerbar.title" = "Messenger Çubuğunu Kaldır";
 "row.noosupdatenag.desc" = "iPhone'u güncellemeni isteyen ekranı gizler.";
 "row.noosupdatenag.title" = "iPhone Güncelleme Uyarısını Kaldır";

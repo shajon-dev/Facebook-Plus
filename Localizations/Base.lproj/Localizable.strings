@@ -257,7 +257,7 @@
 "row.noailabels.title" = "Hide AI Posts";
 "row.noautorefresh.desc" = "Comes back to the feed you left instead of fetching a new one. Pull down when you want new posts.";
 "row.noautorefresh.title" = "Do Not Refresh On Return";
-"row.nomessengerbar.desc" = "Hides the \"Opens in Messenger\" bar under photo posts from Pages.";
+"row.nomessengerbar.desc" = "Hides what opens Messenger from a post: the bar under photos and albums, the message card in comments, and the buttons on links and shares.";
 "row.nomessengerbar.title" = "Remove Messenger Bar";
 "row.noosupdatenag.desc" = "Hides Facebook's screen asking you to update your iPhone.";
 "row.noosupdatenag.title" = "Remove iPhone Update Alert";
