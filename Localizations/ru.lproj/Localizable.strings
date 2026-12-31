@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Включить";
 "alert.metaplus.message" = "Разблокирует платные функции только для предпросмотра. Если вы воспользуетесь функцией, обращающейся к серверам Facebook (например, реакцией с бриллиантом или сердцем в истории), ваш аккаунт может быть заблокирован.";
 "alert.metaplus.title" = "Включить Facebook Plus?";
+"alert.wordmark.message" = "Не более 15 знаков.";
 "appicon.applied" = "Применен значок “%@”";
 "appicon.default" = "По умолчанию";
 "appicon.error.failed" = "Не удалось изменить значок.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Истории";
 "cat.tabbar.summary" = "Кнопки, порядок и что открывается первым";
 "cat.tabbar.title" = "Панель вкладок";
+"cat.wordmark.summary" = "Надпись вверху приложения";
+"cat.wordmark.title" = "Логотип";
 "common.cancel" = "Отмена";
 "common.confirm" = "Подтвердить";
 "common.error" = "Что-то пошло не так";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Скрытые вкладки тоже в списке, поэтому порядок сохранится, если показать их снова.";
+"footer.wordmark" = "Выключите, чтобы оставить логотип Facebook как есть. Долгое нажатие, открывающее Facebook Plus, работает в обоих случаях.";
 "media.error.audioOpen" = "Не удалось открыть звук для чтения.";
 "media.error.cancelled" = "Объединение отменено.";
 "media.error.empty" = "В скачанном файле нет медиаданных.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Подтверждать публикации";
 "row.confirmshare.desc" = "Спрашивает перед тем, как чем-либо поделиться.";
 "row.confirmshare.title" = "Подтверждать отправку";
+"row.customwordmark.title" = "Свой логотип";
 "row.disablehdr.desc" = "Показывает фото и видео в стандартном диапазоне вместо слишком яркого HDR.";
 "row.disablehdr.title" = "Отключить HDR";
 "row.downloadquality.desc" = "Выбирайте качество и размер перед сохранением, если доступно несколько.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Показать экран приветствия";
 
 
+"row.wordmarktext.title" = "Текст логотипа";
 "story.seen.detail" = "Отправляет отметку о просмотре этой истории сейчас.";
 "story.seen.done" = "Отмечено как просмотренное";
 "story.seen.message" = "Отправить отметку о просмотре этой истории сейчас?";

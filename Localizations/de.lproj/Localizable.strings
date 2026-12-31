@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Aktivieren";
 "alert.metaplus.message" = "Schaltet kostenpflichtige Funktionen nur zur Vorschau frei. Wenn du Funktionen nutzt, die Facebook-Server kontaktieren (z. B. Diamant- oder Herzreaktionen bei Stories), kann dein Konto gesperrt werden.";
 "alert.metaplus.title" = "Facebook Plus aktivieren?";
+"alert.wordmark.message" = "Höchstens 15 Zeichen.";
 "appicon.applied" = "Symbol „%@“ übernommen";
 "appicon.default" = "Standard";
 "appicon.error.failed" = "Das Symbol konnte nicht geändert werden.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Storys";
 "cat.tabbar.summary" = "Schaltflächen, Reihenfolge und was zuerst öffnet";
 "cat.tabbar.title" = "Tableiste";
+"cat.wordmark.summary" = "Die Worte oben in der App";
+"cat.wordmark.title" = "Wortmarke";
 "common.cancel" = "Abbrechen";
 "common.confirm" = "Bestätigen";
 "common.error" = "Etwas ist schiefgelaufen";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Ausgeblendete Tabs stehen auch in der Liste, damit die Reihenfolge erhalten bleibt.";
+"footer.wordmark" = "Aus gelassen bleibt die Wortmarke von Facebook, wie sie ist. Das lange Drücken, das Facebook Plus öffnet, funktioniert in beiden Fällen.";
 "media.error.audioOpen" = "Der Ton konnte nicht zum Lesen geöffnet werden.";
 "media.error.cancelled" = "Das Zusammenfügen wurde abgebrochen.";
 "media.error.empty" = "Die heruntergeladene Datei enthält keine Medien.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Posten bestätigen";
 "row.confirmshare.desc" = "Fragt nach, bevor etwas geteilt wird.";
 "row.confirmshare.title" = "Teilen bestätigen";
+"row.customwordmark.title" = "Eigene Wortmarke";
 "row.disablehdr.desc" = "Zeigt Fotos und Videos im Standardbereich statt in extra hellem HDR.";
 "row.disablehdr.title" = "HDR deaktivieren";
 "row.downloadquality.desc" = "Qualität und Größe vor dem Speichern auswählen, wenn es mehr als eine gibt.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Willkommensbildschirm anzeigen";
 
 
+"row.wordmarktext.title" = "Text der Wortmarke";
 "story.seen.detail" = "Sendet jetzt die Lesebestätigung für diese Story.";
 "story.seen.done" = "Als gesehen markiert";
 "story.seen.message" = "Lesebestätigung für diese Story jetzt senden?";

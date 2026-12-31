@@ -3,6 +3,7 @@
 "alert.metaplus.title" = "Enable Facebook Plus?";
 
 
+"alert.wordmark.message" = "Up to 15 characters.";
 "appicon.applied" = "%@ icon applied";
 "appicon.default" = "Default";
 "appicon.error.failed" = "The icon could not be changed.";
@@ -35,6 +36,8 @@
 
 "cat.tabbar.summary" = "Buttons, order and what opens first";
 "cat.tabbar.title" = "Tab Bar";
+"cat.wordmark.summary" = "The words at the top of the app";
+"cat.wordmark.title" = "Wordmark";
 "common.unknown" = "Unknown";
 "common.cancel" = "Cancel";
 "common.confirm" = "Confirm";
@@ -138,6 +141,7 @@
 
 
 "footer.taborder" = "Hidden tabs are listed too, so the order keeps if you show one again.";
+"footer.wordmark" = "Turn this off to leave Facebook's own wordmark as it is. The long press that opens Facebook Plus works either way.";
 "media.error.audioOpen" = "The audio couldn’t be opened for reading.";
 "media.error.cancelled" = "Merging was cancelled.";
 "media.error.empty" = "The downloaded file contains no media.";
@@ -247,6 +251,7 @@
 "notifydiag.summary.ok" = "Everything the rich notification path needs is in place on this build.";
 "notifydiag.summary.separator" = ", ";
 "notifydiag.summary.unknown" = "Everything that could be read is in place. Not readable from here: %@.";
+"row.customwordmark.title" = "Custom Wordmark";
 "row.feedstab.desc" = "A button that opens the Feeds page.";
 "row.feedstab.title" = "Feeds Tab";
 "row.forcemaxquality.desc" = "Plays every video at the highest quality it has.";
@@ -280,6 +285,7 @@
 "row.taborder.empty" = "Open Facebook once so the tab bar can be read, then come back.";
 "row.taborder.reset" = "Reset";
 "row.taborder.title" = "Tab Bar Order";
+"row.wordmarktext.title" = "Wordmark Text";
 "tab.feeds" = "Feeds";
 "toast.notifyExportFailed" = "Could not write the report";
 "reels.pip.a11y" = "Picture in Picture";

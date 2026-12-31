@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Etkinleştir";
 "alert.metaplus.message" = "Bu işlem ücretli özellikleri yalnızca önizleme amacıyla açar. Facebook sunucularıyla iletişim kuran bir işlem yaparsanız (örneğin bir hikayede elmas veya kalp ifadesi kullanmak gibi), hesabınız askıya alınabilir.";
 "alert.metaplus.title" = "Facebook Plus etkinleştirilsin mi?";
+"alert.wordmark.message" = "En fazla 15 karakter.";
 "appicon.applied" = "%@ simgesi uygulandı";
 "appicon.default" = "Varsayılan";
 "appicon.error.failed" = "Simge değiştirilemedi.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Hikâyeler";
 "cat.tabbar.summary" = "Düğmeler, sıra ve ilk açılan";
 "cat.tabbar.title" = "Sekme Çubuğu";
+"cat.wordmark.summary" = "Uygulamanın üstündeki yazı";
+"cat.wordmark.title" = "Kelime Logosu";
 "common.cancel" = "İptal";
 "common.confirm" = "Onayla";
 "common.error" = "Bir şeyler ters gitti";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Gizli sekmeler de listede, böylece tekrar gösterirsen sıra korunur.";
+"footer.wordmark" = "Kapatırsanız Facebook'un kendi kelime logosu olduğu gibi kalır. Facebook Plus'ı açan uzun basma her iki durumda da çalışır.";
 "media.error.audioOpen" = "Ses okuma için açılamadı.";
 "media.error.cancelled" = "Birleştirme iptal edildi.";
 "media.error.empty" = "İndirilen dosyada medya yok.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Gönderiyi Onayla";
 "row.confirmshare.desc" = "Herhangi bir şey paylaşılmadan önce sorar.";
 "row.confirmshare.title" = "Paylaşımı Onayla";
+"row.customwordmark.title" = "Özel Kelime Logosu";
 "row.disablehdr.desc" = "Fotoğraf ve videoları aşırı parlak HDR yerine standart aralıkta gösterir.";
 "row.disablehdr.title" = "HDR'yi kapat";
 "row.downloadquality.desc" = "Birden fazla kalite varsa kaydetmeden önce kaliteyi ve boyutu seç.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Karşılama Ekranını Göster";
 
 
+"row.wordmarktext.title" = "Kelime Logosu Metni";
 "story.seen.detail" = "Bu hikâyenin okundu bilgisini şimdi gönderir.";
 "story.seen.done" = "Görüldü olarak işaretlendi";
 "story.seen.message" = "Bu hikâyenin okundu bilgisi şimdi gönderilsin mi?";

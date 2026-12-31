@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Włącz";
 "alert.metaplus.message" = "Odblokowuje płatne funkcje tylko w trybie podglądu. Jeśli skorzystasz z funkcji komunikującej się z serwerami Facebooka (np. reakcja diamentu lub serca w relacji), Twoje konto może zostać zawieszone.";
 "alert.metaplus.title" = "Włączyć Facebook Plus?";
+"alert.wordmark.message" = "Najwyżej 15 znaków.";
 "appicon.applied" = "Zastosowano ikonę %@";
 "appicon.default" = "Domyślna";
 "appicon.error.failed" = "Nie udało się zmienić ikony.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Relacje";
 "cat.tabbar.summary" = "Przyciski, kolejność i co otwiera się pierwsze";
 "cat.tabbar.title" = "Pasek kart";
+"cat.wordmark.summary" = "Napis u góry aplikacji";
+"cat.wordmark.title" = "Logotyp";
 "common.cancel" = "Anuluj";
 "common.confirm" = "Potwierdź";
 "common.error" = "Coś poszło nie tak";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Ukryte karty też są na liście, więc kolejność zostaje, gdy je pokażesz.";
+"footer.wordmark" = "Wyłącz, aby zostawić logotyp Facebooka bez zmian. Długie przytrzymanie otwierające Facebook Plus działa w obu przypadkach.";
 "media.error.audioOpen" = "Nie udało się otworzyć dźwięku do odczytu.";
 "media.error.cancelled" = "Łączenie zostało anulowane.";
 "media.error.empty" = "Pobrany plik nie zawiera multimediów.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Potwierdzaj publikowanie";
 "row.confirmshare.desc" = "Pyta przed udostępnieniem czegokolwiek.";
 "row.confirmshare.title" = "Potwierdzaj udostępnianie";
+"row.customwordmark.title" = "Własny logotyp";
 "row.disablehdr.desc" = "Pokazuje zdjęcia i filmy w standardowym zakresie zamiast bardzo jasnego HDR.";
 "row.disablehdr.title" = "Wyłącz HDR";
 "row.downloadquality.desc" = "Wybierz jakość i rozmiar przed zapisaniem, gdy dostępna jest więcej niż jedna.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Pokaż ekran powitalny";
 
 
+"row.wordmarktext.title" = "Tekst logotypu";
 "story.seen.detail" = "Wysyła teraz potwierdzenie odczytu tej relacji.";
 "story.seen.done" = "Oznaczono jako obejrzane";
 "story.seen.message" = "Wysłać teraz potwierdzenie odczytu tej relacji?";

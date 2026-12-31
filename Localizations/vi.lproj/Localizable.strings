@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Bật";
 "alert.metaplus.message" = "Tùy chọn này mở khóa các tính năng trả phí chỉ để xem trước. Nếu bạn sử dụng tính năng gửi dữ liệu đến máy chủ Facebook (chẳng hạn như thả cảm xúc kim cương hoặc tim trên tin), tài khoản của bạn có thể bị tạm khóa.";
 "alert.metaplus.title" = "Bật Facebook Plus?";
+"alert.wordmark.message" = "Tối đa 15 ký tự.";
 "appicon.applied" = "Đã áp dụng biểu tượng %@";
 "appicon.default" = "Mặc định";
 "appicon.error.failed" = "Không thể thay đổi biểu tượng.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Tin";
 "cat.tabbar.summary" = "Nút, thứ tự và thẻ mở đầu tiên";
 "cat.tabbar.title" = "Thanh thẻ";
+"cat.wordmark.summary" = "Dòng chữ ở đầu ứng dụng";
+"cat.wordmark.title" = "Logo chữ";
 "common.cancel" = "Hủy";
 "common.confirm" = "Xác nhận";
 "common.error" = "Đã xảy ra lỗi";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Các thẻ đang ẩn cũng có trong danh sách, nên thứ tự vẫn giữ nếu bạn hiện lại.";
+"footer.wordmark" = "Tắt để giữ nguyên logo chữ của Facebook. Thao tác nhấn giữ để mở Facebook Plus vẫn hoạt động trong cả hai trường hợp.";
 "media.error.audioOpen" = "Không thể mở âm thanh để đọc.";
 "media.error.cancelled" = "Đã hủy ghép tệp.";
 "media.error.empty" = "Tệp đã tải xuống không chứa nội dung đa phương tiện.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Xác nhận đăng bài";
 "row.confirmshare.desc" = "Hỏi trước khi chia sẻ bất cứ điều gì.";
 "row.confirmshare.title" = "Xác nhận chia sẻ";
+"row.customwordmark.title" = "Logo chữ tùy chỉnh";
 "row.disablehdr.desc" = "Hiển thị ảnh và video ở dải chuẩn thay vì HDR quá sáng.";
 "row.disablehdr.title" = "Tắt HDR";
 "row.downloadquality.desc" = "Chọn chất lượng và dung lượng trước khi lưu, khi có nhiều hơn một.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Hiển thị màn hình chào mừng";
 
 
+"row.wordmarktext.title" = "Nội dung logo chữ";
 "story.seen.detail" = "Gửi xác nhận đã đọc cho tin này ngay bây giờ.";
 "story.seen.done" = "Đã đánh dấu là đã xem";
 "story.seen.message" = "Gửi xác nhận đã đọc cho tin này ngay bây giờ?";

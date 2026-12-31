@@ -142,6 +142,11 @@ NSString *const FBPKeyGlassTabBar      = @"glassTabBar";
 NSString *const FBPKeyHideReelsTab     = @"hideReelsTab";
 NSString *const FBPKeyFeedsTab         = @"feedsTab";
 NSString *const FBPKeyTabOrder         = @"tabOrder";
+NSString *const FBPKeyCustomWordmark  = @"customWordmark";
+NSString *const FBPKeyWordmarkText    = @"wordmarkText";
+
+NSString *const FBPDefaultWordmarkText = @"facebook plus";
+const NSUInteger FBPWordmarkTextLimit = 15;
 NSString *const FBPKeyGlassNavBar      = @"glassNavBar";
 NSString *const FBPKeyDisableHDR       = @"disableHDR";
 NSString *const FBPKeyFont             = @"uiFont";

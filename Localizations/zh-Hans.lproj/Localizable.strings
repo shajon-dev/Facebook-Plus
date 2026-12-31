@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "启用";
 "alert.metaplus.message" = "此操作解锁付费功能仅供预览。如果您使用了需要连接 Facebook 服务器的功能（例如在快拍中使用钻石或爱心反应），您的帐户可能会被封禁。";
 "alert.metaplus.title" = "启用 Facebook Plus？";
+"alert.wordmark.message" = "最多 15 个字符。";
 "appicon.applied" = "已应用“%@”图标";
 "appicon.default" = "默认";
 "appicon.error.failed" = "无法更改图标。";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "快拍";
 "cat.tabbar.summary" = "按钮、顺序和先打开哪个";
 "cat.tabbar.title" = "标签栏";
+"cat.wordmark.summary" = "应用顶部的那行字";
+"cat.wordmark.title" = "文字标志";
 "common.cancel" = "取消";
 "common.confirm" = "确认";
 "common.error" = "出了点问题";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "隐藏的标签也会列出，重新显示时顺序仍然保留。";
+"footer.wordmark" = "关闭后保留 Facebook 原本的文字标志。打开 Facebook Plus 的长按在两种情况下都有效。";
 "media.error.audioOpen" = "无法打开音频进行读取。";
 "media.error.cancelled" = "已取消合并。";
 "media.error.empty" = "下载的文件不包含媒体内容。";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "确认发帖";
 "row.confirmshare.desc" = "分享任何内容前先询问。";
 "row.confirmshare.title" = "确认分享";
+"row.customwordmark.title" = "自定文字标志";
 "row.disablehdr.desc" = "以标准范围显示照片和视频，而非过亮的 HDR。";
 "row.disablehdr.title" = "关闭 HDR";
 "row.downloadquality.desc" = "有多种画质时，保存前先选择画质和大小。";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "显示欢迎界面";
 
 
+"row.wordmarktext.title" = "文字标志内容";
 "story.seen.detail" = "立即发送此快拍的已读回执。";
 "story.seen.done" = "已标记为已看";
 "story.seen.message" = "要立即发送此快拍的已读回执吗？";

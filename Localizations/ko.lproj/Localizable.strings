@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "사용";
 "alert.metaplus.message" = "유료 기능을 미리보기 전용으로 잠금 해제합니다. 스토리에 다이아몬드나 하트 리액션을 보내는 등 Facebook 서버와 통신하는 기능을 사용하면 계정이 정지될 수 있습니다.";
 "alert.metaplus.title" = "Facebook Plus를 사용할까요?";
+"alert.wordmark.message" = "최대 15자.";
 "appicon.applied" = "%@ 아이콘 적용됨";
 "appicon.default" = "기본";
 "appicon.error.failed" = "아이콘을 변경할 수 없습니다.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "스토리";
 "cat.tabbar.summary" = "버튼, 순서, 처음 열릴 화면";
 "cat.tabbar.title" = "탭 바";
+"cat.wordmark.summary" = "앱 상단에 표시되는 글자";
+"cat.wordmark.title" = "워드마크";
 "common.cancel" = "취소";
 "common.confirm" = "확인";
 "common.error" = "문제가 발생했습니다";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "숨긴 탭도 목록에 있어 다시 표시해도 순서가 유지됩니다.";
+"footer.wordmark" = "끄면 Facebook 본래의 워드마크가 그대로 유지됩니다. Facebook Plus를 여는 길게 누르기는 어느 쪽이든 작동합니다.";
 "media.error.audioOpen" = "오디오를 읽기 위해 열 수 없습니다.";
 "media.error.cancelled" = "병합이 취소되었습니다.";
 "media.error.empty" = "다운로드한 파일에 미디어가 없습니다.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "게시 확인";
 "row.confirmshare.desc" = "무언가를 공유하기 전에 확인합니다.";
 "row.confirmshare.title" = "공유 확인";
+"row.customwordmark.title" = "사용자 워드마크";
 "row.disablehdr.desc" = "사진과 동영상을 지나치게 밝은 HDR 대신 표준 범위로 표시합니다.";
 "row.disablehdr.title" = "HDR 끄기";
 "row.downloadquality.desc" = "화질이 여러 개일 때 저장하기 전에 화질과 용량을 고릅니다.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "시작 화면 표시";
 
 
+"row.wordmarktext.title" = "워드마크 문구";
 "story.seen.detail" = "이 스토리의 읽음 표시를 지금 보냅니다.";
 "story.seen.done" = "읽음으로 표시됨";
 "story.seen.message" = "이 스토리의 읽음 표시를 지금 보낼까요?";

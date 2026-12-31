@@ -95,6 +95,7 @@ static NSString *const kActionNotifyExport = @"notifyExport";
 static NSString *const kActionNotifyTest   = @"notifyTest";
 static NSString *const kActionLogClear   = @"logClear";
 static NSString *const kActionPlusMode   = @"plusMode";
+static NSString *const kActionWordmarkText = @"wordmarkText";
 
 static NSString *const kCellIdentifier = @"fbp.settings.row";
 static NSString *const kTelegramURL    = @"https://t.me/ReFacebookPlus";
@@ -1010,6 +1011,20 @@ static NSDictionary *FBPStartupTabRow(void) {
     return row;
 }
 
+/// The words the wordmark draws, shown as the row's trailing value; tapping it
+/// opens a field (see presentWordmarkTextEditor). With Facebook's own logotype
+/// left in place there are no words of ours to edit, so the row is frozen
+/// rather than hidden: muted, and not tappable.
+static NSDictionary *FBPWordmarkTextRow(void) {
+    NSMutableDictionary *row =
+        [FBPActionRow(kActionWordmarkText, FBPL(@"row.wordmarktext.title"),
+                      nil, @"character.cursor.ibeam", NO) mutableCopy];
+    row[kRowValue] = FBPWordmarkText();
+    row[kRowGlyph] = @"pencil";
+    if (!FBPEnabled(FBPKeyCustomWordmark)) row[kRowDisabled] = @YES;
+    return row;
+}
+
 // The automatic-sweep schedule. Shows the chosen setting as its trailing value;
 // tapping it opens an action sheet (see presentCacheSchedulePicker).
 static NSDictionary *FBPCacheScheduleRow(void) {
@@ -1036,7 +1051,8 @@ static NSDictionary *FBPCacheScheduleRow(void) {
 /// table has to be redrawn rather than just the switch moved.
 static BOOL FBPRowGatesOtherRows(NSString *key) {
     return [key isEqualToString:FBPKeyMetaPlus] ||
-           [key isEqualToString:FBPKeyAutoClearCache];
+           [key isEqualToString:FBPKeyAutoClearCache] ||
+           [key isEqualToString:FBPKeyCustomWordmark];
 }
 
 #pragma mark - Category definitions
@@ -1149,6 +1165,17 @@ static NSArray<NSDictionary *> *FBPCategoryCatalog(void) {
                     FBPSection(nil, @[
                         FBPActionRow(kActionTabOrder, FBPL(@"row.taborder.title"), FBPL(@"row.taborder.desc"), @"arrow.up.arrow.down", NO),
                         FBPStartupTabRow(),
+                    ]),
+                ]},
+            ]),
+            FBPSection(nil, @[
+                @{ kRowTitle : FBPL(@"cat.wordmark.title"), kRowDesc : FBPL(@"cat.wordmark.summary"),
+                   kRowIcon : @"textformat", kRowCategory : @[
+                    FBPSection(FBPL(@"footer.wordmark"), @[
+                        FBPSwitchRow(FBPKeyCustomWordmark, FBPL(@"row.customwordmark.title"), nil, @"textformat"),
+                    ]),
+                    FBPSection(nil, @[
+                        FBPWordmarkTextRow(),
                     ]),
                 ]},
             ]),
@@ -1387,6 +1414,8 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
         [self presentCacheSchedulePicker];
     } else if ([action isEqualToString:kActionStartupTab]) {
         [self presentStartupTabPicker];
+    } else if ([action isEqualToString:kActionWordmarkText]) {
+        [self presentWordmarkTextEditor];
     }
 }
 
@@ -1430,6 +1459,53 @@ static void FBPAnchorSheet(UIViewController *sheet, UIView *anchor, UIViewContro
 }
 
 // Action sheet to pick how often the caches are swept automatically.
+// The words the wordmark draws. A field rather than a list: the point of the
+// option is that they are the owner's own.
+- (void)presentWordmarkTextEditor {
+    UIAlertController *box = [UIAlertController
+        alertControllerWithTitle:FBPL(@"row.wordmarktext.title")
+                         message:FBPL(@"alert.wordmark.message")
+                  preferredStyle:UIAlertControllerStyleAlert];
+
+    [box addTextFieldWithConfigurationHandler:^(UITextField *field) {
+        field.text = FBPWordmarkText();
+        field.placeholder = FBPDefaultWordmarkText;
+        field.clearButtonMode = UITextFieldViewModeWhileEditing;
+        field.autocorrectionType = UITextAutocorrectionTypeNo;
+        field.returnKeyType = UIReturnKeyDone;
+        [field addTarget:self
+                      action:@selector(fbpWordmarkFieldChanged:)
+            forControlEvents:UIControlEventEditingChanged];
+    }];
+
+    __weak UIAlertController *weakBox = box;
+    [box addAction:[UIAlertAction actionWithTitle:FBPL(@"common.cancel")
+                                            style:UIAlertActionStyleCancel
+                                          handler:nil]];
+    [box addAction:[UIAlertAction actionWithTitle:FBPL(@"common.ok")
+                                            style:UIAlertActionStyleDefault
+                                          handler:^(UIAlertAction *action) {
+        // Written as typed; an empty field reads back as the default rather
+        // than as a bar with no words in it.
+        [FBPPrefs.shared setString:weakBox.textFields.firstObject.text
+                            forKey:FBPKeyWordmarkText];
+        [FBPPrefs.shared commit];
+        [self reloadCurrentCategory];
+    }]];
+    box.view.tintColor = UIColor.systemBlueColor;
+    [self presentViewController:box animated:YES completion:nil];
+}
+
+/// Held to the limit as the words are typed rather than when they are saved: a
+/// field that takes letters and then drops them is the worse surprise.
+- (void)fbpWordmarkFieldChanged:(UITextField *)field {
+    NSString *typed = field.text;
+    if (typed.length <= FBPWordmarkTextLimit) return;
+    NSRange cut = [typed rangeOfComposedCharacterSequencesForRange:
+                       NSMakeRange(0, FBPWordmarkTextLimit)];
+    field.text = [typed substringWithRange:cut];
+}
+
 - (void)presentCacheSchedulePicker {
     UIAlertController *sheet = [UIAlertController
         alertControllerWithTitle:FBPL(@"row.cacheschedule.title")

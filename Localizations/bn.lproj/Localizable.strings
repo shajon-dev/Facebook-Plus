@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "চালু করুন";
 "alert.metaplus.message" = "এটি শুধুমাত্র প্রিভিউয়ের জন্য পেইড ফিচার আনলক করে। সার্ভারের সাথে যুক্ত কোনো ফিচার ব্যবহার করলে (যেমন স্টোরিতে ডায়মন্ড বা হার্ট রিঅ্যাকশন), আপনার অ্যাকাউন্ট স্থগিত হতে পারে।";
 "alert.metaplus.title" = "Facebook Plus চালু করবেন?";
+"alert.wordmark.message" = "সর্বোচ্চ ১৫টি অক্ষর।";
 "appicon.applied" = "%@ আইকন প্রয়োগ হয়েছে";
 "appicon.default" = "ডিফল্ট";
 "appicon.error.failed" = "আইকন পরিবর্তন করা যায়নি।";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "স্টোরি";
 "cat.tabbar.summary" = "বোতাম, ক্রম আর কোনটা আগে খুলবে";
 "cat.tabbar.title" = "ট্যাব বার";
+"cat.wordmark.summary" = "অ্যাপের ওপরে যে লেখাটা থাকে";
+"cat.wordmark.title" = "ওয়ার্ডমার্ক";
 "common.cancel" = "বাতিল";
 "common.confirm" = "নিশ্চিত করুন";
 "common.error" = "কিছু একটা সমস্যা হয়েছে";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "লুকানো ট্যাবও তালিকায় থাকে, তাই আবার দেখালে ক্রমটা থেকে যায়।";
+"footer.wordmark" = "বন্ধ রাখলে Facebook-এর নিজের ওয়ার্ডমার্কই থাকে। Facebook Plus খোলার লং প্রেস দুই অবস্থাতেই কাজ করে।";
 "media.error.audioOpen" = "পড়ার জন্য অডিও খোলা যায়নি।";
 "media.error.cancelled" = "জোড়া লাগানো বাতিল করা হয়েছে।";
 "media.error.empty" = "ডাউনলোড করা ফাইলে কোনো মিডিয়া নেই।";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "পোস্ট নিশ্চিত করুন";
 "row.confirmshare.desc" = "কিছু শেয়ার করার আগে জিজ্ঞাসা করে।";
 "row.confirmshare.title" = "শেয়ার নিশ্চিত করুন";
+"row.customwordmark.title" = "নিজের ওয়ার্ডমার্ক";
 "row.disablehdr.desc" = "ছবি ও ভিডিও অতিরিক্ত উজ্জ্বল HDR-এর বদলে স্ট্যান্ডার্ড রেঞ্জে দেখায়।";
 "row.disablehdr.title" = "HDR বন্ধ করুন";
 "row.downloadquality.desc" = "একাধিক কোয়ালিটি থাকলে সেভ করার আগে কোয়ালিটি ও আকার বেছে নিন।";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "স্বাগত স্ক্রিন দেখান";
 
 
+"row.wordmarktext.title" = "ওয়ার্ডমার্কের লেখা";
 "story.seen.detail" = "এই স্টোরির দেখার রসিদ এখনই পাঠান।";
 "story.seen.done" = "দেখা হয়েছে হিসেবে চিহ্নিত";
 "story.seen.message" = "এই স্টোরির দেখার রসিদ এখনই পাঠাবেন?";

@@ -38,4 +38,15 @@ static inline BOOL FBPEnabled(NSString *key) {
     return [FBPPrefs.shared boolForKey:key];
 }
 
+/// The words the wordmark draws: what was stored, trimmed and cut to the
+/// limit, or the default where that leaves nothing. C linkage: the hooks that
+/// ask for it are Objective-C++.
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern NSString *FBPWordmarkText(void);
+#ifdef __cplusplus
+}
+#endif
+
 NS_ASSUME_NONNULL_END

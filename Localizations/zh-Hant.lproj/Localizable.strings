@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "啟用";
 "alert.metaplus.message" = "此操作解鎖付費功能僅供預覽。若您使用需連線至 Facebook 伺服器的功能（例如在限時動態中使用鑽石或愛心表情），您的帳號可能會遭到停權。";
 "alert.metaplus.title" = "啟用 Facebook Plus？";
+"alert.wordmark.message" = "最多 15 個字元。";
 "appicon.applied" = "已套用「%@」圖示";
 "appicon.default" = "預設";
 "appicon.error.failed" = "無法更換圖示。";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "限時動態";
 "cat.tabbar.summary" = "按鈕、順序和先開啟哪個";
 "cat.tabbar.title" = "分頁列";
+"cat.wordmark.summary" = "應用程式頂部的那行字";
+"cat.wordmark.title" = "文字標誌";
 "common.cancel" = "取消";
 "common.confirm" = "確認";
 "common.error" = "發生錯誤";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "隱藏的分頁也會列出，重新顯示時順序仍會保留。";
+"footer.wordmark" = "關閉後保留 Facebook 原本的文字標誌。開啟 Facebook Plus 的長按在兩種情況下都有效。";
 "media.error.audioOpen" = "無法開啟音訊進行讀取。";
 "media.error.cancelled" = "已取消合併。";
 "media.error.empty" = "下載的檔案不含媒體內容。";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "確認發佈貼文";
 "row.confirmshare.desc" = "分享任何內容前先詢問。";
 "row.confirmshare.title" = "確認分享";
+"row.customwordmark.title" = "自訂文字標誌";
 "row.disablehdr.desc" = "以標準範圍顯示相片和影片，而非過亮的 HDR。";
 "row.disablehdr.title" = "關閉 HDR";
 "row.downloadquality.desc" = "有多種畫質時，儲存前先選擇畫質與大小。";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "顯示歡迎畫面";
 
 
+"row.wordmarktext.title" = "文字標誌內容";
 "story.seen.detail" = "立即傳送此限時動態的已讀回條。";
 "story.seen.done" = "已標示為已看過";
 "story.seen.message" = "要立即傳送此限時動態的已讀回條嗎？";

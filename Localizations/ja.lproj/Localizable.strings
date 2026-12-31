@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "有効化";
 "alert.metaplus.message" = "有料機能をプレビュー専用として解放します。ストーリーでのダイヤやハートのリアクションなど、Facebookのサーバーに送信される操作を行うと、アカウントが停止される恐れがあります。";
 "alert.metaplus.title" = "Facebook Plus を有効にしますか？";
+"alert.wordmark.message" = "15文字まで。";
 "appicon.applied" = "%@ アイコンを適用しました";
 "appicon.default" = "デフォルト";
 "appicon.error.failed" = "アイコンを変更できませんでした。";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "ストーリーズ";
 "cat.tabbar.summary" = "ボタン、並び順、最初に開く画面";
 "cat.tabbar.title" = "タブバー";
+"cat.wordmark.summary" = "アプリ上部に表示される文字";
+"cat.wordmark.title" = "ロゴタイプ";
 "common.cancel" = "キャンセル";
 "common.confirm" = "確認";
 "common.error" = "問題が発生しました";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "非表示のタブも一覧に出るので、再表示しても順番は保たれます。";
+"footer.wordmark" = "オフにすると Facebook 本来のロゴタイプのままになります。Facebook Plus を開く長押しはどちらでも使えます。";
 "media.error.audioOpen" = "音声を読み込み用に開けませんでした。";
 "media.error.cancelled" = "結合をキャンセルしました。";
 "media.error.empty" = "ダウンロードしたファイルにメディアが含まれていません。";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "投稿を確認";
 "row.confirmshare.desc" = "何かをシェアする前に確認します。";
 "row.confirmshare.title" = "シェアを確認";
+"row.customwordmark.title" = "カスタムロゴタイプ";
 "row.disablehdr.desc" = "写真や動画を明るすぎる HDR ではなく標準範囲で表示します。";
 "row.disablehdr.title" = "HDR を無効化";
 "row.downloadquality.desc" = "画質が複数ある場合は、保存する前に画質とサイズを選びます。";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "ようこそ画面を表示";
 
 
+"row.wordmarktext.title" = "ロゴタイプの文字";
 "story.seen.detail" = "このストーリーズの既読を今すぐ送ります。";
 "story.seen.done" = "既読にしました";
 "story.seen.message" = "このストーリーズの既読を今すぐ送りますか？";

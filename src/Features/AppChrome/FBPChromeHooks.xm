@@ -530,6 +530,16 @@ static void FBPApplyWordmarkPlus(UIView *logo) {
     CGRect box = logo.bounds;
     if (!logo || !logo.superview || box.size.height <= 0) return;
 
+    // Stood down: Facebook's own logotype is left as it is, and the label goes
+    // rather than hides, so turning this back on builds a fresh one. The long
+    // press belongs to the wrapper, so it is untouched either way.
+    if (!FBPEnabled(FBPKeyCustomWordmark)) {
+        [gFBPWordmarkLabel removeFromSuperview];
+        gFBPWordmarkLabel = nil;
+        if (logo.alpha < 1) logo.alpha = 1;
+        return;
+    }
+
     // Another tab's title takes this slot, and Facebook says so by hiding the
     // image. The label hangs from an ancestor, so it does not go with it, and
     // the title came out written across (issue #48). Alpha cannot carry this:
@@ -546,13 +556,19 @@ static void FBPApplyWordmarkPlus(UIView *logo) {
     UILabel *mark = gFBPWordmarkLabel;
     if (!mark) {
         mark = [UILabel new];
-        mark.text = @"facebook plus";
         mark.userInteractionEnabled = YES;
         mark.adjustsFontSizeToFitWidth = YES;
         mark.minimumScaleFactor = 0.6;
         mark.isAccessibilityElement = YES;
-        mark.accessibilityLabel = @"Facebook Plus";
         gFBPWordmarkLabel = mark;
+    }
+
+    // Read every pass rather than at creation: the words are the owner's to
+    // change, and the label outlives the settings sheet.
+    NSString *words = FBPWordmarkText();
+    if (![mark.text isEqualToString:words]) {
+        mark.text = words;
+        mark.accessibilityLabel = words;
     }
 
     CGFloat high = MAX(24, box.size.height);
@@ -975,4 +991,17 @@ void FBPInitChromeHooks(void) {
     // No class of Facebook's to gate on: the hook is on UIView, and the name it
     // watches for is the wordmark's own.
     FBP_ONCE(gWordmarkBirth) { %init(FBPWordmarkBirth); }
+
+    // The bar does not always lay out again when the settings sheet goes, so
+    // words changed there are drawn on the change itself.
+    FBP_ONCE(gWordmarkWatch) {
+        [NSNotificationCenter.defaultCenter
+            addObserverForName:FBPSettingsDidChangeNotification
+                        object:nil
+                         queue:NSOperationQueue.mainQueue
+                    usingBlock:^(NSNotification *note) {
+                        UIView *logo = gFBPWordmarkLogo;
+                        if (logo.window) FBPApplyWordmarkPlus(logo);
+                    }];
+    }
 }

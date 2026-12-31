@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "تفعيل";
 "alert.metaplus.message" = "يفتح هذا الميزات المدفوعة للمعاينة فقط. إذا استخدمت ميزة تتصل بخوادم فيسبوك (مثل تفاعلات الماس أو القلب في القصص)، فقد يتم تعليق حسابك.";
 "alert.metaplus.title" = "تفعيل Facebook Plus؟";
+"alert.wordmark.message" = "حتى 15 حرفًا.";
 "appicon.applied" = "تم تطبيق أيقونة %@";
 "appicon.default" = "افتراضي";
 "appicon.error.failed" = "تعذّر تغيير الأيقونة.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "القصص";
 "cat.tabbar.summary" = "الأزرار وترتيبها وما يُفتح أولًا";
 "cat.tabbar.title" = "شريط التبويبات";
+"cat.wordmark.summary" = "الكلمات في أعلى التطبيق";
+"cat.wordmark.title" = "شعار الاسم";
 "common.cancel" = "إلغاء";
 "common.confirm" = "تأكيد";
 "common.error" = "حدث خطأ ما";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "تظهر التبويبات المخفية أيضًا، فيبقى الترتيب إذا أظهرتها من جديد.";
+"footer.wordmark" = "أوقف هذا لترك شعار فيسبوك كما هو. الضغط المطول الذي يفتح Facebook Plus يعمل في الحالتين.";
 "media.error.audioOpen" = "تعذّر فتح الصوت للقراءة.";
 "media.error.cancelled" = "أُلغي الدمج.";
 "media.error.empty" = "لا يحتوي الملف الذي تم تنزيله على وسائط.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "تأكيد النشر";
 "row.confirmshare.desc" = "يسأل قبل مشاركة أي شيء.";
 "row.confirmshare.title" = "تأكيد المشاركة";
+"row.customwordmark.title" = "شعار اسم مخصص";
 "row.disablehdr.desc" = "يعرض الصور والفيديوهات بالنطاق القياسي بدل HDR الساطع.";
 "row.disablehdr.title" = "تعطيل HDR";
 "row.downloadquality.desc" = "اختر الجودة والحجم قبل الحفظ، عند توفّر أكثر من جودة.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "عرض شاشة الترحيب";
 
 
+"row.wordmarktext.title" = "نص الشعار";
 "story.seen.detail" = "إرسال إشعار القراءة لهذه القصة الآن.";
 "story.seen.done" = "تم وضع علامة كمشاهَدة";
 "story.seen.message" = "هل تريد إرسال إشعار القراءة لهذه القصة الآن؟";

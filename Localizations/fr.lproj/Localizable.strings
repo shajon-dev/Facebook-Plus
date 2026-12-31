@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Activer";
 "alert.metaplus.message" = "Cette option débloque les fonctions payantes pour un aperçu uniquement. Si vous effectuez une action transmise aux serveurs de Facebook (comme une réaction diamant ou cœur sur une story), votre compte peut être suspendu.";
 "alert.metaplus.title" = "Activer Facebook Plus ?";
+"alert.wordmark.message" = "15 caractères au maximum.";
 "appicon.applied" = "Icône %@ appliquée";
 "appicon.default" = "Défaut";
 "appicon.error.failed" = "Impossible de changer l’icône.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Stories";
 "cat.tabbar.summary" = "Boutons, ordre et ce qui s'ouvre en premier";
 "cat.tabbar.title" = "Barre d'onglets";
+"cat.wordmark.summary" = "Les mots en haut de l'app";
+"cat.wordmark.title" = "Logotype";
 "common.cancel" = "Annuler";
 "common.confirm" = "Confirmer";
 "common.error" = "Une erreur s’est produite";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Les onglets masqués sont aussi listés, pour que l'ordre tienne si vous les réaffichez.";
+"footer.wordmark" = "Désactivez pour laisser le logotype de Facebook tel quel. L'appui long qui ouvre Facebook Plus fonctionne dans les deux cas.";
 "media.error.audioOpen" = "Impossible d’ouvrir l’audio pour le lire.";
 "media.error.cancelled" = "La fusion a été annulée.";
 "media.error.empty" = "Le fichier téléchargé ne contient aucun média.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Confirmer les publications";
 "row.confirmshare.desc" = "Demande avant de partager quoi que ce soit.";
 "row.confirmshare.title" = "Confirmer le partage";
+"row.customwordmark.title" = "Logotype personnalisé";
 "row.disablehdr.desc" = "Affiche photos et vidéos en plage standard au lieu du HDR très lumineux.";
 "row.disablehdr.title" = "Désactiver le HDR";
 "row.downloadquality.desc" = "Choisissez la qualité et la taille avant d'enregistrer, quand il y en a plusieurs.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Afficher l’écran d’accueil";
 
 
+"row.wordmarktext.title" = "Texte du logotype";
 "story.seen.detail" = "Envoie maintenant l’accusé de lecture de cette story.";
 "story.seen.done" = "Marquée comme vue";
 "story.seen.message" = "Envoyer maintenant l’accusé de lecture de cette story ?";

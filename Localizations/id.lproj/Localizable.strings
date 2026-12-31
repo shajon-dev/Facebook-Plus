@@ -1,6 +1,7 @@
 "alert.metaplus.confirm" = "Aktifkan";
 "alert.metaplus.message" = "Ini membuka fitur berbayar hanya untuk pratinjau. Jika Anda menggunakan fitur yang terhubung ke server Facebook (seperti reaksi berlian atau hati di cerita), akun Anda mungkin ditangguhkan.";
 "alert.metaplus.title" = "Aktifkan Facebook Plus?";
+"alert.wordmark.message" = "Maksimal 15 karakter.";
 "appicon.applied" = "Ikon %@ diterapkan";
 "appicon.default" = "Bawaan";
 "appicon.error.failed" = "Ikon tidak dapat diganti.";
@@ -29,6 +30,8 @@
 "cat.stories.title" = "Cerita";
 "cat.tabbar.summary" = "Tombol, urutan, dan yang dibuka duluan";
 "cat.tabbar.title" = "Bilah Tab";
+"cat.wordmark.summary" = "Kata-kata di bagian atas aplikasi";
+"cat.wordmark.title" = "Wordmark";
 "common.cancel" = "Batal";
 "common.confirm" = "Konfirmasi";
 "common.error" = "Terjadi kesalahan";
@@ -126,6 +129,7 @@
 
 
 "footer.taborder" = "Tab yang disembunyikan ikut terdaftar, jadi urutannya tetap jika ditampilkan lagi.";
+"footer.wordmark" = "Matikan untuk membiarkan wordmark Facebook apa adanya. Tekan lama yang membuka Facebook Plus tetap berfungsi.";
 "media.error.audioOpen" = "Audio tidak dapat dibuka untuk dibaca.";
 "media.error.cancelled" = "Penggabungan dibatalkan.";
 "media.error.empty" = "File yang diunduh tidak berisi media.";
@@ -258,6 +262,7 @@
 "row.confirmpost.title" = "Konfirmasi Posting";
 "row.confirmshare.desc" = "Bertanya sebelum apa pun dibagikan.";
 "row.confirmshare.title" = "Konfirmasi Bagikan";
+"row.customwordmark.title" = "Wordmark Khusus";
 "row.disablehdr.desc" = "Menampilkan foto dan video dalam rentang standar, bukan HDR yang terlalu terang.";
 "row.disablehdr.title" = "Nonaktifkan HDR";
 "row.downloadquality.desc" = "Pilih kualitas dan ukuran sebelum menyimpan, bila tersedia lebih dari satu.";
@@ -377,6 +382,7 @@
 "row.welcome.title" = "Tampilkan Layar Selamat Datang";
 
 
+"row.wordmarktext.title" = "Teks Wordmark";
 "story.seen.detail" = "Kirim tanda telah dibaca untuk story ini sekarang.";
 "story.seen.done" = "Ditandai telah dilihat";
 "story.seen.message" = "Kirim tanda telah dibaca untuk story ini sekarang?";

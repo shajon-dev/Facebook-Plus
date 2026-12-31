@@ -88,6 +88,8 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
         FBPKeyFeedsTab         : @NO,
         FBPKeyTabOrder         : @"",
         // Off: a bar Facebook has not finished rolling out, so it is asked for.
+        FBPKeyCustomWordmark   : @YES,
+        FBPKeyWordmarkText     : FBPDefaultWordmarkText,
         FBPKeyGlassNavBar      : @NO,
         // On: Facebook drives the display's EDR headroom for an HDR reel, so
         // the video is brighter in the app than in the picture-in-picture
@@ -172,3 +174,18 @@ static NSString *const kSuiteName = @"com.shajon.fbplus";
 }
 
 @end
+
+NSString *FBPWordmarkText(void) {
+    NSString *stored = [FBPPrefs.shared stringForKey:FBPKeyWordmarkText];
+    NSString *words = [stored stringByTrimmingCharactersInSet:
+                           NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if (!words.length) return FBPDefaultWordmarkText;
+    // Cut by composed characters: an emoji or an accented letter is one of
+    // them and several units, and half of one is not a character at all.
+    if (words.length > FBPWordmarkTextLimit) {
+        NSRange cut = [words rangeOfComposedCharacterSequencesForRange:
+                           NSMakeRange(0, FBPWordmarkTextLimit)];
+        words = [words substringWithRange:cut];
+    }
+    return words;
+}
