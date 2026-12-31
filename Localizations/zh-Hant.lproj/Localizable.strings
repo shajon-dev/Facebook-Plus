@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "在不小心的點按和無意的按讚之間，多一道簡短確認。";
 "welcome.confirm.title" = "告別誤觸";
 "welcome.dontShow" = "不再顯示此視窗";
-"welcome.panel.desc" = "所有開關都在同一個頁面，在你親自開啟之前都保持關閉。";
+"welcome.panel.desc" = "所有開關都在同一個頁面。大多數預設已開啟，不需要的關掉即可。";
 "welcome.panel.title" = "一個整潔的面板";
 "welcome.start" = "開始使用";
 "welcome.stories.desc" = "開啟限時動態時，裝置不會送出已讀回條——是否傳送、何時傳送，由你決定。";

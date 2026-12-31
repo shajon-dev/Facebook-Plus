@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Uma confirmação rápida separa um toque descuidado de uma curtida que você não queria dar.";
 "welcome.confirm.title" = "Sem toques acidentais";
 "welcome.dontShow" = "Não mostrar esta janela novamente";
-"welcome.panel.desc" = "Todas as opções ficam em uma única página, e cada uma permanece desligada até você ativá-la.";
+"welcome.panel.desc" = "Todas as opções ficam em uma única página. A maioria já vem ativada, então desative o que não quiser.";
 "welcome.panel.title" = "Um painel organizado";
 "welcome.start" = "Começar";
 "welcome.stories.desc" = "Abra um story sem que nenhuma confirmação de leitura saia do seu aparelho: você só envia se e quando quiser.";

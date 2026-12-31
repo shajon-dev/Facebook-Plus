@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Eine kurze Rückfrage steht zwischen einem unbedachten Tippen und einem ungewollten „Gefällt mir“.";
 "welcome.confirm.title" = "Keine Fehltipper";
 "welcome.dontShow" = "Dieses Fenster nicht mehr anzeigen";
-"welcome.panel.desc" = "Alle Schalter liegen auf einer einzigen Seite, und jeder bleibt aus, bis du ihn selbst umlegst.";
+"welcome.panel.desc" = "Alle Schalter liegen auf einer einzigen Seite. Die meisten sind schon an, also schalte aus, was du nicht willst.";
 "welcome.panel.title" = "Alles an einem Ort";
 "welcome.start" = "Los geht’s";
 "welcome.stories.desc" = "Öffne eine Story, ohne dass eine Lesebestätigung dein Gerät verlässt. Du sendest sie nur, wenn du es willst.";

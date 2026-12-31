@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Une brève confirmation s’interpose entre un geste maladroit et un « J’aime » involontaire.";
 "welcome.confirm.title" = "Fini les faux gestes";
 "welcome.dontShow" = "Ne plus afficher cette fenêtre";
-"welcome.panel.desc" = "Toutes les options sont réunies sur une seule page, et chacune reste désactivée tant que vous ne l’activez pas.";
+"welcome.panel.desc" = "Toutes les options sont réunies sur une seule page. La plupart sont déjà activées, désactivez celles dont vous ne voulez pas.";
 "welcome.panel.title" = "Tout au même endroit";
 "welcome.start" = "Commencer";
 "welcome.stories.desc" = "Ouvrez une story sans qu’aucun accusé de lecture ne quitte votre appareil : vous ne l’envoyez que si vous le décidez.";

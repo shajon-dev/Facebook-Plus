@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "부주의한 탭과 의도하지 않은 좋아요 사이에 짧은 확인 단계가 있습니다.";
 "welcome.confirm.title" = "실수 없는 탭";
 "welcome.dontShow" = "이 팝업 다시 표시하지 않기";
-"welcome.panel.desc" = "모든 스위치가 한 페이지에 모여 있으며, 직접 켜기 전까지는 모두 꺼져 있습니다.";
+"welcome.panel.desc" = "모든 스위치가 한 페이지에 모여 있습니다. 대부분 이미 켜져 있으니 원하지 않는 것만 끄세요.";
 "welcome.panel.title" = "깔끔한 하나의 패널";
 "welcome.start" = "시작하기";
 "welcome.stories.desc" = "스토리를 열어도 읽음 표시가 기기에서 전송되지 않습니다. 원할 때만 직접 보내세요.";

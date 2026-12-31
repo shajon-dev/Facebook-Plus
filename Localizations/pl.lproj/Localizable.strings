@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Krótkie potwierdzenie stoi między nieuważnym dotknięciem a niechcianym polubieniem.";
 "welcome.confirm.title" = "Koniec z pomyłkami";
 "welcome.dontShow" = "Nie pokazuj więcej tego okna";
-"welcome.panel.desc" = "Wszystkie przełączniki są na jednej stronie, a każdy pozostaje wyłączony, dopóki go nie włączysz.";
+"welcome.panel.desc" = "Wszystkie przełączniki są na jednej stronie. Większość jest już włączona, więc wyłącz te, których nie chcesz.";
 "welcome.panel.title" = "Wszystko w jednym miejscu";
 "welcome.start" = "Zaczynamy";
 "welcome.stories.desc" = "Otwórz relację, a żadne potwierdzenie odczytu nie opuści urządzenia. Wyślesz je tylko wtedy, gdy zechcesz.";
