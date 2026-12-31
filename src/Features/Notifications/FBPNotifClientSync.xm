@@ -181,8 +181,8 @@ static void fbpAskAgainAfter(NSTimeInterval wait) {
 ///
 /// A refresh of our own invention was tried before and emptied the user's list,
 /// so none is invented here: with no arguments recorded, nothing is asked. It
-/// is guarded by a spacing between asks, since pushes arrive in bursts, and by
-/// never clearing the cache. FBPNotifyBridge's README has the measurements.
+/// is guarded by a spacing between asks, since pushes arrive in bursts.
+/// FBPNotifyBridge's README has the measurements.
 ///
 /// The process is held for the answer here: nothing else does it, since the
 /// client sync lets go of its own hold as soon as its own, shorter, trip ends.
