@@ -25,8 +25,7 @@
 /// Ours, so the row can be asked whether it already has one.
 static const NSInteger kFBPPlayerDownloadTag = 0x4642504C;
 
-/// Between Facebook's own icons, measured on device: settings 262, mute 312,
-/// rotate 362. Ours continues the run leftward.
+/// Where the row holds one icon only, so there is no gap of its own to copy.
 static const CGFloat kFBPControlStep = 50.0;
 
 /// The tap target, matching the mute button: the others have extended areas.
@@ -57,6 +56,56 @@ static UIView *FBPControlRowAnchor(UIView *row) {
     }
 
     return leftmost;
+}
+
+/// Whether a view beside the icons is one of them. A live broadcast carries a
+/// Create Clip button with no identifier to match on, so the test is a picture.
+/// Not being a control: the slash beside the elapsed time is an
+/// FBRichTextComponentView, and FBRichTextView descends from UIControl.
+static BOOL FBPIsControlIcon(UIView *view) {
+    if (view.tag == kFBPPlayerDownloadTag) return NO;
+    if (view.hidden || view.alpha < 0.01) return NO;
+    if ([view isKindOfClass:UIImageView.class]) return YES;
+    for (UIView *sub in view.subviews) {
+        if ([sub isKindOfClass:UIImageView.class]) return YES;
+    }
+    return NO;
+}
+
+/// One gap left of the leftmost icon, both measured off the row: a broadcast
+/// with a Create Clip button starts further left than one without, and the gap
+/// it leaves is not the one the rest of the run uses. Icons come in pairs, a
+/// picture and the tap area over it, so centres that meet count once.
+static BOOL FBPPlayerDownloadSpot(UIView *row, UIView *known, CGPoint *spot) {
+    CGFloat line = CGRectGetMidY(known.frame);
+    CGFloat tolerance = CGRectGetHeight(known.frame);
+
+    NSMutableArray<NSNumber *> *centres = [NSMutableArray array];
+    for (UIView *view in row.subviews) {
+        if (!FBPIsControlIcon(view)) continue;
+        if (fabs(CGRectGetMidY(view.frame) - line) > tolerance) continue;
+        CGFloat centre = CGRectGetMidX(view.frame);
+        BOOL seen = NO;
+        for (NSNumber *other in centres) {
+            if (fabs(other.doubleValue - centre) < 1.0) { seen = YES; break; }
+        }
+        if (!seen) [centres addObject:@(centre)];
+    }
+    if (centres.count == 0) return NO;
+
+    [centres sortUsingSelector:@selector(compare:)];
+    CGFloat first = centres.firstObject.doubleValue;
+    CGFloat step = kFBPControlStep;
+    if (centres.count > 1) {
+        CGFloat gap = centres[1].doubleValue - first;
+        if (gap > 0) step = gap;
+    }
+
+    CGFloat x = first - step;
+    if (x < kFBPControlTapSize / 2) return NO;
+
+    *spot = CGPointMake(x, line);
+    return YES;
 }
 
 #pragma mark - Finding the player
@@ -238,8 +287,12 @@ static void FBPEnsurePlayerDownloadButton(UIView *row) {
         return;
     }
 
+    // The named icons only say this is a player's control row.
     UIView *anchor = FBPControlRowAnchor(row);
     if (!anchor) return;
+
+    CGPoint spot;
+    if (!FBPPlayerDownloadSpot(row, anchor, &spot)) return;
 
     UIButton *button = [existing isKindOfClass:UIButton.class]
                            ? (UIButton *)existing
@@ -253,8 +306,7 @@ static void FBPEnsurePlayerDownloadButton(UIView *row) {
     // Centres, not frames: the row mixes 20pt glyphs with 36pt tap areas, and
     // only their centres share a line.
     button.bounds = CGRectMake(0, 0, kFBPControlTapSize, kFBPControlTapSize);
-    button.center = CGPointMake(anchor.center.x - kFBPControlStep,
-                                anchor.center.y);
+    button.center = spot;
     [row bringSubviewToFront:button];
 }
 
