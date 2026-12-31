@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Konfirmasi singkat berdiri di antara ketukan ceroboh dan suka yang tidak Anda maksudkan.";
 "welcome.confirm.title" = "Tanpa salah ketuk";
 "welcome.dontShow" = "Jangan tampilkan jendela ini lagi";
-"welcome.panel.desc" = "Semua tombol ada di satu halaman, dan masing-masing tetap mati sampai Anda menyalakannya sendiri.";
+"welcome.panel.desc" = "Semua tombol ada di satu halaman. Sebagian besar sudah menyala, jadi matikan yang tidak Anda inginkan.";
 "welcome.panel.title" = "Satu panel yang rapi";
 "welcome.start" = "Mulai";
 "welcome.stories.desc" = "Buka story tanpa ada tanda telah dibaca yang keluar dari perangkat Anda. Anda mengirimnya hanya jika dan saat Anda mau.";

@@ -454,7 +454,7 @@
 "welcome.confirm.desc" = "A short confirm sits between a careless tap and a like you never meant to give.";
 "welcome.confirm.title" = "No misfires";
 "welcome.dontShow" = "Don’t show this popup again";
-"welcome.panel.desc" = "Every switch lives in a single sheet, and each one stays off until you flip it yourself.";
+"welcome.panel.desc" = "Every switch lives in a single sheet. Most are already on, so turn off whatever you don't want.";
 "welcome.panel.title" = "One tidy panel";
 "welcome.start" = "Get Started";
 "welcome.stories.desc" = "Open a story and no read receipt leaves your device — you send it only if and when you decide to.";
