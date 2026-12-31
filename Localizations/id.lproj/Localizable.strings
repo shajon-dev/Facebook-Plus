@@ -166,7 +166,7 @@
 "notifydiag.ent.timeSensitive" = "Notifikasi Peka Waktu";
 "notifydiag.entitlements" = "Entitlement Notifikasi";
 "notifydiag.entitlements.count" = "%lu dari %lu diberikan";
-"notifydiag.entitlements.detail" = "Jalur notifikasi Facebook meminta empat izin, dan sertifikat penanda tangan build menentukan berapa yang didapat. Tiga yang pertama dibaca dari tanda tangan aplikasi ini sendiri. Yang keempat dibaca dari tanda tangan ekstensi, dan itulah satu-satunya yang tidak bisa dimiliki build yang ditandatangani ulang: Apple memberikannya per pengenal bundel, jadi sertifikat pihak ketiga tidak pernah membawanya. Yang itu menentukan apakah ekstensi boleh menekan sebuah notifikasi, bukan apakah boleh menulis ulangnya — jadi ketiadaannya sendiri tidak membuat notifikasi tetap tanpa isi.";
+"notifydiag.entitlements.detail" = "Jalur notifikasi Facebook meminta empat izin, dan sertifikat penanda tangan build menentukan berapa yang didapat. Tiga yang pertama dibaca dari tanda tangan aplikasi ini sendiri. Yang keempat dibaca dari tanda tangan ekstensi, dan itulah satu-satunya yang tidak bisa dimiliki build yang ditandatangani ulang: Apple memberikannya per pengenal bundel, jadi sertifikat pihak ketiga tidak pernah membawanya. Yang itu menentukan apakah ekstensi boleh menekan sebuah notifikasi, bukan apakah boleh menulis ulangnya. Jadi ketiadaannya sendiri tidak membuat notifikasi tetap tanpa isi.";
 "notifydiag.extension" = "Ekstensi Layanan";
 "notifydiag.extension.appStore" = "Ada, salinan App Store";
 "notifydiag.extension.decrypted" = "Ada, sudah didekripsi";

@@ -166,7 +166,7 @@
 "notifydiag.ent.timeSensitive" = "时效性通知";
 "notifydiag.entitlements" = "通知 entitlement";
 "notifydiag.entitlements.count" = "%lu 项中已授予 %lu 项";
-"notifydiag.entitlements.detail" = "Facebook 的通知路径要四项权限，而给版本签名的证书决定它能拿到几项。前三项从本应用自己的签名读取。第四项从扩展的签名读取，也是任何重新签名的版本都拿不到的一项：Apple 按 Bundle 标识符发放，第三方证书绝不会带着它。那一项决定扩展能否压下一条通知，而不是能否改写它——所以单是缺了它，并不会让通知停留在笼统内容上。";
+"notifydiag.entitlements.detail" = "Facebook 的通知路径要四项权限，而给版本签名的证书决定它能拿到几项。前三项从本应用自己的签名读取。第四项从扩展的签名读取，也是任何重新签名的版本都拿不到的一项：Apple 按 Bundle 标识符发放，第三方证书绝不会带着它。那一项决定扩展能否压下一条通知，而不是能否改写它，所以单是缺了它，并不会让通知停留在笼统内容上。";
 "notifydiag.extension" = "服务扩展";
 "notifydiag.extension.appStore" = "存在，App Store 版本";
 "notifydiag.extension.decrypted" = "存在，已解密";
@@ -195,8 +195,8 @@
 "notifydiag.out.keychainNone" = "这里没有任何地方点名一个钥匙串群组：要么此版本签名时就没有群组，要么应用没有说明自己用的是哪一个。扩展没有可共享的地方来读取会话，所以即便收到了通知，也可能仍然没有文字。";
 "notifydiag.out.keychainOk" = "%@ 与应用期望的（%@）一致，因此扩展能读到它需要的东西。";
 "notifydiag.out.keychainWildcard" = "%@ 是通配符：它涵盖这个团队下的每一个钥匙串群组，包括应用期望的那个（%@）。这跟直接点名一样管用。";
-"notifydiag.out.noAlerts" = "权限已授予，但横幅被关掉了，所以通知到达时不会出现在屏幕上。请到 iOS 的“设置”—“通知”里，为 Facebook 重新打开横幅。";
-"notifydiag.out.notAsked" = "Facebook 还没有请求权限。下次需要时它会请求，你也可以在 iOS 的“设置”—“通知”里授予。";
+"notifydiag.out.noAlerts" = "权限已授予，但横幅被关掉了，所以通知到达时不会出现在屏幕上。请到 iOS 的“设置”>“通知”里，为 Facebook 重新打开横幅。";
+"notifydiag.out.notAsked" = "Facebook 还没有请求权限。下次需要时它会请求，你也可以在 iOS 的“设置”>“通知”里授予。";
 "notifydiag.out.permissionOk" = "无需更改：iOS 允许此版本显示通知。";
 "notifydiag.out.pushMissing" = "此版本不带推送 entitlement，因此 Apple 根本不会向它投递任何通知。这是由签名所用的证书决定的。";
 "notifydiag.out.pushOk" = "已为 %@ 推送环境签名。";
@@ -207,7 +207,7 @@
 "notifydiag.permission" = "通知权限";
 "notifydiag.permission.allowed" = "已允许";
 "notifydiag.permission.denied" = "已在设置中关闭";
-"notifydiag.permission.detail" = "Facebook 能否显示任何东西由 iOS 决定。如果权限被拒绝，或者横幅后来被关掉，这一页上其他的一切都不重要：通知在 Facebook 看到之前就被丢弃了。这要在 iOS 的“设置”—“通知”里更改，而不是在这里。";
+"notifydiag.permission.detail" = "Facebook 能否显示任何东西由 iOS 决定。如果权限被拒绝，或者横幅后来被关掉，这一页上其他的一切都不重要：通知在 Facebook 看到之前就被丢弃了。这要在 iOS 的“设置”>“通知”里更改，而不是在这里。";
 "notifydiag.permission.noAlerts" = "已允许，横幅已关";
 "notifydiag.permission.notAsked" = "尚未请求";
 "notifydiag.permission.quiet" = "仅安静送达";

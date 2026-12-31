@@ -166,7 +166,7 @@
 "notifydiag.ent.timeSensitive" = "Zeitkritische Mitteilungen";
 "notifydiag.entitlements" = "Mitteilungs-Entitlements";
 "notifydiag.entitlements.count" = "%lu von %lu erteilt";
-"notifydiag.entitlements.detail" = "Facebooks Mitteilungsweg verlangt vier Berechtigungen, und das Zertifikat, mit dem ein Build signiert ist, entscheidet, wie viele davon er bekommt. Die ersten drei werden aus der Signatur dieser App gelesen. Die vierte stammt aus der Signatur der Erweiterung, und sie ist die eine, die kein neu signierter Build halten kann: Apple vergibt sie pro Bundle-Kennung, ein fremdes Zertifikat trägt sie also nie. Sie regelt, ob die Erweiterung eine Mitteilung unterdrücken darf, nicht ob sie eine umschreiben darf — ihr Fehlen allein lässt Mitteilungen also nicht allgemein bleiben.";
+"notifydiag.entitlements.detail" = "Facebooks Mitteilungsweg verlangt vier Berechtigungen, und das Zertifikat, mit dem ein Build signiert ist, entscheidet, wie viele davon er bekommt. Die ersten drei werden aus der Signatur dieser App gelesen. Die vierte stammt aus der Signatur der Erweiterung, und sie ist die eine, die kein neu signierter Build halten kann: Apple vergibt sie pro Bundle-Kennung, ein fremdes Zertifikat trägt sie also nie. Sie regelt, ob die Erweiterung eine Mitteilung unterdrücken darf, nicht ob sie eine umschreiben darf. Ihr Fehlen allein lässt Mitteilungen also nicht allgemein bleiben.";
 "notifydiag.extension" = "Mitteilungserweiterung";
 "notifydiag.extension.appStore" = "Vorhanden, App-Store-Kopie";
 "notifydiag.extension.decrypted" = "Vorhanden, entschlüsselt";
@@ -200,7 +200,7 @@
 "notifydiag.out.permissionOk" = "Nichts zu ändern: iOS lässt diesen Build Mitteilungen anzeigen.";
 "notifydiag.out.pushMissing" = "Dieser Build trägt kein Push-Entitlement, Apple stellt ihm also von vornherein keine Mitteilung zu. Das entscheidet das Zertifikat, mit dem er signiert wurde.";
 "notifydiag.out.pushOk" = "Für die Push-Umgebung %@ signiert.";
-"notifydiag.out.quiet" = "Eine vorläufige Berechtigung stellt still in die Mitteilungszentrale zu und nie auf den Sperrbildschirm. Erlaubst du sie richtig — aus einer zugestellten Mitteilung heraus oder in den iOS-Einstellungen — fällt das weg.";
+"notifydiag.out.quiet" = "Eine vorläufige Berechtigung stellt still in die Mitteilungszentrale zu und nie auf den Sperrbildschirm. Erlaubst du sie richtig, aus einer zugestellten Mitteilung heraus oder in den iOS-Einstellungen, fällt das weg.";
 "notifydiag.out.signDevelopment" = "Eine Entwicklungssignatur heißt, dass das Gerätetoken zu Apples Sandbox-Gateway gehört, während Facebooks Server an das Produktiv-Gateway senden. Die beiden treffen sich nie, es kommt also überhaupt keine Mitteilung an. Dafür braucht es ein Distributionszertifikat.";
 "notifydiag.out.signDistribution" = "Mit Distribution signiert, was Produktiv-Push verlangt.";
 "notifydiag.out.signUnsigned" = "Auf dieser Signatur wurde kein Push-Entitlement gefunden, Apple stellt diesem Build also nichts zu.";
