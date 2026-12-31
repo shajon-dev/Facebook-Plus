@@ -11,6 +11,10 @@
 // and a screen that names itself as that module is taken away where it is
 // drawn, for a road the filters do not cover.
 //
+// The filters are refused by their own answer. Facebook's override table is
+// not a way in: the evaluator asks it only when its override map already holds
+// something, and nothing on a phone ever puts anything there.
+//
 // The filters only reach the screen a signed-in phone is shown. Facebook's
 // promotion coordinator is only ever built with a session, so the screen that
 // blocks the login itself is fetched without one and no filter is consulted;
@@ -23,7 +27,7 @@
 #import "FBPTrace.h"
 
 #import <UIKit/UIKit.h>
-#import <objc/message.h>
+#import <objc/runtime.h>
 
 static NSString *const kOSUpdateModule = @"com.bloks.www.qp.nxx.ios_os_update";
 
@@ -97,63 +101,6 @@ static BOOL FBPCloseIfOSUpdate(UIViewController *screen) {
     FBPCloseOSUpdateScreen(screen);
     return YES;
 }
-
-/// Facebook asks its own override table about a filter before running it:
-/// 0 is no override, 1 always passes, 2 always fails. Read out of the table
-/// its own -overrideStringWithEnum: indexes.
-static const int kFilterAlwaysFail = 2;
-
-/// The keys of the two upgrade filters, asked of the filters themselves: the
-/// strings live in a table Facebook builds, not in the code, so naming them
-/// here would be writing down a guess.
-static NSSet<NSString *> *FBPOSUpgradeFilterKeys(void) {
-    static NSSet *keys;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        NSMutableSet *found = [NSMutableSet set];
-        for (NSString *name in @[ @"FBQuickPromotionFBOSUpgradeInterstitialFilter",
-                                  @"FBQuickPromotionFBOSUpgradeMegaphoneFilter" ]) {
-            Class filter = objc_getClass(name.UTF8String);
-            if (![filter respondsToSelector:@selector(filterTypeKey)]) continue;
-            id key = ((id (*)(id, SEL))objc_msgSend)(filter, @selector(filterTypeKey));
-            if ([key isKindOfClass:NSString.class]) [found addObject:key];
-        }
-        keys = found;
-    });
-    return keys;
-}
-
-static BOOL FBPIsOSUpgradeFilterKey(id key) {
-    return [key isKindOfClass:NSString.class] &&
-           [FBPOSUpgradeFilterKeys() containsObject:key];
-}
-
-// The override is asked for before the filter is, and a promotion carrying
-// the filter is refused without it running, on both the old path and the V2
-// one, so neither has to be the one in use.
-%group FBPOSUpdateNagOverrides
-
-%hook FBQuickPromotionFiltersHelper
-
-- (int)filterOverrideForFilterTypeKey:(id)key {
-    if (!FBPEnabled(FBPKeyNoOSUpdateNag) || !FBPIsOSUpgradeFilterKey(key)) return %orig;
-    FBPTraceFire("update.osNag.filterOverride.failed");
-    return kFilterAlwaysFail;
-}
-
-%end
-
-%hook QPContextualFilterHelperV2
-
-- (int)filterOverrideForFilterTypeKey:(id)key {
-    if (!FBPEnabled(FBPKeyNoOSUpdateNag) || !FBPIsOSUpgradeFilterKey(key)) return %orig;
-    FBPTraceFire("update.osNag.filterOverrideV2.failed");
-    return kFilterAlwaysFail;
-}
-
-%end
-
-%end // FBPOSUpdateNagOverrides
 
 %group FBPOSUpdateNagFilters
 
@@ -287,16 +234,6 @@ void FBPInitOSUpdateNagHooks(void) {
         FBP_ONCE(gOSUpdateNagFilters) { %init(FBPOSUpdateNagFilters); }
     } else {
         FBPLogOnce(@"os update nag: upgrade filters not found — promotion not refused");
-    }
-
-    SEL override = @selector(filterOverrideForFilterTypeKey:);
-    Class helper = objc_getClass("FBQuickPromotionFiltersHelper");
-    Class helperV2 = objc_getClass("QPContextualFilterHelperV2");
-    if ([helper instancesRespondToSelector:override] &&
-        [helperV2 instancesRespondToSelector:override]) {
-        FBP_ONCE(gOSUpdateNagOverrides) { %init(FBPOSUpdateNagOverrides); }
-    } else {
-        FBPLogOnce(@"os update nag: filter override not found — filters still run");
     }
 
     NSArray<NSString *> *hosts = @[ @"FBBloksScreenQueryViewController",
