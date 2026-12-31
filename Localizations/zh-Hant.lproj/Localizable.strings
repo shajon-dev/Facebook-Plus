@@ -415,7 +415,7 @@
 
 
 "welcome.blurb" = "針對 iOS 版 Facebook 的全面隱私與強化插件。";
-"welcome.calm.desc" = "減少廣告和推薦，開啟純黑夜間外觀，再換個圖示——小小改變，不打擾你。";
+"welcome.calm.desc" = "減少廣告和推薦，開啟純黑夜間外觀，再換個圖示。小小改變，不打擾你。";
 "welcome.calm.title" = "更清爽的應用程式";
 "welcome.confirm.desc" = "在不小心的點按和無意的按讚之間，多一道簡短確認。";
 "welcome.confirm.title" = "告別誤觸";
@@ -427,5 +427,5 @@
 "welcome.save.desc" = "Reels 和影片按你選的畫質直接存入「照片」。";
 "welcome.save.title" = "想存就存";
 "welcome.start" = "開始使用";
-"welcome.stories.desc" = "開啟限時動態時，裝置不會送出已讀回條——是否傳送、何時傳送，由你決定。";
+"welcome.stories.desc" = "開啟限時動態時，裝置不會送出已讀回條；是否傳送、何時傳送，由你決定。";
 "welcome.stories.title" = "悄悄觀看";
