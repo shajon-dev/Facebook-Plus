@@ -414,13 +414,18 @@
 "vp9.error.write" = "Der Encoder hat ein Einzelbild abgelehnt.";
 
 
+"welcome.blurb" = "Der umfassendste Tweak für Privatsphäre und Komfort in der Facebook-App für iOS.";
 "welcome.calm.desc" = "Weniger Werbung und Vorschläge, ein tiefschwarzer Nachtmodus und ein neues App-Symbol: kleine Handgriffe, die nicht stören.";
 "welcome.calm.title" = "Eine ruhigere App";
 "welcome.confirm.desc" = "Eine kurze Rückfrage steht zwischen einem unbedachten Tippen und einem ungewollten „Gefällt mir“.";
 "welcome.confirm.title" = "Keine Fehltipper";
 "welcome.dontShow" = "Dieses Fenster nicht mehr anzeigen";
+"welcome.notify.desc" = "Likes, Kommentare und Erwähnungen kommen mit ihrem eigenen Text an, auch bei einem Sideload.";
+"welcome.notify.title" = "Mitteilungen, die etwas sagen";
 "welcome.panel.desc" = "Alle Schalter liegen auf einer einzigen Seite. Die meisten sind schon an, also schalte aus, was du nicht willst.";
 "welcome.panel.title" = "Alles an einem Ort";
+"welcome.save.desc" = "Reels und Videos in der Qualität deiner Wahl, direkt in Fotos.";
+"welcome.save.title" = "Speichere, was du willst";
 "welcome.start" = "Los geht’s";
 "welcome.stories.desc" = "Öffne eine Story, ohne dass eine Lesebestätigung dein Gerät verlässt. Du sendest sie nur, wenn du es willst.";
 "welcome.stories.title" = "Ungesehen zuschauen";

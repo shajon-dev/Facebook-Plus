@@ -414,13 +414,18 @@
 "vp9.error.write" = "Il codificatore ha rifiutato un fotogramma.";
 
 
+"welcome.blurb" = "Il tweak più completo per privacy e miglioramenti nell'app Facebook per iOS.";
 "welcome.calm.desc" = "Meno annunci e suggerimenti, una modalità notte in nero puro e un’icona nuova: piccoli ritocchi che non danno fastidio.";
 "welcome.calm.title" = "Un’app più tranquilla";
 "welcome.confirm.desc" = "Una breve conferma separa un tocco distratto da un “Mi piace” che non volevi mettere.";
 "welcome.confirm.title" = "Niente tocchi per sbaglio";
 "welcome.dontShow" = "Non mostrare più questa finestra";
+"welcome.notify.desc" = "Mi piace, commenti e menzioni arrivano con il loro testo, anche su una build sideloaded.";
+"welcome.notify.title" = "Notifiche che dicono qualcosa";
 "welcome.panel.desc" = "Tutti gli interruttori sono in un’unica pagina. La maggior parte è già attiva, quindi disattiva quelli che non vuoi.";
 "welcome.panel.title" = "Un pannello ordinato";
+"welcome.save.desc" = "Reel e video, alla qualità che scegli, direttamente in Foto.";
+"welcome.save.title" = "Salva quello che vuoi";
 "welcome.start" = "Inizia";
 "welcome.stories.desc" = "Apri una storia senza che alcuna conferma di lettura lasci il tuo dispositivo: la invii solo se e quando lo decidi tu.";
 "welcome.stories.title" = "Guarda senza farti notare";

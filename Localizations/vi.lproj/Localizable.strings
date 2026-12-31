@@ -414,13 +414,18 @@
 "vp9.error.write" = "Bộ mã hóa đã từ chối một khung hình.";
 
 
+"welcome.blurb" = "Tweak toàn diện nhất về quyền riêng tư và nâng cao cho Facebook trên iOS.";
 "welcome.calm.desc" = "Bớt quảng cáo và đề xuất, bật giao diện đêm đen tuyền và đổi biểu tượng: những điểm nhỏ không làm phiền bạn.";
 "welcome.calm.title" = "Ứng dụng yên tĩnh hơn";
 "welcome.confirm.desc" = "Một bước xác nhận ngắn nằm giữa cú chạm vô ý và lượt thích bạn không định gửi.";
 "welcome.confirm.title" = "Không còn chạm nhầm";
 "welcome.dontShow" = "Không hiển thị cửa sổ này nữa";
+"welcome.notify.desc" = "Lượt thích, bình luận và nhắc đến đều đến kèm nội dung, kể cả trên bản sideload.";
+"welcome.notify.title" = "Thông báo có nội dung";
 "welcome.panel.desc" = "Mọi công tắc nằm trên một trang duy nhất. Hầu hết đã bật sẵn, bạn chỉ cần tắt những gì không muốn.";
 "welcome.panel.title" = "Một bảng gọn gàng";
+"welcome.save.desc" = "Reels và video, ở chất lượng bạn chọn, thẳng vào Ảnh.";
+"welcome.save.title" = "Lưu thứ bạn muốn";
 "welcome.start" = "Bắt đầu";
 "welcome.stories.desc" = "Mở một tin mà không có xác nhận đã đọc nào rời khỏi thiết bị. Bạn chỉ gửi nếu và khi bạn muốn.";
 "welcome.stories.title" = "Xem mà không bị thấy";

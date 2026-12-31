@@ -448,13 +448,18 @@
 "vp9.error.write" = "The encoder rejected a frame.";
 
 
+"welcome.blurb" = "The ultimate privacy and enhancement tweak for the Facebook iOS app.";
 "welcome.calm.desc" = "Trim ads and suggestions, switch on a true-black night look, and repaint the icon — small touches, out of your way.";
 "welcome.calm.title" = "A calmer app";
 "welcome.confirm.desc" = "A short confirm sits between a careless tap and a like you never meant to give.";
 "welcome.confirm.title" = "No misfires";
 "welcome.dontShow" = "Don’t show this popup again";
+"welcome.notify.desc" = "Likes, comments and mentions arrive with their own sentence, even on a sideloaded build.";
+"welcome.notify.title" = "Notifications that say something";
 "welcome.panel.desc" = "Every switch lives in a single sheet. Most are already on, so turn off whatever you don't want.";
 "welcome.panel.title" = "One tidy panel";
+"welcome.save.desc" = "Reels and videos, at the quality you pick, straight to Photos.";
+"welcome.save.title" = "Save what you want";
 "welcome.start" = "Get Started";
 "welcome.stories.desc" = "Open a story and no read receipt leaves your device — you send it only if and when you decide to.";
 "welcome.stories.title" = "Slip in unseen";

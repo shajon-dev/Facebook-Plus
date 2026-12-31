@@ -414,13 +414,18 @@
 "vp9.error.write" = "O codificador rejeitou um quadro.";
 
 
+"welcome.blurb" = "O tweak mais completo de privacidade e melhorias para o Facebook no iOS.";
 "welcome.calm.desc" = "Reduza anúncios e sugestões, ative um visual noturno em preto puro e troque o ícone: pequenos toques que não atrapalham.";
 "welcome.calm.title" = "Um app mais tranquilo";
 "welcome.confirm.desc" = "Uma confirmação rápida separa um toque descuidado de uma curtida que você não queria dar.";
 "welcome.confirm.title" = "Sem toques acidentais";
 "welcome.dontShow" = "Não mostrar esta janela novamente";
+"welcome.notify.desc" = "Curtidas, comentários e menções chegam com o próprio texto, mesmo em uma build sideloaded.";
+"welcome.notify.title" = "Notificações que dizem algo";
 "welcome.panel.desc" = "Todas as opções ficam em uma única página. A maioria já vem ativada, então desative o que não quiser.";
 "welcome.panel.title" = "Um painel organizado";
+"welcome.save.desc" = "Reels e vídeos, na qualidade que você escolher, direto para Fotos.";
+"welcome.save.title" = "Salve o que quiser";
 "welcome.start" = "Começar";
 "welcome.stories.desc" = "Abra um story sem que nenhuma confirmação de leitura saia do seu aparelho: você só envia se e quando quiser.";
 "welcome.stories.title" = "Veja sem ser visto";

@@ -414,13 +414,18 @@
 "vp9.error.write" = "인코더가 프레임을 거부했습니다.";
 
 
+"welcome.blurb" = "iOS 페이스북 앱을 위한 가장 완전한 프라이버시와 기능 개선 트윅입니다.";
 "welcome.calm.desc" = "광고와 추천을 줄이고, 완전히 검은 야간 화면을 켜고, 아이콘도 바꿔 보세요. 방해되지 않는 작은 변화입니다.";
 "welcome.calm.title" = "더 차분한 앱";
 "welcome.confirm.desc" = "부주의한 탭과 의도하지 않은 좋아요 사이에 짧은 확인 단계가 있습니다.";
 "welcome.confirm.title" = "실수 없는 탭";
 "welcome.dontShow" = "이 팝업 다시 표시하지 않기";
+"welcome.notify.desc" = "좋아요, 댓글, 멘션이 문장 그대로 도착합니다. 사이드로드 빌드에서도 마찬가지입니다.";
+"welcome.notify.title" = "내용이 보이는 알림";
 "welcome.panel.desc" = "모든 스위치가 한 페이지에 모여 있습니다. 대부분 이미 켜져 있으니 원하지 않는 것만 끄세요.";
 "welcome.panel.title" = "깔끔한 하나의 패널";
+"welcome.save.desc" = "릴스와 동영상을 원하는 화질로 사진 앱에 바로 저장합니다.";
+"welcome.save.title" = "원하는 것을 저장";
 "welcome.start" = "시작하기";
 "welcome.stories.desc" = "스토리를 열어도 읽음 표시가 기기에서 전송되지 않습니다. 원할 때만 직접 보내세요.";
 "welcome.stories.title" = "들키지 않고 보기";

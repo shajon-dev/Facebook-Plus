@@ -414,13 +414,18 @@
 "vp9.error.write" = "Encoder menolak sebuah bingkai.";
 
 
+"welcome.blurb" = "Tweak privasi dan penyempurnaan paling lengkap untuk aplikasi Facebook di iOS.";
 "welcome.calm.desc" = "Kurangi iklan dan saran, aktifkan tampilan malam hitam pekat, dan ganti ikonnya: sentuhan kecil yang tidak mengganggu.";
 "welcome.calm.title" = "Aplikasi yang lebih tenang";
 "welcome.confirm.desc" = "Konfirmasi singkat berdiri di antara ketukan ceroboh dan suka yang tidak Anda maksudkan.";
 "welcome.confirm.title" = "Tanpa salah ketuk";
 "welcome.dontShow" = "Jangan tampilkan jendela ini lagi";
+"welcome.notify.desc" = "Suka, komentar, dan sebutan datang dengan teksnya sendiri, bahkan di build sideload.";
+"welcome.notify.title" = "Notifikasi yang berbicara";
 "welcome.panel.desc" = "Semua tombol ada di satu halaman. Sebagian besar sudah menyala, jadi matikan yang tidak Anda inginkan.";
 "welcome.panel.title" = "Satu panel yang rapi";
+"welcome.save.desc" = "Reels dan video, pada kualitas yang kamu pilih, langsung ke Foto.";
+"welcome.save.title" = "Simpan yang kamu mau";
 "welcome.start" = "Mulai";
 "welcome.stories.desc" = "Buka story tanpa ada tanda telah dibaca yang keluar dari perangkat Anda. Anda mengirimnya hanya jika dan saat Anda mau.";
 "welcome.stories.title" = "Lihat tanpa terlihat";

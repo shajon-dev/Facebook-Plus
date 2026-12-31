@@ -414,13 +414,18 @@
 "vp9.error.write" = "エンコーダがフレームを拒否しました。";
 
 
+"welcome.blurb" = "iOS版Facebookのためのプライバシーと機能強化の総合Tweak。";
 "welcome.calm.desc" = "広告やおすすめを減らし、真っ黒なナイト表示に切り替え、アイコンも変更。じゃまにならない、ちょっとした工夫です。";
 "welcome.calm.title" = "もっと落ち着いたアプリ";
 "welcome.confirm.desc" = "うっかりタップしても、短い確認が入るので意図しない「いいね！」を防げます。";
 "welcome.confirm.title" = "誤タップを防止";
 "welcome.dontShow" = "このポップアップを今後表示しない";
+"welcome.notify.desc" = "いいね、コメント、メンションが本文つきで届きます。サイドロード版でも同じです。";
+"welcome.notify.title" = "中身のわかる通知";
 "welcome.panel.desc" = "すべてのスイッチを1つのページに集約。ほとんどは最初からオンなので、不要なものだけオフにできます。";
 "welcome.panel.title" = "すっきりした設定画面";
+"welcome.save.desc" = "リールや動画を、選んだ画質のまま写真に保存します。";
+"welcome.save.title" = "好きなものを保存";
 "welcome.start" = "始める";
 "welcome.stories.desc" = "ストーリーズを開いても、既読はデバイスから送信されません。送るのは、自分で決めたときだけです。";
 "welcome.stories.title" = "気づかれずに見る";

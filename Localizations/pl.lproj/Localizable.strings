@@ -414,13 +414,18 @@
 "vp9.error.write" = "Koder odrzucił klatkę.";
 
 
+"welcome.blurb" = "Najpełniejszy tweak do prywatności i usprawnień w Facebooku na iOS.";
 "welcome.calm.desc" = "Mniej reklam i propozycji, tryb nocny z prawdziwą czernią i nowa ikona: drobne zmiany, które nie przeszkadzają.";
 "welcome.calm.title" = "Spokojniejsza aplikacja";
 "welcome.confirm.desc" = "Krótkie potwierdzenie stoi między nieuważnym dotknięciem a niechcianym polubieniem.";
 "welcome.confirm.title" = "Koniec z pomyłkami";
 "welcome.dontShow" = "Nie pokazuj więcej tego okna";
+"welcome.notify.desc" = "Polubienia, komentarze i oznaczenia przychodzą z własną treścią, nawet w wersji sideloaded.";
+"welcome.notify.title" = "Powiadomienia, które coś mówią";
 "welcome.panel.desc" = "Wszystkie przełączniki są na jednej stronie. Większość jest już włączona, więc wyłącz te, których nie chcesz.";
 "welcome.panel.title" = "Wszystko w jednym miejscu";
+"welcome.save.desc" = "Rolki i filmy w wybranej jakości, prosto do Zdjęć.";
+"welcome.save.title" = "Zapisz, co chcesz";
 "welcome.start" = "Zaczynamy";
 "welcome.stories.desc" = "Otwórz relację, a żadne potwierdzenie odczytu nie opuści urządzenia. Wyślesz je tylko wtedy, gdy zechcesz.";
 "welcome.stories.title" = "Oglądaj niezauważenie";

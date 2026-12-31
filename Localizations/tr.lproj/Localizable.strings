@@ -414,13 +414,18 @@
 "vp9.error.write" = "Kodlayıcı bir kareyi reddetti.";
 
 
+"welcome.blurb" = "iOS için Facebook uygulamasında gizlilik ve iyileştirmenin en kapsamlı tweak'i.";
 "welcome.calm.desc" = "Reklamları ve önerileri azaltın, tam siyah gece görünümünü açın, simgeyi değiştirin: ayağınıza dolanmayan küçük dokunuşlar.";
 "welcome.calm.title" = "Daha sakin bir uygulama";
 "welcome.confirm.desc" = "Dikkatsiz bir dokunuşla istemediğiniz bir beğeni arasında kısa bir onay durur.";
 "welcome.confirm.title" = "Yanlış dokunuşlara son";
 "welcome.dontShow" = "Bu pencereyi bir daha gösterme";
+"welcome.notify.desc" = "Beğeniler, yorumlar ve etiketler kendi metniyle gelir, yandan yüklenen sürümde bile.";
+"welcome.notify.title" = "Bir şey söyleyen bildirimler";
 "welcome.panel.desc" = "Tüm anahtarlar tek bir sayfada durur. Çoğu zaten açıktır, istemediklerinizi kapatmanız yeterli.";
 "welcome.panel.title" = "Tek ve düzenli bir panel";
+"welcome.save.desc" = "Reels ve videolar, seçtiğin kalitede, doğrudan Fotoğraflar'a.";
+"welcome.save.title" = "İstediğini kaydet";
 "welcome.start" = "Başla";
 "welcome.stories.desc" = "Bir hikâyeyi açtığınızda cihazınızdan okundu bilgisi çıkmaz; yalnızca siz istediğinizde gönderirsiniz.";
 "welcome.stories.title" = "Görünmeden izleyin";

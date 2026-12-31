@@ -414,13 +414,18 @@
 "vp9.error.write" = "編碼器拒絕了一個影格。";
 
 
+"welcome.blurb" = "針對 iOS 版 Facebook 的全面隱私與強化插件。";
 "welcome.calm.desc" = "減少廣告和推薦，開啟純黑夜間外觀，再換個圖示——小小改變，不打擾你。";
 "welcome.calm.title" = "更清爽的應用程式";
 "welcome.confirm.desc" = "在不小心的點按和無意的按讚之間，多一道簡短確認。";
 "welcome.confirm.title" = "告別誤觸";
 "welcome.dontShow" = "不再顯示此視窗";
+"welcome.notify.desc" = "按讚、留言和標註都會帶上原文，側載版本同樣如此。";
+"welcome.notify.title" = "看得懂的通知";
 "welcome.panel.desc" = "所有開關都在同一個頁面。大多數預設已開啟，不需要的關掉即可。";
 "welcome.panel.title" = "一個整潔的面板";
+"welcome.save.desc" = "Reels 和影片按你選的畫質直接存入「照片」。";
+"welcome.save.title" = "想存就存";
 "welcome.start" = "開始使用";
 "welcome.stories.desc" = "開啟限時動態時，裝置不會送出已讀回條——是否傳送、何時傳送，由你決定。";
 "welcome.stories.title" = "悄悄觀看";
