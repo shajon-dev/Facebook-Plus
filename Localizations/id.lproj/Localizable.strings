@@ -394,11 +394,10 @@
 "update.github" = "Unduh dari GitHub";
 "update.later" = "Nanti";
 "update.nochangelog" = "Tidak ada catatan perubahan untuk rilis ini.";
-"update.subtitle" = "Versi %@ kini tersedia.";
+"update.oncurrent" = "Kamu memakai %@.";
 "update.telegram" = "Unduh dari Telegram";
 "update.title" = "Pembaruan Tersedia";
 "update.uptodate" = "Anda menggunakan versi terbaru.";
-"update.whatsnew" = "Yang Baru";
 "vp9.error.badArguments" = "Video atau lokasi penyimpanan tidak ada.";
 "vp9.error.cancelled" = "Konversi dibatalkan.";
 "vp9.error.encoder" = "iPhone ini tidak menerima pengaturan encoder ini.";

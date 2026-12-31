@@ -394,11 +394,10 @@
 "update.github" = "GitHub থেকে ডাউনলোড";
 "update.later" = "পরে";
 "update.nochangelog" = "এই রিলিজের কোনো পরিবর্তন-তালিকা নেই।";
-"update.subtitle" = "সংস্করণ %@ এখন উপলব্ধ।";
+"update.oncurrent" = "আপনি আছেন %@-এ।";
 "update.telegram" = "Telegram থেকে ডাউনলোড";
 "update.title" = "আপডেট উপলব্ধ";
 "update.uptodate" = "আপনি সর্বশেষ সংস্করণে আছেন।";
-"update.whatsnew" = "নতুন কী আছে";
 "vp9.error.badArguments" = "ভিডিও বা সেভ করার জায়গা পাওয়া যায়নি।";
 "vp9.error.cancelled" = "রূপান্তর বাতিল করা হয়েছে।";
 "vp9.error.encoder" = "এই iPhone এই এনকোডার সেটিংস গ্রহণ করল না।";

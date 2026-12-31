@@ -394,11 +394,10 @@
 "update.github" = "Scarica da GitHub";
 "update.later" = "Più tardi";
 "update.nochangelog" = "Nessun changelog per questa versione.";
-"update.subtitle" = "La versione %@ è ora disponibile.";
+"update.oncurrent" = "Hai la %@.";
 "update.telegram" = "Scarica da Telegram";
 "update.title" = "Aggiornamento disponibile";
 "update.uptodate" = "Hai la versione più recente.";
-"update.whatsnew" = "Novità";
 "vp9.error.badArguments" = "Mancava il video o la posizione di salvataggio.";
 "vp9.error.cancelled" = "Conversione annullata.";
 "vp9.error.encoder" = "Questo iPhone non ha accettato queste impostazioni di codifica.";

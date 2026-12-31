@@ -394,11 +394,10 @@
 "update.github" = "Von GitHub laden";
 "update.later" = "Später";
 "update.nochangelog" = "Für diese Version ist kein Changelog vorhanden.";
-"update.subtitle" = "Version %@ ist jetzt verfügbar.";
+"update.oncurrent" = "Du hast %@.";
 "update.telegram" = "Von Telegram laden";
 "update.title" = "Update verfügbar";
 "update.uptodate" = "Du hast die neueste Version.";
-"update.whatsnew" = "Neuigkeiten";
 "vp9.error.badArguments" = "Video oder Speicherort fehlte.";
 "vp9.error.cancelled" = "Konvertierung wurde abgebrochen.";
 "vp9.error.encoder" = "Dieses iPhone hat diese Encoder-Einstellungen nicht akzeptiert.";

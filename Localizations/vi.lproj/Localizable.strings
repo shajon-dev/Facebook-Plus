@@ -394,11 +394,10 @@
 "update.github" = "Tải từ GitHub";
 "update.later" = "Để sau";
 "update.nochangelog" = "Không có nhật ký thay đổi cho bản phát hành này.";
-"update.subtitle" = "Phiên bản %@ hiện đã có.";
+"update.oncurrent" = "Bạn đang dùng %@.";
 "update.telegram" = "Tải từ Telegram";
 "update.title" = "Đã có bản cập nhật";
 "update.uptodate" = "Bạn đang dùng phiên bản mới nhất.";
-"update.whatsnew" = "Có gì mới";
 "vp9.error.badArguments" = "Thiếu video hoặc vị trí lưu.";
 "vp9.error.cancelled" = "Đã hủy chuyển đổi.";
 "vp9.error.encoder" = "iPhone này không chấp nhận các thiết lập mã hóa này.";

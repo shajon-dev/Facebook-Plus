@@ -394,11 +394,10 @@
 "update.github" = "التنزيل من GitHub";
 "update.later" = "لاحقًا";
 "update.nochangelog" = "لا يوجد سجل تغييرات لهذا الإصدار.";
-"update.subtitle" = "الإصدار %@ متاح الآن.";
+"update.oncurrent" = "أنت على %@.";
 "update.telegram" = "التنزيل من Telegram";
 "update.title" = "يتوفر تحديث";
 "update.uptodate" = "أنت تستخدم أحدث إصدار.";
-"update.whatsnew" = "ما الجديد";
 "vp9.error.badArguments" = "الفيديو أو موقع الحفظ مفقود.";
 "vp9.error.cancelled" = "أُلغي التحويل.";
 "vp9.error.encoder" = "لم يقبل هذا الـ iPhone إعدادات التشفير هذه.";

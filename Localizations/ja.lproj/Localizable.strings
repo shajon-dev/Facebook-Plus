@@ -394,11 +394,10 @@
 "update.github" = "GitHub からダウンロード";
 "update.later" = "後で";
 "update.nochangelog" = "このリリースの変更履歴はありません。";
-"update.subtitle" = "バージョン %@ が利用可能です。";
+"update.oncurrent" = "現在のバージョンは %@ です。";
 "update.telegram" = "Telegram からダウンロード";
 "update.title" = "アップデートがあります";
 "update.uptodate" = "最新バージョンを使用中です。";
-"update.whatsnew" = "新機能";
 "vp9.error.badArguments" = "動画または保存先がありませんでした。";
 "vp9.error.cancelled" = "変換をキャンセルしました。";
 "vp9.error.encoder" = "この iPhone はこのエンコーダ設定を受け付けませんでした。";

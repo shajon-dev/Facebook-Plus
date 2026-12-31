@@ -426,11 +426,10 @@
 "update.github" = "Download from GitHub";
 "update.later" = "Later";
 "update.nochangelog" = "No changelog provided for this release.";
-"update.subtitle" = "Version %@ is now available.";
+"update.oncurrent" = "You are on %@.";
 "update.telegram" = "Download from Telegram";
 "update.title" = "Update Available";
 "update.uptodate" = "You're on the latest version.";
-"update.whatsnew" = "What's New";
 
 
 "vp9.error.badArguments" = "The video or save location was missing.";

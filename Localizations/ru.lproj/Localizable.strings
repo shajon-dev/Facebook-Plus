@@ -394,11 +394,10 @@
 "update.github" = "Скачать с GitHub";
 "update.later" = "Позже";
 "update.nochangelog" = "Список изменений для этой версии отсутствует.";
-"update.subtitle" = "Версия %@ уже доступна.";
+"update.oncurrent" = "У вас %@.";
 "update.telegram" = "Скачать из Telegram";
 "update.title" = "Доступно обновление";
 "update.uptodate" = "У вас последняя версия.";
-"update.whatsnew" = "Что нового";
 "vp9.error.badArguments" = "Отсутствует видео или место сохранения.";
 "vp9.error.cancelled" = "Преобразование отменено.";
 "vp9.error.encoder" = "Этот iPhone не принял эти настройки кодировщика.";

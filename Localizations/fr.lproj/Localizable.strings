@@ -394,11 +394,10 @@
 "update.github" = "Télécharger depuis GitHub";
 "update.later" = "Plus tard";
 "update.nochangelog" = "Aucune note de version pour cette version.";
-"update.subtitle" = "La version %@ est maintenant disponible.";
+"update.oncurrent" = "Vous avez la %@.";
 "update.telegram" = "Télécharger depuis Telegram";
 "update.title" = "Mise à jour disponible";
 "update.uptodate" = "Vous avez la dernière version.";
-"update.whatsnew" = "Nouveautés";
 "vp9.error.badArguments" = "La vidéo ou l’emplacement d’enregistrement manquait.";
 "vp9.error.cancelled" = "La conversion a été annulée.";
 "vp9.error.encoder" = "Cet iPhone n’a pas accepté ces réglages d’encodage.";

@@ -394,11 +394,10 @@
 "update.github" = "从 GitHub 下载";
 "update.later" = "稍后";
 "update.nochangelog" = "此版本没有更新日志。";
-"update.subtitle" = "版本 %@ 现已可用。";
+"update.oncurrent" = "你当前是 %@。";
 "update.telegram" = "从 Telegram 下载";
 "update.title" = "有可用更新";
 "update.uptodate" = "你使用的是最新版本。";
-"update.whatsnew" = "更新内容";
 "vp9.error.badArguments" = "缺少视频或保存位置。";
 "vp9.error.cancelled" = "已取消转换。";
 "vp9.error.encoder" = "此 iPhone 不接受这些编码器设置。";

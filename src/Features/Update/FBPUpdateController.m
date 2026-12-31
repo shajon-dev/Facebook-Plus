@@ -1,9 +1,9 @@
-// Update screen. Mirrors FBPWelcomeController's look — dark branded gradient,
-// logo header, a scrollable body — but the body is the new version's changelog
-// and the actions are two download buttons.
+// Update screen: the app's mark, what version this is, the release notes as
+// they were written, and where to get the build.
 
 #import "FBPUpdateController.h"
 #import "FBPUpdateChecker.h"
+#import "FBPMarkdown.h"
 #import "FBPPrefs.h"
 #import "FBPResources.h"
 #import "FBPSheet.h"
@@ -12,14 +12,54 @@
 // GitHub URL is resolved at tap time to whichever owner is live.
 static NSString *const kTelegramURL = @"https://t.me/ReFacebookPlus";
 
-static const CGFloat kLogoSize     = 46.0;
-static const CGFloat kSideMargin   = 24.0;
-static const CGFloat kButtonHeight = 54.0;
+static const CGFloat kSideMargin = 22.0;
+static const CGFloat kActionHeight = 54.0;
+static const CGFloat kCardRadius = 26.0;
+
+static UIColor *FBPUpdateCanvas(void) {
+    return [UIColor colorWithRed:0.035 green:0.039 blue:0.051 alpha:1];
+}
+
+static UIColor *FBPUpdateAccent(void) {
+    return [UIColor colorWithRed:0.33 green:0.56 blue:1.0 alpha:1];
+}
+
+static UIColor *FBPUpdateInk(void) {
+    return [UIColor colorWithWhite:1 alpha:0.96];
+}
+
+/// Glass on iOS 26, a plain translucent fill where that material is absent, so
+/// the layout is the same on an older phone. The outer view goes in `host`;
+/// content goes into the view returned, never into the host, which iOS 26
+/// refuses outright.
+static UIView *FBPUpdateGlass(CGFloat radius, UIView **host) {
+    UIVisualEffect *effect = FBPGlassEffect(nil, NO);
+    if (effect) {
+        UIVisualEffectView *view = [[UIVisualEffectView alloc] initWithEffect:effect];
+        view.clipsToBounds = YES;
+        view.layer.cornerRadius = radius;
+        view.layer.cornerCurve = kCACornerCurveContinuous;
+        view.translatesAutoresizingMaskIntoConstraints = NO;
+        if (host) *host = view;
+        return view.contentView;
+    }
+
+    UIView *view = [[UIView alloc] init];
+    view.backgroundColor = [UIColor colorWithWhite:1 alpha:0.055];
+    view.layer.cornerRadius = radius;
+    view.layer.cornerCurve = kCACornerCurveContinuous;
+    view.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
+    view.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.09].CGColor;
+    view.translatesAutoresizingMaskIntoConstraints = NO;
+    if (host) *host = view;
+    return view;
+}
 
 @interface FBPUpdateController ()
 @property (nonatomic, copy) NSString *version;
 @property (nonatomic, copy) NSString *changelog;
-@property (nonatomic, strong) CAGradientLayer *backgroundGradient;
+@property (nonatomic, strong) CAGradientLayer *wash;
+@property (nonatomic, strong) CAGradientLayer *fade;
 @end
 
 @implementation FBPUpdateController
@@ -35,102 +75,133 @@ static const CGFloat kButtonHeight = 54.0;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+
+    // Pinned dark, like the welcome screen: the host app's light, dark or OLED
+    // setting must not repaint a screen that is only ever shown over it.
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
-    self.view.backgroundColor = UIColor.blackColor;
-    [self buildBackground];
+    [self paintBackdrop];
 
     UIScrollView *scroll = [[UIScrollView alloc] init];
-    scroll.translatesAutoresizingMaskIntoConstraints = NO;
     scroll.showsVerticalScrollIndicator = NO;
+    scroll.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:scroll];
 
     UIStackView *content = [[UIStackView alloc] init];
     content.axis = UILayoutConstraintAxisVertical;
     content.alignment = UIStackViewAlignmentFill;
-    content.spacing = 18;
+    content.spacing = 24;
     content.translatesAutoresizingMaskIntoConstraints = NO;
     [scroll addSubview:content];
 
-    [content addArrangedSubview:[self headerView]];
-    [content addArrangedSubview:[self changelogCard]];
+    [content addArrangedSubview:[self heroView]];
+    for (UIView *card in [self noteCards]) [content addArrangedSubview:card];
 
-    UIView *bottom = [self bottomBar];
-    [self.view addSubview:bottom];
+    UIView *footer = [self footerView];
+    [self.view addSubview:footer];
+
+    UIView *fade = [self fadeView];
+    [self.view addSubview:fade];
 
     [NSLayoutConstraint activateConstraints:@[
-        [scroll.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
+        [scroll.topAnchor constraintEqualToAnchor:self.view.topAnchor],
         [scroll.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
         [scroll.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
-        [scroll.bottomAnchor constraintEqualToAnchor:bottom.topAnchor],
+        [scroll.bottomAnchor constraintEqualToAnchor:footer.topAnchor],
 
-        [content.topAnchor constraintEqualToAnchor:scroll.topAnchor constant:28],
-        [content.bottomAnchor constraintEqualToAnchor:scroll.bottomAnchor constant:-24],
-        [content.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:kSideMargin],
-        [content.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-kSideMargin],
+        [content.topAnchor constraintEqualToAnchor:scroll.topAnchor constant:26],
+        [content.bottomAnchor constraintEqualToAnchor:scroll.bottomAnchor constant:-28],
+        [content.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor
+                                              constant:kSideMargin],
+        [content.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor
+                                               constant:-kSideMargin],
 
-        [bottom.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
-        [bottom.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
-        [bottom.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+        [footer.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [footer.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [footer.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+
+        [fade.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [fade.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [fade.bottomAnchor constraintEqualToAnchor:footer.topAnchor],
+        [fade.heightAnchor constraintEqualToConstant:40],
     ]];
 }
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    self.backgroundGradient.frame = self.view.bounds;
+    self.wash.frame = self.view.bounds;
+    self.fade.frame = self.fade.superlayer.bounds;
 }
 
-#pragma mark - Background
+#pragma mark - Surfaces
 
-- (void)buildBackground {
-    CAGradientLayer *gradient = [CAGradientLayer layer];
-    gradient.colors = @[
-        (id)[UIColor colorWithRed:0.07 green:0.11 blue:0.20 alpha:1.0].CGColor,
-        (id)[UIColor colorWithRed:0.02 green:0.03 blue:0.06 alpha:1.0].CGColor,
-        (id)UIColor.blackColor.CGColor,
+/// One soft light at the top rather than a gradient over the whole page, so the
+/// screen reads as a surface with something behind it.
+- (void)paintBackdrop {
+    self.view.backgroundColor = FBPUpdateCanvas();
+
+    CAGradientLayer *wash = [CAGradientLayer layer];
+    wash.colors = @[
+        (id)[UIColor colorWithRed:0.16 green:0.33 blue:0.74 alpha:0.55].CGColor,
+        (id)[UIColor colorWithRed:0.10 green:0.16 blue:0.38 alpha:0.18].CGColor,
+        (id)[FBPUpdateCanvas() colorWithAlphaComponent:0].CGColor,
     ];
-    gradient.locations = @[@0.0, @0.55, @1.0];
-    [self.view.layer insertSublayer:gradient atIndex:0];
-    self.backgroundGradient = gradient;
+    wash.locations = @[@0.0, @0.32, @1.0];
+    [self.view.layer insertSublayer:wash atIndex:0];
+    self.wash = wash;
 }
 
-#pragma mark - Header
+- (UIView *)fadeView {
+    UIView *holder = [[UIView alloc] init];
+    holder.userInteractionEnabled = NO;
+    holder.translatesAutoresizingMaskIntoConstraints = NO;
 
-- (UIView *)headerView {
+    CAGradientLayer *fade = [CAGradientLayer layer];
+    fade.colors = @[ (id)[FBPUpdateCanvas() colorWithAlphaComponent:0].CGColor,
+                     (id)FBPUpdateCanvas().CGColor ];
+    [holder.layer addSublayer:fade];
+    self.fade = fade;
+    return holder;
+}
+
+#pragma mark - Hero
+
+- (UIView *)heroView {
     UIStackView *stack = [[UIStackView alloc] init];
     stack.axis = UILayoutConstraintAxisVertical;
     stack.alignment = UIStackViewAlignmentCenter;
-    stack.spacing = 10;
+    stack.spacing = 8;
 
-    UIImage *logo = [[UIImage imageNamed:@"logo"
+    UIImage *logo = [UIImage imageNamed:@"logo"
                                inBundle:NSBundle.fbp_resourceBundle
-          compatibleWithTraitCollection:nil]
-                       imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+          compatibleWithTraitCollection:nil];
     if (logo) {
-        UIImageView *logoView = [[UIImageView alloc] initWithImage:logo];
-        logoView.contentMode = UIViewContentModeScaleAspectFit;
-        logoView.layer.cornerRadius = 10;
-        logoView.layer.cornerCurve = kCACornerCurveContinuous;
-        logoView.clipsToBounds = YES;
-        logoView.translatesAutoresizingMaskIntoConstraints = NO;
+        UIImageView *mark = [[UIImageView alloc] initWithImage:logo];
+        mark.contentMode = UIViewContentModeScaleAspectFill;
+        mark.clipsToBounds = YES;
+        mark.layer.cornerRadius = 15;
+        mark.layer.cornerCurve = kCACornerCurveContinuous;
+        mark.translatesAutoresizingMaskIntoConstraints = NO;
+        [stack addArrangedSubview:mark];
+        [stack setCustomSpacing:18 afterView:mark];
         [NSLayoutConstraint activateConstraints:@[
-            [logoView.widthAnchor constraintEqualToConstant:kLogoSize],
-            [logoView.heightAnchor constraintEqualToConstant:kLogoSize],
+            [mark.widthAnchor constraintEqualToConstant:58],
+            [mark.heightAnchor constraintEqualToConstant:58],
         ]];
-        [stack addArrangedSubview:logoView];
     }
 
     UILabel *title = [[UILabel alloc] init];
-    title.text = FBPL(@"update.title");
-    title.font = [UIFont systemFontOfSize:28 weight:UIFontWeightBold];
-    title.textColor = UIColor.labelColor;
+    title.text = [NSString stringWithFormat:@"%@ v%@", FBPL(@"update.title"), self.version];
+    title.font = [UIFont systemFontOfSize:27 weight:UIFontWeightBold];
+    title.textColor = FBPUpdateInk();
     title.textAlignment = NSTextAlignmentCenter;
     title.numberOfLines = 0;
     [stack addArrangedSubview:title];
+    [stack setCustomSpacing:6 afterView:title];
 
     UILabel *subtitle = [[UILabel alloc] init];
-    subtitle.text = [NSString stringWithFormat:FBPL(@"update.subtitle"), self.version];
+    subtitle.text = [NSString stringWithFormat:FBPL(@"update.oncurrent"), FBP_VERSION];
     subtitle.font = [UIFont systemFontOfSize:15 weight:UIFontWeightRegular];
-    subtitle.textColor = UIColor.secondaryLabelColor;
+    subtitle.textColor = [UIColor colorWithWhite:1 alpha:0.55];
     subtitle.textAlignment = NSTextAlignmentCenter;
     subtitle.numberOfLines = 0;
     [stack addArrangedSubview:subtitle];
@@ -138,138 +209,283 @@ static const CGFloat kButtonHeight = 54.0;
     return stack;
 }
 
-#pragma mark - Changelog
+#pragma mark - Release notes
 
-- (UIView *)changelogCard {
-    UIView *card = [[UIView alloc] init];
-    card.backgroundColor = [UIColor.labelColor colorWithAlphaComponent:0.08];
-    card.layer.cornerRadius = 16;
-    card.layer.cornerCurve = kCACornerCurveContinuous;
-    card.translatesAutoresizingMaskIntoConstraints = NO;
+/// One card per section of the notes, each wearing its own name on its top
+/// edge. A single card buries those names; on the edge they read as tabs on a
+/// folder, and each section gets a beginning the eye can find.
+- (NSArray<UIView *> *)noteCards {
+    UIFont *body = [UIFont systemFontOfSize:14.5 weight:UIFontWeightRegular];
+    NSArray<FBPMarkdownBlock *> *blocks =
+        [FBPMarkdown blocksFromString:self.changelog
+                                 font:body
+                                color:[UIColor colorWithWhite:1 alpha:0.78]
+                               accent:FBPUpdateAccent()];
 
-    UILabel *heading = [[UILabel alloc] init];
-    heading.text = FBPL(@"update.whatsnew");
-    heading.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
-    heading.textColor = UIColor.secondaryLabelColor;
-    heading.translatesAutoresizingMaskIntoConstraints = NO;
-    [card addSubview:heading];
+    NSMutableArray<UIView *> *cards = [NSMutableArray array];
+    NSMutableArray<FBPMarkdownBlock *> *group = [NSMutableArray array];
+    // __block: a plain capture would freeze it at nil, which is its value when
+    // the block below is made rather than when it runs.
+    __block FBPMarkdownBlock *heading = nil;
 
-    UILabel *body = [[UILabel alloc] init];
-    body.text = self.changelog;
-    body.font = [UIFont systemFontOfSize:15 weight:UIFontWeightRegular];
-    body.textColor = UIColor.labelColor;
-    body.numberOfLines = 0;
-    body.translatesAutoresizingMaskIntoConstraints = NO;
-    [card addSubview:body];
+    void (^close)(void) = ^{
+        if (!heading && group.count == 0) return;
+        [cards addObject:[self cardForSection:heading blocks:group]];
+        [group removeAllObjects];
+    };
 
-    [NSLayoutConstraint activateConstraints:@[
-        [heading.topAnchor constraintEqualToAnchor:card.topAnchor constant:16],
-        [heading.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16],
-        [heading.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
-
-        [body.topAnchor constraintEqualToAnchor:heading.bottomAnchor constant:10],
-        [body.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16],
-        [body.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
-        [body.bottomAnchor constraintEqualToAnchor:card.bottomAnchor constant:-16],
-    ]];
-    return card;
-}
-
-#pragma mark - Bottom bar
-
-- (UIView *)bottomBar {
-    UIView *bar = [[UIView alloc] init];
-    bar.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.35];
-    bar.translatesAutoresizingMaskIntoConstraints = NO;
-
-    UIView *hairline = [[UIView alloc] init];
-    hairline.backgroundColor = [UIColor.labelColor colorWithAlphaComponent:0.12];
-    hairline.translatesAutoresizingMaskIntoConstraints = NO;
-    [bar addSubview:hairline];
-
-    // GitHub on top, Telegram below, then Later — all the same card-box style.
-    UIButton *github = [self cardButtonWithImage:@"github" title:FBPL(@"update.github")
-                                       tintImage:YES action:@selector(openGitHub)];
-    UIButton *telegram = [self cardButtonWithImage:@"telegram" title:FBPL(@"update.telegram")
-                                         tintImage:NO action:@selector(openTelegram)];
-    UIButton *later = [self cardButtonWithImage:nil title:FBPL(@"update.later")
-                                      tintImage:NO action:@selector(dismissTapped)];
-
-    [bar addSubview:github];
-    [bar addSubview:telegram];
-    [bar addSubview:later];
-
-    [NSLayoutConstraint activateConstraints:@[
-        [hairline.topAnchor constraintEqualToAnchor:bar.topAnchor],
-        [hairline.leadingAnchor constraintEqualToAnchor:bar.leadingAnchor],
-        [hairline.trailingAnchor constraintEqualToAnchor:bar.trailingAnchor],
-        [hairline.heightAnchor constraintEqualToConstant:1.0 / UIScreen.mainScreen.scale],
-
-        [github.topAnchor constraintEqualToAnchor:bar.topAnchor constant:16],
-        [github.leadingAnchor constraintEqualToAnchor:bar.leadingAnchor constant:kSideMargin],
-        [github.trailingAnchor constraintEqualToAnchor:bar.trailingAnchor constant:-kSideMargin],
-        [github.heightAnchor constraintEqualToConstant:kButtonHeight],
-
-        [telegram.topAnchor constraintEqualToAnchor:github.bottomAnchor constant:12],
-        [telegram.leadingAnchor constraintEqualToAnchor:bar.leadingAnchor constant:kSideMargin],
-        [telegram.trailingAnchor constraintEqualToAnchor:bar.trailingAnchor constant:-kSideMargin],
-        [telegram.heightAnchor constraintEqualToConstant:kButtonHeight],
-
-        [later.topAnchor constraintEqualToAnchor:telegram.bottomAnchor constant:12],
-        [later.leadingAnchor constraintEqualToAnchor:bar.leadingAnchor constant:kSideMargin],
-        [later.trailingAnchor constraintEqualToAnchor:bar.trailingAnchor constant:-kSideMargin],
-        [later.heightAnchor constraintEqualToConstant:kButtonHeight],
-        [later.bottomAnchor constraintEqualToAnchor:bar.safeAreaLayoutGuide.bottomAnchor constant:-14],
-    ]];
-    return bar;
-}
-
-/// A full-width rounded "card" button: a faint fill, a leading brand icon
-/// (optional), and a centred title — used for all three actions so they read as
-/// one set.
-- (UIButton *)cardButtonWithImage:(NSString *)imageName
-                            title:(NSString *)title
-                        tintImage:(BOOL)tintImage
-                           action:(SEL)action {
-    NSDictionary *attrs =
-        @{ NSFontAttributeName : [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold] };
-
-    UIButtonConfiguration *cfg = [UIButtonConfiguration plainButtonConfiguration];
-    cfg.attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attrs];
-    cfg.baseForegroundColor = UIColor.labelColor;
-    cfg.imagePadding = 10;
-
-    if (imageName.length) {
-        // A brand icon shows in its own colours; a monochrome one is tinted white.
-        UIImage *icon = tintImage
-            ? [UIImage fbp_imageNamed:imageName]
-            : [[UIImage imageNamed:imageName
-                          inBundle:NSBundle.fbp_resourceBundle
-             compatibleWithTraitCollection:nil]
-                 imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
-        if (icon) {
-            UIGraphicsImageRendererFormat *fmt = [UIGraphicsImageRendererFormat preferredFormat];
-            fmt.opaque = NO;
-            CGSize target = CGSizeMake(22, 22);
-            UIGraphicsImageRenderer *renderer =
-                [[UIGraphicsImageRenderer alloc] initWithSize:target format:fmt];
-            icon = [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
-                [icon drawInRect:CGRectMake(0, 0, target.width, target.height)];
-            }];
-            cfg.image = [icon imageWithRenderingMode:tintImage
-                                ? UIImageRenderingModeAlwaysTemplate
-                                : UIImageRenderingModeAlwaysOriginal];
+    for (FBPMarkdownBlock *block in blocks) {
+        if (block.kind == FBPMarkdownKindRule) continue;
+        if (block.kind == FBPMarkdownKindSection) {
+            close();
+            heading = block;
+            continue;
         }
+        [group addObject:block];
+    }
+    close();
+    return cards;
+}
+
+- (UIView *)cardForSection:(FBPMarkdownBlock *)section
+                    blocks:(NSArray<FBPMarkdownBlock *> *)blocks {
+    UIView *holder = [[UIView alloc] init];
+    holder.translatesAutoresizingMaskIntoConstraints = NO;
+
+    UIView *card = nil;
+    UIView *inner = FBPUpdateGlass(kCardRadius, &card);
+    [holder addSubview:card];
+
+    UIStackView *stack = [[UIStackView alloc] init];
+    stack.axis = UILayoutConstraintAxisVertical;
+    stack.alignment = UIStackViewAlignmentFill;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [inner addSubview:stack];
+
+    for (FBPMarkdownBlock *block in blocks) {
+        UIView *view = [self viewForBlock:block];
+        if (view) [stack addArrangedSubview:view];
     }
 
-    UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:nil];
-    button.tintColor = UIColor.labelColor;
-    button.backgroundColor = [UIColor.labelColor colorWithAlphaComponent:0.10];
-    button.layer.cornerRadius = 16;
-    button.layer.cornerCurve = kCACornerCurveContinuous;
-    button.translatesAutoresizingMaskIntoConstraints = NO;
-    [button addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
-    return button;
+    UIView *badge = [self badgeForSection:section];
+    [holder addSubview:badge];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [card.topAnchor constraintEqualToAnchor:holder.topAnchor constant:17],
+        [card.leadingAnchor constraintEqualToAnchor:holder.leadingAnchor],
+        [card.trailingAnchor constraintEqualToAnchor:holder.trailingAnchor],
+        [card.bottomAnchor constraintEqualToAnchor:holder.bottomAnchor],
+
+        [stack.topAnchor constraintEqualToAnchor:inner.topAnchor constant:22],
+        [stack.leadingAnchor constraintEqualToAnchor:inner.leadingAnchor],
+        [stack.trailingAnchor constraintEqualToAnchor:inner.trailingAnchor],
+        [stack.bottomAnchor constraintEqualToAnchor:inner.bottomAnchor constant:-18],
+
+        [badge.centerXAnchor constraintEqualToAnchor:holder.centerXAnchor],
+        [badge.centerYAnchor constraintEqualToAnchor:card.topAnchor],
+    ]];
+    return holder;
+}
+
+- (UIView *)badgeForSection:(FBPMarkdownBlock *)section {
+    UIView *host = nil;
+    UIView *content = FBPUpdateGlass(17, &host);
+
+    UIStackView *row = [[UIStackView alloc] init];
+    row.axis = UILayoutConstraintAxisHorizontal;
+    row.alignment = UIStackViewAlignmentCenter;
+    row.spacing = 6;
+    row.translatesAutoresizingMaskIntoConstraints = NO;
+    [content addSubview:row];
+
+    if (section.symbol.length) {
+        UILabel *mark = [[UILabel alloc] init];
+        mark.text = section.symbol;
+        mark.font = [UIFont systemFontOfSize:12];
+        [row addArrangedSubview:mark];
+    }
+
+    UILabel *label = [[UILabel alloc] init];
+    label.attributedText = [[NSAttributedString alloc]
+        initWithString:(section.text.string ?: @"").uppercaseString
+            attributes:@{ NSFontAttributeName :
+                              [UIFont systemFontOfSize:11.5 weight:UIFontWeightBold],
+                          NSForegroundColorAttributeName : FBPUpdateInk(),
+                          NSKernAttributeName : @0.9 }];
+    [row addArrangedSubview:label];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [host.heightAnchor constraintEqualToConstant:34],
+        [row.centerYAnchor constraintEqualToAnchor:content.centerYAnchor],
+        [row.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:15],
+        [row.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-15],
+    ]];
+    return host;
+}
+
+- (UIView *)viewForBlock:(FBPMarkdownBlock *)block {
+    switch (block.kind) {
+        case FBPMarkdownKindRule:
+        case FBPMarkdownKindSection:
+            return nil;
+
+        case FBPMarkdownKindHeading: {
+            UILabel *label = [[UILabel alloc] init];
+            label.attributedText = [[NSAttributedString alloc]
+                initWithString:block.text.string
+                    attributes:@{ NSFontAttributeName :
+                                      [UIFont systemFontOfSize:15.5
+                                                        weight:UIFontWeightSemibold],
+                                  NSForegroundColorAttributeName : FBPUpdateInk() }];
+            label.numberOfLines = 0;
+            return [self inset:label top:10 bottom:6];
+        }
+
+        case FBPMarkdownKindBullet: {
+            UIView *holder = [[UIView alloc] init];
+
+            UIView *dot = [[UIView alloc] init];
+            dot.backgroundColor = [FBPUpdateAccent() colorWithAlphaComponent:0.75];
+            dot.layer.cornerRadius = 2.5;
+            dot.translatesAutoresizingMaskIntoConstraints = NO;
+            [holder addSubview:dot];
+
+            UILabel *label = [[UILabel alloc] init];
+            label.attributedText = block.text;
+            label.numberOfLines = 0;
+            label.translatesAutoresizingMaskIntoConstraints = NO;
+            [holder addSubview:label];
+
+            [NSLayoutConstraint activateConstraints:@[
+                [dot.leadingAnchor constraintEqualToAnchor:holder.leadingAnchor constant:20],
+                [dot.topAnchor constraintEqualToAnchor:holder.topAnchor constant:12],
+                [dot.widthAnchor constraintEqualToConstant:5],
+                [dot.heightAnchor constraintEqualToConstant:5],
+
+                [label.leadingAnchor constraintEqualToAnchor:dot.trailingAnchor constant:11],
+                [label.trailingAnchor constraintEqualToAnchor:holder.trailingAnchor
+                                                     constant:-18],
+                [label.topAnchor constraintEqualToAnchor:holder.topAnchor constant:4],
+                [label.bottomAnchor constraintEqualToAnchor:holder.bottomAnchor constant:-4],
+            ]];
+            return holder;
+        }
+
+        case FBPMarkdownKindParagraph: {
+            UILabel *label = [[UILabel alloc] init];
+            label.attributedText = block.text;
+            label.numberOfLines = 0;
+            return [self inset:label top:4 bottom:4];
+        }
+    }
+}
+
+- (UIView *)inset:(UIView *)view top:(CGFloat)top bottom:(CGFloat)bottom {
+    UIStackView *holder = [[UIStackView alloc] initWithArrangedSubviews:@[ view ]];
+    holder.layoutMarginsRelativeArrangement = YES;
+    holder.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(top, 18, bottom, 18);
+    return holder;
+}
+
+#pragma mark - Footer
+
+- (UIView *)footerView {
+    UIView *footer = [[UIView alloc] init];
+    footer.translatesAutoresizingMaskIntoConstraints = NO;
+
+    UIView *github = [self actionRow:FBPL(@"update.github")
+                               image:@"github"
+                            monochrome:YES
+                              action:@selector(openGitHub)];
+    UIView *telegram = [self actionRow:FBPL(@"update.telegram")
+                                 image:@"telegram"
+                            monochrome:NO
+                                action:@selector(openTelegram)];
+    UIView *later = [self actionRow:FBPL(@"update.later")
+                              image:nil
+                         monochrome:NO
+                             action:@selector(dismissTapped)];
+
+    UIStackView *column =
+        [[UIStackView alloc] initWithArrangedSubviews:@[ github, telegram, later ]];
+    column.axis = UILayoutConstraintAxisVertical;
+    column.alignment = UIStackViewAlignmentFill;
+    column.spacing = 10;
+    column.translatesAutoresizingMaskIntoConstraints = NO;
+    [footer addSubview:column];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [column.topAnchor constraintEqualToAnchor:footer.topAnchor constant:6],
+        [column.leadingAnchor constraintEqualToAnchor:footer.leadingAnchor
+                                             constant:kSideMargin],
+        [column.trailingAnchor constraintEqualToAnchor:footer.trailingAnchor
+                                              constant:-kSideMargin],
+        [column.bottomAnchor constraintEqualToAnchor:footer.safeAreaLayoutGuide.bottomAnchor
+                                            constant:-8],
+    ]];
+    return footer;
+}
+
+/// A full width row of glass: the icon beside the words, centred, with the tap
+/// target filling it. The icons are drawn at a fixed size because the bundled
+/// artwork is much larger than it is shown at.
+- (UIView *)actionRow:(NSString *)title
+                image:(NSString *)image
+           monochrome:(BOOL)monochrome
+               action:(SEL)action {
+    UIView *host = nil;
+    UIView *content = FBPUpdateGlass(20, &host);
+
+    UIStackView *row = [[UIStackView alloc] init];
+    row.axis = UILayoutConstraintAxisHorizontal;
+    row.alignment = UIStackViewAlignmentCenter;
+    row.spacing = 10;
+    row.userInteractionEnabled = NO;
+    row.translatesAutoresizingMaskIntoConstraints = NO;
+    [content addSubview:row];
+
+    UIImage *icon = image.length ? [UIImage imageNamed:image
+                                             inBundle:NSBundle.fbp_resourceBundle
+                        compatibleWithTraitCollection:nil]
+                                 : nil;
+    if (icon) {
+        UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+        format.opaque = NO;
+        CGSize target = CGSizeMake(22, 22);
+        icon = [[[UIGraphicsImageRenderer alloc] initWithSize:target format:format]
+                   imageWithActions:^(UIGraphicsImageRendererContext *context) {
+                       [icon drawInRect:CGRectMake(0, 0, target.width, target.height)];
+                   }];
+        UIImageView *glyph = [[UIImageView alloc]
+            initWithImage:[icon imageWithRenderingMode:
+                               monochrome ? UIImageRenderingModeAlwaysTemplate
+                                          : UIImageRenderingModeAlwaysOriginal]];
+        glyph.tintColor = FBPUpdateInk();
+        glyph.contentMode = UIViewContentModeScaleAspectFit;
+        [row addArrangedSubview:glyph];
+    }
+
+    UILabel *label = [[UILabel alloc] init];
+    label.text = title;
+    label.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
+    label.textColor = image.length ? FBPUpdateInk() : [UIColor colorWithWhite:1 alpha:0.55];
+    [row addArrangedSubview:label];
+
+    UIControl *tap = [[UIControl alloc] init];
+    tap.translatesAutoresizingMaskIntoConstraints = NO;
+    [tap addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
+    [content addSubview:tap];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [host.heightAnchor constraintEqualToConstant:kActionHeight],
+        [row.centerXAnchor constraintEqualToAnchor:content.centerXAnchor],
+        [row.centerYAnchor constraintEqualToAnchor:content.centerYAnchor],
+        [tap.topAnchor constraintEqualToAnchor:content.topAnchor],
+        [tap.bottomAnchor constraintEqualToAnchor:content.bottomAnchor],
+        [tap.leadingAnchor constraintEqualToAnchor:content.leadingAnchor],
+        [tap.trailingAnchor constraintEqualToAnchor:content.trailingAnchor],
+    ]];
+    return host;
 }
 
 #pragma mark - Actions

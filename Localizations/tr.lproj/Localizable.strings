@@ -394,11 +394,10 @@
 "update.github" = "GitHub'dan indir";
 "update.later" = "Sonra";
 "update.nochangelog" = "Bu sürüm için değişiklik günlüğü yok.";
-"update.subtitle" = "%@ sürümü şimdi mevcut.";
+"update.oncurrent" = "%@ sürümündesin.";
 "update.telegram" = "Telegram'dan indir";
 "update.title" = "Güncelleme mevcut";
 "update.uptodate" = "En son sürümü kullanıyorsun.";
-"update.whatsnew" = "Yenilikler";
 "vp9.error.badArguments" = "Video veya kayıt konumu eksikti.";
 "vp9.error.cancelled" = "Dönüştürme iptal edildi.";
 "vp9.error.encoder" = "Bu iPhone bu kodlayıcı ayarlarını kabul etmedi.";

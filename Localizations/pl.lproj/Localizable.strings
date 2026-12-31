@@ -394,11 +394,10 @@
 "update.github" = "Pobierz z GitHuba";
 "update.later" = "Później";
 "update.nochangelog" = "Nie podano listy zmian dla tej wersji.";
-"update.subtitle" = "Wersja %@ jest już dostępna.";
+"update.oncurrent" = "Masz %@.";
 "update.telegram" = "Pobierz z Telegrama";
 "update.title" = "Dostępna aktualizacja";
 "update.uptodate" = "Masz najnowszą wersję.";
-"update.whatsnew" = "Co nowego";
 "vp9.error.badArguments" = "Brak filmu lub miejsca zapisu.";
 "vp9.error.cancelled" = "Anulowano konwersję.";
 "vp9.error.encoder" = "Ten iPhone nie zaakceptował tych ustawień kodera.";
