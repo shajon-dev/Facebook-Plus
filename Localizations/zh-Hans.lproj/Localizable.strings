@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "在不小心的点按和无意的点赞之间，多一步简短确认。";
 "welcome.confirm.title" = "告别误触";
 "welcome.dontShow" = "不再显示此弹窗";
-"welcome.panel.desc" = "所有开关都在同一个页面，在你亲自打开之前都保持关闭。";
+"welcome.panel.desc" = "所有开关都在同一个页面。大多数默认已打开，不需要的关掉即可。";
 "welcome.panel.title" = "一个整洁的面板";
 "welcome.start" = "开始使用";
 "welcome.stories.desc" = "打开快拍时，设备不会发出已读回执——是否发送、何时发送，由你决定。";

@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Một bước xác nhận ngắn nằm giữa cú chạm vô ý và lượt thích bạn không định gửi.";
 "welcome.confirm.title" = "Không còn chạm nhầm";
 "welcome.dontShow" = "Không hiển thị cửa sổ này nữa";
-"welcome.panel.desc" = "Mọi công tắc nằm trên một trang duy nhất và đều tắt cho đến khi bạn tự bật.";
+"welcome.panel.desc" = "Mọi công tắc nằm trên một trang duy nhất. Hầu hết đã bật sẵn, bạn chỉ cần tắt những gì không muốn.";
 "welcome.panel.title" = "Một bảng gọn gàng";
 "welcome.start" = "Bắt đầu";
 "welcome.stories.desc" = "Mở một tin mà không có xác nhận đã đọc nào rời khỏi thiết bị. Bạn chỉ gửi nếu và khi bạn muốn.";

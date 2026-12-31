@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "うっかりタップしても、短い確認が入るので意図しない「いいね！」を防げます。";
 "welcome.confirm.title" = "誤タップを防止";
 "welcome.dontShow" = "このポップアップを今後表示しない";
-"welcome.panel.desc" = "すべてのスイッチを1つのページに集約。自分でオンにするまで、どれもオフのままです。";
+"welcome.panel.desc" = "すべてのスイッチを1つのページに集約。ほとんどは最初からオンなので、不要なものだけオフにできます。";
 "welcome.panel.title" = "すっきりした設定画面";
 "welcome.start" = "始める";
 "welcome.stories.desc" = "ストーリーズを開いても、既読はデバイスから送信されません。送るのは、自分で決めたときだけです。";

@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Una breve conferma separa un tocco distratto da un “Mi piace” che non volevi mettere.";
 "welcome.confirm.title" = "Niente tocchi per sbaglio";
 "welcome.dontShow" = "Non mostrare più questa finestra";
-"welcome.panel.desc" = "Tutti gli interruttori sono in un’unica pagina e ognuno resta spento finché non lo attivi tu.";
+"welcome.panel.desc" = "Tutti gli interruttori sono in un’unica pagina. La maggior parte è già attiva, quindi disattiva quelli che non vuoi.";
 "welcome.panel.title" = "Un pannello ordinato";
 "welcome.start" = "Inizia";
 "welcome.stories.desc" = "Apri una storia senza che alcuna conferma di lettura lasci il tuo dispositivo: la invii solo se e quando lo decidi tu.";

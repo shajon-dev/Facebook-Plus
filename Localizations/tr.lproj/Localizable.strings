@@ -420,7 +420,7 @@
 "welcome.confirm.desc" = "Dikkatsiz bir dokunuşla istemediğiniz bir beğeni arasında kısa bir onay durur.";
 "welcome.confirm.title" = "Yanlış dokunuşlara son";
 "welcome.dontShow" = "Bu pencereyi bir daha gösterme";
-"welcome.panel.desc" = "Tüm anahtarlar tek bir sayfada durur ve siz açana kadar her biri kapalı kalır.";
+"welcome.panel.desc" = "Tüm anahtarlar tek bir sayfada durur. Çoğu zaten açıktır, istemediklerinizi kapatmanız yeterli.";
 "welcome.panel.title" = "Tek ve düzenli bir panel";
 "welcome.start" = "Başla";
 "welcome.stories.desc" = "Bir hikâyeyi açtığınızda cihazınızdan okundu bilgisi çıkmaz; yalnızca siz istediğinizde gönderirsiniz.";
