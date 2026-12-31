@@ -155,7 +155,8 @@ static id FBPFeedsTabItem(void) {
 /// What the bar is given: Facebook's own buttons, ours where the switch is on,
 /// and all of them in the order that was asked for. Done here rather than on
 /// the menu items because ours is not one, and this is the one list that holds
-/// both.
+/// both. The three bars are siblings, not a class and its subclasses, so each
+/// carries its own copy of the pair and each has to be asked.
 static NSArray *FBPBarItems(NSArray *items) {
     if (![items isKindOfClass:NSArray.class]) return items;
 
@@ -223,6 +224,30 @@ static NSArray *FBPBarItems(NSArray *items) {
 %end
 
 %hook FBFloatingTabBar
+
+- (void)setItems:(NSArray *)items {
+    %orig(FBPBarItems(items));
+}
+
+- (void)setItems:(NSArray *)items animated:(BOOL)animated {
+    %orig(FBPBarItems(items), animated);
+}
+
+%end
+
+%hook FBTabBar
+
+- (void)setItems:(NSArray *)items {
+    %orig(FBPBarItems(items));
+}
+
+- (void)setItems:(NSArray *)items animated:(BOOL)animated {
+    %orig(FBPBarItems(items), animated);
+}
+
+%end
+
+%hook FBNativeTabBar
 
 - (void)setItems:(NSArray *)items {
     %orig(FBPBarItems(items));
